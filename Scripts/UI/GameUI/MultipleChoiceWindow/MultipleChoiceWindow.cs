@@ -18,6 +18,7 @@ namespace SVESimulator.UI
             public string text;
             public Action onSelect;
             public bool disabled;
+            public CardObject pairedCard;
         }
 
         [TitleGroup("Runtime Data"), ShowInInspector, ReadOnly]
@@ -91,6 +92,7 @@ namespace SVESimulator.UI
                     Close();
                     entry.onSelect?.Invoke();
                 });
+                button.PairedCard = entry.pairedCard;
                 button.Interactable = !entry.disabled;
             }
 
