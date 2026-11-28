@@ -542,7 +542,7 @@ Transform:
   m_GameObject: {fileID: 2611700812373045451}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 12.5, y: -0.2, z: 1}
+  m_LocalPosition: {x: 12.5, y: -1, z: 0.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -656,7 +656,7 @@ Transform:
   m_GameObject: {fileID: 3056891203233574294}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -18.5, y: 0, z: -11}
+  m_LocalPosition: {x: -21.4, y: 0, z: -8.7}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -782,57 +782,7 @@ MonoBehaviour:
   cardsWithActFromHand: []
   spacing: 6
   horizontalPositionRange: 30
-  verticalPositionRange: 0.9
-  verticalPositionCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 2
-      outSlope: 2
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 1
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
   heightOffset: 0.1
-  maxRotation: 14
-  rotationCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 1
-      value: 1
-      inSlope: 2
-      outSlope: 2
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
   targetingSlot: {fileID: 1835724489211368283}
   centerPosition: {fileID: 3726296899955080047}
 --- !u!1 &3774315868575680653
@@ -1000,8 +950,8 @@ Transform:
   m_GameObject: {fileID: 4110097093756484191}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.8137, y: 6.5, z: -14.4571}
-  m_LocalScale: {x: 25.605371, y: 1, z: 7.3341}
+  m_LocalPosition: {x: -0.38, y: 6.5, z: -14.4}
+  m_LocalScale: {x: 40.5, y: 1, z: 7.4}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3642482430546150828}
@@ -1019,8 +969,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a796acc59dd46064da229b68b9b2a05d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  volumeMoveDistance: 3.2
-  handMoveDistance: 3.2
+  volumeMoveDistance: 3.4
+  handMoveDistance: 3.4
   moveTime: 0.4
   moveDirection: {x: 0, y: 0, z: 1}
   handZone: {fileID: 1374080827033191379}
