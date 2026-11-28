@@ -8,18 +8,36 @@ namespace SVESimulator
 {
     public class PlayerHandZone : CardZone
     {
+        #region Variables
+
         [TitleGroup("Runtime Data"), SerializeField, ReadOnly]
         private List<CardObject> cardsWithActFromHand = new();
 
         [TitleGroup("Settings"), SerializeField]
         private float spacing;
+        [TitleGroup("Settings"), SerializeField]
+        private float horizontalPositionRange = 30f;
+        [TitleGroup("Settings"), SerializeField]
+        private float verticalPositionRange = 0.8f;
+        [TitleGroup("Settings"), SerializeField]
+        private AnimationCurve verticalPositionCurve = AnimationCurve.Linear(0f, 0f, 1f, 1f);
+        [TitleGroup("Settings"), SerializeField]
+        private float heightOffset = 0.1f;
+        [TitleGroup("Settings"), SerializeField]
+        private float maxRotation = 15f;
+        [TitleGroup("Settings"), SerializeField]
+        private AnimationCurve rotationCurve = AnimationCurve.Linear(0f, 0f, 1f, 1f);
 
         [TitleGroup("Object References"), SerializeField]
         private GameObject targetingSlot;
+        [TitleGroup("Object References"), SerializeField]
+        private Transform centerPosition;
 
-        public override Quaternion CardRotation => visible ? SVEProperties.CardFaceUpRotation : SVEProperties.CardFaceDownRotation;
+        #endregion
 
         // ------------------------------
+
+        #region Init & Add/Remove Cards
 
         public override void Initialize(RuntimeZone zone, PlayerCardZoneController controller)
         {
@@ -41,21 +59,44 @@ namespace SVESimulator
             base.RemoveCard(card);
         }
 
+        #endregion
+
         // ------------------------------
 
-        public Vector3 GetCardPosition(int index)
+        public void GetCardTransform(CardObject card, out Vector3 position, out Quaternion rotation, int cardCountOffset = 0)
         {
-            return transform.position + (Vector3.right * (spacing * Mathf.Max(index, 0)));
+            if(!cards.Contains(card))
+            {
+                position = transform.position;
+                rotation = visible ? SVEProperties.CardFaceUpRotation : SVEProperties.CardFaceDownRotation;
+                return;
+            }
+            GetCardTransform(cards.IndexOf(card), out position, out rotation, cardCountOffset);
         }
 
-        public Vector3 GetCardPosition(CardObject card)
+        public void GetCardTransform(int index, out Vector3 position, out Quaternion rotation, int cardCountOffset = 0)
         {
-            return !cards.Contains(card) ? transform.position : GetCardPosition(cards.IndexOf(card));
+            int cardCount = cards.Count + cardCountOffset;
+            int offsetFromCenter = index - (cardCount / 2);
+            bool even = cardCount % 2 == 0;
+            if(even && offsetFromCenter >= 0)
+                offsetFromCenter++;
+
+            float horizontalPos = (offsetFromCenter + (even ? 0.5f * -Mathf.Sign(offsetFromCenter) : 0f)) * spacing;
+            float normalizedHorizontalOffset = Mathf.Clamp01(Mathf.InverseLerp(0f, horizontalPositionRange, Mathf.Abs(horizontalPos))) * Mathf.Sign(offsetFromCenter);
+            position = centerPosition.position + (centerPosition.right * horizontalPos) +
+                (-centerPosition.forward * (verticalPositionCurve.Evaluate(Mathf.Abs(normalizedHorizontalOffset)) * verticalPositionRange)) +
+                (Vector3.up * (heightOffset * normalizedHorizontalOffset));
+            rotation = Quaternion.Euler(0f, rotationCurve.Evaluate(Mathf.Abs(normalizedHorizontalOffset)) * Mathf.Sign(normalizedHorizontalOffset) * maxRotation, 0f);
+            rotation *= visible ? SVEProperties.CardFaceUpRotation : SVEProperties.CardFaceDownRotation;
+
+            if(IsLocalPlayerZone)
+                Debug.Log($"[HAND] {index} of {cardCount} => offset {offsetFromCenter}, pos {horizontalPos} => {position}");
         }
 
-        public Vector3 GetLastCardPosition()
+        public void GetLastCardTransform(out Vector3 position, out Quaternion rotation, int cardCountOffset = 0)
         {
-            return transform.position + (Vector3.right * (spacing * Mathf.Max(cards.Count - 1, 0)));
+            GetCardTransform(cards.Count - 1 + cardCountOffset, out position, out rotation, cardCountOffset);
         }
 
         public bool HasActFromHand()
