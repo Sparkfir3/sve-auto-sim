@@ -102,6 +102,7 @@ namespace SVESimulator
                     FindSelectedCard(mousePosition); // update the current hovered card info display
                     FindTargetSlot(mousePosition); // handle input for viewing zones
                 }
+                UpdateSelectionHighlight();
                 return;
             }
 
