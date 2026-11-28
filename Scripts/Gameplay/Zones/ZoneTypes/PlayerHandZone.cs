@@ -18,9 +18,9 @@ namespace SVESimulator
         [TitleGroup("Settings"), SerializeField]
         private float horizontalPositionRange = 30f;
         [TitleGroup("Settings"), SerializeField]
-        private float verticalPositionRange = 0.8f;
+        private float arcRadius = 40f;
         [TitleGroup("Settings"), SerializeField]
-        private AnimationCurve verticalPositionCurve = AnimationCurve.Linear(0f, 0f, 1f, 1f);
+        private float arcAngle = 20f;
         [TitleGroup("Settings"), SerializeField]
         private float heightOffset = 0.1f;
         [TitleGroup("Settings"), SerializeField]
@@ -78,16 +78,24 @@ namespace SVESimulator
         {
             int cardCount = cards.Count + cardCountOffset;
             int offsetFromCenter = index - (cardCount / 2);
-            bool even = cardCount % 2 == 0;
-            if(even && offsetFromCenter >= 0)
-                offsetFromCenter++;
 
-            float horizontalPos = (offsetFromCenter + (even ? 0.5f * -Mathf.Sign(offsetFromCenter) : 0f)) * spacing;
-            float normalizedHorizontalOffset = Mathf.Clamp01(Mathf.InverseLerp(0f, horizontalPositionRange, Mathf.Abs(horizontalPos))) * Mathf.Sign(offsetFromCenter);
-            position = centerPosition.position + (centerPosition.right * horizontalPos) +
-                (-centerPosition.forward * (verticalPositionCurve.Evaluate(Mathf.Abs(normalizedHorizontalOffset)) * verticalPositionRange)) +
+            float horizontalPos = (index - ((cardCount - 1) * 0.5f)) * spacing;
+            float normalizedHorizontalOffset = Mathf.Clamp01(Mathf.InverseLerp(0f, horizontalPositionRange, Mathf.Abs(horizontalPos))) * Mathf.Sign(horizontalPos);
+            float maxHorizontalOffset = Mathf.Max(0f, (cardCount - 1) * 0.5f * Mathf.Abs(spacing));
+            float maxArcOffset = Mathf.Clamp(arcAngle, 0f, 179f) * 0.5f * Mathf.Deg2Rad;
+            float effectiveRadius = cardCount > 1 && maxArcOffset > 0f
+                ? maxHorizontalOffset / Mathf.Sin(maxArcOffset)
+                : Mathf.Abs(arcRadius);
+            float arcOffset = effectiveRadius > 0f
+                ? Mathf.Asin(Mathf.Clamp(horizontalPos / effectiveRadius, -1f, 1f))
+                : 0f;
+            position = centerPosition.position +
+                (centerPosition.right * horizontalPos) +
+                (-centerPosition.forward * ((1f - Mathf.Cos(arcOffset)) * effectiveRadius)) +
                 (Vector3.up * (heightOffset * normalizedHorizontalOffset));
-            rotation = Quaternion.Euler(0f, rotationCurve.Evaluate(Mathf.Abs(normalizedHorizontalOffset)) * Mathf.Sign(normalizedHorizontalOffset) * maxRotation, 0f);
+            float rotationOffset = arcOffset * Mathf.Rad2Deg +
+                (rotationCurve.Evaluate(Mathf.Abs(normalizedHorizontalOffset)) * Mathf.Sign(normalizedHorizontalOffset) * maxRotation);
+            rotation = Quaternion.AngleAxis(rotationOffset, centerPosition.up);
             rotation *= visible ? SVEProperties.CardFaceUpRotation : SVEProperties.CardFaceDownRotation;
 
             if(IsLocalPlayerZone)
