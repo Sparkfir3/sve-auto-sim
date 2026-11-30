@@ -102,6 +102,7 @@ namespace SVESimulator
                     FindSelectedCard(mousePosition); // update the current hovered card info display
                     FindTargetSlot(mousePosition); // handle input for viewing zones
                 }
+                UpdateSelectionHighlight();
                 return;
             }
 
@@ -394,7 +395,7 @@ namespace SVESimulator
                 return false;
 
             bool isOnField = card.CurrentZone.Runtime.zoneId == SVEProperties.ZoneIds.Field;
-            if(card.HasEvolveCost() || activatedAbilities.Count > 0 || card.RuntimeCard.HasCounter(SVEProperties.Counters.Stack) || card.CanServe())
+            if(activatedAbilities.Count > 0 || (isOnField && (card.HasEvolveCost() || card.RuntimeCard.HasCounter(SVEProperties.Counters.Stack) || card.CanServe())))
             {
                 GameUIManager.ActivateEffect.Open(Player, card, activatedAbilities, checkEvolveServe: isOnField, checkStack: isOnField, onlyQuicks: onlyQuicks);
                 return true;

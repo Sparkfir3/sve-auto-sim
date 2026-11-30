@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 8527290337132314674}
   - component: {fileID: 8856212918800423955}
   m_Layer: 7
-  m_Name: FieldSlotCollider
+  m_Name: SlotCollider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -117,7 +117,7 @@ GameObject:
   - component: {fileID: 8433953147609613462}
   - component: {fileID: 1901704032749244144}
   m_Layer: 7
-  m_Name: FieldSlot
+  m_Name: CardSlot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -157,6 +157,7 @@ MonoBehaviour:
   <SlotNumber>k__BackingField: -1
   <CurrentInteractionType>k__BackingField: -1
   background: {fileID: 2624541522260585682}
+  <StatDisplay>k__BackingField: {fileID: 0}
 --- !u!1001 &5462029003615986872
 PrefabInstance:
   m_ObjectHideFlags: 0

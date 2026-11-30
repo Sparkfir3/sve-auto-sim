@@ -119,14 +119,20 @@ namespace SVESimulator.UI
                 {
                     GameUIManager.ActivateEffect.Open(player, card, abilities, checkEvolveServe: false, checkStack: false);
                     foreach(MultipleChoiceButton actButton in GameUIManager.ActivateEffect.ActiveButtons)
+                    {
                         actButton.Text = $"{LibraryCardCache.GetName(card.RuntimeCard.cardId)}\n{actButton.Text}";
+                        actButton.PairedCard = card;
+                    }
                     firstCard = false;
                 }
                 else
                 {
                     List<MultipleChoiceButton> addedButtons = GameUIManager.ActivateEffect.AddEffects(player, card, abilities);
                     foreach(MultipleChoiceButton actButton in addedButtons)
+                    {
                         actButton.Text = $"{LibraryCardCache.GetName(card.RuntimeCard.cardId)}\n{actButton.Text}";
+                        actButton.PairedCard = card;
+                    }
                 }
             }
             GameUIManager.ActivateEffect.SetAnchoredPosition(new Vector2(buttonRectTransform.anchoredPosition.x,

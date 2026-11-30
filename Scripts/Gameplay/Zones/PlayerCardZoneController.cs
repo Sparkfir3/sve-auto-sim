@@ -138,9 +138,12 @@ namespace SVESimulator
         public void AddCardToHand(CardObject card, Action onComplete = null) => AddCardToHand(card, 0f, onComplete);
         public void AddCardToHand(CardObject card, float delay, Action onComplete = null)
         {
+            RearrangeHand(cardCountOffset: 1);
+
             CardMovementType moveType = IsLocalPlayer && card.CurrentZone == deckZone ? CardMovementType.Draw : CardMovementType.Standard;
+            handZone.GetLastCardTransform(out Vector3 position, out Quaternion rotation, cardCountOffset: 1);
             MoveCardZone(card, card.CurrentZone, handZone);
-            MoveCardLocalTransform(card, handZone.transform.InverseTransformPoint(handZone.GetLastCardPosition()), handZone.CardRotation, moveType: moveType, delay: delay, onComplete: onComplete);
+            MoveCardLocalTransform(card, handZone.transform.InverseTransformPoint(position), rotation, moveType: moveType, delay: delay, onComplete: onComplete);
             card.SetStatOverlayActive(false);
             card.SetCostOverlayActive(true);
         }
@@ -396,11 +399,12 @@ namespace SVESimulator
             return card;
         }
 
-        public void RearrangeHand()
+        public void RearrangeHand(int cardCountOffset = 0)
         {
             foreach(CardObject card in handZone.AllCards)
             {
-                MoveCardLocalTransform(card, handZone.transform.InverseTransformPoint(handZone.GetCardPosition(card)), handZone.CardRotation);
+                handZone.GetCardTransform(card, out Vector3 position, out Quaternion rotation, cardCountOffset);
+                MoveCardLocalTransform(card, handZone.transform.InverseTransformPoint(position), rotation);
             }
         }
 

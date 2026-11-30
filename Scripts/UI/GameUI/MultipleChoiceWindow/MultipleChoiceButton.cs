@@ -12,7 +12,10 @@ namespace SVESimulator.UI
     {
         #region Variables
 
-        [SerializeField]
+        [Title("Runtime Data"), ShowInInspector, HideInEditorMode]
+        public CardObject PairedCard { get; set; }
+
+        [Title("Object References"), SerializeField]
         private TextMeshProUGUI textbox;
         [SerializeField]
         private Button button;
@@ -53,11 +56,15 @@ namespace SVESimulator.UI
 
         public void HoverEnter()
         {
+            if(PairedCard)
+                PairedCard.SetHighlightMode(CardObject.HighlightMode.Selected);
             OnHoverEnter?.Invoke();
         }
 
         public void HoverExit()
         {
+            if(PairedCard)
+                PairedCard.SetHighlightMode(CardObject.HighlightMode.None);
             OnHoverExit?.Invoke();
         }
 
@@ -84,6 +91,11 @@ namespace SVESimulator.UI
             button.interactable = true;
             if(sideArrow)
                 sideArrow.gameObject.SetActive(false);
+            if(PairedCard)
+            {
+                PairedCard.SetHighlightMode(CardObject.HighlightMode.None);
+                PairedCard = null;
+            }
         }
 
         public void SetArrowActive(bool active)

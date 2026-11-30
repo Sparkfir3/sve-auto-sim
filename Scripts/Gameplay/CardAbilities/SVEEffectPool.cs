@@ -794,7 +794,8 @@ namespace SVESimulator
             return new MultipleChoiceWindow.MultipleChoiceEntryData()
             {
                 text = $"{LibraryCardCache.GetName(cardId)}{(effect.text.IsNullOrWhiteSpace() ? "" : $" - {effect.text}")}",
-                onSelect = onSelect
+                onSelect = onSelect,
+                pairedCard = CardManager.Instance.GetCardByInstanceId(sourceCardInstanceId)
             };
         }
     }
