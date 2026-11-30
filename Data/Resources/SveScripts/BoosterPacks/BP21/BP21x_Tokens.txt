@@ -1,0 +1,116 @@
+name Lyelth's Marionette;
+id BP21-T01;
+class Forest;
+type Follower;
+trait Puppetry / Academic / Token;
+cost 0;
+stats 1/1;
+
+text "Storm. Bane. Ward.
+      While this is on the field, its name is also Puppet.";
+
+// ------------------------------
+
+name Verdant Prayer;
+id BP21-T02;
+class Forest;
+type Spell;
+trait Elf / Academic / Academic / Token;
+cost 5;
+
+text "Look at the top 7 cards of your deck. You may summon up to 3 Academic and/or Beast followers that cost a total of 5 or less from among them. Put the rest on the bottom of your deck in any order. Give each follower on your field [attack]+1/[defense]+1.";
+
+// ------------------------------
+
+name Curse of Suffering;
+id BP21-T03;
+class Rune;
+type Spell;
+trait Mage / Academic / Princess / Token;
+cost 1;
+
+text "Deal 2 damage to each enemy leader, enemy follower on the field, and Amaryllis, the Princess on your field.";
+
+// ------------------------------
+
+name Emergency Summoning;
+id BP21-T04;
+class Rune;
+type Amulet;
+trait Alchemist / Earth Sigil / Token;
+cost 0;
+
+text "Stack.
+      [fanfare] Summon a Guardform Golem token. If there's an Alchemist follower on your field that costs 3 or more, put a Guardian Golem token into your EX area.";
+
+// ------------------------------
+
+name Reactive Barrier;
+id BP21-T05;
+class Forest;
+type Amulet;
+trait Alchemist / Earth Sigil / Token;
+cost 0;
+
+text "Stack.
+      [fanfare] Draw a card. If there's an Alchemist follower on your field that costs 3 or more, draw 2 instead.";
+
+// ------------------------------
+
+name Lilium's Hatchling;
+id BP21-T06;
+class Dragon;
+type Follower;
+trait Wyrmkin / Academic / Token;
+cost 1;
+stats 1/1;
+
+text "Ward.
+      [lastwords] Give your leader [defense]+1.";
+
+// ------------------------------
+
+name Lilium's Dragon;
+id BP21-T07;
+class Dragon;
+type Follower;
+trait Wyrmkin / Academic / Token;
+cost 2;
+stats 2/5;
+
+text "Rush. Assail.
+      Follower Strike - Change the attack target's attack and defense to 1.";
+
+// ------------------------------
+
+name Holy Cavalier;
+id BP21-T08;
+class Haven;
+type Follower;
+trait Luminary / Token;
+cost 1;
+stats 1/2;
+
+text "Ward.
+      Whenever this gains [attack], give it Rush.";
+
+// ------------------------------
+
+name Cyclical Guidance;
+id BP21-T09;
+class Haven;
+type Spell;
+trait Luminary / Academic / Token;
+cost 2;
+
+text "Select up to X enemy followers on the field and deal them 5 damage. Give each Academic follower on your field [attack]+1/[defense]+1. X equals the number of times your leader has gained [defense] this turn.";
+
+// ------------------------------
+
+name Crest: Wilbert, Desolate Paladin;
+id BP21-T10;
+class Haven;
+type Crest;
+trait Arena / Luminary / Token;
+
+text "[act] [cost00]: Select a follower on your field with Ward and, if there are at least 3 followers on your field with Ward, give it [attack]+1/[defense]+1. If there are 5, give [attack]+2/[defense]+2 instead. Activate only once per turn.";
