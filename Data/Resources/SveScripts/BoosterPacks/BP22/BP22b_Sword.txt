@@ -1,0 +1,248 @@
+name Victorious Blader;
+id BP22-019;
+class Sword;
+type Follower;
+trait Commander;
+rarity L;
+cost 6;
+stats 4/8;
+
+text "Rush. Assail.
+      Strike - Give this [defense]+1. Recover 1 play point.
+      10 times on each of your turns, when this deals combat damage, refresh it.";
+
+// ------------------------------
+
+name Golden Warrior;
+id BP22-020;
+class Sword;
+type Follower;
+trait Officer / Noble;
+rarity L;
+cost 4;
+stats 3/4;
+
+text "[fanfare] Put a Glittering Gold token into your EX area. Then, if there are at least 4 cards named Glittering Gold in your EX area, recover 3 play points.
+      Whenever a Glittering Gold is put into your EX area, select an enemy follower on the field and deal it 1 damage.";
+
+// ------------------------------
+
+name Almaelys, Opulent Strategist;
+id BP22-021;
+class Sword;
+type Follower;
+trait Officer / Noble;
+rarity L;
+cost 2;
+stats 2/2;
+
+text "[evolve] [cost01]: Evolve this.
+      [fanfare] Put a Glittering Gold token into your EX area. Give your leader [defense]+2.";
+
+// ------------------------------
+
+name Almaelys, Opulent Strategist (Evolved);
+id BP22-022;
+class Sword;
+type Evolved Follower;
+trait Officer / Noble;
+rarity L;
+stats 3/3;
+
+text "On Super-Evolve - Give this "Whenever a Glittering Gold is put into your EX area, deal 1 damage to each enemy leader and enemy follower on the field." Put a Glittering Gold token into your EX area.
+      [act] Banish 2 cards named Glittering Gold from your EX area: Choose 1. (1) Select an enemy follower on the field and deal it 3 damage. (2) Draw 2 cards. Put a card from your hand on the bottom of your deck.";
+
+// ------------------------------
+
+name Assault Knight;
+id BP22-023;
+class Sword;
+type Follower;
+trait Officer;
+rarity G;
+cost 1;
+stats 2/2;
+
+text "[evolve] [cost02]: Evolve this.
+      [fanfare] If there's a Victorious Blader on your field, evolve this.";
+
+evolve 1;
+
+// ------------------------------
+
+name Assault Knight (Evolved);
+id BP22-024;
+class Sword;
+type Evolved Follower;
+trait Officer;
+rarity G;
+stats 3/3;
+
+text "v";
+
+// ------------------------------
+
+name Fangblade Slayer;
+id BP22-025;
+class Sword;
+type Follower;
+trait Officer;
+rarity G;
+cost 8;
+stats 3/9;
+
+text "Rush. Assail. Bane.
+      During your turn, whenever an enemy follower is put from the field into the cemetery, deal damage to its leader equal to its attack.";
+
+// ------------------------------
+
+name Claymore Master;
+id BP22-026;
+class Sword;
+type Follower;
+trait Commander;
+rarity G;
+cost 5;
+stats 4/4;
+
+text "If there are at least 5 faceup evolved followers in your evolve deck, this costs 3 less to play. If there are 10, it costs 5 less instead.
+      ----------
+      Storm.";
+
+// ------------------------------
+
+name Axe Pirate;
+id BP22-027;
+class Sword;
+type Follower;
+trait Thief;
+rarity S;
+cost 3;
+stats 2/3;
+
+text "[evolve] [cost01]: Evolve this.
+      [fanfare] If there's a Commander–Thief follower on your field, evolve this.";
+
+evolve 1;
+
+// ------------------------------
+
+name Axe Pirate (Evolved);
+id BP22-028;
+class Sword;
+type Evolved Follower;
+trait Thief;
+rarity S;
+stats 3/4;
+
+text "On Evolve - Summon a Viking token.";
+
+// ------------------------------
+
+name Armed Butler;
+id BP22-029;
+class Sword;
+type Follower;
+trait Officer;
+rarity S;
+cost 2;
+stats 1/3;
+
+text "[fanfare] Look at the top 3 cards of your deck. You may reveal a Commander card from among them and add it to your hand. Put the rest on the bottom of your deck in any order.
+      [act] [engage]: Select an enemy follower on the field and deal it 1 damage. Activate only if there's a Commander card on your field.";
+
+// ------------------------------
+
+name Shield Phalanx;
+id BP22-030;
+class Sword;
+type Spell;
+trait Officer;
+rarity S;
+cost 1;
+
+text "Put a Steelclad Knight, Shield Guardian, and Knight token into your EX area. Then, if there are 5 cards in your EX area, the next [swordcraft] token follower you play this turn costs 2 less.";
+
+// ------------------------------
+
+name Calculating Captain;
+id BP22-031;
+class Sword;
+type Follower;
+trait Commander;
+rarity B;
+cost 6;
+stats 4/4;
+
+text "[evolve] [cost01]: Evolve this.
+      Ward.
+      [fanfare] Look at the top 4 cards of your deck. You may summon up to 1 follower that costs 3 or less and up to 1 follower that costs 2 or less from among them. Put the rest on the bottom of your deck in any order.";
+
+evolve 1;
+
+// ------------------------------
+
+name Calculating Captain (Evolved);
+id BP22-032;
+class Sword;
+type Evolved Follower;
+trait Commander;
+rarity B;
+stats 5/5;
+
+text "Ward.
+      On Evolve - Select an enemy follower on the field and deal it 5 damage.";
+
+// ------------------------------
+
+name Suave Bandit;
+id BP22-033;
+class Sword;
+type Follower;
+trait Thief;
+rarity B;
+cost 1;
+stats 2/2;
+
+text "[fanfare]/[lastwords] Put a Glittering Gold token into your EX area.";
+
+// ------------------------------
+
+name Sword-Swinging Bandit;
+id BP22-034;
+class Sword;
+type Follower;
+trait Thief;
+rarity B;
+cost 3;
+stats 3/3;
+
+text "Storm.
+      [fanfare] Put a Glittering Gold token into your EX area.";
+
+// ------------------------------
+
+name Resplendent Knight;
+id BP22-035;
+class Sword;
+type Follower;
+trait Commander;
+rarity B;
+cost 1;
+stats 2/2;
+
+text "[fanfare] Banish an Officer follower from your EX area: Draw a card.";
+
+// ------------------------------
+
+name Wandering Knight;
+id BP22-036;
+class Sword;
+type Follower;
+trait Officer;
+rarity B;
+cost 2;
+stats 3/1;
+
+text "Rush.
+      [lastwords] You may put a Knight token onto your field or into your EX area.";

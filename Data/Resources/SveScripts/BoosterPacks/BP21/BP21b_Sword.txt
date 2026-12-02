@@ -1,0 +1,246 @@
+name Lecia & Nano, Twilight Trainees;
+id BP21-019;
+class Sword;
+type Follower;
+trait Commander / Officer / Academic / Supreme;
+rarity L;
+cost 3;
+stats 2/3;
+
+text "While there's another Academic follower on your field, this has Bane.
+      [fanfare] Search your deck for a 1-cost follower, summon it, then shuffle.";
+
+// ------------------------------
+
+name Galdr, Heroic Headmaster;
+id BP21-020;
+class Sword;
+type Follower;
+trait Commander / Academic / Beast;
+rarity L;
+cost 4;
+stats 3/3;
+
+text "[evolve] [cost01]: Evolve this.
+      [fanfare] [cost02]: Search your deck for an Academic follower that costs 2 or less, summon it, then shuffle.";
+
+// ------------------------------
+
+name Galdr, Heroic Headmaster (Evolved);
+id BP21-021;
+class Sword;
+type Evolved Follower;
+trait Commander / Academic / Beast;
+rarity L;
+cost 1;
+stats 1/1;
+
+text "On Evolve - Search your deck for an Academic follower that costs 3 or less, summon it, then shuffle.
+      On Super-Evolve - Give this "If an Academic follower on your field would take damage, it takes that much -2 instead."";
+
+// ------------------------------
+
+name Yurius, Levin Authority;
+id BP21-022;
+class Sword;
+type Follower;
+trait Noble / Levin;
+rarity L;
+cost 3;
+stats 3/4;
+
+text "[fanfare] Reveal 2 Levin cards from your hand: Choose 1. If there are at least 5 Levin cards in your cemetery, choose up to 3 instead. (1) Select an enemy follower on the field and destroy it. (2) Deal 3 damage to each enemy leader. (3) Draw 2 cards. Discard a card.";
+
+// ------------------------------
+
+name Agile Twinblader;
+id BP21-023;
+class Sword;
+type Follower;
+trait Officer / Academic;
+rarity G;
+cost 1;
+stats 2/2;
+
+text "[evolve] [cost01]: Evolve this. Activate only if this was put onto the field by an ability.
+      [fanfare] If this was put onto the field by an ability, give it Storm.";
+
+evolve 1;
+
+// ------------------------------
+
+name Agile Twinblader (Evolved);
+id BP21-024;
+class Sword;
+type Evolved Follower;
+trait Officer / Academic;
+rarity G;
+stats 3/3;
+
+text "Strike - [cost02]: If there's another Academic follower on your field, refresh this. Perform only once per turn.";
+
+// ------------------------------
+
+name Weiss, Discerning Professor;
+id BP21-025;
+class Sword;
+type Follower;
+trait Academic / Supreme / Cutthroat;
+rarity G;
+cost 5;
+stats 4/4;
+
+text "[fanfare] Look at the top 5 cards of your deck. You may summon up to 2 Academic followers that cost a total of 4 or less from among them. Put the rest on the bottom of your deck in any order.
+      At the start of your end phase, select an enemy leader or enemy follower on the field and deal it damage equal to the number of other Academic followers on your field.";
+
+// ------------------------------
+
+name Twilight and Silver;
+id BP21-026;
+class Sword;
+type Spell;
+trait Commander;
+rarity G;
+cost 4;
+
+text "You may play this for 2 more play points.
+      ----------
+      Choose 1. If you played this for 2 more play points, choose up to 2 instead. (1) Search your deck for a follower with "Amelia" in its name, summon it, then shuffle. (2) Search your deck for a follower with "Lecia" in its name, summon it, then shuffle.";
+
+// ------------------------------
+
+name Tony, Plucky Polliwog;
+id BP21-027;
+class Sword;
+type Follower;
+trait Officer / Academic;
+rarity S;
+cost 1;
+stats 1/2;
+
+text "[evolve] [cost02]: Evolve this.
+      [fanfare] If this was put onto the field by an ability, evolve it.";
+
+evolve 1;
+
+// ------------------------------
+
+name Tony, Plucky Polliwog (Evolved);
+id BP21-028;
+class Sword;
+type Evolved Follower;
+trait Officer / Academic;
+rarity S;
+stats 2/3;
+
+text "On Evolve - Draw a card.";
+
+// ------------------------------
+
+name Deadeye Trainee;
+id BP21-029;
+class Sword;
+type Follower;
+trait Officer / Academic;
+rarity S;
+cost 2;
+stats 3/2;
+
+text "Ward.
+      [fanfare] Select an enemy follower on the field. If this was put onto the field by an ability, destroy the selected follower and deal 1 damage to its leader.";
+
+// ------------------------------
+
+name Sharp Strategist;
+id BP21-030;
+class Sword;
+type Follower;
+trait Commander / Academic;
+rarity S;
+cost 2;
+stats 2/3;
+
+text "[act] [costX], [engage]: Select an Academic follower in your cemetery not named Sharp Strategist that costs X or less and summon it.";
+
+// ------------------------------
+
+name Kitty Sergeant;
+id BP21-031;
+class Sword;
+type Follower;
+trait Commander / Beast;
+rarity B;
+cost 4;
+stats 2/2;
+
+text "[evolve] [cost01]: Evolve this.
+      Whenever another follower is put onto your field, give your leader [defense]+1.";
+
+evolve 1;
+
+// ------------------------------
+
+name Kitty Sergeant (Evolved);
+id BP21-032;
+class Sword;
+type Evolved Follower;
+trait Commander / Beast;
+rarity B;
+stats 3/3;
+
+text "Whenever another follower is put onto your field, give your leader [defense]+1.
+      On Evolve - Look at the top 4 cards of your deck. You may summon a follower that costs 4 or less from among them. Put the rest on the bottom of your deck in any order.";
+
+// ------------------------------
+
+name Fervent Fist-Fighter;
+id BP21-033;
+class Sword;
+type Follower;
+trait Officer / Academic;
+rarity B;
+cost 1;
+stats 2/1;
+
+text "Rush.
+      [fanfare] If this was put onto the field by an ability, give it [attack]+2 and Assail.";
+
+// ------------------------------
+
+name Levin Archer;
+id BP21-034;
+class Sword;
+type Follower;
+trait Officer / Levin;
+rarity B;
+cost 2;
+stats 2/2;
+
+text "[fanfare] Look at the top 2 cards of your deck. You may reveal a Levin card from among them and add it to your hand. Bury the rest.
+      [act] [engage]: Select an enemy follower on the field and, if there are at least 5 Levin cards in your cemetery, deal it 3 damage.";
+
+// ------------------------------
+
+name Aggressive Advance;
+id BP21-035;
+class Sword;
+type Spell;
+trait Officer;
+rarity B;
+cost 2;
+
+text "When playing this, [engage] an Officer follower on your field: This costs 1 less to play.
+      ----------
+      Select an enemy follower on the field. Deal it 4 damage and summon a Knight token.";
+
+// ------------------------------
+
+name Lieutenant's Report;
+id BP21-036;
+class Sword;
+type Spell;
+trait Commander;
+rarity B;
+cost 2;
+
+text "Select up to 2 Officer followers in your cemetery and add them to your hand.";
