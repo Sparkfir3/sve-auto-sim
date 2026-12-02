@@ -68,6 +68,12 @@ namespace SVESimulator.SveScript
             { "OnDealCombatDamage", new EffectTriggerInfo("SVESimulator.SveOnDealCombatDamageTrigger") },
             { "OnTakeAbilityDamage", new EffectTriggerInfo("SVESimulator.SveOnTakeAbilityDamageTrigger") },
 
+            // Card Info
+            { "OnGainAttack", new EffectTriggerInfo("SVESimulator.SveOnGainAttackTrigger") },
+            { "OnLoseAttack", new EffectTriggerInfo("SVESimulator.SveOnLoseAttackTrigger") },
+            { "OnGainDefense", new EffectTriggerInfo("SVESimulator.SveOnGainDefenseTrigger") },
+            { "OnLoseDefense", new EffectTriggerInfo("SVESimulator.SveOnLoseDefenseTrigger") },
+
             // Game Phases
             { "StartMainPhase", new EffectTriggerInfo("SVESimulator.SveStartMainPhaseTrigger") },
             { "StartMainPhaseFromExArea", new EffectTriggerInfo("SVESimulator.SveStartMainPhaseFromExAreaTrigger") },

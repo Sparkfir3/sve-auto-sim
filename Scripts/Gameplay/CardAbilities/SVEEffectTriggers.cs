@@ -121,6 +121,17 @@ namespace SVESimulator
 
     // ------------------------------
 
+    #region Card Info
+
+    public class SveOnGainAttackTrigger : SveTrigger { }
+    public class SveOnLoseAttackTrigger : SveTrigger { }
+    public class SveOnGainDefenseTrigger : SveTrigger { }
+    public class SveOnLoseDefenseTrigger : SveTrigger { }
+
+    #endregion
+
+    // ------------------------------
+
     #region Game Phases
 
     public class SveStartMainPhaseTrigger : SveTrigger { }

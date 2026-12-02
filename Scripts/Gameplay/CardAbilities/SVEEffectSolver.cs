@@ -712,6 +712,23 @@ namespace SVESimulator
             {
                 if(modifierType == SVEProperties.StatModifierType.AbilityDamage)
                     SVEEffectPool.Instance.TriggerPendingEffects<SveOnTakeAbilityDamageTrigger>(gameState, card, card.ownerPlayer, _ => true, executeConfirmationTiming: false);
+
+                // Attack
+                if(statId == 0)
+                {
+                    if(modAmount > 0)
+                        SVEEffectPool.Instance.TriggerPendingEffects<SveOnGainAttackTrigger>(gameState, card, card.ownerPlayer, _ => true, executeConfirmationTiming: false);
+                    else
+                        SVEEffectPool.Instance.TriggerPendingEffects<SveOnLoseAttackTrigger>(gameState, card, card.ownerPlayer, _ => true, executeConfirmationTiming: false);
+                }
+                // Defense
+                else if(statId == 1)
+                {
+                    if(modAmount > 0)
+                        SVEEffectPool.Instance.TriggerPendingEffects<SveOnGainDefenseTrigger>(gameState, card, card.ownerPlayer, _ => true, executeConfirmationTiming: false);
+                    else
+                        SVEEffectPool.Instance.TriggerPendingEffects<SveOnLoseDefenseTrigger>(gameState, card, card.ownerPlayer, _ => true, executeConfirmationTiming: false);
+                }
             }
         }
 
