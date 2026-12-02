@@ -1,0 +1,264 @@
+[
+  {
+    "id": "BP21-001EN",
+    "name": "Castelle, Budding Mage",
+    "trait": "Elf / Academic / Supreme",
+    "cardText": "Each Academic follower not named Castelle, Budding Mage and Beast follower on your field doesn't take ability damage.\n[fanfare] If there are at least 3 Academic and/or Beast followers on your field, put a Verdant Prayer token into your EX area.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "If there are at least 3 Academic and/or Beast followers on your field, put a Verdant Prayer token into your EX area."
+      }
+    ]
+  },
+  {
+    "id": "BP21-002EN",
+    "name": "Lyelth, Immaculate Idol",
+    "trait": "Puppetry / Academic",
+    "cardText": "[evolve] [cost01]: Evolve this.\n[fanfare] Discard a Puppetry card: Draw 2 cards.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "cost": "Discard a Puppetry card",
+        "body": "Draw 2 cards."
+      }
+    ]
+  },
+  {
+    "id": "BP21-003EN",
+    "name": "Lyelth, Immaculate Idol (Evolved)",
+    "trait": "Puppetry / Academic",
+    "cardText": "On Evolve - Put a Lyelth's Marionette token into your EX area.\nOn Super-Evolve - Select a Puppetry token follower in your EX area and, if there are at least 3 Puppetry cards in your cemetery, give it [attack]+4/[defense]+4.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve - ",
+        "body": "Put a Lyelth's Marionette token into your EX area."
+      },
+      {
+        "key": "OnSuperEvolve",
+        "trigger": "On Super-Evolve - ",
+        "body": "Select a Puppetry token follower in your EX area and, if there are at least 3 Puppetry cards in your cemetery, give it [attack]+4/[defense]+4."
+      }
+    ]
+  },
+  {
+    "id": "BP21-004EN",
+    "name": "Titania, Queen of Fairies",
+    "trait": "Pixie / Princess",
+    "cardText": "[fanfare] If there are at least 2 Pixie cards in your EX area, search your deck for a Pixie follower not named Titania, Queen of Fairies that costs 3 or less, summon it, then shuffle.\n[act] [cost01], [engage], bury this: Select an enemy follower on the field and destroy it. Its controller summons a Fairy token. Activate only if there are 5 Pixie cards in your EX area.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "If there are at least 2 Pixie cards in your EX area, search your deck for a Pixie follower not named Titania, Queen of Fairies that costs 3 or less, summon it, then shuffle."
+      },
+      {
+        "key": "Act",
+        "trigger": "[act]",
+        "cost": "[cost01], [engage], bury this",
+        "body": "Select an enemy follower on the field and destroy it. Its controller summons a Fairy token. Activate only if there are 5 Pixie cards in your EX area."
+      }
+    ]
+  },
+  {
+    "id": "BP21-005EN",
+    "name": "Cleaver Cat",
+    "trait": "Academic / Beast / Chef",
+    "cardText": "[evolve] [cost01]: Evolve this.\n[fanfare] Discard a card: Look at the top 3 cards of your deck. You may reveal an Academic or Beast card from among them and add it to your hand. Put the rest on the bottom of your deck in any order.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "cost": "Discard a card",
+        "body": "Look at the top 3 cards of your deck. You may reveal an Academic or Beast card from among them and add it to your hand. Put the rest on the bottom of your deck in any order."
+      }
+    ]
+  },
+  {
+    "id": "BP21-006EN",
+    "name": "Cleaver Cat (Evolved)",
+    "trait": "Academic / Beast / Chef",
+    "cardText": "On Evolve - Return another Academic or Beast follower on your field to its owner's hand: Select an enemy follower on the field and deal it 3 damage.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve - ",
+        "cost": "Return another Academic or Beast follower on your field to its owner's hand",
+        "body": "Select an enemy follower on the field and deal it 3 damage."
+      }
+    ]
+  },
+  {
+    "id": "BP21-007EN",
+    "name": "Cynthia, Chivalrous Elf",
+    "trait": "Elf",
+    "cardText": "Rush. Assail.\n[fanfare] Choose 1. (1) Select up to 2 Pixie token followers on your field and/or in your EX area and give them [attack]+1/[defense]+1. (2) Summon 2 Fairy tokens.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Choose 1. (1) Select up to 2 Pixie token followers on your field and/or in your EX area and give them [attack]+1/[defense]+1. (2) Summon 2 Fairy tokens."
+      },
+      {
+        "key": "AtkDef",
+        "body": "Select up to 2 Pixie token followers on your field and/or in your EX area and give them [attack]+1/[defense]+1."
+      },
+      {
+        "key": "Token",
+        "body": "Summon 2 Fairy tokens."
+      }
+    ]
+  },
+  {
+    "id": "BP21-008EN",
+    "name": "Dwarven Lumberjack",
+    "trait": "Fae-Touched / Academic",
+    "cardText": "[fanfare] You may summon an Academic or Beast follower that costs 4 or less from your hand.\nWhenever a Beast or another Academic follower is put onto your field, select an enemy follower on the field. Deal 5 damage to it and 1 damage to its leader.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "You may summon an Academic or Beast follower that costs 4 or less from your hand."
+      },
+      {
+        "key": "OnOtherEnterField",
+        "text": "Whenever a Beast or another Academic follower is put onto your field, select an enemy follower on the field. Deal 5 damage to it and 1 damage to its leader.",
+        "trigger": "Whenever a Beast or another Academic follower is put onto your field,",
+        "body": "Select an enemy follower on the field. Deal 5 damage to it and 1 damage to its leader."
+      },
+      {
+        "key": "DamageFollower",
+        "text": "Whenever a Beast or another Academic follower is put onto your field, select an enemy follower on the field. Deal 5 damage to it and 1 damage to its leader.",
+        "trigger": "Whenever a Beast or another Academic follower is put onto your field,",
+        "body": "Select an enemy follower on the field. Deal 5 damage to it and 1 damage to its leader."
+      }
+    ]
+  },
+  {
+    "id": "BP21-009EN",
+    "name": "Elven Farmhand",
+    "trait": "Elf / Academic",
+    "cardText": "[evolve] [cost01]: Evolve this."
+  },
+  {
+    "id": "BP21-010EN",
+    "name": "Elven Farmhand (Evolved)",
+    "trait": "Elf / Academic",
+    "cardText": "On Evolve - Look at the top 5 cards of your deck. You may summon up to two 1-cost Academic and/or Beast followers from among them. Put the rest on the bottom of your deck in any order.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve - ",
+        "body": "Look at the top 5 cards of your deck. You may summon up to two 1-cost Academic and/or Beast followers from among them. Put the rest on the bottom of your deck in any order."
+      }
+    ]
+  },
+  {
+    "id": "BP21-011EN",
+    "name": "Fauna Handler",
+    "trait": "Academic / Beast",
+    "cardText": "When this leaves the field, select an Academic or Beast follower on your field and give it [attack]+1/[defense]+1.",
+    "effectText": [
+      {
+        "key": "OnLeaveField",
+        "text": "When this leaves the field, select an Academic or Beast follower on your field and give it [attack]+1/[defense]+1.",
+        "trigger": "When this leaves the field,",
+        "body": "Select an Academic or Beast follower on your field and give it [attack]+1/[defense]+1."
+      }
+    ]
+  },
+  {
+    "id": "BP21-012EN",
+    "name": "Fairy Funfact",
+    "trait": "Pixie / Academic",
+    "cardText": "Summon a Fairy token. Give each Pixie token follower on your field Rush and Assail. Combo (3) - Draw a card."
+  },
+  {
+    "id": "BP21-013EN",
+    "name": "Bladebunny",
+    "trait": "Beast",
+    "cardText": "[evolve] [cost00]: Evolve this. Activate only if a card on your field was returned to hand this turn.\nWhen this is returned to hand from your field, you may summon a Bladebunny from your hand.",
+    "effectText": [
+      {
+        "key": "Act",
+        "trigger": "[evolve]",
+        "cost": "[cost00]",
+        "body": "Evolve this. Activate only if a card on your field was returned to hand this turn."
+      },
+      {
+        "key": "OnReturnToHandFromField",
+        "text": "When this is returned to hand from your field, you may summon a Bladebunny from your hand.",
+        "trigger": "When this is returned to hand from your field,",
+        "body": "You may summon a Bladebunny from your hand."
+      }
+    ]
+  },
+  {
+    "id": "BP21-014EN",
+    "name": "Bladebunny (Evolved)",
+    "trait": "Beast"
+  },
+  {
+    "id": "BP21-015EN",
+    "name": "Vanguard Tigress",
+    "trait": "Beast",
+    "cardText": "Storm.\nStrike - Banish 3 Beast cards from your cemetery: Select an enemy follower on the field and deal it 4 damage.",
+    "effectText": [
+      {
+        "key": "Strike",
+        "trigger": "Strike - ",
+        "cost": "Banish 3 Beast cards from your cemetery",
+        "body": "Select an enemy follower on the field and deal it 4 damage."
+      }
+    ]
+  },
+  {
+    "id": "BP21-016EN",
+    "name": "Flying Mistletoe Squirrel",
+    "trait": "Beast",
+    "cardText": "[fanfare] Return a Beast follower on your field not named Flying Mistletoe Squirrel to its owner's hand: Give this Storm. Draw a card.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "cost": "Return a Beast follower on your field not named Flying Mistletoe Squirrel to its owner's hand",
+        "body": "Give this Storm. Draw a card."
+      }
+    ]
+  },
+  {
+    "id": "BP21-017EN",
+    "name": "Spiritelementalist",
+    "trait": "Elf",
+    "cardText": "[fanfare] Deal 5 damage to each enemy follower on the field.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Deal 5 damage to each enemy follower on the field."
+      }
+    ]
+  },
+  {
+    "id": "BP21-018EN",
+    "name": "Wild Profusion",
+    "trait": "Pixie",
+    "cardText": "[fanfare] Summon a Fairy token.\n[act] [engage], bury this: Select an enemy follower on the field and deal it X damage. X equals the total number of Pixie token followers on your field and in your EX area.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Summon a Fairy token."
+      },
+      {
+        "key": "Act",
+        "trigger": "[act]",
+        "cost": "[engage], bury this",
+        "body": "Select an enemy follower on the field and deal it X damage. X equals the total number of Pixie token followers on your field and in your EX area."
+      }
+    ]
+  }
+]

@@ -37,6 +37,8 @@ namespace SVESimulator.SveScript
             { "BP18",           "Booster Set #18 \\\"Neometropolis\\\"" },
             { "BP19",           "Booster Set #19 \\\"Eightfold Retribution\\\"" },
             { "BP20",           "Booster Set #20 \\\"Omens and Heirs\\\"" },
+            { "BP21",           "Booster Set #21 \\\"Academy Royale\\\"" },
+            { "BP22",           "Booster Set #22 \\\"Dusk of Calamity\\\"" },
 
             // Crossover Sets
             { "CSD01",          "Crossover Starter Deck \\\"Ready, Set, Umamusume!\\\"" },
