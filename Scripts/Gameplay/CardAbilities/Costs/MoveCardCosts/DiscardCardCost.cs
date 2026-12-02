@@ -28,7 +28,7 @@ namespace SVESimulator
             return player.GetPlayerInfo().namedZones[SVEProperties.Zones.Hand].cards.Count(x => filters.MatchesCard(x)) >= value;
         }
 
-        public override IEnumerator PayCost(PlayerController player, CardObject card, string abilityName, List<MoveCardToZoneData> cardsToMove)
+        public override IEnumerator PayCost(PlayerController player, CardObject card, string abilityName, PaidCostData_Raw costDataRaw)
         {
             bool waiting = true;
             int discardAmount = SVEFormulaParser.ParseValue(amount, player);
@@ -43,7 +43,7 @@ namespace SVESimulator
                 cards =>
                 {
                     foreach(CardObject discard in cards)
-                        MoveCard(player, discard, cardsToMove);
+                        MoveCard(player, discard, costDataRaw.CardsToMove);
                     waiting = false;
                 });
 

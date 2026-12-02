@@ -43,7 +43,7 @@ namespace SVESimulator
             }
         }
 
-        public IEnumerator PayCost(PlayerController player, CardObject card, string abilityName, List<int> cardInstanceIdsToEngage)
+        public override IEnumerator PayCost(PlayerController player, CardObject card, string abilityName, PaidCostData_Raw costDataRaw)
         {
             bool waiting = true;
             TargetCardForCostEffect getTargetsEffect = new()
@@ -58,7 +58,7 @@ namespace SVESimulator
                 foreach(CardObject targetCard in targets)
                 {
                     targetCard.SetEngaged();
-                    cardInstanceIdsToEngage.Add(targetCard.RuntimeCard.instanceId);
+                    costDataRaw.EngagedCardsInstanceIds.Add(targetCard.RuntimeCard.instanceId);
                 }
                 waiting = false;
             });

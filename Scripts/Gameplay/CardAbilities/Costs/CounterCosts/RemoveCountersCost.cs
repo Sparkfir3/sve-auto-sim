@@ -51,7 +51,7 @@ namespace SVESimulator
             }
         }
 
-        public IEnumerator PayCost(PlayerController player, CardObject card, string abilityName, List<RemoveCounterData> countersToRemove)
+        public override IEnumerator PayCost(PlayerController player, CardObject card, string abilityName, PaidCostData_Raw costDataRaw)
         {
             bool waiting = true;
             TargetCardForCostEffect getTargetsEffect = CostTargetingEffect(LibraryCardCache.GetEffectTextCost(card.LibraryCard.id, abilityName));
@@ -78,7 +78,7 @@ namespace SVESimulator
                         GameUIManager.SelectAmount.Open(removeAmountMin, removeAmountMax, "Select number of counters to remove", null, selectedAmount =>
                         {
                             if(selectedAmount > 0)
-                                countersToRemove.Add(new RemoveCounterData(targetCard.RuntimeCard.instanceId, targetCard.CurrentZone.Runtime.name,
+                                costDataRaw.CountersToRemove.Add(new RemoveCounterData(targetCard.RuntimeCard.instanceId, targetCard.CurrentZone.Runtime.name,
                                     keywordType, targetCard.CountOfCounter(keywordType), selectedAmount));
                             waiting = false;
                         });
@@ -86,7 +86,7 @@ namespace SVESimulator
                     }
 
                     // Standard remove
-                    countersToRemove.Add(new RemoveCounterData(targetCard.RuntimeCard.instanceId, targetCard.CurrentZone.Runtime.name,
+                    costDataRaw.CountersToRemove.Add(new RemoveCounterData(targetCard.RuntimeCard.instanceId, targetCard.CurrentZone.Runtime.name,
                         keywordType, targetCard.CountOfCounter(keywordType), removeAmountMin));
                 }
                 waiting = false;

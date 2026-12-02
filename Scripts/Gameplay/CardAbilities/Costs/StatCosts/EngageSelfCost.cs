@@ -17,7 +17,7 @@ namespace SVESimulator
             return card.namedStats.TryGetValue(SVEProperties.CardStats.Engaged, out Stat engageStat) && engageStat.effectiveValue == 0;
         }
 
-        public override IEnumerator PayCost(PlayerController player, CardObject card, string abilityName, List<MoveCardToZoneData> cardsToMove)
+        public override IEnumerator PayCost(PlayerController player, CardObject card, string abilityName, PaidCostData_Raw costDataRaw)
         {
             card.SetEngaged();
             yield return null;

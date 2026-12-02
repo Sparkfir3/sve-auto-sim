@@ -28,7 +28,7 @@ namespace SVESimulator
             return player.GetPlayerInfo().namedZones[SVEProperties.Zones.Cemetery].cards.Count(x => filters.MatchesCard(x)) >= value;
         }
 
-        public override IEnumerator PayCost(PlayerController player, CardObject card, string abilityName, List<MoveCardToZoneData> cardsToMove)
+        public override IEnumerator PayCost(PlayerController player, CardObject card, string abilityName, PaidCostData_Raw costDataRaw)
         {
             bool waiting = true;
             int banishAmount = SVEFormulaParser.ParseValue(amount);
@@ -47,7 +47,7 @@ namespace SVESimulator
                     foreach(CardObject banish in cards)
                     {
                         player.LocalEvents.BanishCard(banish, originZone: SVEProperties.Zones.Cemetery, onlyMoveObject: true);
-                        cardsToMove.Add(new MoveCardToZoneData(banish.RuntimeCard.instanceId, SVEProperties.Zones.Cemetery, SVEProperties.Zones.Banished));
+                        costDataRaw.CardsToMove.Add(new MoveCardToZoneData(banish.RuntimeCard.instanceId, SVEProperties.Zones.Cemetery, SVEProperties.Zones.Banished));
                     }
                     waiting = false;
                 });

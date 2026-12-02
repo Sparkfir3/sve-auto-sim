@@ -23,14 +23,14 @@ namespace SVESimulator
             return player.GetPlayerInfo().namedZones[SVEProperties.Zones.Deck].cards.Count >= value;
         }
 
-        public override IEnumerator PayCost(PlayerController player, CardObject card, string abilityName, List<MoveCardToZoneData> cardsToMove)
+        public override IEnumerator PayCost(PlayerController player, CardObject card, string abilityName, PaidCostData_Raw costDataRaw)
         {
             bool waiting = true;
             int value = SVEFormulaParser.ParseValue(amount, player);
             player.LocalEvents.MillDeckToBanished(true, value, movedCards =>
             {
                 foreach(RuntimeCard movedCard in movedCards)
-                    cardsToMove.Add(new MoveCardToZoneData(movedCard.instanceId, SVEProperties.Zones.Deck, SVEProperties.Zones.Banished));
+                    costDataRaw.CardsToMove.Add(new MoveCardToZoneData(movedCard.instanceId, SVEProperties.Zones.Deck, SVEProperties.Zones.Banished));
                 waiting = false;
             }, onlyMoveObjects: true);
             yield return new WaitUntil(() => !waiting);
