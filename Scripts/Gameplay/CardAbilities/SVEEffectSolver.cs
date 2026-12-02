@@ -220,6 +220,10 @@ namespace SVESimulator
                         {
                             SVEEffectPool.Instance.TriggerPendingEffects<SveOnCardEnterFieldByAbilityTrigger>(gameState, card, player, _ => true, false);
                         }
+                        else
+                        {
+                            SVEEffectPool.Instance.TriggerPendingEffects<SveOnCardEnterFieldNotByAbilityTrigger>(gameState, card, player, _ => true, false);
+                        }
                     }
                 }
                 else
@@ -408,12 +412,18 @@ namespace SVESimulator
             ReserveCard(card);
             StandardSendRuntimeCardToZone(player, card, cardZone, SVEProperties.Zones.ExArea);
 
-            if(cardZone.Equals(SVEProperties.Zones.Field) && isPlayerEffectSolver && player.netId.isLocalPlayer)
+            if(isPlayerEffectSolver && player.netId.isLocalPlayer)
             {
-                SVEEffectPool.Instance.UnregisterPassiveAbilities(card);
-                SVEEffectPool.Instance.TriggerPendingEffects<SveOnCardLeaveFieldTrigger>(gameState, card, card.ownerPlayer, _ => true, false);
-                SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnOtherCardLeaveFieldTrigger>(gameState, card, player.namedZones[SVEProperties.Zones.Field], player,
+                SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnOtherEnterExAreaTrigger>(gameState, card, player.namedZones[SVEProperties.Zones.Field], player,
                     x => x.MatchesFilter(card), false);
+
+                if(cardZone.Equals(SVEProperties.Zones.Field))
+                {
+                    SVEEffectPool.Instance.UnregisterPassiveAbilities(card);
+                    SVEEffectPool.Instance.TriggerPendingEffects<SveOnCardLeaveFieldTrigger>(gameState, card, card.ownerPlayer, _ => true, false);
+                    SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnOtherCardLeaveFieldTrigger>(gameState, card, player.namedZones[SVEProperties.Zones.Field], player,
+                        x => x.MatchesFilter(card), false);
+                }
             }
         }
 
@@ -477,6 +487,11 @@ namespace SVESimulator
                     SVEEffectPool.Instance.RegisterPassiveAbilities(gameState, card);
 
                     SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnOtherCardEnterFieldTrigger>(gameState, card, SVEProperties.Zones.Field, targetZone, player,
+                        x => x.MatchesFilter(card), false);
+                }
+                else if(targetZone == player.namedZones[SVEProperties.Zones.ExArea])
+                {
+                    SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnOtherEnterExAreaTrigger>(gameState, card, SVEProperties.Zones.Field, targetZone, player,
                         x => x.MatchesFilter(card), false);
                 }
                 SVEEffectPool.Instance.CmdExecuteConfirmationTiming();

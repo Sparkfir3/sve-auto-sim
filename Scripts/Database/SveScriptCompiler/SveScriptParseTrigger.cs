@@ -26,6 +26,7 @@ namespace SVESimulator.SveScript
             { "FanfareCemetery", new EffectTriggerInfo("SVESimulator.SveOnCardEnterFieldFromCemeteryTrigger") },
             { "FanfareNotHand", new EffectTriggerInfo("SVESimulator.SveOnCardEnterFieldFromNotHandTrigger") },
             { "FanfareByAbility", new EffectTriggerInfo("SVESimulator.SveOnCardEnterFieldByAbilityTrigger") },
+            { "FanfareNotByAbility", new EffectTriggerInfo("SVESimulator.SveOnCardEnterFieldNotByAbilityTrigger") },
 
             { "LastWords", new EffectTriggerInfo("SVESimulator.SveLastWordsTrigger", TriggerParameterType.Filter) },
             { "OnReturnToHandFromField", new EffectTriggerInfo("SVESimulator.SveOnCardReturnToHandFromField") },
@@ -46,6 +47,7 @@ namespace SVESimulator.SveScript
 
             // Card Movement - Other
             { "OnDiscarded", new EffectTriggerInfo("SVESimulator.SveOnDiscardedTrigger") },
+            { "OnOtherEnterExArea", new EffectTriggerInfo("SVESimulator.SveOnOtherEnterExAreaTrigger") },
 
             // Card/Player Actions
             { "OnEvolve", new EffectTriggerInfo("SVESimulator.SveOnEvolveTrigger") },

@@ -46,6 +46,7 @@ namespace SVESimulator
     public class SveOnCardEnterFieldFromHandTrigger : SveTrigger { }
     public class SveOnCardEnterFieldFromCemeteryTrigger : SveTrigger { }
     public class SveOnCardEnterFieldFromNotHandTrigger : SveTrigger { }
+    public class SveOnCardEnterFieldNotByAbilityTrigger : SveTrigger { }
     public class SveOnCardEnterFieldByAbilityTrigger : SveTrigger { }
 
     // Other
@@ -79,6 +80,8 @@ namespace SVESimulator
     #region Card Movement - Other
 
     public class SveOnDiscardedTrigger : SveTrigger { }
+
+    public class SveOnOtherEnterExAreaTrigger : SveTriggerWithFilter { }
 
     #endregion
 
