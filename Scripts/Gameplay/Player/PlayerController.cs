@@ -141,6 +141,10 @@ namespace SVESimulator
                     damageTakenThisTurn += -difference;
                     AdditionalStats.TimesLostDefenseThisTurn++;
                 }
+                else if(difference > 0)
+                {
+                    AdditionalStats.TimesGainedDefenseThisTurn++;
+                }
             };
             FieldManager.PlayerLeaderHealth.Initialize(playerInfo.namedStats[SVEProperties.PlayerStats.Defense]);
 
