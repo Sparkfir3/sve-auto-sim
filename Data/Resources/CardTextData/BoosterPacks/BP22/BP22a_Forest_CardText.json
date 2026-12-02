@@ -26,6 +26,17 @@
         "body": "Draw X cards. Discard X cards."
       },
       {
+        "key": "Draw",
+        "trigger": "[fanfare]",
+        "cost": "Banish X Pixie cards from your EX area",
+        "body": "Draw X cards. Discard X cards."
+      },
+      {
+        "key": "Discard",
+        "cost": "Banish X Pixie cards from your EX area",
+        "body": "Draw X cards. Discard X cards."
+      },
+      {
         "key": "Act",
         "trigger": "[act]",
         "cost": "[engage]",
@@ -100,6 +111,10 @@
       {
         "key": "Destroy",
         "body": "Select an enemy follower on the field. Destroy it, draw 2 cards, then discard a card."
+      },
+      {
+        "key": "Discard",
+        "body": "Discard a card."
       }
     ]
   },

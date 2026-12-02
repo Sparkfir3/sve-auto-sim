@@ -91508,6 +91508,10 @@
               },
               {
                 "$type": "SVESimulator.OncePerTurnCost"
+              },
+              {
+                "condition": "p(#F)",
+                "$type": "SVESimulator.ConditionAsCost"
               }
             ],
             "name": "Act",

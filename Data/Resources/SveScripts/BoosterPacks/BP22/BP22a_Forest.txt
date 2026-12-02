@@ -15,6 +15,7 @@ ability Passive {
 }
 ability Act {
     cost (PP, 0), (OncePerTurn);
+    condition p(#F);
     effect DealDamage(C) to TargetOpponentCard F;
 }
 
