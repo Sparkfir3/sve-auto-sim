@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using CCGKit;
+using Sparkfire.Utility;
 
 namespace SVESimulator
 {
@@ -18,8 +19,8 @@ namespace SVESimulator
 
         public override void Resolve(PlayerController player, int triggeringCardInstanceId, string triggeringCardZone, int sourceCardInstanceId, string sourceCardZone, Action onComplete = null)
         {
-            if(target != SVEProperties.SVEEffectTarget.Self && !filter.Contains("#(hasEvolveDeckTarget)"))
-                filter += "#(hasEvolveDeckTarget)";
+            if(target != SVEProperties.SVEEffectTarget.Self && (filter.IsNullOrWhiteSpace() || !filter.Contains("#(hasEvolveDeckTarget)")))
+                filter = $"{filter}#(hasEvolveDeckTarget)";
             ResolveOnTarget(player, triggeringCardInstanceId, triggeringCardZone, sourceCardInstanceId, sourceCardZone, target, filter, onTargetFound: targets =>
             {
                 foreach(CardObject card in targets)

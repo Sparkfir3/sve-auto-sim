@@ -829,12 +829,13 @@ namespace SVESimulator
 
         public bool Equals(RegisteredPassiveAbility other)
         {
-            return sourceCardInstanceId == other.sourceCardInstanceId
+            return other != null
+                && sourceCardInstanceId == other.sourceCardInstanceId
                 && effect.GetType() == other.effect.GetType()
                 && affectedCards.Count == other.affectedCards.Count
                 && target == other.target
                 && duration == other.duration
-                && condition == null ? other.condition == null : condition.Equals(other.condition);
+                && (condition == null ? other.condition == null : condition.Equals(other.condition));
         }
 
         public override bool Equals(object obj) => obj is RegisteredPassiveAbility other && Equals(other);
