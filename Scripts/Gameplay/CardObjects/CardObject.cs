@@ -29,6 +29,8 @@ namespace SVESimulator
         public bool CanAttackLeader { get; set; }
         [field: SerializeField, ReadOnly]
         public bool IsValidDefender { get; set; }
+        [field: SerializeField, ReadOnly]
+        public bool IsOnFieldByAbility { get; set; }
         [SerializeField, ReadOnly]
         private HighlightMode currentHighlightMode = HighlightMode.None;
 
@@ -135,6 +137,7 @@ namespace SVESimulator
             IsValidDefender = false;
             attachedCard = null;
             PreviousZones.Clear();
+            IsOnFieldByAbility = false;
 
             gameObject.name = $"Card {runtimeCard.instanceId}";
         }
@@ -412,6 +415,7 @@ namespace SVESimulator
                 StopTrackingEngagedStatus();
             statsDisplay.Reset();
             PreviousZones.Clear();
+            IsOnFieldByAbility = false;
             SetHighlightMode(HighlightMode.None);
         }
 

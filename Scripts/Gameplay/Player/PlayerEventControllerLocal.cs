@@ -486,6 +486,7 @@ namespace SVESimulator
             // Play card to field
             sveEffectSolver.PlayCard(netIdentity, card.RuntimeCard, originZone, playPointCost, isFromAbility, executeConfirmationTiming: false, triggerFanfare: triggerFanfare);
             localZoneController.PlayCardToField(card, slot);
+            card.IsOnFieldByAbility = isFromAbility;
 
             // Network message
             LocalPlayCardMessage msg = new()
