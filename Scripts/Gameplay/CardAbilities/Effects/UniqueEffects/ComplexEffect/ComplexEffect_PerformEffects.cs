@@ -27,6 +27,7 @@ namespace SVESimulator
             string overrideAmount = null;
             int? overrideTriggerInstanceId = null;
             string overrideTriggerZone = null;
+            string additionalFilter = null;
             string[] argsSplit = arguments?.Split(",") ?? new string[0];
             foreach(string arg in argsSplit)
             {
@@ -54,6 +55,11 @@ namespace SVESimulator
                             ComplexLog(LogMode.Perform, $"Override Trigger: {arg[argPointer..].Trim()} => " +
                                 $"Instance ID {overrideTriggerInstanceId} in zone {overrideTriggerZone}");
                             break;
+                        case "addFilter":
+                            arg.NextWord(argPointer, out argPointer); // move past '='
+                            additionalFilter = ReplaceWithVariableValues(arg[argPointer..].Trim());
+                            ComplexLog(LogMode.Perform, $"Additional Filter: {arg[argPointer..].Trim()} => {additionalFilter}");
+                            break;
                         default:
                             break;
                     }
@@ -63,7 +69,7 @@ namespace SVESimulator
             yield return EffectSequence.ResolveEffectsAsSequence(new List<string>() { effectName }, player,
                 overrideTriggerInstanceId ?? triggerInstanceId, overrideTriggerZone ?? triggerZone,
                 sourceInstanceId, sourceZone,
-                onComplete, overrideAmount: overrideAmount, ignoreCosts: ignoreCosts);
+                onComplete, additionalFilters: additionalFilter, overrideAmount: overrideAmount, ignoreCosts: ignoreCosts);
             yield return new WaitForEndOfFrame();
         }
 
