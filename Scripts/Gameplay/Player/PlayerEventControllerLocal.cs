@@ -1214,6 +1214,44 @@ namespace SVESimulator
             NetworkClient.Send(msg);
         }
 
+        public void AddDamageModifierToCard(RuntimeCard card, SVEProperties.DamageModifier modType, int amount)
+        {
+            if(amount <= 0)
+            {
+                Debug.LogError($"Attempted to add negative or zero amount {amount} of {modType} to card with instance ID {card.instanceId}");
+                return;
+            }
+
+            int currentAmount = 0;
+            RuntimeKeyword modifierAsKeyword = card.keywords.FirstOrDefault(x => x.keywordId == (int)modType);
+            if(modifierAsKeyword != null)
+            {
+                currentAmount = modifierAsKeyword.valueId;
+                ApplyKeywordToCard(card, modifierAsKeyword.keywordId, modifierAsKeyword.valueId, adding: false);
+            }
+            ApplyKeywordToCard(card, (int)modType, currentAmount + amount, adding: true);
+        }
+
+        public void RemoveDamageModifierFromCard(RuntimeCard card, SVEProperties.DamageModifier modType, int amount)
+        {
+            if(amount < 0)
+            {
+                Debug.LogError($"Attempted to remove negative amount {amount} of {modType} to card with instance ID {card.instanceId}");
+                return;
+            }
+
+            RuntimeKeyword modifierAsKeyword = card.keywords.FirstOrDefault(x => x.keywordId == (int)modType);
+            if(modifierAsKeyword == null)
+                return;
+            int targetAmount = modifierAsKeyword.valueId - amount;
+
+            if(targetAmount == modifierAsKeyword.valueId)
+                return;
+            ApplyKeywordToCard(card, modifierAsKeyword.keywordId, modifierAsKeyword.valueId, adding: false);
+            if(targetAmount > 0)
+                ApplyKeywordToCard(card, (int)modType, targetAmount, adding: true);
+        }
+
         public void AddCountersToCard(RuntimeCard card, SVEProperties.Counters counterType, int amount)
         {
             if(amount <= 0)

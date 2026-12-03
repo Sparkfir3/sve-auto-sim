@@ -264,7 +264,7 @@ namespace SVESimulator
             public const string DoubleCombatDamage = "DoubleCombatDamage";
             public const string DoubleLeaderDamage = "DoubleLeaderDamage";
         }
-        
+
         public enum DamageModifier
         {
             PlusDamage = 2,

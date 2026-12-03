@@ -17,14 +17,20 @@ namespace SVESimulator
 
         public override void ApplyPassive(RuntimeCard card, PlayerController player)
         {
-            player.LocalEvents.ApplyKeywordToCard(card, keywordType, keywordValue, true);
+            if(CCGKitExtensions.IsDamageModifier(keywordType))
+                player.LocalEvents.AddDamageModifierToCard(card, (SVEProperties.DamageModifier)keywordType, keywordValue);
+            else
+                player.LocalEvents.ApplyKeywordToCard(card, keywordType, keywordValue, true);
         }
 
         public override void RemovePassive(RuntimeCard card, PlayerController player)
         {
             if(!player.GetPlayerInfo().namedZones[SVEProperties.Zones.Field].cards.Contains(card) && !player.GetOpponentInfo().namedZones[SVEProperties.Zones.Field].cards.Contains(card))
                 return;
-            player.LocalEvents.ApplyKeywordToCard(card, keywordType, keywordValue, false);
+            if(CCGKitExtensions.IsDamageModifier(keywordType))
+                player.LocalEvents.RemoveDamageModifierFromCard(card, (SVEProperties.DamageModifier)keywordType, keywordValue);
+            else
+                player.LocalEvents.ApplyKeywordToCard(card, keywordType, keywordValue, false);
         }
     }
 }

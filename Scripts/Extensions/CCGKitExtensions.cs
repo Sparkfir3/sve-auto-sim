@@ -244,6 +244,9 @@ namespace SVESimulator
         public static bool HasCounter(this CardObject card, SVEProperties.Counters counter) => card.CountOfCounter(counter) > 0;
         public static bool HasCounter(this RuntimeCard card, SVEProperties.Counters counter) => card.CountOfCounter(counter) > 0;
 
+        public static bool IsDamageModifier(int keywordType) => Enum.IsDefined(typeof(SVEProperties.DamageModifier), keywordType);
+
+        // Outdated after updating damage mods to function like counters, but too lazy to refactor it
         public static int GetDamageModifierAmount(this RuntimeCard card, SVEProperties.DamageModifier damageMod, int defaultValue = 0)
         {
             int? modifier = null;
