@@ -137,6 +137,10 @@ namespace SVESimulator.SveScript
                     case "FourTimesPerTurn":
                         newCost.Add("$type", $"SVESimulator.{args[0].Trim()}Cost");
                         break;
+                    case "XTimesPerTurn":
+                        newCost.Add("amount", args.Length > 1 ? args[1].Trim() : "1");
+                        newCost.Add("$type", $"SVESimulator.XTimesPerTurnCost");
+                        break;
                     case "Quick":
                         newCost.Add("$type", $"SVESimulator.QuickEffectAsCost");
                         break;
