@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 using CCGKit;
 
@@ -20,6 +21,12 @@ namespace SVESimulator
         {
             int value = SVEFormulaParser.ParseValue(amount, player);
             return player.GetPlayerInfo().namedStats[SVEProperties.PlayerStats.PlayPoints].effectiveValue >= value;
+        }
+
+        public override IEnumerator PayCost(PlayerController player, CardObject card, string abilityName, PaidCostData_Raw costDataRaw)
+        {
+            costDataRaw.PlayPoints = SVEFormulaParser.ParseValue(amount, player, card);
+            yield return null;
         }
     }
 }

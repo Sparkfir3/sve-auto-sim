@@ -889,9 +889,6 @@ namespace SVESimulator
             {
                 switch(cost)
                 {
-                    case PlayPointCost ppCost:
-                        player.namedStats[SVEProperties.PlayerStats.PlayPoints].baseValue -= SVEFormulaParser.ParseValue(ppCost.amount);
-                        break;
                     case EvolvePointCost epCost:
                         player.namedStats[SVEProperties.PlayerStats.EvolutionPoints].baseValue -= SVEFormulaParser.ParseValue(epCost.amount);
                         break;
@@ -903,6 +900,7 @@ namespace SVESimulator
                         break;
                 }
             }
+            player.namedStats[SVEProperties.PlayerStats.PlayPoints].baseValue -= costData.PlayPoints;
 
             // Counters
             RemoveCounterData[] countersToRemove = costData.CountersToRemove;

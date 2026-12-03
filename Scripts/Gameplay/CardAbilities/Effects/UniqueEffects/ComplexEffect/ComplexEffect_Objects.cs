@@ -94,24 +94,29 @@ namespace SVESimulator
 
         private class CE_EffectCost : CE_Object
         {
-            public List<MoveCardToZoneData> movedCardsData;
-            public List<RemoveCounterData> removedCountersData;
-            public List<int> engagedCardsInstanceIds;
+            private PaidCostData costData;
+
+            public CE_EffectCost(PaidCostData costData)
+            {
+                this.costData = costData;
+            }
 
             public override Task<CE_Object> GetValue(PlayerController player, string token, string[] parameters)
             {
                 switch(token)
                 {
                     case "engagedCardsCount":
-                        return Task.FromResult<CE_Object>(new CE_Value(engagedCardsInstanceIds.Count.ToString()));
+                        return Task.FromResult<CE_Object>(new CE_Value(costData.EngagedCardsInstanceIds.Length.ToString()));
                     case "firstMovedCard":
-                        return movedCardsData is { Count: > 0 }
-                            ? Task.FromResult<CE_Object>(new CE_Card(player, movedCardsData[0].cardInstanceId, movedCardsData[0].endZone))
+                        return costData.CardsToMove is { Length: > 0 }
+                            ? Task.FromResult<CE_Object>(new CE_Card(player, costData.CardsToMove[0].cardInstanceId, costData.CardsToMove[0].endZone))
                             : Task.FromResult<CE_Object>(null);
                     case "movedCardsCount":
-                        return Task.FromResult<CE_Object>(new CE_Value(movedCardsData.Count.ToString()));
+                        return Task.FromResult<CE_Object>(new CE_Value(costData.CardsToMove.Length.ToString()));
+                    case "playPoints":
+                        return Task.FromResult<CE_Object>(new CE_Value(costData.PlayPoints.ToString()));
                     case "removedCountersCount":
-                        return Task.FromResult<CE_Object>(new CE_Value(removedCountersData.Sum(x => x.amount).ToString()));
+                        return Task.FromResult<CE_Object>(new CE_Value(costData.CountersToRemove.Sum(x => x.amount).ToString()));
                     default:
                         return Task.FromResult<CE_Object>(null);
                 }
