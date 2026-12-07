@@ -14,16 +14,18 @@ namespace SVESimulator
 
         protected override void MoveCards(PlayerController player, List<CardObject> cards, PaidCostData_Raw costDataRaw)
         {
-            player.LocalEvents.RevealHandToOpponent(cards);
+            // do nothing
         }
 
-        protected override IEnumerator OnCompleteInternal(PlayerController player, CardSelectionArea selectionArea)
+        protected override IEnumerator OnCompleteInternal(PlayerController player, List<CardObject> targetCards)
         {
+            player.LocalEvents.RevealHandToOpponent(targetCards);
+            // TODO - add cards to selection area to view, wait, then close selection area
             player.InputController.allowedInputs = PlayerInputController.InputTypes.None;
             GameUIManager.MultipleChoice.Close();
             yield return new WaitForSeconds(2f);
             player.LocalEvents.CloseRevealHandToOpponent();
-            yield return base.OnCompleteInternal(player, selectionArea);
+            yield return base.OnCompleteInternal(player, targetCards);
             yield return new WaitForSeconds(1f);
         }
     }

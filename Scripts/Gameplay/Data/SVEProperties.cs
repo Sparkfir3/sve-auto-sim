@@ -47,6 +47,7 @@ namespace SVESimulator
             TargetPlayerCardOrLeader,
             TargetPlayerCardEx,
             TargetPlayerCardFieldOrEx,
+            TargetPlayerCardHand,
             TargetPlayerCardHandOrEx,
             TriggerCard,
 

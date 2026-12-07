@@ -33,23 +33,29 @@ namespace SVESimulator
         public override IEnumerator PayCost(PlayerController player, CardObject card, string abilityName, PaidCostData_Raw costDataRaw)
         {
             bool waiting = true;
-            int discardAmount = SVEFormulaParser.ParseValue(amount, player);
-            CardSelectionArea selectionArea = player.ZoneController.selectionArea;
+            SVEFormulaParser.ParseValueAsMinMax(amount, player, card.RuntimeCard, out int min, out int max);
+            TargetCardForCostEffect getTargetsEffect = CostTargetingEffect(min, max, LibraryCardCache.GetEffectTextCost(card.LibraryCard.id, abilityName));
+            List<CardObject> targetCards = null;
 
-            selectionArea.Enable(CardSelectionArea.SelectionMode.PlaceCardsFromHand, discardAmount, discardAmount);
-            selectionArea.SetFilter(filter);
-            selectionArea.SetConfirmAction(LibraryCardCache.GetCard(card.RuntimeCard.cardId).name,
-                ActionText,
-                LibraryCardCache.GetEffectTextCost(card.LibraryCard.id, abilityName),
-                discardAmount, discardAmount,
-                cards =>
-                {
-                    MoveCards(player, cards, costDataRaw);
-                    waiting = false;
-                });
+            getTargetsEffect.GetTargets(player, card.RuntimeCard.instanceId, card.CurrentZone.Runtime.name, targets =>
+            {
+                targetCards = targets;
+                waiting = false;
+            });
 
             yield return new WaitUntil(() => !waiting);
-            yield return OnCompleteInternal(player, selectionArea);
+            MoveCards(player, targetCards, costDataRaw);
+            yield return OnCompleteInternal(player, targetCards);
+        }
+
+        protected virtual TargetCardForCostEffect CostTargetingEffect(int minAmount, int maxAmount, string text = null)
+        {
+            return new TargetCardForCostEffect()
+            {
+                text = text ?? "",
+                target = SVEProperties.SVEEffectTarget.TargetPlayerCardHand,
+                filter = $"{filter}m({minAmount},{maxAmount})"
+            };
         }
 
         protected virtual void MoveCards(PlayerController player, List<CardObject> cards, PaidCostData_Raw costDataRaw)
@@ -61,9 +67,8 @@ namespace SVESimulator
             }
         }
 
-        protected virtual IEnumerator OnCompleteInternal(PlayerController player, CardSelectionArea selectionArea)
+        protected virtual IEnumerator OnCompleteInternal(PlayerController player, List<CardObject> targetCards)
         {
-            selectionArea.Disable();
             yield return null;
         }
     }
