@@ -176,6 +176,10 @@ namespace SVESimulator
                     for(int i = 0; i < cardsToMove.Count; i++)
                         Player.OppZoneController.AddCardToHand(cardsToMove[i], delay: i * AddRemoveCardDelay);
                     break;
+                case SelectionMode.ViewCardsOppHand:
+                    for(int i = 0; i < cardsToMove.Count; i++)
+                        Player.OppZoneController.AddCardToHand(cardsToMove[i], delay: i * AddRemoveCardDelay);
+                    break;
                 case SelectionMode.ViewCardsOppCemetery:
                     for(int i = cardsToMove.Count - 1; i >= 0; i--)
                         Player.OppZoneController.SendCardToCemetery(cardsToMove[i], delay: (cardsToMove.Count - i) * AddRemoveCardDelay);
@@ -248,6 +252,7 @@ namespace SVESimulator
                 case SelectionMode.SelectCardsFromDeck:
                 case SelectionMode.SelectCardsFromCemetery:
                 case SelectionMode.SelectCardsFromOppHand:
+                case SelectionMode.ViewCardsOppHand:
                 case SelectionMode.SelectCardsFromEvolveDeck:
                 case SelectionMode.ViewCardsOppDeck:
                 case SelectionMode.ViewCardsCemetery:
@@ -455,6 +460,22 @@ namespace SVESimulator
         {
             List<CardObject> cardsToMove = new(Player.OppZoneController.handZone.AllCards);
             MoveCardsToSelectionArea(cardsToMove);
+        }
+
+        public void AddCardsFromOpponentHand(List<RuntimeCard> cardsToMove)
+        {
+            for(int i = 0; i < cardsToMove.Count; i++)
+            {
+                RuntimeCard runtimeCard = cardsToMove[i];
+                CardObject cardObject = CardManager.Instance.GetCardByInstanceId(runtimeCard.instanceId);
+                if(!cardObject)
+                {
+                    cardObject = CardManager.Instance.RequestCard(runtimeCard);
+                    Player.OppZoneController.handZone.AddCard(cardObject);
+                }
+                MoveCardToSelectionArea(cardObject, i * AddRemoveCardDelay);
+            }
+            SetScrollViewTintActive(true);
         }
 
         public void AddFromOpponentDeck(List<RuntimeCard> cardsToMove)

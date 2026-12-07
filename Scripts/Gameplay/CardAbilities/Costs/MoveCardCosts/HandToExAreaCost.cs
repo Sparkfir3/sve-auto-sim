@@ -19,10 +19,13 @@ namespace SVESimulator
                 && player.GetPlayerInfo().namedZones[SVEProperties.Zones.ExArea].cards.Count + value <= 5;
         }
 
-        protected override void MoveCard(PlayerController player, CardObject card, List<MoveCardToZoneData> cardsToMove)
+        protected override void MoveCards(PlayerController player, List<CardObject> cards, PaidCostData_Raw costDataRaw)
         {
-            player.LocalEvents.SendToExArea(card, originZone: SVEProperties.Zones.Hand, onlyMoveObject: true);
-            cardsToMove.Add(new MoveCardToZoneData(card.RuntimeCard.instanceId, SVEProperties.Zones.Hand, SVEProperties.Zones.ExArea));
+            foreach(CardObject card in cards)
+            {
+                player.LocalEvents.SendToExArea(card, originZone: SVEProperties.Zones.Hand, onlyMoveObject: true);
+                costDataRaw.CardsToMove.Add(new MoveCardToZoneData(card.RuntimeCard.instanceId, SVEProperties.Zones.Hand, SVEProperties.Zones.ExArea));
+            }
         }
     }
 }

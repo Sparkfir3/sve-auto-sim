@@ -77,6 +77,8 @@ namespace SVESimulator
             NetworkClient.RegisterHandler<OpponentServeAndRaceMessage>(OnOpponentServeAndRace);
             NetworkClient.RegisterHandler<OpponentRevealTopDeckMessage>(OnOpponentRevealTopDeck);
             NetworkClient.RegisterHandler<OpponentCloseRevealTopDeckMessage>(OnOpponentCloseRevealTopDeck);
+            NetworkClient.RegisterHandler<OpponentRevealHandMessage>(OnOpponentRevealHand);
+            NetworkClient.RegisterHandler<OpponentCloseRevealHandMessage>(OnOpponentCloseRevealHand);
             NetworkClient.RegisterHandler<OpponentSelectedOppCardsForAbility>(OnOpponentSelectedOppCardsForAbility);
             NetworkClient.RegisterHandler<OpponentAdvanceRngMessage>(OnOpponentAdvanceRng);
             NetworkClient.RegisterHandler<OpponentTellOpponentPerformEffectMessage>(OnOpponentTellOpponentPerformEffect);
@@ -101,6 +103,8 @@ namespace SVESimulator
             NetworkClient.UnregisterHandler<OpponentFlipTopDeckMessage>();
             NetworkClient.UnregisterHandler<OpponentRevealTopDeckMessage>();
             NetworkClient.UnregisterHandler<OpponentCloseRevealTopDeckMessage>();
+            NetworkClient.UnregisterHandler<OpponentRevealHandMessage>();
+            NetworkClient.UnregisterHandler<OpponentCloseRevealHandMessage>();
             NetworkClient.UnregisterHandler<OpponentFlipEvolveDeckCardsMessage>();
 
             // Deck movement
@@ -282,6 +286,22 @@ namespace SVESimulator
             if(!player)
                 return;
             player.OpponentEvents.CloseRevealOpponentTopDeck(msg);
+        }
+
+        private void OnOpponentRevealHand(OpponentRevealHandMessage msg)
+        {
+            PlayerController player = GetPlayerOpponent(msg.playerNetId);
+            if(!player)
+                return;
+            player.OpponentEvents.RevealOpponentHand(msg);
+        }
+
+        private void OnOpponentCloseRevealHand(OpponentCloseRevealHandMessage msg)
+        {
+            PlayerController player = GetPlayerOpponent(msg.playerNetId);
+            if(!player)
+                return;
+            player.OpponentEvents.CloseRevealOpponentHand(msg);
         }
 
         private void OnOpponentFlipEvolveDeck(OpponentFlipEvolveDeckCardsMessage msg)

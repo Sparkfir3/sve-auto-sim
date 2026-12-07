@@ -263,6 +263,25 @@ namespace SVESimulator
             NetworkClient.Send(msg);
         }
 
+        public void RevealHandToOpponent(List<CardObject> cards)
+        {
+            LocalRevealHandMessage msg = new()
+            {
+                playerNetId = playerInfo.netId,
+                cardInstanceIds = cards.Select(x => x.RuntimeCard.instanceId).ToArray()
+            };
+            NetworkClient.Send(msg);
+        }
+
+        public void CloseRevealHandToOpponent()
+        {
+            LocalCloseRevealHandMessage msg = new()
+            {
+                playerNetId = playerInfo.netId
+            };
+            NetworkClient.Send(msg);
+        }
+
         public void FlipEvolveDeckCards(bool toFaceDown, List<RuntimeCard> targetCards = null)
         {
             targetCards ??= localZoneController.evolveDeckZone.Runtime.cards.Where(x => x.namedStats.TryGetValue(SVEProperties.CardStats.FaceUp, out Stat faceUpStat)

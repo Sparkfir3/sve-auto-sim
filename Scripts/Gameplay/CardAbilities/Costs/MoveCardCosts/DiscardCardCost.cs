@@ -14,6 +14,8 @@ namespace SVESimulator
         [StringField("Target Filter", width = 100), Order(2)]
         public string filter;
 
+        protected virtual string ActionText => "Discard";
+
         // ------------------------------
 
         public override string GetReadableString(GameConfiguration config)
@@ -37,25 +39,32 @@ namespace SVESimulator
             selectionArea.Enable(CardSelectionArea.SelectionMode.PlaceCardsFromHand, discardAmount, discardAmount);
             selectionArea.SetFilter(filter);
             selectionArea.SetConfirmAction(LibraryCardCache.GetCard(card.RuntimeCard.cardId).name,
-                "Discard",
+                ActionText,
                 LibraryCardCache.GetEffectTextCost(card.LibraryCard.id, abilityName),
                 discardAmount, discardAmount,
                 cards =>
                 {
-                    foreach(CardObject discard in cards)
-                        MoveCard(player, discard, costDataRaw.CardsToMove);
+                    MoveCards(player, cards, costDataRaw);
                     waiting = false;
                 });
 
             yield return new WaitUntil(() => !waiting);
-            selectionArea.Disable();
-            yield return null;
+            yield return OnCompleteInternal(player, selectionArea);
         }
 
-        protected virtual void MoveCard(PlayerController player, CardObject card, List<MoveCardToZoneData> cardsToMove)
+        protected virtual void MoveCards(PlayerController player, List<CardObject> cards, PaidCostData_Raw costDataRaw)
         {
-            player.LocalEvents.SendToCemetery(card, originZone: SVEProperties.Zones.Hand, onlyMoveObject: true);
-            cardsToMove.Add(new MoveCardToZoneData(card.RuntimeCard.instanceId, SVEProperties.Zones.Hand, SVEProperties.Zones.Cemetery));
+            foreach(CardObject card in cards)
+            {
+                player.LocalEvents.SendToCemetery(card, originZone: SVEProperties.Zones.Hand, onlyMoveObject: true);
+                costDataRaw.CardsToMove.Add(new MoveCardToZoneData(card.RuntimeCard.instanceId, SVEProperties.Zones.Hand, SVEProperties.Zones.Cemetery));
+            }
+        }
+
+        protected virtual IEnumerator OnCompleteInternal(PlayerController player, CardSelectionArea selectionArea)
+        {
+            selectionArea.Disable();
+            yield return null;
         }
     }
 }

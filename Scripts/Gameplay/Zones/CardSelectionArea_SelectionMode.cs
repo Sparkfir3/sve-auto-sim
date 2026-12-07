@@ -25,6 +25,7 @@ namespace SVESimulator
             ViewCardsOppEvolveDeck = 8,
             ViewCardsBanished = 9,
             ViewCardsOppBanished = 10,
+            ViewCardsOppHand = 15,
 
             // Other
             SelectToken = 14,

@@ -119,6 +119,11 @@ namespace SVESimulator.SveScript
                         newCost.Add("filter", args.Length > 2 ? args[2] : "");
                         newCost.Add("$type", $"SVESimulator.{args[0].Trim()}Cost");
                         break;
+                    case "RevealFromHand":
+                        newCost.Add("amount", args.Length > 1 ? args[1].Trim() : "1");
+                        newCost.Add("filter", args.Length > 2 ? args[2].Trim() : "");
+                        newCost.Add("$type", "SVESimulator.RevealFromHandCost");
+                        break;
 
                     // Other Costs
                     case "FuseCost":
