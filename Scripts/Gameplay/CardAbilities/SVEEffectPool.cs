@@ -108,9 +108,12 @@ namespace SVESimulator
                     // Condition & cost checks
                     if((trigger.condition?.StartsWith("<<") ?? false) && !SVEFormulaParser.ParseValueAsCondition(trigger.condition[2..], localPlayer, sourceCard))
                         break;
-                    if(trigger.Costs is { Count: > 0 } &&
-                       trigger.Costs.All(x => x is SveCost { IsInternalCost: true } sveCost and not ConditionAsCost && !sveCost.CanPayCost(localPlayer, sourceCard, triggeredAbility.name)))
-                        break;
+                    if(trigger.Costs is { Count: > 0 })
+                    {
+                        List<Cost> internalCosts = trigger.Costs.Where(x => x is SveCost { IsInternalCost: true } and not ConditionAsCost).ToList();
+                        if(internalCosts.Count > 0 && internalCosts.All(x => !((SveCost)x)!.CanPayCost(localPlayer, sourceCard, triggeredAbility.name)))
+                            break;
+                    }
 
                     // Add effect
                     SVEPendingEffect effect = new()
@@ -766,7 +769,6 @@ namespace SVESimulator
                     continue;
                 amount += plusDamagePassive.GetPlusDamageAmount(card, player);
             }
-            Debug.Log(amount);
             return amount;
         }
 
