@@ -1609,7 +1609,7 @@ namespace SVESimulator
             }
             // TODO - add cancel option
 
-            GameUIManager.MultipleChoice.Open(playerController, card.LibraryCard.name, playOptions, "");
+            GameUIManager.MultipleChoice.Open(playerController, card.LibraryCard.name, playOptions, "Choose Cost Option");
         }
 
         #endregion
