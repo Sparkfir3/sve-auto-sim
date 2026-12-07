@@ -701,11 +701,14 @@ namespace SVESimulator
             if(statId == 1 && addingNewModifier && modifierType.HasFlag(SVEProperties.StatModifierType.Damage)) // Damage
             {
                 // note to self - damage is adding a negative value to the stat, so math needs to be inverted
-                if(modifierType == SVEProperties.StatModifierType.AbilityDamage)
+                if(modifierType == SVEProperties.StatModifierType.AbilityDamage) // CombatDamage reduction is checked in GetCardDamageOutput(), not here
+                {
+                    modAmount += card.GetDamageModifierAmount(SVEProperties.DamageModifier.DamageReduction);
                     modAmount += card.GetDamageModifierAmount(SVEProperties.DamageModifier.DamageReductionAbilities);
-                // CombatDamage reduction is checked in GetCardDamageOutput(), not here
+                }
                 modAmount += card.GetDamageModifierAmount(SVEProperties.DamageModifier.TakeReducedDamage);
                 modAmount -= card.GetDamageModifierAmount(SVEProperties.DamageModifier.TakeIncreasedDamage);
+                modAmount = Mathf.Min(modAmount, 0);
 
                 int damageCap = card.GetDamageModifierAmount(SVEProperties.DamageModifier.DamageCap, defaultValue: -1);
                 if(damageCap >= 0)
