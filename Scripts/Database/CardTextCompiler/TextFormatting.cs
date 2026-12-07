@@ -25,6 +25,7 @@ namespace SVESimulator.CardTextData
             { "[cost08]",       "<sprite index=14>" },
             { "[cost09]",       "<sprite index=15>" },
             { "[cost10]",       "<sprite index=16>" },
+            { "[costX]",        "<sprite index=29>" },
 
             { "[forestcraft]",  "<sprite index=17>" },
             { "[forest]",       "<sprite index=17>" },
