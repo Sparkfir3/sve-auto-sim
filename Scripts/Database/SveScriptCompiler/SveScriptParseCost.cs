@@ -78,6 +78,9 @@ namespace SVESimulator.SveScript
                         newCost.Add("amount", pointCost);
                         newCost.Add("$type", "SVESimulator.PlayPointCost");
                         break;
+                    case "DynamicPP":
+                        newCost.Add("$type", "SVESimulator.DynamicPlayPointCost");
+                        break;
                     case "EP":
                         string evolvePointCost = string.Join("", args[1..]).Trim();
                         newCost.Add("amount", evolvePointCost);
