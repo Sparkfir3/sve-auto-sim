@@ -971,6 +971,7 @@ namespace SVESimulator
             // Effect triggers
             if(isPlayerEffectSolver && player.netId.isLocalPlayer)
             {
+                // Fuse triggers
                 List<RuntimeCard> fusedRuntimeCards = costData.FusedCards.Select(x => CardManager.Instance.GetRuntimeCardByInstanceId(x.cardInstanceId)).ToList();
 
                 SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnPlayCardOrFuseTrigger>(gameState, card, SVEProperties.Zones.Field,
@@ -979,6 +980,13 @@ namespace SVESimulator
                     player.namedZones[SVEProperties.Zones.ExArea], player, x => fusedRuntimeCards.Any(x.MatchesFilter), false);
                 foreach(RuntimeCard fusedCard in fusedRuntimeCards)
                     SVEEffectPool.Instance.TriggerPendingEffects<SveOnThisFusedTrigger>(gameState, fusedCard, fusedCard.ownerPlayer, x => x.MatchesFilter(card), false);
+
+                // Move card triggers
+                foreach(MoveCardToZoneData moveData in cardsToMove)
+                {
+                    RuntimeCard movedCard = CardManager.Instance.GetRuntimeCardByInstanceId(moveData.cardInstanceId);
+                    SVEEffectPool.Instance.TriggerPendingEffects<SveOnDiscardedByAbilityTrigger>(gameState, movedCard, card.ownerPlayer, x => x.MatchesFilter(card), false);
+                }
             }
         }
 
