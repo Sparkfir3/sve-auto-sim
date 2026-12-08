@@ -348,12 +348,18 @@ namespace SVESimulator
             StandardSendRuntimeCardToZone(player, card, cardZone, SVEProperties.Zones.Banished);
             card.RemoveAllModifiersWithoutNotify();
 
-            if(cardZone.Equals(SVEProperties.Zones.Field) && isPlayerEffectSolver && player.netId.isLocalPlayer)
+            if(isPlayerEffectSolver && player.netId.isLocalPlayer)
             {
-                SVEEffectPool.Instance.UnregisterPassiveAbilities(card);
-                SVEEffectPool.Instance.TriggerPendingEffects<SveOnCardLeaveFieldTrigger>(gameState, card, card.ownerPlayer, _ => true, false);
-                SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnOtherCardLeaveFieldTrigger>(gameState, card, player.namedZones[SVEProperties.Zones.Field], player,
+                SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnOtherEnterBanishedTrigger>(gameState, card, SVEProperties.Zones.Banished, player.namedZones[SVEProperties.Zones.Field], player,
                     x => x.MatchesFilter(card), false);
+
+                if(cardZone.Equals(SVEProperties.Zones.Field))
+                {
+                    SVEEffectPool.Instance.UnregisterPassiveAbilities(card);
+                    SVEEffectPool.Instance.TriggerPendingEffects<SveOnCardLeaveFieldTrigger>(gameState, card, card.ownerPlayer, _ => true, false);
+                    SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnOtherCardLeaveFieldTrigger>(gameState, card, player.namedZones[SVEProperties.Zones.Field], player,
+                        x => x.MatchesFilter(card), false);
+                }
             }
         }
 

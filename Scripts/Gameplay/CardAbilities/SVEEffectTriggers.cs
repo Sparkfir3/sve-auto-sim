@@ -81,6 +81,7 @@ namespace SVESimulator
 
     public class SveOnDiscardedTrigger : SveTrigger { }
 
+    public class SveOnOtherEnterBanishedTrigger : SveTriggerWithFilter { }
     public class SveOnOtherEnterExAreaTrigger : SveTriggerWithFilter { }
 
     #endregion
