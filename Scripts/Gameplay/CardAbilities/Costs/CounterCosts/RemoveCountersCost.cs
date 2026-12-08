@@ -78,14 +78,20 @@ namespace SVESimulator
                         GameUIManager.SelectAmount.Open(removeAmountMin, removeAmountMax, "Select number of counters to remove", null, selectedAmount =>
                         {
                             if(selectedAmount > 0)
+                            {
+                                if(keywordType == (int)SVEProperties.Counters.Stack)
+                                    player.AdditionalStats.StacksRemovedByEarthRiteThisTurn += selectedAmount;
                                 costDataRaw.CountersToRemove.Add(new RemoveCounterData(targetCard.RuntimeCard.instanceId, targetCard.CurrentZone.Runtime.name,
                                     keywordType, targetCard.CountOfCounter(keywordType), selectedAmount));
+                            }
                             waiting = false;
                         });
                         return;
                     }
 
                     // Standard remove
+                    if(keywordType == (int)SVEProperties.Counters.Stack)
+                        player.AdditionalStats.StacksRemovedByEarthRiteThisTurn += removeAmountMin;
                     costDataRaw.CountersToRemove.Add(new RemoveCounterData(targetCard.RuntimeCard.instanceId, targetCard.CurrentZone.Runtime.name,
                         keywordType, targetCard.CountOfCounter(keywordType), removeAmountMin));
                 }

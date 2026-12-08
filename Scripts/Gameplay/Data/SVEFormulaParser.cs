@@ -440,6 +440,8 @@ namespace SVESimulator
                     return player ? player.AdditionalStats.TimesLostDefenseThisTurn : 0;
                 case "timesLeaderGainedDefenseThisTurn":
                     return player ? player.AdditionalStats.TimesGainedDefenseThisTurn : 0;
+                case "stacksRemovedByEarthRiteThisTurn":
+                    return player ? player.AdditionalStats.StacksRemovedByEarthRiteThisTurn : 0;
                 case "turnNumber":
                     return player ? player.CurrentTurnNumber : 0;
 
