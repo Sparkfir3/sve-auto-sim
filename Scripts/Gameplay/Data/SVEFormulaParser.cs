@@ -363,6 +363,11 @@ namespace SVESimulator
                     endIndex += indexDelta + 1; // Move past close parentheses
                     value = player ? player.ZoneController.cemeteryZone.AllCards.CountMatchingFilter(filterCemetery) : 0;
                     break;
+                case 'b': // Count in banished matching filter
+                    Dictionary<CardFilterSetting, string> filterBanished = ParseCardFilterFormula(formula[endIndex..].TextInsideParentheses(out _, out indexDelta), card);
+                    endIndex += indexDelta + 1; // Move past close parentheses
+                    value = player ? player.ZoneController.banishedZone.AllCards.CountMatchingFilter(filterBanished) : 0;
+                    break;
 
                 // Opponent zone counts
                 case 'p': // Count on opponent's field matching filter
