@@ -392,6 +392,11 @@ namespace SVESimulator
             };
         }
 
+        public static bool IsMultiFilter(this CheckTopDeckEffect.CheckCardAction action)
+        {
+            return action is CheckTopDeckEffect.CheckCardAction.FieldMultiFilter or CheckTopDeckEffect.CheckCardAction.ExAreaMultiFilter;
+        }
+
         public static bool IsQuickAbility(this ActivatedAbility ability)
         {
             return ability.costs.Any(x => x is QuickEffectAsCost);

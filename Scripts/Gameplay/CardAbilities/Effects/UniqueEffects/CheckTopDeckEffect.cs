@@ -31,6 +31,7 @@ namespace SVESimulator
 
             // Send to zone w/ multi filter
             FieldMultiFilter,
+            ExAreaMultiFilter,
 
             // Rearrange and send
             TopDeckAnyOrder,
@@ -154,12 +155,12 @@ namespace SVESimulator
                 // Clean up selection area
                 if(!isFirstAction)
                     selectionArea.DisableEmptySlots();
-                selectionArea.alwaysAllowDeselect = action.action == CheckCardAction.FieldMultiFilter;
+                selectionArea.alwaysAllowDeselect = action.action.IsMultiFilter();
 
                 // Select targets and perform effect
                 Action cleanupSelectionFilter = null;
-                if(action.action == CheckCardAction.FieldMultiFilter)
-                    cleanupSelectionFilter = ConfigureFieldMultiFilterSelection(selectionArea, action);
+                if(action.action.IsMultiFilter())
+                    cleanupSelectionFilter = ConfigureMultiFilterSelection(selectionArea, action);
                 else
                     selectionArea.SetFilter(action.filter);
                 selectionArea.SetConfirmAction(cardName, actionText, text, minSelect, maxSelect, selectedCards =>
@@ -219,12 +220,14 @@ namespace SVESimulator
 
         private void GetSelectionMinMax(CheckActionParameters action, PlayerController player, out int minSelect, out int maxSelect)
         {
-            if(action.action == CheckCardAction.FieldMultiFilter)
+            if(action.action.IsMultiFilter())
             {
                 minSelect = 0;
-                maxSelect = Mathf.Min(
-                    new[] { action.filter, action.amount, action.parameters }.Count(x => !x.IsNullOrWhiteSpace()),
-                    player.ZoneController.fieldZone.OpenSlotCount());
+                maxSelect = new[] { action.filter, action.amount, action.parameters }.Count(x => !x.IsNullOrWhiteSpace());
+                if(action.action == CheckCardAction.FieldMultiFilter)
+                    maxSelect = Mathf.Min(maxSelect, player.ZoneController.fieldZone.OpenSlotCount());
+                else if(action.action == CheckCardAction.ExAreaMultiFilter)
+                    maxSelect = Mathf.Min(maxSelect, player.ZoneController.exAreaZone.OpenSlotCount());
                 return;
             }
 
@@ -293,6 +296,7 @@ namespace SVESimulator
                     };
                     return true;
                 case CheckCardAction.ExArea:
+                case CheckCardAction.ExAreaMultiFilter:
                     actionText = "Send to EX Area";
                     confirmAction = selectedCards =>
                     {
@@ -446,7 +450,7 @@ namespace SVESimulator
 
         #region Multi Select
 
-        private Action ConfigureFieldMultiFilterSelection(CardSelectionArea selectionArea, CheckActionParameters action)
+        private Action ConfigureMultiFilterSelection(CardSelectionArea selectionArea, CheckActionParameters action)
         {
             string[] filterTexts = { action.filter, action.amount, action.parameters };
             int maxSelectCount = filterTexts.Count(x => !x.IsNullOrWhiteSpace());
@@ -493,7 +497,6 @@ namespace SVESimulator
                 bool filter1Open = matchingFilter1 < 1;
                 bool filter2Open = matchingFilter2 < 1;
                 bool filter3Open = matchingFilter3 < 1;
-                bool allFiltersFilled = !filter1Open && !filter2Open && !filter3Open;
 
                 string assignedFilter = filter1Open ? filterTexts[0] : null;
                 if(filter2Open && filterDicts[1] != null)
