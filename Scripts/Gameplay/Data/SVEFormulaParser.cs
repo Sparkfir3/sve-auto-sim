@@ -30,6 +30,7 @@ namespace SVESimulator
             NameContains,
             NameXor,
             Class,
+            ClassXor,
 
             // Card Stats
             Attack,
@@ -612,6 +613,29 @@ namespace SVESimulator
                             nextIndex++; // move past open parentheses
                             goto case '(';
                         case '(': // Regular Cost Filter
+                            currentFilterData = $"{currentFilterData}{ParseFilterFormulaSubstring(formula, nextIndex, out nextIndex)}";
+                            nextIndex++; // move past close parentheses
+                            break;
+                        default: // Invalid
+                            nextIndex--;
+                            continue;
+                    }
+                    filters.Add(filterSetting.Value, currentFilterData);
+                    continue;
+                }
+
+                // Class Filters
+                if(filterSetting == CardFilterSetting.Class)
+                {
+                    if(nextIndex >= formula.Length)
+                        continue;
+
+                    switch(formula[nextIndex++])
+                    {
+                        case '^': // XOR
+                            filterSetting = CardFilterSetting.ClassXor;
+                            break;
+                        case '(': // Regular Class Filter
                             currentFilterData = $"{currentFilterData}{ParseFilterFormulaSubstring(formula, nextIndex, out nextIndex)}";
                             nextIndex++; // move past close parentheses
                             break;
