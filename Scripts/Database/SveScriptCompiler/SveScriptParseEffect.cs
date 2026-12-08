@@ -551,6 +551,8 @@ namespace SVESimulator.SveScript
             { "ExtraTurn", new EffectParams("ExtraTurnEffect",                                          false, false) },
             { "FlipEvolveDeckFaceDown", new EffectParams("FlipEvolveDeckFaceDownEffect",                false, false, EffectParameterType.FilterOptional, EffectParameterType.AmountDefaultNull) },
             { "Fuse", new EffectParams("FuseEffect",                                                    false, false, EffectParameterType.ListOfEffects) },
+            { "MinusCostAllCardsEndOfTurn", new EffectParams("MinusCostAllCardsEndOfTurnEffect",        false, false, EffectParameterType.Amount, EffectParameterType.FilterOptional) },
+            { "MinusCostAllCardsEndOfTurnEx", new EffectParams("MinusCostAllCardsEndOfTurnEffectEx",    false, false, EffectParameterType.Amount, EffectParameterType.FilterOptional) },
             { "MinusCostNextCardEndOfTurn", new EffectParams("MinusCostNextCardEndOfTurnEffect",        false, false, EffectParameterType.Amount, EffectParameterType.FilterOptional) },
             { "MinusCostNextCardEndOfTurnEx", new EffectParams("MinusCostNextCardEndOfTurnExEffect",    false, false, EffectParameterType.Amount, EffectParameterType.FilterOptional) },
             { "MinusNextLeaderDamageThisTurn", new EffectParams("MinusNextLeaderDamageThisTurnEffect",  false, false, EffectParameterType.Amount) },
