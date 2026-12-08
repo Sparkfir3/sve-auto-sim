@@ -38,7 +38,8 @@ namespace SVESimulator
         {
             yield return new WaitForEndOfFrame();
             CardObject cardObject = CardManager.Instance.GetCardByInstanceId(sourceCardInstanceId);
-            Card libraryCard = LibraryCardCache.GetCard(cardObject.RuntimeCard.cardId, GameManager.Instance.config);
+            RuntimeCard runtimeCard = CardManager.Instance.GetRuntimeCardByInstanceId(sourceCardInstanceId);
+            Card libraryCard = LibraryCardCache.GetCard(runtimeCard.cardId, GameManager.Instance.config);
             List<Ability> sveAbilities = libraryCard.abilities.FindAll(x => x is TriggeredAbility { effect: SveEffect });
 
             foreach(string effectName in effectList)
@@ -56,7 +57,7 @@ namespace SVESimulator
 
                 // Condition check
                 SveTrigger trigger = (baseAbility as TriggeredAbility)?.trigger as SveTrigger;
-                if(trigger != null && !string.IsNullOrWhiteSpace(trigger.condition) && !SVEFormulaParser.ParseValueAsCondition(trigger.condition, player, cardObject))
+                if(trigger != null && !string.IsNullOrWhiteSpace(trigger.condition) && !SVEFormulaParser.ParseValueAsCondition(trigger.condition, player, runtimeCard))
                     continue;
 
                 // Copy effect
@@ -71,7 +72,7 @@ namespace SVESimulator
                 Action resolveAction = () =>
                 {
                     // adding to abilities used list required for OncePerTurn checks
-                    player.AdditionalStats.AbilitiesUsedThisTurn.Add(new PlayedAbilityData(cardObject.RuntimeCard.instanceId, cardObject.LibraryCard.id, baseAbility.name));
+                    player.AdditionalStats.AbilitiesUsedThisTurn.Add(new PlayedAbilityData(runtimeCard.instanceId, libraryCard.id, baseAbility.name));
                     effectToPerform?.Resolve(player, triggeringCardInstanceId, triggeringCardZone, sourceCardInstanceId, sourceCardZone, () => { effectDone = true; });
                 };
                 if(!ignoreCosts && trigger?.Costs is { Count: > 0 })

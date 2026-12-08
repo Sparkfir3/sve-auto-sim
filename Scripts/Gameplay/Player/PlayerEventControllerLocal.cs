@@ -1449,6 +1449,7 @@ namespace SVESimulator
                 IsPayingCosts = true;
                 // Pay cost locally/visuals only - do not use event functions or actual data handling in order to avoid sending overlapping network messages
                 string cardOriginZone = card.CurrentZone.Runtime.name;
+                RuntimeCard runtimeCard = card.RuntimeCard;
                 PaidCostData_Raw costDataRaw = new();
                 foreach(Cost cost in costs)
                 {
@@ -1476,12 +1477,12 @@ namespace SVESimulator
 
                 // Resolve paying cost
                 PaidCostData costData = costDataRaw.ToStruct();
-                sveEffectSolver.PayAbilityCosts(playerInfo, card.RuntimeCard, costs, costData);
+                sveEffectSolver.PayAbilityCosts(playerInfo, runtimeCard, costs, costData);
 
                 LocalPayEffectCostMessage msg = new()
                 {
                     playerNetId = netIdentity,
-                    cardInstanceId = card.RuntimeCard.instanceId,
+                    cardInstanceId = runtimeCard.instanceId,
                     originZone = cardOriginZone,
                     abilityName = abilityName,
                     costData = costData

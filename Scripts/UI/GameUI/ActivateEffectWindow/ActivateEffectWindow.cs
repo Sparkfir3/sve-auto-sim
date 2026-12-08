@@ -88,7 +88,8 @@ namespace SVESimulator.UI
         public void Open(PlayerController player, CardObject card, List<ActivatedAbility> abilities, bool checkEvolveServe = true, bool checkStack = true, bool onlyQuicks = false)
         {
             int i = 0;
-            bool canUseAct = !card.RuntimeCard.HasKeyword(SVEProperties.PassiveAbilities.CannotUseAct);
+            RuntimeCard runtimeCard = card.RuntimeCard;
+            bool canUseAct = !runtimeCard.HasKeyword(SVEProperties.PassiveAbilities.CannotUseAct);
 
             // Effects
             for(; i < abilities.Count; i++)
@@ -97,17 +98,17 @@ namespace SVESimulator.UI
                 ActivatedAbility ability = abilities[i]; // need to detach reference from var i for the button event
 
                 button.gameObject.SetActive(true);
-                button.Text = LibraryCardCache.GetEffectText(card.RuntimeCard.cardId, ability.name);
-                button.Interactable = canUseAct && player.LocalEvents.CanPayCosts(card.RuntimeCard, ability.costs, ability.name)
-                    && (ability.effect is not IEvolveEffect evolveEffect || evolveEffect.CanEvolve(player, card.RuntimeCard));
+                button.Text = LibraryCardCache.GetEffectText(runtimeCard.cardId, ability.name);
+                button.Interactable = canUseAct && player.LocalEvents.CanPayCosts(runtimeCard, ability.costs, ability.name)
+                    && (ability.effect is not IEvolveEffect evolveEffect || evolveEffect.CanEvolve(player, runtimeCard));
                 if(onlyQuicks)
                     button.Interactable &= ability.IsQuickAbility();
                 Action onClick = () =>
                 {
-                    player.AdditionalStats.AbilitiesUsedThisTurn.Add(new PlayedAbilityData(card.RuntimeCard.instanceId, card.LibraryCard.id, ability.name));
+                    player.AdditionalStats.AbilitiesUsedThisTurn.Add(new PlayedAbilityData(runtimeCard.instanceId, card.LibraryCard.id, ability.name));
                     player.LocalEvents.PayAbilityCosts(card, ability.costs, ability.name, () =>
                     {
-                        SVEEffectPool.Instance.ResolveEffectImmediate(ability.effect as SveEffect, card.RuntimeCard, SVEProperties.Zones.Field, onComplete: () =>
+                        SVEEffectPool.Instance.ResolveEffectImmediate(ability.effect as SveEffect, runtimeCard, SVEProperties.Zones.Field, onComplete: () =>
                         {
                             SVEEffectPool.Instance.CmdExecuteConfirmationTiming();
                         });
@@ -123,20 +124,20 @@ namespace SVESimulator.UI
             }
 
             // Stack
-            if(checkStack && !onlyQuicks && card.RuntimeCard.HasCounter(SVEProperties.Counters.Stack))
+            if(checkStack && !onlyQuicks && runtimeCard.HasCounter(SVEProperties.Counters.Stack))
             {
                 MultipleChoiceButton button = i < buttons.Count ? buttons[i] : AddNewButton();
                 ActivatedAbility ability = CounterUtilities.InnateStackAbility;
 
                 button.gameObject.SetActive(true);
                 button.Text = (ability.effect as SveEffect)?.text;
-                button.Interactable = canUseAct && player.LocalEvents.CanPayCosts(card.RuntimeCard, ability.costs, ability.name);
+                button.Interactable = canUseAct && player.LocalEvents.CanPayCosts(runtimeCard, ability.costs, ability.name);
                 button.OnClickEffect.AddListener(() =>
                 {
-                    player.AdditionalStats.AbilitiesUsedThisTurn.Add(new PlayedAbilityData(card.RuntimeCard.instanceId, card.LibraryCard.id, ability.name));
+                    player.AdditionalStats.AbilitiesUsedThisTurn.Add(new PlayedAbilityData(runtimeCard.instanceId, card.LibraryCard.id, ability.name));
                     player.LocalEvents.PayAbilityCosts(card, ability.costs, ability.name, () =>
                     {
-                        SVEEffectPool.Instance.ResolveEffectImmediate(ability.effect as SveEffect, card.RuntimeCard, SVEProperties.Zones.Field, onComplete: () =>
+                        SVEEffectPool.Instance.ResolveEffectImmediate(ability.effect as SveEffect, runtimeCard, SVEProperties.Zones.Field, onComplete: () =>
                         {
                             SVEEffectPool.Instance.CmdExecuteConfirmationTiming();
                         });
@@ -165,6 +166,7 @@ namespace SVESimulator.UI
 
         public List<MultipleChoiceButton> AddEffects(PlayerController player, CardObject card, List<ActivatedAbility> abilities)
         {
+            RuntimeCard runtimeCard = card.RuntimeCard;
             List<MultipleChoiceButton> addedButtons = new();
             int baseButtonsCount = ActiveButtons.Count;
             for(int i = 0; i < abilities.Count; i++)
@@ -173,15 +175,15 @@ namespace SVESimulator.UI
                 MultipleChoiceButton button = buttonIndex < buttons.Count ? buttons[buttonIndex] : AddNewButton();
                 ActivatedAbility ability = abilities[i]; // need to detach reference from var i for the button event
 
-                button.Text = LibraryCardCache.GetEffectText(card.RuntimeCard.cardId, ability.name);
-                button.Interactable = player.LocalEvents.CanPayCosts(card.RuntimeCard, ability.costs, ability.name)
-                    && (ability.effect is not IEvolveEffect evolveEffect || evolveEffect.CanEvolve(player, card.RuntimeCard));
+                button.Text = LibraryCardCache.GetEffectText(runtimeCard.cardId, ability.name);
+                button.Interactable = player.LocalEvents.CanPayCosts(runtimeCard, ability.costs, ability.name)
+                    && (ability.effect is not IEvolveEffect evolveEffect || evolveEffect.CanEvolve(player, runtimeCard));
                 button.OnClickEffect.AddListener(() =>
                 {
-                    player.AdditionalStats.AbilitiesUsedThisTurn.Add(new PlayedAbilityData(card.RuntimeCard.instanceId, card.LibraryCard.id, ability.name));
+                    player.AdditionalStats.AbilitiesUsedThisTurn.Add(new PlayedAbilityData(runtimeCard.instanceId, card.LibraryCard.id, ability.name));
                     player.LocalEvents.PayAbilityCosts(card, ability.costs, ability.name, () =>
                     {
-                        SVEEffectPool.Instance.ResolveEffectImmediate(ability.effect as SveEffect, card.RuntimeCard, SVEProperties.Zones.Field, onComplete: () =>
+                        SVEEffectPool.Instance.ResolveEffectImmediate(ability.effect as SveEffect, runtimeCard, SVEProperties.Zones.Field, onComplete: () =>
                         {
                             SVEEffectPool.Instance.CmdExecuteConfirmationTiming();
                         });
