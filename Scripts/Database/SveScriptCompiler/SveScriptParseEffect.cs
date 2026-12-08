@@ -426,6 +426,7 @@ namespace SVESimulator.SveScript
             { "DeckToField", new EffectParams("DeckToFieldEffect",                          true, false) },
             { "Draw", new EffectParams("DrawCardEffect",                                    true, false, EffectParameterType.Amount) },
             { "DrawCard", new EffectParams("DrawCardEffect",                                true, false, EffectParameterType.Amount) },
+            { "BanishTopDeck", new EffectParams("BanishTopDeckEffect",                      false, false, EffectParameterType.Amount) },
             { "Mill", new EffectParams("MillDeckEffect",                                    false, false, EffectParameterType.Amount) },
             { "RedrawHand", new EffectParams("RedrawHandEffect",                            false, false, EffectParameterType.AmountDefaultNull) },
             { "Search", new EffectParams("SearchDeckEffect",                                false, false, EffectParameterType.Amount, EffectParameterType.Filter, EffectParameterType.SearchDeckAction) },
