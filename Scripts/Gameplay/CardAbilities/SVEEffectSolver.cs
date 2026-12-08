@@ -414,7 +414,7 @@ namespace SVESimulator
 
             if(isPlayerEffectSolver && player.netId.isLocalPlayer)
             {
-                SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnOtherEnterExAreaTrigger>(gameState, card, player.namedZones[SVEProperties.Zones.Field], player,
+                SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnOtherEnterExAreaTrigger>(gameState, card, SVEProperties.Zones.ExArea, player.namedZones[SVEProperties.Zones.Field], player,
                     x => x.MatchesFilter(card), false);
 
                 if(cardZone.Equals(SVEProperties.Zones.Field))
@@ -486,13 +486,13 @@ namespace SVESimulator
                     SVEEffectPool.Instance.ApplyAllActivePassivesToCard(card);
                     SVEEffectPool.Instance.RegisterPassiveAbilities(gameState, card);
 
-                    SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnOtherCardEnterFieldTrigger>(gameState, card, SVEProperties.Zones.Field, targetZone, player,
-                        x => x.MatchesFilter(card), false);
+                    SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnOtherCardEnterFieldTrigger>(gameState, card, SVEProperties.Zones.Field, targetZone,
+                        player, x => x.MatchesFilter(card), false);
                 }
                 else if(targetZone == player.namedZones[SVEProperties.Zones.ExArea])
                 {
-                    SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnOtherEnterExAreaTrigger>(gameState, card, SVEProperties.Zones.Field, targetZone, player,
-                        x => x.MatchesFilter(card), false);
+                    SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnOtherEnterExAreaTrigger>(gameState, card, SVEProperties.Zones.ExArea, player.namedZones[SVEProperties.Zones.Field],
+                        player, x => x.MatchesFilter(card), false);
                 }
                 SVEEffectPool.Instance.CmdExecuteConfirmationTiming();
             }

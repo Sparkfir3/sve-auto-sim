@@ -47,7 +47,7 @@ namespace SVESimulator.SveScript
 
             // Card Movement - Other
             { "OnDiscarded", new EffectTriggerInfo("SVESimulator.SveOnDiscardedTrigger") },
-            { "OnOtherEnterExArea", new EffectTriggerInfo("SVESimulator.SveOnOtherEnterExAreaTrigger") },
+            { "OnOtherEnterExArea", new EffectTriggerInfo("SVESimulator.SveOnOtherEnterExAreaTrigger", TriggerParameterType.Filter) },
 
             // Card/Player Actions
             { "OnEvolve", new EffectTriggerInfo("SVESimulator.SveOnEvolveTrigger") },

@@ -701,7 +701,8 @@ namespace SVESimulator
 
         private List<Ability> GetCardTriggeredAbilities(Card libraryCard, RuntimeCard card)
         {
-            List<Ability> abilityList = libraryCard?.abilities?.FindAll(x => x is TriggeredAbility) ?? new();
+            List<Ability> abilityList = libraryCard?.abilities?.FindAll(x => x is TriggeredAbility { trigger: SveTrigger s } && (!s.Costs?.Any(y => y is GivenAbilityAsCost) ?? true))
+                ?? new List<Ability>();
             foreach(RegisteredPassiveAbility passive in registeredPassives)
             {
                 if(passive.target == SVEProperties.SVEEffectTarget.Leader ||

@@ -444,8 +444,8 @@ namespace SVESimulator
                     case "costs":
                         List<Cost> newCostList = ability is ActivatedAbility actAbility ? new(actAbility.costs) : new();
                         for(int j = 0; j < newCostList.Count; j++)
-                            if(newCostList[i] is T)
-                                newCostList.RemoveAt(i--);
+                            if(newCostList[j] is T)
+                                newCostList.RemoveAt(j--);
                         fields[i].SetValue(newAbility, newCostList); // TODO - create new instance of each cost
                         break;
                     default:
