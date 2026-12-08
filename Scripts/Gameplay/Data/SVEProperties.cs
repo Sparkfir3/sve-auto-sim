@@ -239,6 +239,7 @@ namespace SVESimulator
             public const string CannotPlayFromEx = "CannotPlayFromEx";
             public const string PlayerChooseAnyNumberOfOptions = "PlayerChooseAnyNumberOfOptions";
             public const string TriggerStartEndPhaseOnceMore = "TriggerStartEndPhaseOnceMore";
+            public const string DoesNotRefreshAtStartPhase = "DoesNotRefreshAtStartPhase";
 
             // Plus Damage
             public const string Plus1Damage = "Plus1Damage";

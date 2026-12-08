@@ -387,7 +387,7 @@ namespace SVESimulator
             List<CardObject> cardsToReserve = localPlayerZoneController.fieldZone.GetAllPrimaryCards();
             foreach(CardObject card in cardsToReserve)
             {
-                if(!card || card.RuntimeCard == null)
+                if(!card || card.RuntimeCard == null || card.RuntimeCard.HasKeyword(SVEProperties.PassiveAbilities.DoesNotRefreshAtStartPhase))
                     continue;
                 LocalEvents.ReserveCard(card.RuntimeCard);
             }
