@@ -1,0 +1,296 @@
+[
+  {
+    "id": "BP22-019EN",
+    "name": "Victorious Blader",
+    "trait": "Commander",
+    "cardText": "Rush. Assail.\nStrike - Give this [defense]+1. Recover 1 play point.\n10 times on each of your turns, when this deals combat damage, refresh it.",
+    "effectText": [
+      {
+        "key": "Strike",
+        "trigger": "Strike - ",
+        "body": "Give this [defense]+1. Recover 1 play point."
+      },
+      {
+        "key": "OnDealCombatDamage",
+        "text": "10 times on each of your turns, when this deals combat damage, refresh it.",
+        "body": "When this deals combat damage, refresh it."
+      }
+    ]
+  },
+  {
+    "id": "BP22-020EN",
+    "name": "Golden Warrior",
+    "trait": "Officer / Noble",
+    "cardText": "[fanfare] Put a Glittering Gold token into your EX area. Then, if there are at least 4 cards named Glittering Gold in your EX area, recover 3 play points.\nWhenever a Glittering Gold is put into your EX area, select an enemy follower on the field and deal it 1 damage.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Put a Glittering Gold token into your EX area. Then, if there are at least 4 cards named Glittering Gold in your EX area, recover 3 play points."
+      },
+      {
+        "key": "OnOtherEnterExArea",
+        "text": "Whenever a Glittering Gold is put into your EX area, select an enemy follower on the field and deal it 1 damage.",
+        "trigger": "Whenever a Glittering Gold is put into your EX area,",
+        "body": "Select an enemy follower on the field and deal it 1 damage."
+      }
+    ]
+  },
+  {
+    "id": "BP22-021EN",
+    "name": "Almaelys, Opulent Strategist",
+    "trait": "Commander / Noble",
+    "cardText": "[evolve] [cost01]: Evolve this.\n[fanfare] Put a Glittering Gold token into your EX area. Give your leader [defense]+2.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Put a Glittering Gold token into your EX area. Give your leader [defense]+2."
+      }
+    ]
+  },
+  {
+    "id": "BP22-022EN",
+    "name": "Almaelys, Opulent Strategist (Evolved)",
+    "trait": "Commander / Noble",
+    "cardText": "On Super-Evolve - Give this \"Whenever a Glittering Gold is put into your EX area, deal 1 damage to each enemy leader and enemy follower on the field.\" Put a Glittering Gold token into your EX area.\n[act] Banish 2 cards named Glittering Gold from your EX area: Choose 1. (1) Select an enemy follower on the field and deal it 3 damage. (2) Draw 2 cards. Put a card from your hand on the bottom of your deck.",
+    "effectText": [
+      {
+        "key": "OnSuperEvolve",
+        "trigger": "On Super-Evolve - ",
+        "body": "Give this \"Whenever a Glittering Gold is put into your EX area, deal 1 damage to each enemy leader and enemy follower on the field.\" Put a Glittering Gold token into your EX area."
+      },
+      {
+        "key": "OnOtherEnterExArea",
+        "text": "Whenever a Glittering Gold is put into your EX area, deal 1 damage to each enemy leader and enemy follower on the field.",
+        "trigger": "Whenever a Glittering Gold is put into your EX area,",
+        "body": "Deal 1 damage to each enemy leader and enemy follower on the field."
+      },
+      {
+        "key": "Act",
+        "trigger": "[act]",
+        "cost": "Banish 2 cards named Glittering Gold from your EX area",
+        "body": "Choose 1. (1) Select an enemy follower on the field and deal it 3 damage. (2) Draw 2 cards. Put a card from your hand on the bottom of your deck."
+      },
+      {
+        "key": "Damage",
+        "body": "Select an enemy follower on the field and deal it 3 damage."
+      },
+      {
+        "key": "DrawBottom",
+        "body": "Draw 2 cards. Put a card from your hand on the bottom of your deck."
+      },
+      {
+        "key": "Bottom",
+        "body": "Put a card from your hand on the bottom of your deck."
+      }
+    ]
+  },
+  {
+    "id": "BP22-023EN",
+    "name": "Assault Knight",
+    "trait": "Officer",
+    "cardText": "[evolve] [cost02]: Evolve this.\n[fanfare] If there's a Victorious Blader on your field, evolve this.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "If there's a Victorious Blader on your field, evolve this."
+      }
+    ]
+  },
+  {
+    "id": "BP22-024EN",
+    "name": "Assault Knight (Evolved)",
+    "trait": "Officer",
+    "cardText": "Assail.\nOn Evolve - Select a follower on your field and give it \"This doesn't take combat damage\" for the rest of this turn.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve - ",
+        "body": "Select a follower on your field and give it \"This doesn't take combat damage\" for the rest of this turn."
+      }
+    ]
+  },
+  {
+    "id": "BP22-025EN",
+    "name": "Fangblade Slayer",
+    "trait": "Officer",
+    "cardText": "Rush. Assail. Bane.\nDuring your turn, whenever an enemy follower is put from the field into the cemetery, deal damage to its leader equal to its attack.",
+    "effectText": [
+      {
+        "key": "OnOpponentCardFieldToCemetery",
+        "text": "During your turn, whenever an enemy follower is put from the field into the cemetery, deal damage to its leader equal to its attack.",
+        "trigger": "During your turn, whenever an enemy follower is put from the field into the cemetery,",
+        "body": "Deal damage to its leader equal to its attack."
+      }
+    ]
+  },
+  {
+    "id": "BP22-026EN",
+    "name": "Claymore Master",
+    "trait": "Commander",
+    "cardText": "If there are at least 5 faceup evolved followers in your evolve deck, this costs 3 less to play. If there are 10, it costs 5 less instead.\n----------\nStorm."
+  },
+  {
+    "id": "BP22-027EN",
+    "name": "Axe Pirate",
+    "trait": "Thief",
+    "cardText": "[evolve] [cost01]: Evolve this.\n[fanfare] If there's a Commander–Thief follower on your field, evolve this.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "If there's a Commander–Thief follower on your field, evolve this."
+      }
+    ]
+  },
+  {
+    "id": "BP22-028EN",
+    "name": "Axe Pirate (Evolved)",
+    "trait": "Thief",
+    "cardText": "On Evolve - Summon a Viking token.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve - ",
+        "body": "Summon a Viking token"
+      }
+    ]
+  },
+  {
+    "id": "BP22-029EN",
+    "name": "Armed Butler",
+    "trait": "Officer",
+    "cardText": "[fanfare] Look at the top 3 cards of your deck. You may reveal a Commander card from among them and add it to your hand. Put the rest on the bottom of your deck in any order.\n[act] [engage]: Select an enemy follower on the field and deal it 1 damage. Activate only if there's a Commander card on your field.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Look at the top 3 cards of your deck. You may reveal a Commander card from among them and add it to your hand. Put the rest on the bottom of your deck in any order."
+      },
+      {
+        "key": "Act",
+        "trigger": "[act]",
+        "cost": "[engage]",
+        "body": "Select an enemy follower on the field and deal it 1 damage. Activate only if there's a Commander card on your field."
+      }
+    ]
+  },
+  {
+    "id": "BP22-030EN",
+    "name": "Shield Phalanx",
+    "trait": "Officer",
+    "cardText": "Put a Steelclad Knight, Shield Guardian, and Knight token into your EX area. Then, if there are 5 cards in your EX area, the next [swordcraft] token follower you play this turn costs 2 less.",
+    "effectText": [
+      {
+        "key": "Tokens",
+        "body": "Put a Steelclad Knight, Shield Guardian, and Knight token into your EX area. Then, if there are 5 cards in your EX area, the next [swordcraft] token follower you play this turn costs 2 less."
+      },
+      {
+        "key": "Steelclad",
+        "body": "Steelclad Knight"
+      },
+      {
+        "key": "Guardian",
+        "body": "Shield Guardian"
+      },
+      {
+        "key": "Knight",
+        "body": "Knight"
+      }
+    ]
+  },
+  {
+    "id": "BP22-031EN",
+    "name": "Calculating Captain",
+    "trait": "Commander",
+    "cardText": "[evolve] [cost01]: Evolve this.\nWard.\n[fanfare] Look at the top 4 cards of your deck. You may summon up to 1 follower that costs 3 or less and up to 1 follower that costs 2 or less from among them. Put the rest on the bottom of your deck in any order. [PARTIALLY IMPLEMENTED]",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Look at the top 4 cards of your deck. You may summon up to 1 follower that costs 3 or less and up to 1 follower that costs 2 or less from among them. Put the rest on the bottom of your deck in any order. [PARTIALLY IMPLEMENTED]"
+      }
+    ]
+  },
+  {
+    "id": "BP22-032EN",
+    "name": "Calculating Captain (Evolved)",
+    "trait": "Commander",
+    "cardText": "Ward.\nOn Evolve - Select an enemy follower on the field and deal it 5 damage.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve - ",
+        "body": "Select an enemy follower on the field and deal it 5 damage."
+      }
+    ]
+  },
+  {
+    "id": "BP22-033EN",
+    "name": "Suave Bandit",
+    "trait": "Thief",
+    "cardText": "[fanfare]/[lastwords] Put a Glittering Gold token into your EX area.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Put a Glittering Gold token into your EX area."
+      },
+      {
+        "key": "LastWords",
+        "trigger": "[lastwords]",
+        "body": "Put a Glittering Gold token into your EX area."
+      }
+    ]
+  },
+  {
+    "id": "BP22-034EN",
+    "name": "Sword-Swinging Bandit",
+    "trait": "Thief",
+    "cardText": "Storm.\n[fanfare] Put a Glittering Gold token into your EX area.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Put a Glittering Gold token into your EX area."
+      }
+    ]
+  },
+  {
+    "id": "BP22-035EN",
+    "name": "Resplendent Knight",
+    "trait": "Commander",
+    "cardText": "[fanfare] Banish an Officer follower from your EX area: Draw a card.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "cost": "Banish an Officer follower from your EX area",
+        "body": "Draw a card."
+      }
+    ]
+  },
+  {
+    "id": "BP22-036EN",
+    "name": "Wandering Knight",
+    "trait": "Officer",
+    "cardText": "Rush.\n[lastwords] You may put a Knight token onto your field or into your EX area.",
+    "effectText": [
+      {
+        "key": "LastWords",
+        "trigger": "[lastwords]",
+        "body": "You may put a Knight token onto your field or into your EX area."
+      },
+      {
+        "key": "KnightField",
+        "body": "Field"
+      },
+      {
+        "key": "KnightEx",
+        "body": "EX Area"
+      }
+    ]
+  }
+]

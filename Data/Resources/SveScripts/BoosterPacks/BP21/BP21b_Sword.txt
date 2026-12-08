@@ -10,6 +10,14 @@ stats 2/3;
 text "While there's another Academic follower on your field, this has Bane.
       [fanfare] Search your deck for a 1-cost follower, summon it, then shuffle.";
 
+ability Passive {
+    condition f(Ft(Academic)X);
+    effect GiveKeyword(Bane, WhileOnField) to Self;
+}
+ability Fanfare {
+    effect Search(1, Fp(1), Field);
+}
+
 // ------------------------------
 
 name Galdr, Heroic Headmaster;
@@ -24,6 +32,12 @@ stats 3/3;
 text "[evolve] [cost01]: Evolve this.
       [fanfare] [cost02]: Search your deck for an Academic follower that costs 2 or less, summon it, then shuffle.";
 
+evolve 1;
+ability Fanfare {
+    cost (PP, 2);
+    effect Search(1, Ft(Academic)p(m(0,2)), Field);
+}
+
 // ------------------------------
 
 name Galdr, Heroic Headmaster (Evolved);
@@ -32,11 +46,21 @@ class Sword;
 type Evolved Follower;
 trait Commander / Academic / Beast;
 rarity L;
-cost 1;
-stats 1/1;
+stats 4/4;
 
 text "On Evolve - Search your deck for an Academic follower that costs 3 or less, summon it, then shuffle.
       On Super-Evolve - Give this "If an Academic follower on your field would take damage, it takes that much -2 instead."";
+
+ability OnEvolve {
+    effect Search(1, Ft(Academic)p(m(0,3)), Field);
+}
+ability OnSuperEvolve {
+    effect GiveAbility(Passive) to Self;
+}
+ability Passive {
+    cost (GivenAbility);
+    effect GiveKeyword(DamageReduction2) to AllPlayerCards Ft(Academic);
+}
 
 // ------------------------------
 
@@ -50,6 +74,26 @@ cost 3;
 stats 3/4;
 
 text "[fanfare] Reveal 2 Levin cards from your hand: Choose 1. If there are at least 5 Levin cards in your cemetery, choose up to 3 instead. (1) Select an enemy follower on the field and destroy it. (2) Deal 3 damage to each enemy leader. (3) Draw 2 cards. Discard a card.";
+
+ability Fanfare {
+    cost (RevealFromHand, 2, t(Levin));
+    effect ChooseAmountFromList(1?(y(t(Levin))>4)3, Destroy, Damage, DrawDiscard);
+}
+ability Spell name Destroy {
+    effect Destroy() to TargetOpponentCard F;
+}
+ability Spell name Damage {
+    effect DealDamage(3) to OpponentLeader;
+}
+ability Spell name DrawDiscard {
+    effect Sequence(Draw, Discard);
+}
+ability Spell name Draw {
+    effect Draw(2);
+}
+ability Spell name Discard {
+    effect Discard(1);
+}
 
 // ------------------------------
 
@@ -65,7 +109,14 @@ stats 2/2;
 text "[evolve] [cost01]: Evolve this. Activate only if this was put onto the field by an ability.
       [fanfare] If this was put onto the field by an ability, give it Storm.";
 
-evolve 1;
+ability Act {
+    condition #(isOnFieldFromAbility);
+    cost (PP, 1);
+    effect Evolve() to Self;
+}
+ability FanfareByAbility {
+    effect GiveKeyword(Storm) to Self;
+}
 
 // ------------------------------
 
@@ -78,6 +129,12 @@ rarity G;
 stats 3/3;
 
 text "Strike - [cost02]: If there's another Academic follower on your field, refresh this. Perform only once per turn.";
+
+ability Strike {
+    cost (PP, 2), (OncePerTurn);
+    condition f(Ft(Academic)X);
+    effect Refresh() to Self;
+}
 
 // ------------------------------
 
@@ -93,6 +150,13 @@ stats 4/4;
 text "[fanfare] Look at the top 5 cards of your deck. You may summon up to 2 Academic followers that cost a total of 4 or less from among them. Put the rest on the bottom of your deck in any order.
       At the start of your end phase, select an enemy leader or enemy follower on the field and deal it damage equal to the number of other Academic followers on your field.";
 
+ability Fanfare {
+    effect CheckTop(5, (Field, Ft(Academic)pE(4), m(0,2)), (BottomDeckAnyOrder));
+}
+ability StartEndPhase {
+    effect DealDamage(f(Ft(Academic)X)) to TargetOpponentCardOrLeader F;
+}
+
 // ------------------------------
 
 name Twilight and Silver;
@@ -106,6 +170,24 @@ cost 4;
 text "You may play this for 2 more play points.
       ----------
       Choose 1. If you played this for 2 more play points, choose up to 2 instead. (1) Search your deck for a follower with "Amelia" in its name, summon it, then shuffle. (2) Search your deck for a follower with "Lecia" in its name, summon it, then shuffle.";
+
+ability Spell {
+    effect ComplexEffect(
+        let x = mayPayCost(List).playPoints
+        let x = 1?(x)2
+        performCostless List { amount = x }
+    );
+}
+ability Spell name List {
+    cost (PP, 2);
+    effect ChooseAmountFromList(_, Amelia, Lecia);
+}
+ability Spell name Amelia {
+    effect Search(1, FnE(Amelia), Field);
+}
+ability Spell name Lecia {
+    effect Search(1, FnE(Lecia), Field);
+}
 
 // ------------------------------
 
@@ -121,7 +203,11 @@ stats 1/2;
 text "[evolve] [cost02]: Evolve this.
       [fanfare] If this was put onto the field by an ability, evolve it.";
 
-evolve 1;
+evolve 2;
+ability FanfareByAbility {
+    cost (Optional);
+    effect EvolveNotOncePerTurn() to Self;
+}
 
 // ------------------------------
 
@@ -134,6 +220,10 @@ rarity S;
 stats 2/3;
 
 text "On Evolve - Draw a card.";
+
+ability OnEvolve {
+    effect Draw(1);
+}
 
 // ------------------------------
 
@@ -149,6 +239,20 @@ stats 3/2;
 text "Ward.
       [fanfare] Select an enemy follower on the field. If this was put onto the field by an ability, destroy the selected follower and deal 1 damage to its leader.";
 
+keyword Ward;
+ability FanfareNotByAbility {
+    effect TargetForSequence() to TargetOpponentCard F;
+}
+ability FanfareByAbility {
+    effect TargetForSequence(Destroy, Leader) to TargetOpponentCard F;
+}
+ability Spell name Destroy {
+    effect Destroy() to AllOpponentCards;
+}
+ability Spell name Leader {
+    effect DealDamage(1) to OpponentLeader;
+}
+
 // ------------------------------
 
 name Sharp Strategist;
@@ -161,6 +265,19 @@ cost 2;
 stats 2/3;
 
 text "[act] [costX], [engage]: Select an Academic follower in your cemetery not named Sharp Strategist that costs X or less and summon it.";
+
+ability Act {
+    condition [f()<5] & y(Ft(Academic)!n(Sharp Strategist));
+    effect Complex(
+        let x = payCost(Summon).playPoints
+        let f = p(m(0,x))
+        performCostless Summon { addFilter = f }
+    );
+}
+ability Spell name Summon {
+    cost (DynamicPP), (EngageSelf), (IgnorePrompt);
+    effect CemeteryToField(1, Ft(Academic)!n(Sharp Strategist));
+}
 
 // ------------------------------
 
@@ -177,6 +294,10 @@ text "[evolve] [cost01]: Evolve this.
       Whenever another follower is put onto your field, give your leader [defense]+1.";
 
 evolve 1;
+ability OnOtherEnterField {
+    filter F;
+    effect GiveStat(Def, 1) to Leader;
+}
 
 // ------------------------------
 
@@ -190,6 +311,14 @@ stats 3/3;
 
 text "Whenever another follower is put onto your field, give your leader [defense]+1.
       On Evolve - Look at the top 4 cards of your deck. You may summon a follower that costs 4 or less from among them. Put the rest on the bottom of your deck in any order.";
+
+ability OnOtherEnterField {
+    filter F;
+    effect GiveStat(Def, 1) to Leader;
+}
+ability OnEvolve {
+    effect CheckTop(4, (Field, Fp(m(0,4)), 1), (BottomDeckAnyOrder));
+}
 
 // ------------------------------
 
@@ -205,6 +334,17 @@ stats 2/1;
 text "Rush.
       [fanfare] If this was put onto the field by an ability, give it [attack]+2 and Assail.";
 
+keyword Rush;
+ability FanfareByAbility {
+    effect Sequence(Attack, Assail);
+}
+ability Spell name Attack {
+    effect GiveStat(Atk, 2) to Self;
+}
+ability Spell name Assail {
+    effect GiveKeyword(Assail) to Self;
+}
+
 // ------------------------------
 
 name Levin Archer;
@@ -218,6 +358,15 @@ stats 2/2;
 
 text "[fanfare] Look at the top 2 cards of your deck. You may reveal a Levin card from among them and add it to your hand. Bury the rest.
       [act] [engage]: Select an enemy follower on the field and, if there are at least 5 Levin cards in your cemetery, deal it 3 damage.";
+
+ability Fanfare {
+    effect CheckTop(2, (Hand, t(Levin), 1), (Cemetery));
+}
+ability Act {
+    cost (EngageSelf);
+    condition p(#F);
+    effect DealDamage(0?(y(t(Levin))>4)3) to TargetOpponentCard F;
+}
 
 // ------------------------------
 
@@ -233,6 +382,20 @@ text "When playing this, [engage] an Officer follower on your field: This costs 
       ----------
       Select an enemy follower on the field. Deal it 4 damage and summon a Knight token.";
 
+ability Spell {
+    effect Sequence(Damage, Knight);
+}
+ability Spell name Damage {
+    effect DealDamage(4) to TargetOpponentCard F;
+}
+ability Spell name Knight {
+    effect SummonToken(Knight, Field, 1);
+}
+ability ModifiedCost {
+    cost (Engage, TargetPlayerCard, Ft(Officer)), (PP, 1);
+    effect AlternateCost();
+}
+
 // ------------------------------
 
 name Lieutenant's Report;
@@ -244,3 +407,7 @@ rarity B;
 cost 2;
 
 text "Select up to 2 Officer followers in your cemetery and add them to your hand.";
+
+ability Spell {
+    effect Salvage(m(0,2), Ft(Officer));
+}

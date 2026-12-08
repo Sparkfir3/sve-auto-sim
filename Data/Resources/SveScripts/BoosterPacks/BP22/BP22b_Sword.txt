@@ -11,6 +11,22 @@ text "Rush. Assail.
       Strike - Give this [defense]+1. Recover 1 play point.
       10 times on each of your turns, when this deals combat damage, refresh it.";
 
+keywords Rush, Assail;
+ability Strike {
+    effect Sequence(Defense, PP);
+}
+ability Spell name Defense {
+    effect GiveStat(Def, 1) to Self;
+}
+ability Spell name PP {
+    effect GiveStat(PP, 1) to Leader;
+}
+ability OnDealCombatDamage {
+    condition <<t;
+    cost (XTimesPerTurn, 10);
+    effect Refresh() to Self;
+}
+
 // ------------------------------
 
 name Golden Warrior;
@@ -25,13 +41,28 @@ stats 3/4;
 text "[fanfare] Put a Glittering Gold token into your EX area. Then, if there are at least 4 cards named Glittering Gold in your EX area, recover 3 play points.
       Whenever a Glittering Gold is put into your EX area, select an enemy follower on the field and deal it 1 damage.";
 
+ability Fanfare {
+    effect Sequence(Token, Recover);
+}
+ability Spell name Token {
+    effect SummonToken(Glittering Gold, ExArea, 1);
+}
+ability Spell name Recover {
+    condition x(n(Glittering Gold))>3;
+    effect GiveStat(PP, 3) to Leader;
+}
+ability OnOtherEnterExArea {
+    filter n(Glittering Gold);
+    effect DealDamage(1) to TargetOpponentCard F;
+}
+
 // ------------------------------
 
 name Almaelys, Opulent Strategist;
 id BP22-021;
 class Sword;
 type Follower;
-trait Officer / Noble;
+trait Commander / Noble;
 rarity L;
 cost 2;
 stats 2/2;
@@ -39,18 +70,61 @@ stats 2/2;
 text "[evolve] [cost01]: Evolve this.
       [fanfare] Put a Glittering Gold token into your EX area. Give your leader [defense]+2.";
 
+evolve 1;
+ability Fanfare {
+    effect Sequence(Token, Defense);
+}
+ability Spell name Token {
+    effect SummonToken(Glittering Gold, ExArea, 1);
+}
+ability Spell name Defense {
+    effect GiveStat(Def, 2) to Leader;
+}
+
 // ------------------------------
 
 name Almaelys, Opulent Strategist (Evolved);
 id BP22-022;
 class Sword;
 type Evolved Follower;
-trait Officer / Noble;
+trait Commander / Noble;
 rarity L;
 stats 3/3;
 
 text "On Super-Evolve - Give this "Whenever a Glittering Gold is put into your EX area, deal 1 damage to each enemy leader and enemy follower on the field." Put a Glittering Gold token into your EX area.
       [act] Banish 2 cards named Glittering Gold from your EX area: Choose 1. (1) Select an enemy follower on the field and deal it 3 damage. (2) Draw 2 cards. Put a card from your hand on the bottom of your deck.";
+
+ability OnSuperEvolve {
+    effect Sequence(GiveAbility, Token);
+}
+ability Spell name GiveAbility {
+    effect GiveAbility(OnOtherEnterExArea) to Self;
+}
+ability OnOtherEnterExArea {
+    cost (GivenAbility);
+    filter n(Glittering Gold);
+    effect DealDamage(1) to AllOpponentCardsAndLeader F;
+}
+ability Spell name Token {
+    effect SummonToken(Glittering Gold, ExArea, 1);
+}
+
+ability Act {
+    cost (Banish, TargetPlayerCardEx, n(Glittering Gold)m(2,2));
+    effect ChooseFromList(Damage, DrawBottom);
+}
+ability Spell name Damage {
+    effect DealDamage(3) to TargetOpponentCard F;
+}
+ability Spell name DrawBottom {
+    effect Sequence(Draw, Bottom);
+}
+ability Spell name Draw {
+    effect Draw(2);
+}
+ability Spell name Bottom {
+    effect DiscardToBottomDeck(1);
+}
 
 // ------------------------------
 
@@ -66,7 +140,12 @@ stats 2/2;
 text "[evolve] [cost02]: Evolve this.
       [fanfare] If there's a Victorious Blader on your field, evolve this.";
 
-evolve 1;
+evolve 2;
+ability Fanfare {
+    condition f(n(Victorious Blader));
+    cost (Optional);
+    effect EvolveNotOncePerTurn() to Self;
+}
 
 // ------------------------------
 
@@ -78,7 +157,13 @@ trait Officer;
 rarity G;
 stats 3/3;
 
-text "v";
+text "Assail.
+      On Evolve - Select a follower on your field and give it "This doesn't take combat damage" for the rest of this turn.";
+
+keyword Assail;
+ability OnEvolve {
+    effect GiveKeywordEndOfTurn(DoesNotTakeCombatDamage) to TargetPlayerCard F;
+}
 
 // ------------------------------
 
@@ -93,6 +178,16 @@ stats 3/9;
 
 text "Rush. Assail. Bane.
       During your turn, whenever an enemy follower is put from the field into the cemetery, deal damage to its leader equal to its attack.";
+
+keywords Rush, Assail, Bane;
+ability OnOpponentCardFieldToCemetery {
+    condition t;
+    filter F;
+    effect PerformWithTargetAmount(A, Damage) to TriggerCard;
+}
+ability Spell name Damage {
+    effect DealDamage(_) to OpponentLeader;
+}
 
 // ------------------------------
 
@@ -109,6 +204,11 @@ text "If there are at least 5 faceup evolved followers in your evolve deck, this
       ----------
       Storm.";
 
+keyword Storm;
+ability ModifiedCost {
+    effect ReducedCost([0?(#(evolveDeckFaceUp)>4)3]?(#(evolveDeckFaceUp)>9)5);
+}
+
 // ------------------------------
 
 name Axe Pirate;
@@ -124,6 +224,11 @@ text "[evolve] [cost01]: Evolve this.
       [fanfare] If there's a Commander–Thief follower on your field, evolve this.";
 
 evolve 1;
+ability Fanfare {
+    condition f(Ft(Commander / Thief));
+    cost (Optional);
+    effect EvolveNotOncePerTurn() to Self;
+}
 
 // ------------------------------
 
@@ -136,6 +241,10 @@ rarity S;
 stats 3/4;
 
 text "On Evolve - Summon a Viking token.";
+
+ability OnEvolve {
+    effect SummonToken(Viking, Field, 1);
+}
 
 // ------------------------------
 
@@ -151,6 +260,15 @@ stats 1/3;
 text "[fanfare] Look at the top 3 cards of your deck. You may reveal a Commander card from among them and add it to your hand. Put the rest on the bottom of your deck in any order.
       [act] [engage]: Select an enemy follower on the field and deal it 1 damage. Activate only if there's a Commander card on your field.";
 
+ability Fanfare {
+    effect CheckTop(3, (Hand, t(Commander), 1), (BottomDeckAnyOrder));
+}
+ability Act {
+    cost (EngageSelf);
+    condition [f(t(Commander))] & p(#F);
+    effect DealDamage(1) to TargetOpponentCard F;
+}
+
 // ------------------------------
 
 name Shield Phalanx;
@@ -162,6 +280,26 @@ rarity S;
 cost 1;
 
 text "Put a Steelclad Knight, Shield Guardian, and Knight token into your EX area. Then, if there are 5 cards in your EX area, the next [swordcraft] token follower you play this turn costs 2 less.";
+
+ability Spell {
+    effect Sequence(Tokens, MinusCost);
+}
+ability Spell name Tokens {
+    effect ChooseAmountFromList(3, Steelclad, Guardian, Knight);
+}
+ability Spell name Steelclad {
+    effect SummonToken(Steelclad Knight, ExArea, 1);
+}
+ability Spell name Guardian {
+    effect SummonToken(Shield Guardian, ExArea, 1);
+}
+ability Spell name Knight {
+    effect SummonToken(Knight, ExArea, 1);
+}
+ability Spell name MinusCost {
+    condition x()>4;
+    effect MinusCostNextCardEndOfTurnEx(2, FKc(Sword));
+}
 
 // ------------------------------
 
@@ -176,9 +314,13 @@ stats 4/4;
 
 text "[evolve] [cost01]: Evolve this.
       Ward.
-      [fanfare] Look at the top 4 cards of your deck. You may summon up to 1 follower that costs 3 or less and up to 1 follower that costs 2 or less from among them. Put the rest on the bottom of your deck in any order.";
+      [fanfare] Look at the top 4 cards of your deck. You may summon up to 1 follower that costs 3 or less and up to 1 follower that costs 2 or less from among them. Put the rest on the bottom of your deck in any order. [PARTIALLY IMPLEMENTED]";
 
 evolve 1;
+keyword Ward;
+ability Fanfare {
+    effect CheckTop(4, (Field, Fp(m(0,3)), 1), (Field, Fp(m(0,2)), 1), (BottomDeckAnyOrder));
+}
 
 // ------------------------------
 
@@ -193,6 +335,11 @@ stats 5/5;
 text "Ward.
       On Evolve - Select an enemy follower on the field and deal it 5 damage.";
 
+keyword Ward;
+ability OnEvolve {
+    effect DealDamage(5) to TargetOpponentCard F;
+}
+
 // ------------------------------
 
 name Suave Bandit;
@@ -205,6 +352,13 @@ cost 1;
 stats 2/2;
 
 text "[fanfare]/[lastwords] Put a Glittering Gold token into your EX area.";
+
+ability Fanfare {
+    effect SummonToken(Glittering Gold, ExArea, 1);
+}
+ability LastWords {
+    effect SummonToken(Glittering Gold, ExArea, 1);
+}
 
 // ------------------------------
 
@@ -220,6 +374,11 @@ stats 3/3;
 text "Storm.
       [fanfare] Put a Glittering Gold token into your EX area.";
 
+keyword Storm;
+ability Fanfare {
+    effect SummonToken(Glittering Gold, ExArea, 1);
+}
+
 // ------------------------------
 
 name Resplendent Knight;
@@ -232,6 +391,11 @@ cost 1;
 stats 2/2;
 
 text "[fanfare] Banish an Officer follower from your EX area: Draw a card.";
+
+ability Fanfare {
+    cost (Banish, TargetPlayerCardEx, Ft(Officer));
+    effect Draw(1);
+}
 
 // ------------------------------
 
@@ -246,3 +410,14 @@ stats 3/1;
 
 text "Rush.
       [lastwords] You may put a Knight token onto your field or into your EX area.";
+
+keyword Rush;
+ability LastWords {
+    effect ChooseFromList(KnightField, KnightEx);
+}
+ability Spell name KnightField {
+    effect SummonToken(Knight, Field, 1);
+}
+ability Spell name KnightEx {
+    effect SummonToken(Knight, ExArea, 1);
+}

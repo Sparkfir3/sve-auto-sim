@@ -1,0 +1,318 @@
+[
+  {
+    "id": "BP21-019EN",
+    "name": "Lecia & Nano, Twilight Trainees",
+    "trait": "Commander / Officer / Academic / Supreme",
+    "cardText": "While there's another Academic follower on your field, this has Bane.\n[fanfare] Search your deck for a 1-cost follower, summon it, then shuffle.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Search your deck for a 1-cost follower, summon it, then shuffle."
+      }
+    ]
+  },
+  {
+    "id": "BP21-020EN",
+    "name": "Galdr, Heroic Headmaster",
+    "trait": "Commander / Academic / Beast",
+    "cardText": "[evolve] [cost01]: Evolve this.\n[fanfare] [cost02]: Search your deck for an Academic follower that costs 2 or less, summon it, then shuffle.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "cost": "[cost02]",
+        "body": "Search your deck for an Academic follower that costs 2 or less, summon it, then shuffle."
+      }
+    ]
+  },
+  {
+    "id": "BP21-021EN",
+    "name": "Galdr, Heroic Headmaster (Evolved)",
+    "trait": "Commander / Academic / Beast",
+    "cardText": "On Evolve - Search your deck for an Academic follower that costs 3 or less, summon it, then shuffle.\nOn Super-Evolve - Give this \"If an Academic follower on your field would take damage, it takes that much -2 instead.\"",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve - ",
+        "body": "Search your deck for an Academic follower that costs 3 or less, summon it, then shuffle."
+      },
+      {
+        "key": "OnSuperEvolve",
+        "trigger": "On Super-Evolve - ",
+        "body": "Give this \"If an Academic follower on your field would take damage, it takes that much -2 instead.\""
+      },
+      {
+        "key": "Passive",
+        "body": "If an Academic follower on your field would take damage, it takes that much -2 instead."
+      }
+    ]
+  },
+  {
+    "id": "BP21-022EN",
+    "name": "Yurius, Levin Authority",
+    "trait": "Noble / Levin",
+    "cardText": "[fanfare] Reveal 2 Levin cards from your hand: Choose 1. If there are at least 5 Levin cards in your cemetery, choose up to 3 instead. (1) Select an enemy follower on the field and destroy it. (2) Deal 3 damage to each enemy leader. (3) Draw 2 cards. Discard a card.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "text": "",
+        "trigger": "[fanfare]",
+        "cost": "Reveal 2 Levin cards from your hand",
+        "body": "Choose 1. If there are at least 5 Levin cards in your cemetery, choose up to 3 instead. (1) Select an enemy follower on the field and destroy it. (2) Deal 3 damage to each enemy leader. (3) Draw 2 cards. Discard a card."
+      },
+      {
+        "key": "Destroy",
+        "body": "Select an enemy follower on the field and destroy it."
+      },
+      {
+        "key": "Damage",
+        "body": "Deal 3 damage to each enemy leader."
+      },
+      {
+        "key": "DrawDiscard",
+        "body": "Draw 2 cards. Discard a card."
+      },
+      {
+        "key": "Discard",
+        "body": "Discard a card."
+      }
+    ]
+  },
+  {
+    "id": "BP21-023EN",
+    "name": "Agile Twinblader",
+    "trait": "Officer / Academic",
+    "cardText": "[evolve] [cost01]: Evolve this. Activate only if this was put onto the field by an ability.\n[fanfare] If this was put onto the field by an ability, give it Storm.",
+    "effectText": [
+      {
+        "key": "Act",
+        "trigger": "[evolve]",
+        "cost": "[cost01]",
+        "body": "Evolve this. Activate only if this was put onto the field by an ability."
+      },
+      {
+        "key": "FanfareByAbility",
+        "body": "If this was put onto the field by an ability, give it Storm."
+      }
+    ]
+  },
+  {
+    "id": "BP21-024EN",
+    "name": "Agile Twinblader (Evolved)",
+    "trait": "Officer / Academic",
+    "cardText": "Strike - [cost02]: If there's another Academic follower on your field, refresh this. Perform only once per turn.",
+    "effectText": [
+      {
+        "key": "Strike",
+        "trigger": "Strike - ",
+        "cost": "[cost02]",
+        "body": "If there's another Academic follower on your field, refresh this. Perform only once per turn."
+      }
+    ]
+  },
+  {
+    "id": "BP21-025EN",
+    "name": "Weiss, Discerning Professor",
+    "trait": "Academic / Supreme / Cutthroat",
+    "cardText": "[fanfare] Look at the top 5 cards of your deck. You may summon up to 2 Academic followers that cost a total of 4 or less from among them. Put the rest on the bottom of your deck in any order.\nAt the start of your end phase, select an enemy leader or enemy follower on the field and deal it damage equal to the number of other Academic followers on your field.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Look at the top 5 cards of your deck. You may summon up to 2 Academic followers that cost a total of 4 or less from among them. Put the rest on the bottom of your deck in any order."
+      },
+      {
+        "key": "StartEndPhase",
+        "text": "At the start of your end phase, select an enemy leader or enemy follower on the field and deal it damage equal to the number of other Academic followers on your field.",
+        "trigger": "At the start of your end phase,",
+        "body": "Select an enemy leader or enemy follower on the field and deal it damage equal to the number of other Academic followers on your field."
+      }
+    ]
+  },
+  {
+    "id": "BP21-026EN",
+    "name": "Twilight and Silver",
+    "trait": "Commander",
+    "cardText": "You may play this for 2 more play points.\n----------\nChoose 1. If you played this for 2 more play points, choose up to 2 instead. (1) Search your deck for a follower with \"Amelia\" in its name, summon it, then shuffle. (2) Search your deck for a follower with \"Lecia\" in its name, summon it, then shuffle.",
+    "effectText": [
+      {
+        "key": "List",
+        "text": "You may play this for 2 more play points. Choose 1. If you played this for 2 more play points, choose up to 2 instead. (1) Search your deck for a follower with \"Amelia\" in its name, summon it, then shuffle. (2) Search your deck for a follower with \"Lecia\" in its name, summon it, then shuffle.",
+        "cost": "You may play this for 2 more play points.",
+        "body": "Choose 1. If you played this for 2 more play points, choose up to 2 instead. (1) Search your deck for a follower with \"Amelia\" in its name, summon it, then shuffle. (2) Search your deck for a follower with \"Lecia\" in its name, summon it, then shuffle."
+      },
+      {
+        "key": "Amelia",
+        "body": "Search your deck for a follower with \"Amelia\" in its name, summon it, then shuffle."
+      },
+      {
+        "key": "Lecia",
+        "body": "Search your deck for a follower with \"Lecia\" in its name, summon it, then shuffle."
+      }
+    ]
+  },
+  {
+    "id": "BP21-027EN",
+    "name": "Tony, Plucky Polliwog",
+    "trait": "Officer / Academic",
+    "cardText": "[evolve] [cost02]: Evolve this.\n[fanfare] If this was put onto the field by an ability, evolve it.",
+    "effectText": [
+      {
+        "key": "FanfareByAbility",
+        "body": "If this was put onto the field by an ability, evolve it."
+      }
+    ]
+  },
+  {
+    "id": "BP21-028EN",
+    "name": "Tony, Plucky Polliwog (Evolved)",
+    "trait": "Officer / Academic",
+    "cardText": "On Evolve - Draw a card.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve - ",
+        "body": "Draw a card."
+      }
+    ]
+  },
+  {
+    "id": "BP21-029EN",
+    "name": "Deadeye Trainee",
+    "trait": "Officer / Academic",
+    "cardText": "Ward.\n[fanfare] Select an enemy follower on the field. If this was put onto the field by an ability, destroy the selected follower and deal 1 damage to its leader.",
+    "effectText": [
+      {
+        "key": "FanfareNotByAbility",
+        "trigger": "[fanfare]",
+        "body": "Select an enemy follower on the field. If this was put onto the field by an ability, destroy the selected follower and deal 1 damage to its leader."
+      },
+      {
+        "key": "FanfareByAbility",
+        "trigger": "[fanfare]",
+        "body": "Select an enemy follower on the field. If this was put onto the field by an ability, destroy the selected follower and deal 1 damage to its leader."
+      },
+      {
+        "key": "Destroy",
+        "body": "Select an enemy follower on the field. If this was put onto the field by an ability, destroy the selected follower and deal 1 damage to its leader."
+      }
+    ]
+  },
+  {
+    "id": "BP21-030EN",
+    "name": "Sharp Strategist",
+    "trait": "Commander / Academic",
+    "cardText": "[act] [costX], [engage]: Select an Academic follower in your cemetery not named Sharp Strategist that costs X or less and summon it.",
+    "effectText": [
+      {
+        "key": "Act",
+        "trigger": "[act]",
+        "cost": "[costX], [engage]",
+        "body": "Select an Academic follower in your cemetery not named Sharp Strategist that costs X or less and summon it."
+      },
+      {
+        "key": "Summon",
+        "body": "Select an Academic follower in your cemetery not named Sharp Strategist that costs X or less and summon it."
+      }
+    ]
+  },
+  {
+    "id": "BP21-031EN",
+    "name": "Kitty Sergeant",
+    "trait": "Commander / Beast",
+    "cardText": "[evolve] [cost01]: Evolve this.\nWhenever another follower is put onto your field, give your leader [defense]+1.",
+    "effectText": [
+      {
+        "key": "OnOtherEnterField",
+        "text": "Whenever another follower is put onto your field, give your leader [defense]+1.",
+        "trigger": "Whenever another follower is put onto your field,",
+        "body": "Give your leader [defense]+1."
+      }
+    ]
+  },
+  {
+    "id": "BP21-032EN",
+    "name": "Kitty Sergeant (Evolved)",
+    "trait": "Commander / Beast",
+    "cardText": "Whenever another follower is put onto your field, give your leader [defense]+1.\nOn Evolve - Look at the top 4 cards of your deck. You may summon a follower that costs 4 or less from among them. Put the rest on the bottom of your deck in any order.",
+    "effectText": [
+      {
+        "key": "OnOtherEnterField",
+        "text": "Whenever another follower is put onto your field, give your leader [defense]+1.",
+        "trigger": "Whenever another follower is put onto your field,",
+        "body": "Give your leader [defense]+1."
+      },
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve - ",
+        "body": "Look at the top 4 cards of your deck. You may summon a follower that costs 4 or less from among them. Put the rest on the bottom of your deck in any order."
+      }
+    ]
+  },
+  {
+    "id": "BP21-033EN",
+    "name": "Fervent Fist-Fighter",
+    "trait": "Officer / Academic",
+    "cardText": "Rush.\n[fanfare] If this was put onto the field by an ability, give it [attack]+2 and Assail.",
+    "effectText": [
+      {
+        "key": "FanfareByAbility",
+        "trigger": "[fanfare]",
+        "body": "If this was put onto the field by an ability, give it [attack]+2 and Assail."
+      }
+    ]
+  },
+  {
+    "id": "BP21-034EN",
+    "name": "Levin Archer",
+    "trait": "Officer / Levin",
+    "cardText": "[fanfare] Look at the top 2 cards of your deck. You may reveal a Levin card from among them and add it to your hand. Bury the rest.\n[act] [engage]: Select an enemy follower on the field and, if there are at least 5 Levin cards in your cemetery, deal it 3 damage.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Look at the top 2 cards of your deck. You may reveal a Levin card from among them and add it to your hand. Bury the rest."
+      },
+      {
+        "key": "Act",
+        "trigger": "[act]",
+        "cost": "[engage]",
+        "body": "Select an enemy follower on the field and, if there are at least 5 Levin cards in your cemetery, deal it 3 damage."
+      }
+    ]
+  },
+  {
+    "id": "BP21-035EN",
+    "name": "Aggressive Advance",
+    "trait": "Officer",
+    "cardText": "When playing this, [engage] an Officer follower on your field: This costs 1 less to play.\n----------\nSelect an enemy follower on the field. Deal it 4 damage and summon a Knight token.",
+    "effectText": [
+      {
+        "key": "Spell",
+        "body": "Select an enemy follower on the field. Deal it 4 damage and summon a Knight token."
+      },
+      {
+        "key": "Damage",
+        "body": "Select an enemy follower on the field. Deal it 4 damage and summon a Knight token."
+      },
+      {
+        "key": "ModifiedCost",
+        "cost": "When playing this, [engage] an Officer follower on your field",
+        "body": "This costs 1 less to play."
+      }
+    ]
+  },
+  {
+    "id": "BP21-036EN",
+    "name": "Lieutenant's Report",
+    "trait": "Commander",
+    "cardText": "Select up to 2 Officer followers in your cemetery and add them to your hand.",
+    "effectText": [
+      {
+        "key": "Spell",
+        "body": "Select up to 2 Officer followers in your cemetery and add them to your hand."
+      }
+    ]
+  }
+]
