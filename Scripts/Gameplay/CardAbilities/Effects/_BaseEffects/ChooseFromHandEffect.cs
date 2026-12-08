@@ -47,7 +47,7 @@ namespace SVESimulator
                 ActionText,
                 text,
                 minTargets, maxTargets,
-                targets => ConfirmationAction(player, targets, () => waiting = false));
+                targets => ConfirmationAction(player, targets, sourceCardInstanceId, sourceCardZone, onComplete: () => waiting = false));
 
             yield return new WaitUntil(() => !waiting);
             selectionArea.Disable();
@@ -60,6 +60,6 @@ namespace SVESimulator
             SVEFormulaParser.ParseValueAsMinMax(amount, player, out min, out max);
         }
 
-        protected abstract void ConfirmationAction(PlayerController player, List<CardObject> selectedCards, Action onComplete);
+        protected abstract void ConfirmationAction(PlayerController player, List<CardObject> selectedCards, int sourceCardInstanceId, string sourceCardZone, Action onComplete);
     }
 }

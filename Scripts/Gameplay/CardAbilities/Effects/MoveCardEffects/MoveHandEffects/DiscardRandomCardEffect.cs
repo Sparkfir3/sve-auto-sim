@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using CCGKit;
 using UnityEngine;
 
@@ -20,6 +21,11 @@ namespace SVESimulator
             target.IsLeader(out bool local, out bool opponent);
             local |= target is SVEProperties.SVEEffectTarget.Self;
             opponent |= target is SVEProperties.SVEEffectTarget.Opponent;
+            Dictionary<string, string> metadata = new()
+            {
+                { SVEProperties.MetadataKeys.SourceCardInstanceId, sourceCardInstanceId.ToString() },
+                { SVEProperties.MetadataKeys.SourceCardZone, sourceCardZone }
+            };
 
             if(local)
                 player.LocalEvents.DiscardRandomCards(player.GetPlayerInfo(), discardAmount);

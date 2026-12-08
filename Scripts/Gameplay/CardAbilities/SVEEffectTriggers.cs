@@ -80,6 +80,7 @@ namespace SVESimulator
     #region Card Movement - Other
 
     public class SveOnDiscardedTrigger : SveTrigger { }
+    public class SveOnDiscardedByAbilityTrigger : SveTriggerWithFilter { }
 
     public class SveOnOtherEnterBanishedTrigger : SveTriggerWithFilter { }
     public class SveOnOtherEnterExAreaTrigger : SveTriggerWithFilter { }

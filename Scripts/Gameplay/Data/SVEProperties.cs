@@ -276,5 +276,11 @@ namespace SVESimulator
             TakeReducedDamage = 6,
             TakeIncreasedDamage = 7
         }
+
+        public static class MetadataKeys
+        {
+            public const string SourceCardInstanceId = "SourceCardInstanceId";
+            public const string SourceCardZone = "SourceCardZone";
+        }
     }
 }

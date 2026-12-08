@@ -80,7 +80,7 @@ namespace SVESimulator
                         string[][] traitGroupsToMatch = value.Split(',')
                             .Select(group => group.Split('/').Select(trait => trait.Trim()).ToArray())
                             .ToArray();
-                        List<string> cardTraitList = libraryCard.GetStringProperty(SVEProperties.CardStats.Trait).Split('/').ToList();
+                        List<string> cardTraitList = libraryCard.TryGetStringProperty(SVEProperties.CardStats.Trait, "").Split('/').ToList();
                         if(SVEEffectPool.Instance.TryGetAdditionalCardTraits(card, out List<string> additionalTraits))
                             cardTraitList.AddRange(additionalTraits);
                         bool hasMatchingTraitGroup = traitGroupsToMatch.Any(group =>

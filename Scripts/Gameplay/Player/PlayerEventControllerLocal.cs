@@ -167,7 +167,7 @@ namespace SVESimulator
             NetworkClient.Send(msg);
         }
 
-        public void DiscardRandomCards(PlayerInfo targetPlayer, int amount)
+        public void DiscardRandomCards(PlayerInfo targetPlayer, int amount, Dictionary<string, string> metadata = null)
         {
             bool isLocalPlayer = targetPlayer.netId.isLocalPlayer;
             PlayerCardZoneController targetZoneController = isLocalPlayer ? localZoneController : oppZoneController;
@@ -175,7 +175,7 @@ namespace SVESimulator
             {
                 List<CardObject> cards = new(targetZoneController.handZone.AllCards);
                 foreach(CardObject card in cards)
-                    SendToCemetery(card, SVEProperties.Zones.Hand);
+                    SendToCemetery(card, SVEProperties.Zones.Hand, metadata: metadata);
                 return;
             }
 
@@ -187,7 +187,7 @@ namespace SVESimulator
                     Debug.LogError($"Failed to find card with instance ID {card.instanceId} in player's hand when attempting to discard random card!");
                     continue;
                 }
-                SendToCemetery(cardObject, SVEProperties.Zones.Hand, onlyMoveObject: true);
+                SendToCemetery(cardObject, SVEProperties.Zones.Hand, onlyMoveObject: true, metadata: metadata);
             }
 
             LocalDiscardRandomCardsMessage msg = new()
@@ -590,7 +590,7 @@ namespace SVESimulator
             return true;
         }
 
-        public void SendToCemetery(CardObject card, string originZone = null, bool onlyMoveObject = false, bool handleStack = true, bool isDestroy = false)
+        public void SendToCemetery(CardObject card, string originZone = null, bool onlyMoveObject = false, bool handleStack = true, bool isDestroy = false, Dictionary<string, string> metadata = null)
         {
             if(handleStack && CounterUtilities.HandleStackLeaveField(playerController, card))
                 return;
@@ -601,7 +601,7 @@ namespace SVESimulator
             PlayerCardZoneController targetZoneController = isLocalPlayersCard ? localZoneController : oppZoneController;
 
             if(!onlyMoveObject)
-                sveEffectSolver.SendToCemetery(isLocalPlayersCard ? netIdentity : opponentInfo.netId, runtimeCard, originZone, isDestroy);
+                sveEffectSolver.SendToCemetery(isLocalPlayersCard ? netIdentity : opponentInfo.netId, runtimeCard, originZone, isDestroy, metadata);
             if(isLocalPlayersCard)
             {
                 if(originZone.Equals(SVEProperties.Zones.Field))

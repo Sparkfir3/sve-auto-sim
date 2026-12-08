@@ -36,14 +36,14 @@ namespace SVESimulator
             base.Resolve(player, triggeringCardInstanceId, triggeringCardZone, sourceCardInstanceId, sourceCardZone, onComplete);
         }
 
-        protected override void ConfirmationAction(PlayerController player, List<CardObject> selectedCards, Action onComplete)
+        protected override void ConfirmationAction(PlayerController player, List<CardObject> selectedCards, int sourceCardInstanceId, string sourceCardZone, Action onComplete)
         {
             if(selectedCards is not { Count: > 0 })
             {
                 onComplete?.Invoke();
                 return;
             }
-            base.ConfirmationAction(player, selectedCards, null);
+            base.ConfirmationAction(player, selectedCards, sourceCardInstanceId, sourceCardZone, onComplete: null);
             SVEEffectPool.Instance.StartCoroutine(EffectSequence.ResolveEffectsAsSequence(allEffects, player, triggerInstanceId, triggerZone, sourceInstanceId, sourceZone,
                 onComplete, additionalFilters: $"i({string.Join(",", selectedCards.Select(x => x.RuntimeCard.instanceId))})"));
         }

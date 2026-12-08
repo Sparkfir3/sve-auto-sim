@@ -90,8 +90,8 @@ namespace SVESimulator
             }
         }
 
-        public void DiscardRandomCards(NetworkIdentity playerNetId, int amount) => DiscardRandomCards(playerNetId, amount, out _);
-        public void DiscardRandomCards(NetworkIdentity playerNetId, int amount, out List<RuntimeCard> discardedCards)
+        public void DiscardRandomCards(NetworkIdentity playerNetId, int amount, Dictionary<string, string> metadata = null) => DiscardRandomCards(playerNetId, amount, out _, metadata);
+        public void DiscardRandomCards(NetworkIdentity playerNetId, int amount, out List<RuntimeCard> discardedCards, Dictionary<string, string> metadata = null)
         {
             PlayerInfo player = GetPlayerInfo(playerNetId);
             discardedCards = new();
@@ -103,7 +103,7 @@ namespace SVESimulator
                 // Sorting prevents desyncs if card order is off between players
                 RuntimeCard[] sortedCardList = player.namedZones[SVEProperties.Zones.Hand].cards.OrderBy(x => x.instanceId).ToArray();
                 RuntimeCard card = sortedCardList[rng.Next(0, n)];
-                SendToCemetery(playerNetId, card, SVEProperties.Zones.Hand);
+                SendToCemetery(playerNetId, card, SVEProperties.Zones.Hand, metadata: metadata);
                 discardedCards.Add(card);
             }
         }
@@ -304,37 +304,54 @@ namespace SVESimulator
             }
         }
 
-        public void SendToCemetery(NetworkIdentity playerNetId, RuntimeCard card, string cardZone, bool isDestroy = false)
+        public void SendToCemetery(NetworkIdentity playerNetId, RuntimeCard card, string cardZone, bool isDestroy = false, Dictionary<string, string> metadata = null)
         {
             PlayerInfo player = GetPlayerInfo(playerNetId);
 
-            if(cardZone.Equals(SVEProperties.Zones.Field) && isPlayerEffectSolver)
+            if(isPlayerEffectSolver)
             {
-                if(player.netId.isLocalPlayer)
+                switch(cardZone)
                 {
-                    SVEEffectPool.Instance.UnregisterPassiveAbilities(card);
-                    SVEEffectPool.Instance.TriggerPendingEffects<SveLastWordsTrigger>(gameState, card, card.ownerPlayer, x => x.MatchesFilter(card), false);
-                    SVEEffectPool.Instance.TriggerPendingEffects<SveOnCardLeaveFieldTrigger>(gameState, card, card.ownerPlayer, _ => true, false);
-                    SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnOtherCardLeaveFieldTrigger>(gameState, card, player.namedZones[SVEProperties.Zones.Field], player,
-                        x => x.MatchesFilter(card), false);
-                    SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnOtherCardFieldToCemetery>(gameState, card, player.namedZones[SVEProperties.Zones.Field], player,
-                        x => x.MatchesFilter(card), false);
+                    // Player field
+                    case SVEProperties.Zones.Field when player.netId.isLocalPlayer:
+                        SVEEffectPool.Instance.UnregisterPassiveAbilities(card);
+                        SVEEffectPool.Instance.TriggerPendingEffects<SveLastWordsTrigger>(gameState, card, card.ownerPlayer, x => x.MatchesFilter(card), false);
+                        SVEEffectPool.Instance.TriggerPendingEffects<SveOnCardLeaveFieldTrigger>(gameState, card, card.ownerPlayer, _ => true, false);
+                        SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnOtherCardLeaveFieldTrigger>(gameState, card, player.namedZones[SVEProperties.Zones.Field], player,
+                            x => x.MatchesFilter(card), false);
+                        SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnOtherCardFieldToCemetery>(gameState, card, player.namedZones[SVEProperties.Zones.Field], player,
+                            x => x.MatchesFilter(card), false);
+                        break;
+                    // Opponent field
+                    case SVEProperties.Zones.Field:
+                    {
+                        PlayerInfo localPlayer = gameState.players.Find(x => x.netId.isLocalPlayer);
+                        SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnOpponentCardLeaveFieldTrigger>(gameState, card, localPlayer.namedZones[SVEProperties.Zones.Field], localPlayer,
+                            x => x.MatchesFilter(card), false);
+                        SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnOpponentCardFieldToCemeteryTrigger>(gameState, card, localPlayer.namedZones[SVEProperties.Zones.Field], localPlayer,
+                            x => x.MatchesFilter(card), false);
+                        if(isDestroy)
+                            SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnOpponentCardDestroyedTrigger>(gameState, card, localPlayer.namedZones[SVEProperties.Zones.Field],
+                                localPlayer, x => x.MatchesFilter(card), false);
+                        break;
+                    }
+                    // Hand
+                    case SVEProperties.Zones.Hand when player.netId.isLocalPlayer:
+                        SVEEffectPool.Instance.TriggerPendingEffects<SveOnDiscardedTrigger>(gameState, card, card.ownerPlayer, _ => true, false);
+                        if(metadata?.TryGetValue(SVEProperties.MetadataKeys.SourceCardInstanceId, out string sourceCardInstanceId) ?? false)
+                        {
+                            try
+                            {
+                                RuntimeCard sourceCard = CardManager.Instance.GetRuntimeCardByInstanceId(int.Parse(sourceCardInstanceId));
+                                SVEEffectPool.Instance.TriggerPendingEffects<SveOnDiscardedByAbilityTrigger>(gameState, card, card.ownerPlayer, x => x.MatchesFilter(sourceCard), false);
+                            }
+                            catch(Exception e)
+                            {
+                                Debug.LogException(e);
+                            }
+                        }
+                        break;
                 }
-                else
-                {
-                    PlayerInfo localPlayer = gameState.players.Find(x => x.netId.isLocalPlayer);
-                    SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnOpponentCardLeaveFieldTrigger>(gameState, card, localPlayer.namedZones[SVEProperties.Zones.Field], localPlayer,
-                        x => x.MatchesFilter(card), false);
-                    SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnOpponentCardFieldToCemeteryTrigger>(gameState, card, localPlayer.namedZones[SVEProperties.Zones.Field], localPlayer,
-                        x => x.MatchesFilter(card), false);
-                    if(isDestroy)
-                        SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnOpponentCardDestroyedTrigger>(gameState, card, localPlayer.namedZones[SVEProperties.Zones.Field],
-                            localPlayer, x => x.MatchesFilter(card), false);
-                }
-            }
-            else if(cardZone.Equals(SVEProperties.Zones.Hand) && isPlayerEffectSolver && player.netId.isLocalPlayer)
-            {
-                SVEEffectPool.Instance.TriggerPendingEffects<SveOnDiscardedTrigger>(gameState, card, card.ownerPlayer, _ => true, false);
             }
 
             // Move cards after triggering effects so that LastWords can use properly use it's filter

@@ -47,6 +47,7 @@ namespace SVESimulator.SveScript
 
             // Card Movement - Other
             { "OnDiscarded", new EffectTriggerInfo("SVESimulator.SveOnDiscardedTrigger") },
+            { "OnDiscardedByAbility", new EffectTriggerInfo("SVESimulator.SveOnDiscardedByAbilityTrigger", TriggerParameterType.Filter) },
             { "OnOtherEnterExArea", new EffectTriggerInfo("SVESimulator.SveOnOtherEnterExAreaTrigger", TriggerParameterType.Filter) },
             { "OnOtherEnterBanished", new EffectTriggerInfo("SVESimulator.SveOnOtherEnterBanishedTrigger", TriggerParameterType.Filter) },
 
