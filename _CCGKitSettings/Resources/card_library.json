@@ -97084,7 +97084,7 @@
             "$type": "CCGKit.StringProperty"
           },
           {
-            "value": "[evolve] [cost01]: Evolve this.\nWard.\n[fanfare] Look at the top 4 cards of your deck. You may summon up to 1 follower that costs 3 or less and up to 1 follower that costs 2 or less from among them. Put the rest on the bottom of your deck in any order. [PARTIALLY IMPLEMENTED]",
+            "value": "[evolve] [cost01]: Evolve this.\nWard.\n[fanfare] Look at the top 4 cards of your deck. You may summon up to 1 follower that costs 3 or less and up to 1 follower that costs 2 or less from among them. Put the rest on the bottom of your deck in any order.",
             "name": "Text",
             "$type": "CCGKit.StringProperty"
           },
@@ -97169,13 +97169,11 @@
             "type": "Triggered",
             "effect": {
               "amount": "4",
-              "checkAction1": "Field",
-              "checkFilter1": "Fp(m(0,3))",
-              "checkAmount1": "1",
-              "checkAction2": "Field",
-              "checkFilter2": "Fp(m(0,2))",
-              "checkAmount2": "1",
-              "checkAction3": "BottomDeckAnyOrder",
+              "checkAction1": "FieldMultiFilter",
+              "checkFilter1": "Fp(m(0,2))",
+              "checkAmount1": "Fp(m(0,3))",
+              "checkAction2": "BottomDeckAnyOrder",
+              "checkAction3": "None",
               "$type": "SVESimulator.CheckTopDeckEffect"
             },
             "$type": "CCGKit.TriggeredAbility"

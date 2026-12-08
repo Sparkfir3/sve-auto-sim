@@ -314,12 +314,12 @@ stats 4/4;
 
 text "[evolve] [cost01]: Evolve this.
       Ward.
-      [fanfare] Look at the top 4 cards of your deck. You may summon up to 1 follower that costs 3 or less and up to 1 follower that costs 2 or less from among them. Put the rest on the bottom of your deck in any order. [PARTIALLY IMPLEMENTED]";
+      [fanfare] Look at the top 4 cards of your deck. You may summon up to 1 follower that costs 3 or less and up to 1 follower that costs 2 or less from among them. Put the rest on the bottom of your deck in any order.";
 
 evolve 1;
 keyword Ward;
 ability Fanfare {
-    effect CheckTop(4, (Field, Fp(m(0,3)), 1), (Field, Fp(m(0,2)), 1), (BottomDeckAnyOrder));
+    effect CheckTop(4, (FieldMultiFilter, Fp(m(0,2)), Fp(m(0,3))), (BottomDeckAnyOrder));
 }
 
 // ------------------------------

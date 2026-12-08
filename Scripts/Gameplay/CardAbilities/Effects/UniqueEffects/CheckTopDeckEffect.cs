@@ -29,6 +29,9 @@ namespace SVESimulator
             FieldAndTarget,
             ExAreaAndTarget,
 
+            // Send to zone w/ multi filter
+            FieldMultiFilter,
+
             // Rearrange and send
             TopDeckAnyOrder,
             TopDeckSameOrder,
@@ -136,7 +139,7 @@ namespace SVESimulator
 
                 // Get actions
                 bool waiting = true;
-                SVEFormulaParser.ParseValueAsMinMax(action.amount, player, out int minSelect, out int maxSelect);
+                GetSelectionMinMax(action, player, out int minSelect, out int maxSelect);
                 if(!GetActionInfo(action, player, ref minSelect, ref maxSelect, out string actionText, out Action<List<CardObject>> confirmAction, () => waiting = false))
                     continue;
                 bool hasSecondaryActions = GetSecondaryActionsInfo(action, player, out List<string> secondaryActionTexts, out List<Action<List<CardObject>>> secondaryConfirmActions);
@@ -151,13 +154,25 @@ namespace SVESimulator
                 // Clean up selection area
                 if(!isFirstAction)
                     selectionArea.DisableEmptySlots();
+                selectionArea.alwaysAllowDeselect = action.action == CheckCardAction.FieldMultiFilter;
 
                 // Select targets and perform effect
-                selectionArea.SetFilter(action.filter);
+                Action cleanupSelectionFilter = null;
+                if(action.action == CheckCardAction.FieldMultiFilter)
+                    cleanupSelectionFilter = ConfigureFieldMultiFilterSelection(selectionArea, action);
+                else
+                    selectionArea.SetFilter(action.filter);
                 selectionArea.SetConfirmAction(cardName, actionText, text, minSelect, maxSelect, selectedCards =>
                 {
+                    cleanupSelectionFilter?.Invoke();
+                    cleanupSelectionFilter = null;
                     confirmAction?.Invoke(selectedCards);
-                }, cancelAction: _ => waiting = false, showTargetingToOpponent: ShowTargetingToOpponent );
+                }, cancelAction: _ =>
+                {
+                    cleanupSelectionFilter?.Invoke();
+                    cleanupSelectionFilter = null;
+                    waiting = false;
+                }, showTargetingToOpponent: ShowTargetingToOpponent );
                 if(hasSecondaryActions)
                 {
                     for(int i = 0; i < secondaryActionTexts.Count && i < secondaryConfirmActions.Count; i++)
@@ -170,7 +185,9 @@ namespace SVESimulator
                         });
                     }
                 }
+
                 yield return new WaitUntil(() => !waiting);
+                cleanupSelectionFilter?.Invoke();
                 isFirstAction = false;
             }
 
@@ -199,6 +216,20 @@ namespace SVESimulator
         #region Get Info
 
         private bool ActionCanAutoComplete(CheckCardAction action) => action is CheckCardAction.Hand or CheckCardAction.Cemetery;
+
+        private void GetSelectionMinMax(CheckActionParameters action, PlayerController player, out int minSelect, out int maxSelect)
+        {
+            if(action.action == CheckCardAction.FieldMultiFilter)
+            {
+                minSelect = 0;
+                maxSelect = Mathf.Min(
+                    new[] { action.filter, action.amount, action.parameters }.Count(x => !x.IsNullOrWhiteSpace()),
+                    player.ZoneController.fieldZone.OpenSlotCount());
+                return;
+            }
+
+            SVEFormulaParser.ParseValueAsMinMax(action.amount, player, out minSelect, out maxSelect);
+        }
 
         private bool GetActionInfo(CheckActionParameters action, PlayerController player, ref int minSelect, ref int maxSelect, out string actionText, out Action<List<CardObject>> confirmAction, Action onComplete)
         {
@@ -230,6 +261,7 @@ namespace SVESimulator
                     };
                     return true;
                 case CheckCardAction.Field:
+                case CheckCardAction.FieldMultiFilter:
                     actionText = "Place on Field";
                     confirmAction = selectedCards =>
                     {
@@ -406,6 +438,106 @@ namespace SVESimulator
                     confirmActions = null;
                     return false;
             }
+        }
+
+        #endregion
+
+        // ------------------------------
+
+        #region Multi Select
+
+        private Action ConfigureFieldMultiFilterSelection(CardSelectionArea selectionArea, CheckActionParameters action)
+        {
+            string[] filterTexts = { action.filter, action.amount, action.parameters };
+            int maxSelectCount = filterTexts.Count(x => !x.IsNullOrWhiteSpace());
+            Dictionary<SVEFormulaParser.CardFilterSetting, string>[] filterDicts = filterTexts
+                .Select(x => !x.IsNullOrWhiteSpace() ? SVEFormulaParser.ParseCardFilterFormula(x) : null)
+                .ToArray();
+
+            Action updateFilters = () =>
+            {
+                List<CardObject> selectedCards = selectionArea.CurrentSelectedCards;
+                if(selectedCards.Count >= maxSelectCount)
+                    return;
+                List<int> filterSlots = new();
+                AddFilterSlots(0, filterDicts[0]);
+                AddFilterSlots(1, filterDicts[1]);
+                AddFilterSlots(2, filterDicts[2]);
+
+                int[] assignedCardIndices = Enumerable.Repeat(-1, filterSlots.Count).ToArray();
+                for(int cardIndex = 0; cardIndex < selectedCards.Count; cardIndex++)
+                    TryAssignCard(cardIndex, new bool[filterSlots.Count]);
+
+                int matchingFilter1 = 0;
+                int matchingFilter2 = 0;
+                int matchingFilter3 = 0;
+                for(int slotIndex = 0; slotIndex < assignedCardIndices.Length; slotIndex++)
+                {
+                    if(assignedCardIndices[slotIndex] < 0)
+                        continue;
+
+                    switch(filterSlots[slotIndex])
+                    {
+                        case 0:
+                            matchingFilter1++;
+                            break;
+                        case 1:
+                            matchingFilter2++;
+                            break;
+                        case 2:
+                            matchingFilter3++;
+                            break;
+                    }
+                }
+
+                bool filter1Open = matchingFilter1 < 1;
+                bool filter2Open = matchingFilter2 < 1;
+                bool filter3Open = matchingFilter3 < 1;
+                bool allFiltersFilled = !filter1Open && !filter2Open && !filter3Open;
+
+                string assignedFilter = filter1Open ? filterTexts[0] : null;
+                if(filter2Open && filterDicts[1] != null)
+                    assignedFilter = assignedFilter == null ? filterTexts[1] : $"{assignedFilter}|({filterTexts[1]})";
+                if(filter3Open && filterDicts[2] != null)
+                    assignedFilter = assignedFilter == null ? filterTexts[2] : $"{assignedFilter}|({filterTexts[2]})";
+                selectionArea.SetFilter(assignedFilter);
+
+                void AddFilterSlots(int filterIndex, Dictionary<SVEFormulaParser.CardFilterSetting, string> filterDict)
+                {
+                    if(filterDict == null)
+                        return;
+
+                    for(int i = 0; i < Mathf.Min(1, selectedCards.Count); i++)
+                        filterSlots.Add(filterIndex);
+                }
+
+                bool TryAssignCard(int cardIndex, bool[] visitedFilters)
+                {
+                    for(int slotIndex = 0; slotIndex < filterSlots.Count; slotIndex++)
+                    {
+                        if(visitedFilters[slotIndex] || !MatchesFilter(selectedCards[cardIndex], filterSlots[slotIndex]))
+                            continue;
+
+                        visitedFilters[slotIndex] = true;
+                        if(assignedCardIndices[slotIndex] < 0 || TryAssignCard(assignedCardIndices[slotIndex], visitedFilters))
+                        {
+                            assignedCardIndices[slotIndex] = cardIndex;
+                            return true;
+                        }
+                    }
+
+                    return false;
+                }
+
+                bool MatchesFilter(CardObject card, int filterIndex)
+                {
+                    return filterDicts[filterIndex].MatchesCard(card);
+                }
+            };
+
+            selectionArea.OnUpdateSelection += updateFilters;
+            updateFilters();
+            return () => selectionArea.OnUpdateSelection -= updateFilters;
         }
 
         #endregion
