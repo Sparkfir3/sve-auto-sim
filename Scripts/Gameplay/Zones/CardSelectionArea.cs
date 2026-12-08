@@ -376,6 +376,13 @@ namespace SVESimulator
 
         #region Add Cards
 
+        public void AddCardsFromHand(List<CardObject> cardsToAdd, bool setInteractable)
+        {
+            List<CardObject> cardsToMove = new(cardsToAdd);
+            MoveCardsToSelectionArea(cardsToMove);
+            SetAllCardsInteractable(setInteractable);
+        }
+
         public void AddAllCardsInHand(bool setInteractable)
         {
             List<CardObject> cardsToMove = new(zoneController.handZone.AllCards);

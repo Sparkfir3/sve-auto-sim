@@ -19,14 +19,25 @@ namespace SVESimulator
 
         protected override IEnumerator OnCompleteInternal(PlayerController player, List<CardObject> targetCards)
         {
-            player.LocalEvents.RevealHandToOpponent(targetCards);
-            // TODO - add cards to selection area to view, wait, then close selection area
-            player.InputController.allowedInputs = PlayerInputController.InputTypes.None;
+            CardSelectionArea selectionArea = player.ZoneController.selectionArea;
+            selectionArea.Enable(CardSelectionArea.SelectionMode.MoveSelectionArea, targetCards.Count, targetCards.Count);
+            selectionArea.AddCardsFromHand(targetCards, setInteractable: false);
+            selectionArea.SetFilter(null);
             GameUIManager.MultipleChoice.Close();
+            player.InputController.allowedInputs = PlayerInputController.InputTypes.None;
+            player.LocalEvents.RevealHandToOpponent(targetCards);
+
             yield return new WaitForSeconds(2f);
+            foreach(CardObject card in targetCards)
+            {
+                player.ZoneController.AddCardToHand(card);
+                yield return new WaitForSeconds(selectionArea.AddRemoveCardDelay);
+            }
+            selectionArea.Disable();
             player.LocalEvents.CloseRevealHandToOpponent();
+
             yield return base.OnCompleteInternal(player, targetCards);
-            yield return new WaitForSeconds(1f);
+            yield return new WaitForSeconds(0.5f);
         }
     }
 }
