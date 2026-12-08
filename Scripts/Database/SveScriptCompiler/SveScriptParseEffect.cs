@@ -509,6 +509,7 @@ namespace SVESimulator.SveScript
             // ------------------------------
 
             // Token Effects
+            { "CopyToken", new EffectParams("CopyTokenEffect",                              EffectParameterType.CreateTokenOption, EffectParameterType.Amount) },
             { "Transform", new EffectParams("TransformCardEffect",                          EffectParameterType.TokenName) },
             { "SummonToken", new EffectParams("SummonTokenEffect",                          false, false, EffectParameterType.TokenName, EffectParameterType.CreateTokenOption, EffectParameterType.Amount) },
             { "SummonTokenAndTarget", new EffectParams("SummonTokenAndTargetEffect",        false, false, EffectParameterType.TokenName, EffectParameterType.CreateTokenOption, EffectParameterType.Amount, EffectParameterType.ListOfEffects) },
