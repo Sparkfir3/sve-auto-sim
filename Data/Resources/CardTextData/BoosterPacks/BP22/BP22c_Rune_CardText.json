@@ -1,0 +1,314 @@
+[
+  {
+    "id": "BP22-037EN",
+    "name": "Chrono Witch",
+    "trait": "Mage",
+    "cardText": "[evolve] [cost01]: Evolve this.\n[fanfare] If there are at least 10 cards in your banished zone, the next time 1 or more [runecraft] followers are put onto your field this turn, evolve one of them. [Partially Implemented]\nDuring your turn, whenever a card is put into your banished zone, select an enemy follower on the field and deal it 1 damage.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "If there are at least 10 cards in your banished zone, the next time 1 or more [runecraft] followers are put onto your field this turn, evolve one of them. [Partially Implemented]"
+      },
+      {
+        "key": "OnOtherEnterField",
+        "body": "If there are at least 10 cards in your banished zone, the next time 1 or more [runecraft] followers are put onto your field this turn, evolve one of them. [Partially Implemented]"
+      },
+      {
+        "key": "OnOtherEnterBanished",
+        "text": "During your turn, whenever a card is put into your banished zone, select an enemy follower on the field and deal it 1 damage.",
+        "trigger": "During your turn, whenever a card is put into your banished zone,",
+        "body": "Select an enemy follower on the field and deal it 1 damage."
+      }
+    ]
+  },
+  {
+    "id": "BP22-038EN",
+    "name": "Chrono Witch (Evolved)",
+    "trait": "Mage",
+    "cardText": "On Evolve - Select up to 2 [runecraft] followers in your banished zone that cost a total of 4 or less and put them into your EX area. They cost 0 to play this turn.\nDuring your turn, whenever a card is put into your banished zone, select an enemy follower on the field and deal it 1 damage.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve - ",
+        "body": "Select up to 2 [runecraft] followers in your banished zone that cost a total of 4 or less and put them into your EX area. They cost 0 to play this turn."
+      },
+      {
+        "key": "OnOtherEnterBanished",
+        "text": "During your turn, whenever a card is put into your banished zone, select an enemy follower on the field and deal it 1 damage.",
+        "trigger": "During your turn, whenever a card is put into your banished zone,",
+        "body": "Select an enemy follower on the field and deal it 1 damage."
+      }
+    ]
+  },
+  {
+    "id": "BP22-039EN",
+    "name": "Pursuer Golem",
+    "trait": "Golem",
+    "cardText": "When playing this, Earth Rite (9): This costs 1 to play.\n----------\nWard.\n[fanfare] Select up to 3 enemy followers on the field and destroy them. Deal 3 damage to each enemy leader. Give your leader [defense]+3.",
+    "effectText": [
+      {
+        "key": "ModifiedCost",
+        "text": "When playing this, Earth Rite (9): This costs 1 to play.",
+        "cost": "Earth Rite (9)",
+        "body": "This costs 1 to play."
+      },
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Select up to 3 enemy followers on the field and destroy them. Deal 3 damage to each enemy leader. Give your leader [defense]+3."
+      },
+      {
+        "key": "Destroy",
+        "body": "Select up to 3 enemy followers on the field and destroy them. Deal 3 damage to each enemy leader. Give your leader [defense]+3."
+      }
+    ]
+  },
+  {
+    "id": "BP22-040EN",
+    "name": "Levi, Wizard of Ages",
+    "trait": "Mage",
+    "cardText": "[evolve] [cost01]: Evolve this.\n[fanfare] Earth Rite: Select an enemy follower on the field and deal it 5 damage.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "cost": "Earth Rite",
+        "body": "Select an enemy follower on the field and deal it 5 damage."
+      }
+    ]
+  },
+  {
+    "id": "BP22-041EN",
+    "name": "Levi, Wizard of Ages (Evolved)",
+    "trait": "Mage",
+    "cardText": "On Evolve - Select an enemy leader or enemy follower on the field and deal it 3 damage.\n[act] [cost01], Earth Rite: Select an enemy leader or enemy follower on the field and deal it 3 damage. Activate only once per turn.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve - ",
+        "body": "Select an enemy leader or enemy follower on the field and deal it 3 damage."
+      },
+      {
+        "key": "Act",
+        "trigger": "[act]",
+        "cost": "[cost01], Earth Rite",
+        "body": "Select an enemy leader or enemy follower on the field and deal it 3 damage. Activate only once per turn."
+      }
+    ]
+  },
+  {
+    "id": "BP22-042EN",
+    "name": "Witching Moggy",
+    "trait": "Arcanaform / Beast",
+    "cardText": "[evolve] [cost02]: Evolve this.\n[fanfare] Banish 2 [runecraft] cards from your cemetery: Evolve this.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "cost": "Banish 2 [runecraft] cards from your cemetery",
+        "body": "Evolve this."
+      }
+    ]
+  },
+  {
+    "id": "BP22-043EN",
+    "name": "Witching Moggy (Evolved)",
+    "trait": "Arcanaform / Beast",
+    "cardText": "Assail.\nOn Evolve - Draw a card.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve - ",
+        "body": "Draw a card."
+      }
+    ]
+  },
+  {
+    "id": "BP22-044EN",
+    "name": "Great Magician",
+    "trait": "Mage",
+    "cardText": "[fanfare] Add 1 to a Stack on your field.\n[act] [engage], Earth Rite (3): Add 6 to a Stack on your field.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Add 1 to a Stack on your field."
+      },
+      {
+        "key": "Act",
+        "trigger": "[act]",
+        "cost": "[engage], Earth Rite (3)",
+        "body": "Add 6 to a Stack on your field."
+      }
+    ]
+  },
+  {
+    "id": "BP22-045EN",
+    "name": "Lazuli, Gateway Homunculus",
+    "trait": "Supreme",
+    "cardText": "[fanfare] Banish the top 2 cards of your deck.\n[act] [cost02], [engage]: Summon an Ancient Artifact and Radiant Artifact token. Activate only if there are at least 10 cards in your banished zone.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "text": "",
+        "trigger": "[fanfare]",
+        "cost": "",
+        "body": "Banish the top 2 cards of your deck."
+      },
+      {
+        "key": "Act",
+        "trigger": "[act]",
+        "cost": "[cost02], [engage]",
+        "body": "Summon an Ancient Artifact and Radiant Artifact token. Activate only if there are at least 10 cards in your banished zone."
+      }
+    ]
+  },
+  {
+    "id": "BP22-046EN",
+    "name": "Elina, Winged Evangelist",
+    "trait": "Supreme",
+    "cardText": "[evolve] [cost01]: Evolve this.\n[fanfare] Banish the top card of your deck.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Banish the top card of your deck."
+      }
+    ]
+  },
+  {
+    "id": "BP22-047EN",
+    "name": "Elina, Winged Evangelist (Evolved)",
+    "trait": "Supreme",
+    "cardText": "On Evolve - Summon an Ancient Artifact token. If there are at least 10 cards in your banished zone, summon a Keenedge Artifact token instead.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve - ",
+        "body": "Summon an Ancient Artifact token. If there are at least 10 cards in your banished zone, summon a Keenedge Artifact token instead."
+      }
+    ]
+  },
+  {
+    "id": "BP22-048EN",
+    "name": "Parasol Witch",
+    "trait": "Mage",
+    "cardText": "[fanfare] Select an enemy follower on the field. If there are at least 6 cards in your cemetery with different base costs, deal it 3 damage, give your leader [defense]+3, and recover 3 play points.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Select an enemy follower on the field. If there are at least 6 cards in your cemetery with different base costs, deal it 3 damage, give your leader [defense]+3, and recover 3 play points."
+      },
+      {
+        "key": "Damage",
+        "body": "Select an enemy follower on the field. If there are at least 6 cards in your cemetery with different base costs, deal it 3 damage, give your leader [defense]+3, and recover 3 play points."
+      }
+    ]
+  },
+  {
+    "id": "BP22-049EN",
+    "name": "Carnelia, Servant of Darkness",
+    "trait": "Supreme",
+    "cardText": "Whenever a Golem follower is put onto your field, select an enemy follower on the field. Deal 2 damage to it and 1 damage to its leader.\n[fanfare] Put a Strikeform Golem token into your EX area.\n[act] [cost03]: For the rest of this turn, any Golem card you play from the EX area costs 3 less.",
+    "effectText": [
+      {
+        "key": "OnOtherEnterField",
+        "text": "Whenever a Golem follower is put onto your field, select an enemy follower on the field. Deal 2 damage to it and 1 damage to its leader.",
+        "trigger": "Whenever a Golem follower is put onto your field,",
+        "body": "Select an enemy follower on the field. Deal 2 damage to it and 1 damage to its leader."
+      },
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Put a Strikeform Golem token into your EX area."
+      },
+      {
+        "key": "Act",
+        "trigger": "[act]",
+        "cost": "[cost03]",
+        "body": "For the rest of this turn, any Golem card you play from the EX area costs 3 less."
+      }
+    ]
+  },
+  {
+    "id": "BP22-050EN",
+    "name": "Blade Mage",
+    "trait": "Mage",
+    "cardText": "This costs 6 less to play if there are at least 6 cards in your cemetery with different base costs.\n----------\n[evolve] [cost03]: Evolve this.\n[fanfare] Select an enemy follower on the field and deal it 2 damage.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Select an enemy follower on the field and deal it 2 damage."
+      }
+    ]
+  },
+  {
+    "id": "BP22-051EN",
+    "name": "Blade Mage (Evolved)",
+    "trait": "Mage",
+    "cardText": "Storm."
+  },
+  {
+    "id": "BP22-052EN",
+    "name": "Frost Golem",
+    "trait": "Golem",
+    "cardText": "[fanfare] Search your deck for a Golem follower not named Frost Golem, summon it, then shuffle.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Search your deck for a Golem follower not named Frost Golem, summon it, then shuffle."
+      }
+    ]
+  },
+  {
+    "id": "BP22-053EN",
+    "name": "Iceshard Beast",
+    "trait": "Golem / Arcanaform",
+    "cardText": "Rush.\n[fanfare] Select up to 2 enemy followers on the field and engage them.\nStrike - Summon a Strikeform Golem token.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Select up to 2 enemy followers on the field and engage them."
+      },
+      {
+        "key": "Strike",
+        "trigger": "Strike - ",
+        "body": "Summon a Strikeform Golem token."
+      }
+    ]
+  },
+  {
+    "id": "BP22-054EN",
+    "name": "Golem Assault",
+    "trait": "Alchemist / Golem",
+    "cardText": "Put a Guardform Golem and Strikeform Golem token into your EX area. Earth Rite: Give each Golem follower in your EX area [attack]+1/[defense]+1.",
+    "effectText": [
+      {
+        "key": "Spell",
+        "body": "Put a Guardform Golem and Strikeform Golem token into your EX area. Earth Rite: Give each Golem follower in your EX area [attack]+1/[defense]+1."
+      },
+      {
+        "key": "AtkDef",
+        "cost": "Earth Rite",
+        "body": "Give each Golem follower in your EX area [attack]+1/[defense]+1."
+      }
+    ]
+  },
+  {
+    "id": "BP22-055EN",
+    "name": "Mirrored Summoning",
+    "trait": "Alchemist / Golem",
+    "cardText": "Select a token follower on your field that costs 5 or less and summon a token of the same name.",
+    "effectText": [
+      {
+        "key": "Spell",
+        "body": "Select a token follower on your field that costs 5 or less and summon a token of the same name."
+      }
+    ]
+  }
+]

@@ -1,0 +1,410 @@
+name Amaryllis, the Princess;
+id BP21-037;
+class Rune;
+type Follower;
+trait Mage / Academic / Princess;
+rarity L;
+cost 1;
+stats 0/3;
+
+text "[fanfare] If there are at least 10 Academic cards in your cemetery, put a Curse of Suffering token into your EX area.
+      At the start of your end phase, you may bury the top card of your deck.
+      Once per turn, when this takes ability damage, give it [attack]+2.";
+
+ability Fanfare {
+    condition y(t(Academic))>9;
+    effect SummonToken("Curse of Suffering", ExArea, 1);
+}
+ability StartEndPhase {
+    cost (Optional);
+    effect Mill(1);
+}
+ability OnTakeAbilityDamage {
+    cost (OncePerTurn);
+    effect GiveStat(Atk, 2) to Self;
+}
+
+// ------------------------------
+
+name Anne, Brilliant Mage;
+id BP21-038;
+class Rune;
+type Follower;
+trait Mage / Academic / Princess;
+rarity L;
+cost 3;
+stats 3/3;
+
+text "[evolve] [cost01]: Evolve this.
+      [fanfare] Discard an Academic card: Draw a card.";
+
+evolve 1;
+ability Fanfare {
+    cost (Discard, 1, t(Academic));
+    effect Draw(1);
+}
+
+// ------------------------------
+
+name Anne, Brilliant Mage (Evolved);
+id BP21-039;
+class Rune;
+type Evolved Follower;
+trait Mage / Academic / Princess;
+rarity L;
+stats 4/4;
+
+text "On Evolve - Summon an Anne's Summoning token. If there are at least 10 Academic cards in your cemetery, give it Assail.
+      On Super-Evolve - Search your deck for an Anne's Sorcery, reveal it, add it to your hand, then shuffle. The next Anne's Sorcery you play this turn costs 5 less.";
+
+ability OnEvolve {
+    effect SummonTokenAndTarget("Anne's Summoning", Field, 1, Assail);
+}
+ability Spell name Assail {
+    condition y(t(Academic))>9;
+    effect GiveKeyword(Assail) to AllPlayerCards;
+}
+ability OnSuperEvolve {
+    effect Sequence(Search, MinusCost);
+}
+ability Spell name Search {
+    effect Search(1, n("Anne's Sorcery"), Hand);
+}
+ability Spell name MinusCost {
+    effect MinusCostNextCardEndOfTurn(5, n("Anne's Sorcery"));
+}
+
+// ------------------------------
+
+name Ceridwen, Eternal Duality;
+id BP21-040;
+class Rune;
+type Follower;
+trait Alchemist / Forbidden;
+rarity L;
+cost 3;
+stats 2/4;
+
+text "[fanfare] Earth Rite: Search your deck for a follower with Earth Rite that costs 1 or less or an Earth Sigil amulet that costs 1 or less, summon it, then shuffle.
+      At the start of your end phase, select an enemy leader or enemy follower on the field and, if you've used Earth Rite to remove at least 1 Stack counter from cards on your field with Stack this turn, deal it 2 damage.";
+
+ability Fanfare {
+    cost (EarthRite, 1);
+    effect Search(1, Fk(EarthRite)p(m(0,1))|(At(Earth Sigil)p(m(0,1))), Field);
+}
+ability StartEndPhase {
+    effect DealDamage(0?(#(stacksRemovedByEarthRiteThisTurn))2) to TargetOpponentCardOrLeader F;
+}
+
+// ------------------------------
+
+name Grea, Crimson Promise;
+id BP21-041;
+class Rune;
+type Follower;
+trait Mage / Academic / Princess;
+rarity G;
+cost 2;
+stats 2/2;
+
+text "[evolve] [cost01]: Evolve this.
+      [fanfare] Discard an Academic card: Draw a card.";
+
+evolve 1;
+ability Fanfare {
+    cost (Discard, 1, t(Academic));
+    effect Draw(1);
+}
+
+// ------------------------------
+
+name Grea, Crimson Promise (Evolved);
+id BP21-042;
+class Rune;
+type Evolved Follower;
+trait Mage / Academic / Princess;
+rarity G;
+stats 3/3;
+
+text "On Evolve - Select an enemy follower on the field and deal it 2 damage. If there are at least 10 Academic cards in your cemetery, deal 4 damage instead and deal 1 damage to its leader.";
+
+ability OnEvolve {
+    effect TargetForSequence(Damage, Leader) to TargetOpponentCard F;
+}
+ability Spell name Damage {
+    effect DealDamage(2?(y(t(Academic))>9)4) to AllOpponentCards;
+}
+ability Spell name Leader {
+    condition y(t(Academic))>9;
+    effect DealDamage(1) to OpponentLeader;
+}
+
+// ------------------------------
+
+name Mysterian Exchange Party;
+id BP21-043;
+class Rune;
+type Spell;
+trait Mage / Academic / Princess;
+rarity G;
+cost 7;
+
+text "When this is discarded by an ability of an Academic card you control, draw a card.
+      ----------
+      Look at the top 5 cards of your deck. You may summon up to 3 Academic followers that cost a total of 6 or less from among them. Put the rest on the bottom of your deck in any order.";
+
+ability Spell {
+    effect CheckTop(5, (Field, Ft(Academic)pE(6), m(0,3)), (BottomDeckAnyOrder));
+}
+ability OnDiscardedByAbility {
+    filter t(Academic);
+    effect Draw(1);
+}
+
+// ------------------------------
+
+name Mystic Rune;
+id BP21-044;
+class Rune;
+type Amulet;
+trait Alchemist / Earth Sigil;
+rarity G;
+cost 2;
+
+text "Stack.
+      [fanfare] Put an Emergency Summoning or Reactive Barrier token into your EX area.";
+
+keyword Stack;
+ability Fanfare {
+    effect ChooseFromList(Emergency, Barrier);
+}
+ability Spell name Emergency {
+    effect SummonToken("Emergency Summoning", ExArea, 1);
+}
+ability Spell name Barrier {
+    effect SummonToken("Reactive Barrier", ExArea, 1);
+}
+
+// ------------------------------
+
+name Gruinne, Leonardian Provost;
+id BP21-045;
+class Rune;
+type Follower;
+trait Mage / Academic;
+rarity S;
+cost 1;
+stats 1/1;
+
+text "[evolve] [cost01]: Evolve this.
+      [fanfare] Add 1 to a Stack on your field.
+      [act] [engage], Earth Rite (2): Deal 1 damage to each enemy follower on the field.";
+
+evolve 1;
+ability Fanfare {
+    effect GiveCounter(Stack, 1) to TargetPlayerCard r(Stack);
+}
+ability Act {
+    cost (EngageSelf), (EarthRite, 2);
+    effect DealDamage(1) to AllOpponentCards F;
+}
+
+// ------------------------------
+
+name Gruinne, Leonardian Provost (Evolved);
+id BP21-046;
+class Rune;
+type Evolved Follower;
+trait Mage / Academic;
+rarity S;
+stats 2/2;
+
+text "On Evolve - Add 1 to a Stack on your field.
+      [act] [engage], Earth Rite (2): Deal 1 damage to each enemy follower on the field.";
+
+ability OnEvolve {
+    effect GiveCounter(Stack, 1) to TargetPlayerCard r(Stack);
+}
+ability Act {
+    cost (EngageSelf), (EarthRite, 2);
+    effect DealDamage(1) to AllOpponentCards F;
+}
+
+// ------------------------------
+
+name Leeds, Pining Witch;
+id BP21-047;
+class Rune;
+type Follower;
+trait Mage / Academic;
+rarity S;
+cost 2;
+stats 2/2;
+
+text "[fanfare] Banish the top card of your deck.
+      [act] [engage], banish this: Select an enemy follower on the field. Deal it 4 damage and draw a card. Activate only if there are at least 5 cards in your banished zone.";
+
+ability Fanfare {
+    effect BanishTopDeck(1);
+}
+ability Act {
+    cost (EngageSelf), (Banish, Self);
+    condition [b()>4] & p(#F);
+    effect Sequence(Damage, Draw);
+}
+ability Spell name Damage {
+    effect DealDamage(4) to TargetOpponentCard F;
+}
+ability Spell name Draw {
+    effect Draw(1);
+}
+
+// ------------------------------
+
+name Bell Witch;
+id BP21-048;
+class Rune;
+type Follower;
+trait Mage / Academic;
+rarity S;
+cost 3;
+stats 3/3;
+
+text "[fanfare] Look at the top 4 cards of your deck. You may put up to 1 Academic follower and up to 1 Academic spell from among them into your EX area. Put the rest on the bottom of your deck in any order.";
+
+ability Fanfare {
+    effect CheckTop(4, (ExAreaMultiFilter, Ft(Academic), St(Academic)), (BottomDeckAnyOrder));
+}
+
+// ------------------------------
+
+name Wolf Whisperer;
+id BP21-049;
+class Rune;
+type Follower;
+trait Mage / Beast;
+rarity B;
+cost 6;
+stats 3/3;
+
+text "[evolve] [cost01]: Evolve this.";
+
+evolve 1;
+
+// ------------------------------
+
+name Wolf Whisperer (Evolved);
+id BP21-050;
+class Rune;
+type Evolved Follower;
+trait Mage / Beast;
+rarity B;
+stats 4/4;
+
+text "On Evolve - Look at the top 5 cards of your deck. You may summon up to 2 followers of different classes that cost 4 or less from among them. Put the rest on the bottom of your deck in any order.";
+
+ability OnEvolve {
+    effect CheckTop(5, (Field, Fc^p(m(0,4)), m(0,2)), (BottomDeckAnyOrder));
+}
+
+// ------------------------------
+
+name Evamia, Spinner of Threads;
+id BP21-051;
+class Rune;
+type Follower;
+trait Supreme;
+rarity B;
+cost 2;
+stats 2/1;
+
+text "[fanfare] Banish the top card of your deck. Then, if there are at least 5 cards in your banished zone, summon a Mystic Artifact token.";
+
+ability Fanfare {
+    effect Sequence(Banish, Token);
+}
+ability Spell name Banish {
+    effect BanishTopDeck(1);
+}
+ability Spell name Token {
+    condition b()>4;
+    effect SummonToken("Mystic Artifact", Field, 1);
+}
+
+// ------------------------------
+
+name Arcane Instruction;
+id BP21-052;
+class Rune;
+type Spell;
+trait Mage / Academic;
+rarity B;
+cost 2;
+
+text "When playing this, [engage] 2 Academic followers on your field: This costs 2 less to play.
+      ----------
+      Select a follower on your field. Give it [attack]+1/[defense]+1 and draw a card.";
+
+ability Spell {
+    condition f(F);
+    effect Sequence(AtkDef, Draw);
+}
+ability Spell name AtkDef {
+    effect GiveStat(AtkDef, 1) to TargetPlayerCard F;
+}
+ability Spell name Draw {
+    effect Draw(1);
+}
+ability ModifiedCost {
+    cost (Engage, TargetPlayerCard, Ft(Academic)m(2,2)), (PP, 0);
+    effect AlternateCost();
+}
+
+// ------------------------------
+
+name Aqueous Sphere;
+id BP21-053;
+class Rune;
+type Spell;
+trait Mage;
+rarity B;
+cost 3;
+
+text "[quick]
+      Spellchain (10) - This costs 2 less to play.
+      ----------
+      Select an enemy follower on the field and deal it 4 damage.";
+
+keyword Quick;
+ability Spell {
+    condition p(#F);
+    effect DealDamage(4) to TargetOpponentCard F;
+}
+ability ModifiedCost {
+    condition s(10);
+    effect ReducedCost(2);
+}
+
+// ------------------------------
+
+name Binding Ritual;
+id BP21-054;
+class Rune;
+type Amulet;
+trait Mage / Earth Sigil;
+rarity B;
+cost 1;
+
+text "Stack.
+      [fanfare] Select an enemy follower on the field and engage it. It doesn't refresh during its controller's next start phase.";
+
+keyword Stack;
+ability Fanfare {
+    effect TargetForSequence(Engage, StopRefresh) to TargetOpponentCard F;
+}
+ability Spell name Engage {
+    effect EngageCard() to AllOpponentCards;
+}
+ability Spell name StopRefresh {
+    effect GiveKeywordEndOfNextTurn(DoesNotRefreshAtStartPhase) to AllOpponentCards;
+}
