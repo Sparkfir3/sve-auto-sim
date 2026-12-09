@@ -1,0 +1,32 @@
+name Anne's Sorcery;
+id BP09-046;
+class Rune;
+type Spell;
+trait Mage / Academic / Princess;
+rarity G;
+cost 5;
+
+text "Choose 1. (1) Select an enemy leader or enemy follower on the field. Deal it 4 damage and draw a card. (2) [cost03]: Select an enemy leader or enemy follower on the field. If there are at least 10 Academic cards in your cemetery, deal it 8 damage and draw 2 cards.";
+
+ability Spell {
+    effect ChooseFromList(DamageDrawA, DamageDrawB);
+}
+ability Spell name DamageDrawA {
+    effect Sequence(DamageA, DrawA);
+}
+ability Spell name DamageA {
+    effect DealDamage(4) to TargetOpponentCardOrLeader F;
+}
+ability Spell name DrawA {
+    effect Draw(1);
+}
+ability Spell name DamageDrawB {
+    cost (PP, 3);
+    effect Sequence(DamageB, DrawB);
+}
+ability Spell name DamageB {
+    effect DealDamage(0?(y(t(Academic))>9)8) to TargetOpponentCardOrLeader F;
+}
+ability Spell name DrawB {
+    effect Draw(0?(y(t(Academic))>9)2);
+}
