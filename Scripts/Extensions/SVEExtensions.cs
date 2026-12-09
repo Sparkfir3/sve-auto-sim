@@ -80,7 +80,7 @@ namespace SVESimulator
                         string[][] traitGroupsToMatch = value.Split(',')
                             .Select(group => group.Split('/').Select(trait => trait.Trim()).ToArray())
                             .ToArray();
-                        List<string> cardTraitList = libraryCard.GetStringProperty(SVEProperties.CardStats.Trait).Split('/').ToList();
+                        List<string> cardTraitList = libraryCard.TryGetStringProperty(SVEProperties.CardStats.Trait, "").Split('/').ToList();
                         if(SVEEffectPool.Instance.TryGetAdditionalCardTraits(card, out List<string> additionalTraits))
                             cardTraitList.AddRange(additionalTraits);
                         bool hasMatchingTraitGroup = traitGroupsToMatch.Any(group =>
@@ -113,6 +113,17 @@ namespace SVESimulator
                         if(libraryCard == null)
                             throw new Exception($"Card not found in cache: {card.cardId}");
                         if(!libraryCard.GetStringProperty(SVEProperties.CardStats.Class).ToLower().Contains(value.ToLower()) ^ inverse)
+                            return false;
+                        break;
+                    case CardFilterSetting.ClassXor:
+                        libraryCard ??= LibraryCardCache.GetCard(card.cardId);
+                        if(libraryCard == null)
+                            throw new Exception($"Card not found in cache: {card.cardId}");
+                        Debug.Assert(!inverse, "Filter type \"Class - Exclusive OR\" does not support using inverse");
+
+                        string cardClass = libraryCard.TryGetStringProperty(SVEProperties.CardStats.Class);
+                        string[] currentClasses = value?.Split('\n');
+                        if(currentClasses != null && currentClasses.Any(x => x.Equals(cardClass)))
                             return false;
                         break;
                     case CardFilterSetting.Name:
@@ -250,9 +261,10 @@ namespace SVESimulator
 
         public static bool HasDynamicFilter(this Dictionary<CardFilterSetting, string> filters) => filters.HasExclusiveOr() || filters.HasCostSumTotal();
 
-        public static bool HasExclusiveOr(this Dictionary<CardFilterSetting, string> filters) => filters.HasNameExclusiveOr() || filters.HasCostExclusiveOr();
+        public static bool HasExclusiveOr(this Dictionary<CardFilterSetting, string> filters) => filters.HasNameExclusiveOr() || filters.HasCostExclusiveOr() || filters.HasClassExclusiveOr();
         public static bool HasNameExclusiveOr(this Dictionary<CardFilterSetting, string> filters) => filters.ContainsKey(CardFilterSetting.NameXor);
         public static bool HasCostExclusiveOr(this Dictionary<CardFilterSetting, string> filters) => filters.ContainsKey(CardFilterSetting.PlayPointCostXor);
+        public static bool HasClassExclusiveOr(this Dictionary<CardFilterSetting, string> filters) => filters.ContainsKey(CardFilterSetting.ClassXor);
 
         public static bool HasCostSumTotal(this Dictionary<CardFilterSetting, string> filters) => filters.ContainsKey(CardFilterSetting.PlayPointCostSum);
 
@@ -302,19 +314,27 @@ namespace SVESimulator
             int count = 0;
             bool checkNames = filters.HasNameExclusiveOr();
             bool checkCosts = filters.HasCostExclusiveOr();
+            bool checkClass = filters.HasClassExclusiveOr();
             foreach(RuntimeCard card in cards)
             {
                 if(!filters.MatchesCard(card))
                     continue;
                 if(checkNames)
+                {
                     filters[CardFilterSetting.NameXor] = $"{filters[CardFilterSetting.NameXor]}" +
                         $"\n{LibraryCardCache.GetName(card.cardId)}";
+                }
                 if(checkCosts)
                 {
                     if(!card.namedStats.TryGetValue(SVEProperties.CardStats.Cost, out Stat costStat))
                         continue;
                     filters[CardFilterSetting.PlayPointCostXor] = $"{filters[CardFilterSetting.PlayPointCostXor]}" +
                         $"\n{costStat.effectiveValue}";
+                }
+                if(checkClass)
+                {
+                    filters[CardFilterSetting.ClassXor] = $"{filters[CardFilterSetting.ClassXor]}" +
+                        $"\n{LibraryCardCache.GetCard(card.cardId).TryGetStringProperty(SVEProperties.CardStats.Class)}";
                 }
                 count++;
             }
@@ -323,6 +343,8 @@ namespace SVESimulator
                 filters[CardFilterSetting.NameXor] = filters[CardFilterSetting.NameXor]?.Trim();
             if(checkCosts)
                 filters[CardFilterSetting.PlayPointCostXor] = filters[CardFilterSetting.PlayPointCostXor]?.Trim();
+            if(checkClass)
+                filters[CardFilterSetting.ClassXor] = filters[CardFilterSetting.ClassXor]?.Trim();
             return count;
         }
 
@@ -368,6 +390,11 @@ namespace SVESimulator
                 SVEProperties.StatBoostType.EvolveCost => new [] { SVEProperties.CardStats.EvolveCost },
                 _ => null
             };
+        }
+
+        public static bool IsMultiFilter(this CheckTopDeckEffect.CheckCardAction action)
+        {
+            return action is CheckTopDeckEffect.CheckCardAction.FieldMultiFilter or CheckTopDeckEffect.CheckCardAction.ExAreaMultiFilter;
         }
 
         public static bool IsQuickAbility(this ActivatedAbility ability)

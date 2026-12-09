@@ -1,0 +1,369 @@
+name Castelle, Budding Mage;
+id BP21-001;
+class Forest;
+type Follower;
+trait Elf / Academic / Supreme;
+rarity L;
+cost 1;
+stats 1/2;
+
+text "Each Academic follower not named Castelle, Budding Mage and Beast follower on your field doesn't take ability damage.
+      [fanfare] If there are at least 3 Academic and/or Beast followers on your field, put a Verdant Prayer token into your EX area.";
+
+ability Passive {
+    effect GiveKeyword(DoesNotTakeAbilityDamage, WhileOnField) to AllPlayerCards Ft(Academic,Beast)!n(Castelle, Budding Mage);
+}
+ability Fanfare {
+    condition f(Ft(Academic,Beast))>2;
+    effect SummonToken("Verdant Prayer", ExArea, 1);
+}
+
+// ------------------------------
+
+name Lyelth, Immaculate Idol;
+id BP21-002;
+class Forest;
+type Follower;
+trait Puppetry / Academic;
+rarity L;
+cost 2;
+stats 1/3;
+
+text "[evolve] [cost01]: Evolve this.
+      [fanfare] Discard a Puppetry card: Draw 2 cards.";
+
+evolve 1;
+ability Fanfare {
+    cost (Discard, 1, t(Puppetry));
+    effect Draw(2);
+}
+
+// ------------------------------
+
+name Lyelth, Immaculate Idol (Evolved);
+id BP21-003;
+class Forest;
+type Evolved Follower;
+trait Puppetry / Academic;
+rarity L;
+stats 2/4;
+
+text "On Evolve - Put a Lyelth's Marionette token into your EX area.
+      On Super-Evolve - Select a Puppetry token follower in your EX area and, if there are at least 3 Puppetry cards in your cemetery, give it [attack]+4/[defense]+4.";
+
+ability OnEvolve {
+    effect SummonToken(Lyelth's Marionette, ExArea, 1);
+}
+ability OnSuperEvolve {
+    effect GiveStat(AtkDef, 0?(y(t(Puppetry))>2)4) to TargetPlayerCardEx Kt(Puppetry);
+}
+
+// ------------------------------
+
+name Titania, Queen of Fairies;
+id BP21-004;
+class Forest;
+type Follower;
+trait Pixie / Princess;
+rarity L;
+cost 3;
+stats 1/1;
+
+text "[fanfare] If there are at least 2 Pixie cards in your EX area, search your deck for a Pixie follower not named Titania, Queen of Fairies that costs 3 or less, summon it, then shuffle.
+      [act] [cost01], [engage], bury this: Select an enemy follower on the field and destroy it. Its controller summons a Fairy token. Activate only if there are 5 Pixie cards in your EX area.";
+
+ability Fanfare {
+    condition x(t(Pixie))>1;
+    effect Search(1, Ft(Pixie)p(m(0,3))!n(Titania, Queen of Fairies), Field);
+}
+ability Act {
+    cost (PP, 1), (EngageSelf), (SendToCemetery, Self);
+    condition [x(t(Pixie))>4] & [p(#F)];
+    effect DestroyAndControllerPerformEffect(SummonFairy) to TargetOpponentCard F;
+}
+ability Spell name SummonFairy {
+    effect SummonToken(Fairy, Field, 1);
+}
+
+// ------------------------------
+
+name Cleaver Cat;
+id BP21-005;
+class Forest;
+type Follower;
+trait Academic / Beast / Chef;
+rarity G;
+cost 2;
+stats 2/2;
+
+text "[evolve] [cost01]: Evolve this.
+      [fanfare] Discard a card: Look at the top 3 cards of your deck. You may reveal an Academic or Beast card from among them and add it to your hand. Put the rest on the bottom of your deck in any order.";
+
+evolve 1;
+ability Fanfare {
+    cost (Discard, 1);
+    effect CheckTop(3, (Hand, t(Academic,Beast), 1), (BottomDeckAnyOrder));
+}
+
+// ------------------------------
+
+name Cleaver Cat (Evolved);
+id BP21-006;
+class Forest;
+type Evolved Follower;
+trait Academic / Beast / Chef;
+rarity G;
+stats 3/3;
+
+text "On Evolve - Return another Academic or Beast follower on your field to its owner's hand: Select an enemy follower on the field and deal it 3 damage.";
+
+ability OnEvolve {
+    cost (ReturnToHand, TargetPlayerCard, Ft(Academic,Beast)X);
+    effect DealDamage(3) to TargetOpponentCard F;
+}
+
+// ------------------------------
+
+name Cynthia, Chivalrous Elf;
+id BP21-007;
+class Forest;
+type Follower;
+trait Elf;
+rarity G;
+cost 3;
+stats 4/2;
+
+text "Rush. Assail.
+      [fanfare] Choose 1. (1) Select up to 2 Pixie token followers on your field and/or in your EX area and give them [attack]+1/[defense]+1. (2) Summon 2 Fairy tokens.";
+
+keyword Rush, Assail;
+ability Fanfare {
+    effect ChooseFromList(AtkDef, Token);
+}
+ability Spell name AtkDef {
+    effect GiveStat(AtkDef, 1) to TargetPlayerCardFieldOrEx Kt(Pixie)m(0,2);
+}
+ability Spell name Token {
+    effect SummonToken(Fairy, Field, 2);
+}
+
+// ------------------------------
+
+name Dwarven Lumberjack;
+id BP21-008;
+class Forest;
+type Follower;
+trait Fae-Touched / Academic;
+rarity G;
+cost 5;
+stats 4/4;
+
+text "[fanfare] You may summon an Academic or Beast follower that costs 4 or less from your hand.
+      Whenever a Beast or another Academic follower is put onto your field, select an enemy follower on the field. Deal 5 damage to it and 1 damage to its leader.";
+
+ability Fanfare {
+    effect HandToField(1, Ft(Academic,Beast)p(m(0,4)));
+}
+ability OnOtherEnterField {
+    filter Ft(Academic,Beast);
+    effect Sequence(DamageFollower, DamageLeader);
+}
+ability Spell name DamageFollower {
+    effect DealDamage(5) to TargetOpponentCard F;
+}
+ability Spell name DamageLeader {
+    effect DealDamage(1) to OpponentLeader;
+}
+
+// ------------------------------
+
+name Elven Farmhand;
+id BP21-009;
+class Forest;
+type Follower;
+trait Elf / Academic;
+rarity S;
+cost 3;
+stats 2/3;
+
+text "[evolve] [cost01]: Evolve this.";
+
+evolve 1;
+
+// ------------------------------
+
+name Elven Farmhand (Evolved);
+id BP21-010;
+class Forest;
+type Evolved Follower;
+trait Elf / Academic;
+rarity S;
+stats 3/4;
+
+text "On Evolve - Look at the top 5 cards of your deck. You may summon up to two 1-cost Academic and/or Beast followers from among them. Put the rest on the bottom of your deck in any order.";
+
+ability OnEvolve {
+    effect CheckTop(5, (Field, Ft(Academic,Beast)p(1), m(0,2)), (BottomDeckAnyOrder));
+}
+
+// ------------------------------
+
+name Fauna Handler;
+id BP21-011;
+class Forest;
+type Follower;
+trait Academic / Beast;
+rarity S;
+cost 1;
+stats 1/1;
+
+text "When this leaves the field, select an Academic or Beast follower on your field and give it [attack]+1/[defense]+1.";
+
+ability OnLeaveField {
+    effect GiveStat(AtkDef, 1) to TargetPlayerCard Ft(Academic,Beast);
+}
+
+// ------------------------------
+
+name Fairy Funfact;
+id BP21-012;
+class Forest;
+type Spell;
+trait Pixie / Academic;
+rarity S;
+cost 1;
+
+text "Summon a Fairy token. Give each Pixie token follower on your field Rush and Assail. Combo (3) - Draw a card.";
+
+ability Spell {
+    effect Sequence(Summon, Rush, Assail, Draw);
+}
+ability Spell name Summon {
+    effect SummonToken(Fairy, Field, 1);
+}
+ability Spell name Rush {
+    effect GiveKeyword(Rush) to AllPlayerCards Kt(Pixie);
+}
+ability Spell name Assail {
+    effect GiveKeyword(Assail) to AllPlayerCards Kt(Pixie);
+}
+ability Spell name Draw {
+    condition c(3);
+    effect Draw(1);
+}
+
+// ------------------------------
+
+name Bladebunny;
+id BP21-013;
+class Forest;
+type Follower;
+trait Beast;
+rarity B;
+cost 1;
+stats 1/2;
+
+text "[evolve] [cost00]: Evolve this. Activate only if a card on your field was returned to hand this turn.
+      When this is returned to hand from your field, you may summon a Bladebunny from your hand.";
+
+ability Act {
+    cost (PP, 0);
+    condition #(returnedToHandFromField);
+    effect Evolve() to Self;
+}
+ability OnReturnToHandFromField {
+    effect HandToField(1, n(Bladebunny));
+}
+
+// ------------------------------
+
+name Bladebunny (Evolved);
+id BP21-014;
+class Forest;
+type Evolved Follower;
+trait Beast;
+rarity B;
+stats 2/3;
+
+// ------------------------------
+
+name Vanguard Tigress;
+id BP21-015;
+class Forest;
+type Follower;
+trait Beast;
+rarity B;
+cost 4;
+stats 4/3;
+
+text "Storm.
+      Strike - Banish 3 Beast cards from your cemetery: Select an enemy follower on the field and deal it 4 damage.";
+
+keyword Storm;
+ability Strike {
+    cost (BanishFromCemetery, 3, t(Beast));
+    effect DealDamage(4) to TargetOpponentCard F;
+}
+
+// ------------------------------
+
+name Flying Mistletoe Squirrel;
+id BP21-016;
+class Forest;
+type Follower;
+trait Beast;
+rarity B;
+cost 2;
+stats 2/2;
+
+text "[fanfare] Return a Beast follower on your field not named Flying Mistletoe Squirrel to its owner's hand: Give this Storm. Draw a card.";
+
+ability Fanfare {
+    cost (ReturnToHand, TargetPlayerCard, Ft(Beast)!n(Flying Mistletoe Squirrel));
+    effect Sequence(Storm, Draw);
+}
+ability Spell name Storm {
+    effect GiveKeyword(Storm) to Self;
+}
+ability Spell name Draw {
+    effect Draw(1);
+}
+
+// ------------------------------
+
+name Spiritelementalist;
+id BP21-017;
+class Forest;
+type Follower;
+trait Elf;
+rarity B;
+cost 6;
+stats 5/3;
+
+text "[fanfare] Deal 5 damage to each enemy follower on the field.";
+
+ability Fanfare {
+    effect DealDamage(5) to AllOpponentCards F;
+}
+
+// ------------------------------
+
+name Wild Profusion;
+id BP21-018;
+class Forest;
+type Amulet;
+trait Pixie;
+rarity B;
+cost 2;
+
+text "[fanfare] Summon a Fairy token.
+      [act] [engage], bury this: Select an enemy follower on the field and deal it X damage. X equals the total number of Pixie token followers on your field and in your EX area.";
+
+ability Fanfare {
+    effect SummonToken(Fairy, Field, 1);
+}
+ability Act {
+    cost (EngageSelf), (SendToCemetery, Self);
+    condition p(#F);
+    effect DealDamage(f(Kt(Pixie))+x(Kt(Pixie))) to TargetOpponentCard F;
+}

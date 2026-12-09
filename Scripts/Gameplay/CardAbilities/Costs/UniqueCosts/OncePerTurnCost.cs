@@ -4,7 +4,7 @@ namespace SVESimulator
 {
     public class OncePerTurnCost : XTimesPerTurnCost
     {
-        protected override int Amount => 1;
+        protected override int TimesPerTurn => 1;
 
         public override string GetReadableString(GameConfiguration config)
         {

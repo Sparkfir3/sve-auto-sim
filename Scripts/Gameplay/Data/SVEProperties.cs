@@ -47,6 +47,7 @@ namespace SVESimulator
             TargetPlayerCardOrLeader,
             TargetPlayerCardEx,
             TargetPlayerCardFieldOrEx,
+            TargetPlayerCardHand,
             TargetPlayerCardHandOrEx,
             TriggerCard,
 
@@ -238,6 +239,7 @@ namespace SVESimulator
             public const string CannotPlayFromEx = "CannotPlayFromEx";
             public const string PlayerChooseAnyNumberOfOptions = "PlayerChooseAnyNumberOfOptions";
             public const string TriggerStartEndPhaseOnceMore = "TriggerStartEndPhaseOnceMore";
+            public const string DoesNotRefreshAtStartPhase = "DoesNotRefreshAtStartPhase";
 
             // Plus Damage
             public const string Plus1Damage = "Plus1Damage";
@@ -264,7 +266,7 @@ namespace SVESimulator
             public const string DoubleCombatDamage = "DoubleCombatDamage";
             public const string DoubleLeaderDamage = "DoubleLeaderDamage";
         }
-        
+
         public enum DamageModifier
         {
             PlusDamage = 2,
@@ -273,6 +275,12 @@ namespace SVESimulator
             DamageCap = 5,
             TakeReducedDamage = 6,
             TakeIncreasedDamage = 7
+        }
+
+        public static class MetadataKeys
+        {
+            public const string SourceCardInstanceId = "SourceCardInstanceId";
+            public const string SourceCardZone = "SourceCardZone";
         }
     }
 }

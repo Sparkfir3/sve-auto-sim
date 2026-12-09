@@ -58,7 +58,7 @@ namespace SVESimulator
             }
         }
 
-        public override IEnumerator PayCost(PlayerController player, CardObject card, string abilityName, List<MoveCardToZoneData> cardsToMove)
+        public override IEnumerator PayCost(PlayerController player, CardObject card, string abilityName, PaidCostData_Raw costDataRaw)
         {
             bool waiting = true;
             TargetCardForCostEffect getTargetsEffect = CostTargetingEffect(LibraryCardCache.GetEffectTextCost(card.LibraryCard.id, abilityName));
@@ -68,7 +68,7 @@ namespace SVESimulator
             {
                 targetCards = targets;
                 foreach(CardObject targetCard in targetCards)
-                    cardsToMove.Add(new MoveCardToZoneData(targetCard.RuntimeCard.instanceId, targetCard.CurrentZone.Runtime.name, TargetZoneName));
+                    costDataRaw.CardsToMove.Add(new MoveCardToZoneData(targetCard.RuntimeCard.instanceId, targetCard.CurrentZone.Runtime.name, TargetZoneName));
                 waiting = false;
             });
 
@@ -86,6 +86,8 @@ namespace SVESimulator
                 filter = filter
             };
         }
+
+        protected virtual List<MoveCardToZoneData> CostDataListToUpdate(PaidCostData_Raw costDataRaw) => costDataRaw.CardsToMove;
 
         protected abstract void MoveCardObjectsToTargetZone(PlayerController player, List<CardObject> cards);
     }

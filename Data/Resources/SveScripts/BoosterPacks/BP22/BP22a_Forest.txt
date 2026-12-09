@@ -1,0 +1,435 @@
+name Brilliant Fairy;
+id BP22-001;
+class Forest;
+type Follower;
+trait Pixie;
+rarity L;
+cost 3;
+stats 3/4;
+
+text "Each Pixie token follower on your field has Storm.
+      [act] [cost00]: Select an enemy follower on the field and deal it X damage. X equals the number of cards you've played this turn. Activate only once per turn.";
+
+ability Passive {
+    effect GiveKeyword(Storm, WhileOnField) to AllPlayerCards FKt(Pixie);
+}
+ability Act {
+    cost (PP, 0), (OncePerTurn);
+    condition p(#F);
+    effect DealDamage(C) to TargetOpponentCard F;
+}
+
+// ------------------------------
+
+name Noxious Elf;
+id BP22-002;
+class Forest;
+type Follower;
+trait Elf / Cutthroat;
+rarity L;
+cost 3;
+stats 1/3;
+
+text "Bane.
+      [fanfare] Banish X Pixie cards from your EX area: Draw X cards. Discard X cards.
+      [act] [engage]: Deal 6 damage to each enemy leader and enemy follower on the field. Activate only if there are at least 20 [forestcraft] cards in your cemetery.";
+
+keyword Bane;
+ability Fanfare {
+    effect ComplexEffect(
+        let x = payCost(Draw).movedCardsCount
+        performCostless Draw { amount = x }
+        perform Discard { amount = x }
+    );
+}
+ability Spell name Draw {
+    cost (Banish, TargetPlayerCardEx, t(Pixie)m(0,5));
+    effect Draw(_);
+}
+ability Spell name Discard {
+    effect Discard(_);
+}
+ability Act {
+    cost (EngageSelf);
+    condition y(c(Forest))>19;
+    effect DealDamage(6) to AllOpponentCardsAndLeader F;
+}
+
+// ------------------------------
+
+name Aerin, Forever Brilliant;
+id BP22-003;
+class Forest;
+type Follower;
+trait Crystalian;
+rarity L;
+cost 4;
+stats 2/4;
+
+text "[evolve] [cost01]: Evolve this.
+      [fanfare] Look at the top 4 cards of your deck. You may reveal a Crystalian card from among them and add it to your hand. Put the rest on the bottom of your deck in any order.
+      Whenever a Crystalian follower not named Aerin, Forever Brilliant is put onto your field, evolve it.";
+
+evolve 1;
+ability Fanfare {
+    effect CheckTop(4, (Hand, t(Crystalian), 1), (BottomDeckAnyOrder));
+}
+ability OnOtherEnterField {
+    filter Ft(Crystalian)!n(Aerin, Forever Brilliant)#(hasEvolveDeckTarget);
+    effect EvolveNotOncePerTurn() to TriggerCard;
+}
+
+// ------------------------------
+
+name Aerin, Forever Brilliant (Evolved);
+id BP22-004;
+class Forest;
+type Evolved Follower;
+trait Crystalian;
+rarity L;
+stats 3/5;
+
+text "On Evolve - The next Crystalian card you play this turn costs 3 less.
+      Whenever a Crystalian follower not named Aerin, Forever Brilliant is put onto your field, evolve it.";
+
+ability OnEvolve {
+    effect MinusCostNextCardEndOfTurn(3, t(Crystalian));
+}
+ability OnOtherEnterField {
+    filter Ft(Crystalian)!n(Aerin, Forever Brilliant)#(hasEvolveDeckTarget);
+    effect EvolveNotOncePerTurn() to TriggerCard;
+}
+
+// ------------------------------
+
+name Flower Fox;
+id BP22-005;
+class Forest;
+type Follower;
+trait Verdant / Beast;
+rarity G;
+cost 1;
+stats 1/1;
+
+text "This costs 1 less to play if there's a Brilliant Fairy on your field.
+      ----------
+      [evolve] [cost01]: Evolve this.";
+
+evolve 1;
+ability ModifiedCost {
+    condition f(n(Brilliant Fairy));
+    effect ReducedCost(1);
+}
+
+// ------------------------------
+
+name Flower Fox (Evolved);
+id BP22-006;
+class Forest;
+type Evolved Follower;
+trait Verdant / Beast;
+rarity G;
+stats 2/2;
+
+text "On Evolve - Put a Fairy Wisp token into your EX area. If there's a Brilliant Fairy on your field, give each Pixie token follower in your EX area [attack]+1/[defense]+1.";
+
+ability OnEvolve {
+    effect Sequence(Wisp, AtkDef);
+}
+ability Spell name Wisp {
+    effect SummonToken("Fairy Wisp", ExArea, 1);
+}
+ability Spell name AtkDef {
+    condition f(n(Brilliant Fairy));
+    effect GiveStat(AtkDef, 1) to AllPlayerCardsEx Kt(Pixie);
+}
+
+// ------------------------------
+
+name King of Vines;
+id BP22-007;
+class Forest;
+type Follower;
+trait Verdant;
+rarity G;
+cost 7;
+stats 4/4;
+
+text "This costs X less to play. X equals the number of Pixie cards in your EX area.
+      ----------
+      [fanfare] Select an enemy follower on the field. Destroy it, draw 2 cards, then discard a card.";
+
+ability ModifiedCost {
+    effect ReducedCost(x(t(Pixie)));
+}
+ability Fanfare {
+    effect Sequence(Destroy, Draw, Discard);
+}
+ability Spell name Destroy {
+    effect Destroy() to TargetOpponentCard F;
+}
+ability Spell name Draw {
+    effect Draw(2);
+}
+ability Spell name Discard {
+    effect Discard(1);
+}
+
+// ------------------------------
+
+name Blast Fairy;
+id BP22-008;
+class Forest;
+type Follower;
+trait Pixie / Cutthroat;
+rarity G;
+cost 1;
+stats 1/1;
+
+text "[fanfare] Select an enemy follower on the field and deal it damage equal to the number of Pixie cards in your EX area.";
+
+ability Fanfare {
+    effect DealDamage(x(t(Pixie))) to TargetOpponentCard F;
+}
+
+// ------------------------------
+
+name Wellspring Elf Princess;
+id BP22-009;
+class Forest;
+type Follower;
+trait Elf / Princess;
+rarity S;
+cost 2;
+stats 2/2;
+
+text "[evolve] [cost01]: Evolve this.
+      [fanfare] Put 2 Fairy tokens into your EX area.";
+
+evolve 1;
+ability Fanfare {
+    effect SummonToken(Fairy, ExArea, 2);
+}
+
+// ------------------------------
+
+name Wellspring Elf Princess (Evolved);
+id BP22-010;
+class Forest;
+type Evolved Follower;
+trait Elf / Princess;
+rarity S;
+stats 2/2;
+
+text "On Evolve - Look at the top 4 cards of your deck. You may reveal a Pixie or Elf card from among them and add it to your hand. Put the rest on the bottom of your deck in any order.";
+
+ability OnEvolve {
+    effect CheckTop(4, (Hand, t(Pixie,Elf), 1), (BottomDeckAnyOrder));
+}
+
+// ------------------------------
+
+name Aqua Fairy;
+id BP22-011;
+class Forest;
+type Follower;
+trait Pixie;
+rarity S;
+cost 1;
+stats 2/1;
+
+text "[fanfare] Put a Fairy token into your EX area. Then, if there are 5 Pixie cards in your EX area, give your leader [defense]+1 and draw a card.";
+
+ability Fanfare {
+    effect Sequence(Token, Def, Draw);
+}
+ability Spell name Token {
+    effect SummonToken(Fairy, ExArea, 1);
+}
+ability Spell name Def {
+    condition x(t(Pixie))>4;
+    effect GiveStat(Def, 1) to Leader;
+}
+ability Spell name Draw {
+    condition x(t(Pixie))>4;
+    effect Draw(1);
+}
+
+// ------------------------------
+
+name Lily, Crystalian Conductor;
+id BP22-012;
+class Forest;
+type Follower;
+trait Crystalian;
+rarity S;
+cost 1;
+stats 1/1;
+
+text "[act] [engage]: Select another Crystalian follower on your field and give it Storm. Activate only if there are at least 3 Crystalian cards in your cemetery.";
+
+ability Act {
+    cost (EngageSelf);
+    condition [y(t(Crystalian))>2] & f(Ft(Crystalian)X);
+    effect GiveKeyword(Storm) to TargetPlayerCard Ft(Crystalian)X;
+}
+
+// ------------------------------
+
+name Coldhearted Dark Elf;
+id BP22-013;
+class Forest;
+type Follower;
+trait Elf / Cutthroat;
+rarity B;
+cost 5;
+stats 3/3;
+
+text "[evolve] [cost01]: Evolve this.
+      [fanfare] Banish 2 Pixie token cards from your EX area: Select an enemy follower on the field. Deal it 5 damage and draw a card.";
+
+evolve 1;
+ability Fanfare {
+    cost (Banish, TargetPlayerCardEx, Kt(Pixie)m(2,2));
+    effect Sequence(Damage, Draw);
+}
+ability Spell name Damage {
+    effect DealDamage(5) to TargetOpponentCard F;
+}
+ability Spell name Draw {
+    effect Draw(1);
+}
+
+// ------------------------------
+
+name Coldhearted Dark Elf (Evolved);
+id BP22-014;
+class Forest;
+type Evolved Follower;
+trait Elf / Cutthroat;
+rarity B;
+stats 4/4;
+
+text "On Evolve - Select an enemy follower on the field and destroy it.";
+
+ability OnEvolve {
+    effect Destroy() to TargetOpponentCard F;
+}
+
+// ------------------------------
+
+name Fairy Bringer;
+id BP22-015;
+class Forest;
+type Follower;
+trait Elf;
+rarity B;
+cost 2;
+stats 1/3;
+
+text "Ward.
+      [fanfare] Put 2 Fairy tokens into your EX area. Draw a card. Discard a card.";
+
+keyword Ward;
+ability Fanfare {
+    effect Sequence(Tokens, Draw, Discard);
+}
+ability Spell name Tokens {
+    effect SummonToken(Fairy, ExArea, 2);
+}
+ability Spell name Draw {
+    effect Draw(1);
+}
+ability Spell name Discard {
+    effect Discard(1);
+}
+
+// ------------------------------
+
+name Wily Puck;
+id BP22-016;
+class Forest;
+type Follower;
+trait Fae-Touched;
+rarity B;
+cost 4;
+stats 4/4;
+
+text "[fanfare] Put 2 Fairy tokens into your EX area.
+      [act] Banish 2 cards named Fairy from your EX area: Select an enemy follower on the field and return it to its owner's hand.";
+
+ability Fanfare {
+    effect SummonToken(Fairy, ExArea, 2);
+}
+ability Act {
+    cost (Banish, TargetPlayerCardEx, n(Fairy)m(2,2));
+    effect ReturnToHand() to TargetOpponentCard F;
+}
+
+// ------------------------------
+
+name Dungeoncrawl Fairy;
+id BP22-017;
+class Forest;
+type Follower;
+trait Pixie;
+rarity B;
+cost 1;
+stats 2/2;
+
+text "[NOT IMPLEMENTED] Once on each of your turns, when 1 or more cards leave your EX area, put X Fairy tokens into your EX area. X equals the number of cards that left your EX area.";
+
+// ------------------------------
+
+name Seed Barrage;
+id BP22-018;
+class Forest;
+type Spell;
+trait Elf / Verdant;
+rarity B;
+cost 2;
+
+text "[quick]
+      Select an enemy follower on the field. Deal it 3 damage and, if there's a Verdant follower on your field, deal 1 damage to each enemy leader and draw a card.";
+
+keyword Quick;
+ability Spell {
+    effect Sequence(Damage, VerdantLeader, VerdantDraw);
+}
+ability Spell name Damage {
+    effect DealDamage(3) to TargetOpponentCard F;
+}
+ability Spell name VerdantLeader {
+    condition f(Ft(Verdant));
+    effect DealDamage(1) to OpponentLeader;
+}
+ability Spell name VerdantDraw {
+    condition f(Ft(Verdant));
+    effect Draw(1);
+}
+
+// ------------------------------
+
+name Haru Urara [I'll Win Someday!];
+id BP22-116;
+class Forest;
+universe Umamusume;
+type Follower;
+trait Umamusume;
+rarity G;
+cost 2;
+stats 1/3;
+
+text "When this is discarded by an ability of an Umamusume card you control, draw a card.
+      ----------
+      [feed] [cost01]: Race this.
+      [fanfare] Select another Umamusume follower on your field and give it [attack]+1/[defense]+1.";
+
+serve;
+ability OnDiscardedByAbility {
+    filter t(Umamusume);
+    effect Draw(1);
+}
+ability Fanfare {
+    effect GiveStat(AtkDef, 1) to TargetPlayerCard Ft(Umamusume)X;
+}

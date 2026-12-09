@@ -162,6 +162,7 @@ namespace SVESimulator
                     for(int i = cardsToMove.Count - 1; i >= 0; i--)
                         zoneController.SendCardToEvolveDeck(cardsToMove[i], delay: (cardsToMove.Count - i) * AddRemoveCardDelay);
                     break;
+                case SelectionMode.SelectCardsFromBanishedZone:
                 case SelectionMode.ViewCardsBanished:
                     for(int i = cardsToMove.Count - 1; i >= 0; i--)
                         zoneController.SendCardToBanishedZone(cardsToMove[i], delay: (cardsToMove.Count - i) * AddRemoveCardDelay);
@@ -173,6 +174,10 @@ namespace SVESimulator
                         Player.OppZoneController.SendCardToTopDeck(cardsToMove[i], delay: (cardsToMove.Count - i) * AddRemoveCardDelay);
                     break;
                 case SelectionMode.SelectCardsFromOppHand:
+                    for(int i = 0; i < cardsToMove.Count; i++)
+                        Player.OppZoneController.AddCardToHand(cardsToMove[i], delay: i * AddRemoveCardDelay);
+                    break;
+                case SelectionMode.ViewCardsOppHand:
                     for(int i = 0; i < cardsToMove.Count; i++)
                         Player.OppZoneController.AddCardToHand(cardsToMove[i], delay: i * AddRemoveCardDelay);
                     break;
@@ -248,6 +253,8 @@ namespace SVESimulator
                 case SelectionMode.SelectCardsFromDeck:
                 case SelectionMode.SelectCardsFromCemetery:
                 case SelectionMode.SelectCardsFromOppHand:
+                case SelectionMode.SelectCardsFromBanishedZone:
+                case SelectionMode.ViewCardsOppHand:
                 case SelectionMode.SelectCardsFromEvolveDeck:
                 case SelectionMode.ViewCardsOppDeck:
                 case SelectionMode.ViewCardsCemetery:
@@ -371,6 +378,13 @@ namespace SVESimulator
 
         #region Add Cards
 
+        public void AddCardsFromHand(List<CardObject> cardsToAdd, bool setInteractable)
+        {
+            List<CardObject> cardsToMove = new(cardsToAdd);
+            MoveCardsToSelectionArea(cardsToMove);
+            SetAllCardsInteractable(setInteractable);
+        }
+
         public void AddAllCardsInHand(bool setInteractable)
         {
             List<CardObject> cardsToMove = new(zoneController.handZone.AllCards);
@@ -455,6 +469,22 @@ namespace SVESimulator
         {
             List<CardObject> cardsToMove = new(Player.OppZoneController.handZone.AllCards);
             MoveCardsToSelectionArea(cardsToMove);
+        }
+
+        public void AddCardsFromOpponentHand(List<RuntimeCard> cardsToMove)
+        {
+            for(int i = 0; i < cardsToMove.Count; i++)
+            {
+                RuntimeCard runtimeCard = cardsToMove[i];
+                CardObject cardObject = CardManager.Instance.GetCardByInstanceId(runtimeCard.instanceId);
+                if(!cardObject)
+                {
+                    cardObject = CardManager.Instance.RequestCard(runtimeCard);
+                    Player.OppZoneController.handZone.AddCard(cardObject);
+                }
+                MoveCardToSelectionArea(cardObject, i * AddRemoveCardDelay);
+            }
+            SetScrollViewTintActive(true);
         }
 
         public void AddFromOpponentDeck(List<RuntimeCard> cardsToMove)
@@ -767,6 +797,12 @@ namespace SVESimulator
             {
                 currentFilter[SVEFormulaParser.CardFilterSetting.PlayPointCostSumCurrent] = currentSelectedCards.Sum(x
                     => x.RuntimeCard.namedStats.TryGetValue(SVEProperties.CardStats.Cost, out Stat stat) ? stat.effectiveValue : 0).ToString();
+                filterUpdated = true;
+            }
+            if(currentFilter?.HasClassExclusiveOr() ?? false)
+            {
+                currentFilter[SVEFormulaParser.CardFilterSetting.ClassXor] = string.Join("\n",
+                    currentSelectedCards.Select(x => x.LibraryCard.TryGetStringProperty(SVEProperties.CardStats.Class)).Distinct());
                 filterUpdated = true;
             }
             if(filterUpdated)

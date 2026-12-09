@@ -79,6 +79,8 @@ namespace SVESimulator
             {
                 localPlayer.ZoneController.fieldZone.RemoveAllCardHighlights();
                 localPlayer.ZoneController.fieldZone.SetAllCardsInteractable(false);
+                localPlayer.ZoneController.exAreaZone.RemoveAllCardHighlights();
+                localPlayer.ZoneController.exAreaZone.SetAllCardsInteractable(false);
             }
 
             CmdExecuteQuickTiming(true);
@@ -97,6 +99,8 @@ namespace SVESimulator
             {
                 localPlayer.ZoneController.fieldZone.RemoveAllCardHighlights();
                 localPlayer.ZoneController.fieldZone.SetAllCardsInteractable(false);
+                localPlayer.ZoneController.exAreaZone.RemoveAllCardHighlights();
+                localPlayer.ZoneController.exAreaZone.SetAllCardsInteractable(false);
             }
 
             CmdExecuteQuickTiming(false);
@@ -160,6 +164,8 @@ namespace SVESimulator
                 localPlayer.ZoneController.handZone.HighlightValidQuicks();
                 localPlayer.ZoneController.fieldZone.SetValidQuicksInteractable();
                 localPlayer.ZoneController.fieldZone.HighlightUninteractableCards();
+                localPlayer.ZoneController.exAreaZone.SetAllCardsInteractable(false);
+                localPlayer.ZoneController.exAreaZone.SetAllCardHighlights(CardObject.HighlightMode.InvalidTarget);
                 localInputController.allowedInputs = PlayerInputController.InputTypes.QuickTiming;
 
                 // Run timer
@@ -176,6 +182,8 @@ namespace SVESimulator
                 // Close UI
                 localPlayer.ZoneController.handZone.SetAllCardsInteractable(false);
                 localPlayer.ZoneController.handZone.RemoveAllCardHighlights();
+                localPlayer.ZoneController.fieldZone.RemoveAllCardHighlights();
+                localPlayer.ZoneController.exAreaZone.RemoveAllCardHighlights();
                 localInputController.allowedInputs = PlayerInputController.InputTypes.None;
                 GameUIManager.QuickTiming.CloseAll();
 
@@ -214,6 +222,7 @@ namespace SVESimulator
             localPlayer.ZoneController.handZone.SetAllCardsInteractable(false);
             localPlayer.ZoneController.handZone.RemoveAllCardHighlights();
             localPlayer.ZoneController.fieldZone.RemoveAllCardHighlights();
+            localPlayer.ZoneController.exAreaZone.RemoveAllCardHighlights();
             localPlayer.InputController.allowedInputs = PlayerInputController.InputTypes.None;
             GameUIManager.QuickTiming.OpenWaitingOnQuickUI();
             StartCoroutine(UITimer());

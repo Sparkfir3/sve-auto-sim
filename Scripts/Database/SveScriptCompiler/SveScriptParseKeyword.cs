@@ -83,6 +83,7 @@ namespace SVESimulator.SveScript
             { "CannotPlayFromEx",                   new Keyword(1, 13) },
             { "PlayerChooseAnyNumberOfOptions",     new Keyword(1, 14) },
             { "TriggerStartEndPhaseOnceMore",       new Keyword(1, 15) },
+            { "DoesNotRefreshAtStartPhase",         new Keyword(1, 16) },
 
             // Plus Damage
             { "Plus1Damage",                new Keyword(2, 1) },
@@ -92,6 +93,7 @@ namespace SVESimulator.SveScript
 
             // Damage Reduction
             { "DamageReduction1",           new Keyword(3, 1) },
+            { "DamageReduction2",           new Keyword(3, 2) },
             { "DamageReductionAbilities1",  new Keyword(4, 1) },
             { "DamageCap1",                 new Keyword(5, 1) },
             { "DamageCap2",                 new Keyword(5, 2) },

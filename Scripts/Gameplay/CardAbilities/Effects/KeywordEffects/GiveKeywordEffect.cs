@@ -23,7 +23,10 @@ namespace SVESimulator
             {
                 foreach(CardObject card in targets)
                 {
-                    player.LocalEvents.ApplyKeywordToCard(card.RuntimeCard, keywordType, keywordValue, true);
+                    if(CCGKitExtensions.IsDamageModifier(keywordType))
+                        player.LocalEvents.AddDamageModifierToCard(card.RuntimeCard, (SVEProperties.DamageModifier)keywordType, keywordValue);
+                    else
+                        player.LocalEvents.ApplyKeywordToCard(card.RuntimeCard, keywordType, keywordValue, true);
                 }
                 onComplete?.Invoke();
             });

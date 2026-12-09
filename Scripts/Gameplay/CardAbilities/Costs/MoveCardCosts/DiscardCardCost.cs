@@ -14,6 +14,8 @@ namespace SVESimulator
         [StringField("Target Filter", width = 100), Order(2)]
         public string filter;
 
+        protected virtual string ActionText => "Discard";
+
         // ------------------------------
 
         public override string GetReadableString(GameConfiguration config)
@@ -28,34 +30,46 @@ namespace SVESimulator
             return player.GetPlayerInfo().namedZones[SVEProperties.Zones.Hand].cards.Count(x => filters.MatchesCard(x)) >= value;
         }
 
-        public override IEnumerator PayCost(PlayerController player, CardObject card, string abilityName, List<MoveCardToZoneData> cardsToMove)
+        public override IEnumerator PayCost(PlayerController player, CardObject card, string abilityName, PaidCostData_Raw costDataRaw)
         {
             bool waiting = true;
-            int discardAmount = SVEFormulaParser.ParseValue(amount, player);
-            CardSelectionArea selectionArea = player.ZoneController.selectionArea;
+            SVEFormulaParser.ParseValueAsMinMax(amount, player, card.RuntimeCard, out int min, out int max);
+            TargetCardForCostEffect getTargetsEffect = CostTargetingEffect(min, max, LibraryCardCache.GetEffectTextCost(card.LibraryCard.id, abilityName));
+            List<CardObject> targetCards = null;
 
-            selectionArea.Enable(CardSelectionArea.SelectionMode.PlaceCardsFromHand, discardAmount, discardAmount);
-            selectionArea.SetFilter(filter);
-            selectionArea.SetConfirmAction(LibraryCardCache.GetCard(card.RuntimeCard.cardId).name,
-                "Discard",
-                LibraryCardCache.GetEffectTextCost(card.LibraryCard.id, abilityName),
-                discardAmount, discardAmount,
-                cards =>
-                {
-                    foreach(CardObject discard in cards)
-                        MoveCard(player, discard, cardsToMove);
-                    waiting = false;
-                });
+            getTargetsEffect.GetTargets(player, card.RuntimeCard.instanceId, card.CurrentZone.Runtime.name, targets =>
+            {
+                targetCards = targets;
+                waiting = false;
+            });
 
             yield return new WaitUntil(() => !waiting);
-            selectionArea.Disable();
-            yield return null;
+            MoveCards(player, targetCards, costDataRaw);
+            yield return OnCompleteInternal(player, targetCards);
         }
 
-        protected virtual void MoveCard(PlayerController player, CardObject card, List<MoveCardToZoneData> cardsToMove)
+        protected virtual TargetCardForCostEffect CostTargetingEffect(int minAmount, int maxAmount, string text = null)
         {
-            player.LocalEvents.SendToCemetery(card, originZone: SVEProperties.Zones.Hand, onlyMoveObject: true);
-            cardsToMove.Add(new MoveCardToZoneData(card.RuntimeCard.instanceId, SVEProperties.Zones.Hand, SVEProperties.Zones.Cemetery));
+            return new TargetCardForCostEffect()
+            {
+                text = text ?? "",
+                target = SVEProperties.SVEEffectTarget.TargetPlayerCardHand,
+                filter = $"{filter}m({minAmount},{maxAmount})"
+            };
+        }
+
+        protected virtual void MoveCards(PlayerController player, List<CardObject> cards, PaidCostData_Raw costDataRaw)
+        {
+            foreach(CardObject card in cards)
+            {
+                player.LocalEvents.SendToCemetery(card, originZone: SVEProperties.Zones.Hand, onlyMoveObject: true);
+                costDataRaw.CardsToMove.Add(new MoveCardToZoneData(card.RuntimeCard.instanceId, SVEProperties.Zones.Hand, SVEProperties.Zones.Cemetery));
+            }
+        }
+
+        protected virtual IEnumerator OnCompleteInternal(PlayerController player, List<CardObject> targetCards)
+        {
+            yield return null;
         }
     }
 }

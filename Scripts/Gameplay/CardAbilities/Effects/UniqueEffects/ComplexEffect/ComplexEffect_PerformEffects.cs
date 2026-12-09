@@ -27,6 +27,7 @@ namespace SVESimulator
             string overrideAmount = null;
             int? overrideTriggerInstanceId = null;
             string overrideTriggerZone = null;
+            string additionalFilter = null;
             string[] argsSplit = arguments?.Split(",") ?? new string[0];
             foreach(string arg in argsSplit)
             {
@@ -54,6 +55,11 @@ namespace SVESimulator
                             ComplexLog(LogMode.Perform, $"Override Trigger: {arg[argPointer..].Trim()} => " +
                                 $"Instance ID {overrideTriggerInstanceId} in zone {overrideTriggerZone}");
                             break;
+                        case "addFilter":
+                            arg.NextWord(argPointer, out argPointer); // move past '='
+                            additionalFilter = ReplaceWithVariableValues(arg[argPointer..].Trim());
+                            ComplexLog(LogMode.Perform, $"Additional Filter: {arg[argPointer..].Trim()} => {additionalFilter}");
+                            break;
                         default:
                             break;
                     }
@@ -63,7 +69,7 @@ namespace SVESimulator
             yield return EffectSequence.ResolveEffectsAsSequence(new List<string>() { effectName }, player,
                 overrideTriggerInstanceId ?? triggerInstanceId, overrideTriggerZone ?? triggerZone,
                 sourceInstanceId, sourceZone,
-                onComplete, overrideAmount: overrideAmount, ignoreCosts: ignoreCosts);
+                onComplete, additionalFilters: additionalFilter, overrideAmount: overrideAmount, ignoreCosts: ignoreCosts);
             yield return new WaitForEndOfFrame();
         }
 
@@ -106,9 +112,7 @@ namespace SVESimulator
             Ability ability = card.LibraryCard.abilities.FirstOrDefault(x => x.name.Equals(effectName));
             SveTrigger trigger = (ability as TriggeredAbility)?.trigger as SveTrigger;
             List<Cost> costs = trigger?.Costs;
-            List<MoveCardToZoneData> movedCardsData = null;
-            List<RemoveCounterData> removedCountersData = null;
-            List<int> engagedCardInstanceIds = null;
+            PaidCostData? costData = null;
 
             // Select pay or decline
             bool waiting = false;
@@ -145,12 +149,9 @@ namespace SVESimulator
 
             // Pay cost
             waiting = true;
-            player.LocalEvents.PayAbilityCosts(card, costs, effectName, costData =>
+            player.LocalEvents.PayAbilityCosts(card, costs, effectName, data =>
             {
-                movedCardsData = costData.CardsToMove.ToList();
-                movedCardsData.AddRange(costData.FusedCards);
-                removedCountersData = costData.CountersToRemove.ToList();
-                engagedCardInstanceIds = costData.EngagedCardsInstanceIds.ToList();
+                costData = data;
                 waiting = false;
             });
 
@@ -159,12 +160,7 @@ namespace SVESimulator
                 await Task.Yield();
             await Task.Delay(200);
             ComplexLog(LogMode.Value, $"[Pay Effect Cost] Instance ID {(card != null ? card.RuntimeCard.instanceId : "null")} / Effect {effectName}");
-            return new CE_EffectCost
-            {
-                movedCardsData = movedCardsData,
-                removedCountersData = removedCountersData,
-                engagedCardsInstanceIds = engagedCardInstanceIds
-            };
+            return new CE_EffectCost(costData ?? default);
         }
 
         #endregion

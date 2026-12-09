@@ -16,7 +16,7 @@ namespace SVESimulator
             min = Mathf.Min(min, max);
         }
 
-        protected override void ConfirmationAction(PlayerController player, List<CardObject> selectedCards, Action onComplete)
+        protected override void ConfirmationAction(PlayerController player, List<CardObject> selectedCards, int sourceCardInstanceId, string sourceCardZone, Action onComplete)
         {
             foreach(CardObject target in selectedCards)
             {

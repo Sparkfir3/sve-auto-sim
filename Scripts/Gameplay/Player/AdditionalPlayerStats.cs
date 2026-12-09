@@ -19,6 +19,11 @@ namespace SVESimulator
         // Historical Stats
         [SyncVar]
         public int TimesLostDefenseThisTurn;
+        [SyncVar]
+        public int TimesGainedDefenseThisTurn;
+        [SyncVar]
+        public int StacksRemovedByEarthRiteThisTurn;
+
         public readonly SyncList<PlayedCardData> CardsPlayedThisTurn = new();
         public readonly SyncList<PlayedCardData> CardsPlayedThisTurnFromExArea = new();
         public readonly SyncList<PlayedAbilityData> AbilitiesUsedThisTurn = new();
@@ -47,6 +52,9 @@ namespace SVESimulator
         public void Reset()
         {
             TimesLostDefenseThisTurn = 0;
+            TimesGainedDefenseThisTurn = 0;
+            StacksRemovedByEarthRiteThisTurn = 0;
+
             CardsPlayedThisTurn.Clear();
             CardsPlayedThisTurnFromExArea.Clear();
             AbilitiesUsedThisTurn.Clear();

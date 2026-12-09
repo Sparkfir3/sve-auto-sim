@@ -1,0 +1,295 @@
+[
+  {
+    "id": "BP22-001EN",
+    "name": "Brilliant Fairy",
+    "trait": "Pixie",
+    "cardText": "Each Pixie token follower on your field has Storm.\n[act] [cost00]: Select an enemy follower on the field and deal it X damage. X equals the number of cards you've played this turn. Activate only once per turn.",
+    "effectText": [
+      {
+        "key": "Act",
+        "trigger": "[act]",
+        "cost": "[cost00]",
+        "body": "Select an enemy follower on the field and deal it X damage. X equals the number of cards you've played this turn. Activate only once per turn."
+      }
+    ]
+  },
+  {
+    "id": "BP22-002EN",
+    "name": "Noxious Elf",
+    "trait": "Elf / Cutthroat",
+    "cardText": "Bane.\n[fanfare] Banish X Pixie cards from your EX area: Draw X cards. Discard X cards.\n[act] [engage]: Deal 6 damage to each enemy leader and enemy follower on the field. Activate only if there are at least 20 [forestcraft] cards in your cemetery.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "cost": "Banish X Pixie cards from your EX area",
+        "body": "Draw X cards. Discard X cards."
+      },
+      {
+        "key": "Draw",
+        "trigger": "[fanfare]",
+        "cost": "Banish X Pixie cards from your EX area",
+        "body": "Draw X cards. Discard X cards."
+      },
+      {
+        "key": "Discard",
+        "cost": "Banish X Pixie cards from your EX area",
+        "body": "Draw X cards. Discard X cards."
+      },
+      {
+        "key": "Act",
+        "trigger": "[act]",
+        "cost": "[engage]",
+        "body": "Deal 6 damage to each enemy leader and enemy follower on the field. Activate only if there are at least 20 [forestcraft] cards in your cemetery."
+      }
+    ]
+  },
+  {
+    "id": "BP22-003EN",
+    "name": "Aerin, Forever Brilliant",
+    "trait": "Crystalian",
+    "cardText": "[evolve] [cost01]: Evolve this.\n[fanfare] Look at the top 4 cards of your deck. You may reveal a Crystalian card from among them and add it to your hand. Put the rest on the bottom of your deck in any order.\nWhenever a Crystalian follower not named Aerin, Forever Brilliant is put onto your field, evolve it.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Look at the top 4 cards of your deck. You may reveal a Crystalian card from among them and add it to your hand. Put the rest on the bottom of your deck in any order."
+      },
+      {
+        "key": "OnOtherEnterField",
+        "body": "Whenever a Crystalian follower not named Aerin, Forever Brilliant is put onto your field, evolve it."
+      }
+    ]
+  },
+  {
+    "id": "BP22-004EN",
+    "name": "Aerin, Forever Brilliant (Evolved)",
+    "trait": "Crystalian",
+    "cardText": "On Evolve - The next Crystalian card you play this turn costs 3 less.\nWhenever a Crystalian follower not named Aerin, Forever Brilliant is put onto your field, evolve it.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve - ",
+        "body": "The next Crystalian card you play this turn costs 3 less."
+      },
+      {
+        "key": "OnOtherEnterField",
+        "body": "Whenever a Crystalian follower not named Aerin, Forever Brilliant is put onto your field, evolve it."
+      }
+    ]
+  },
+  {
+    "id": "BP22-005EN",
+    "name": "Flower Fox",
+    "trait": "Verdant / Beast",
+    "cardText": "This costs 1 less to play if there's a Brilliant Fairy on your field.\n----------\n[evolve] [cost01]: Evolve this."
+  },
+  {
+    "id": "BP22-006EN",
+    "name": "Flower Fox (Evolved)",
+    "trait": "Verdant / Beast",
+    "cardText": "On Evolve - Put a Fairy Wisp token into your EX area. If there's a Brilliant Fairy on your field, give each Pixie token follower in your EX area [attack]+1/[defense]+1.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve - ",
+        "body": "Put a Fairy Wisp token into your EX area. If there's a Brilliant Fairy on your field, give each Pixie token follower in your EX area [attack]+1/[defense]+1."
+      }
+    ]
+  },
+  {
+    "id": "BP22-007EN",
+    "name": "King of Vines",
+    "trait": "Verdant",
+    "cardText": "This costs X less to play. X equals the number of Pixie cards in your EX area.\n----------\n[fanfare] Select an enemy follower on the field. Destroy it, draw 2 cards, then discard a card.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Select an enemy follower on the field. Destroy it, draw 2 cards, then discard a card."
+      },
+      {
+        "key": "Destroy",
+        "body": "Select an enemy follower on the field. Destroy it, draw 2 cards, then discard a card."
+      },
+      {
+        "key": "Discard",
+        "body": "Discard a card."
+      }
+    ]
+  },
+  {
+    "id": "BP22-008EN",
+    "name": "Blast Fairy",
+    "trait": "Pixie / Cutthroat",
+    "cardText": "[fanfare] Select an enemy follower on the field and deal it damage equal to the number of Pixie cards in your EX area.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Select an enemy follower on the field and deal it damage equal to the number of Pixie cards in your EX area."
+      }
+    ]
+  },
+  {
+    "id": "BP22-009EN",
+    "name": "Wellspring Elf Princess",
+    "trait": "Elf / Princess",
+    "cardText": "[evolve] [cost01]: Evolve this.\n[fanfare] Put 2 Fairy tokens into your EX area.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Put 2 Fairy tokens into your EX area."
+      }
+    ]
+  },
+  {
+    "id": "BP22-010EN",
+    "name": "Wellspring Elf Princess (Evolved)",
+    "trait": "Elf / Princess",
+    "cardText": "On Evolve - Look at the top 4 cards of your deck. You may reveal a Pixie or Elf card from among them and add it to your hand. Put the rest on the bottom of your deck in any order.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve - ",
+        "body": "Look at the top 4 cards of your deck. You may reveal a Pixie or Elf card from among them and add it to your hand. Put the rest on the bottom of your deck in any order."
+      }
+    ]
+  },
+  {
+    "id": "BP22-011EN",
+    "name": "Aqua Fairy",
+    "trait": "Pixie",
+    "cardText": "[fanfare] Put a Fairy token into your EX area. Then, if there are 5 Pixie cards in your EX area, give your leader [defense]+1 and draw a card.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Put a Fairy token into your EX area. Then, if there are 5 Pixie cards in your EX area, give your leader [defense]+1 and draw a card."
+      }
+    ]
+  },
+  {
+    "id": "BP22-012EN",
+    "name": "Lily, Crystalian Conductor",
+    "trait": "Crystalian",
+    "cardText": "[act] [engage]: Select another Crystalian follower on your field and give it Storm. Activate only if there are at least 3 Crystalian cards in your cemetery.",
+    "effectText": [
+      {
+        "key": "Act",
+        "trigger": "[act]",
+        "cost": "[engage]",
+        "body": "Select another Crystalian follower on your field and give it Storm. Activate only if there are at least 3 Crystalian cards in your cemetery."
+      }
+    ]
+  },
+  {
+    "id": "BP22-013EN",
+    "name": "Coldhearted Dark Elf",
+    "trait": "Elf / Cutthroat",
+    "cardText": "[evolve] [cost01]: Evolve this.\n[fanfare] Banish 2 Pixie token cards from your EX area: Select an enemy follower on the field. Deal it 5 damage and draw a card.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "cost": "Banish 2 Pixie token cards from your EX area",
+        "body": "Select an enemy follower on the field. Deal it 5 damage and draw a card."
+      },
+      {
+        "key": "Damage",
+        "body": "Select an enemy follower on the field. Deal it 5 damage and draw a card."
+      }
+    ]
+  },
+  {
+    "id": "BP22-014EN",
+    "name": "Coldhearted Dark Elf (Evolved)",
+    "trait": "Elf / Cutthroat",
+    "cardText": "On Evolve - Select an enemy follower on the field and destroy it.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve - ",
+        "body": "Select an enemy follower on the field and destroy it."
+      }
+    ]
+  },
+  {
+    "id": "BP22-015EN",
+    "name": "Fairy Bringer",
+    "trait": "Elf",
+    "cardText": "Ward.\n[fanfare] Put 2 Fairy tokens into your EX area. Draw a card. Discard a card.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Put 2 Fairy tokens into your EX area. Draw a card. Discard a card."
+      },
+      {
+        "key": "Discard",
+        "body": "Discard a card."
+      }
+    ]
+  },
+  {
+    "id": "BP22-016EN",
+    "name": "Wily Puck",
+    "trait": "Fae-Touched",
+    "cardText": "[fanfare] Put 2 Fairy tokens into your EX area.\n[act] Banish 2 cards named Fairy from your EX area: Select an enemy follower on the field and return it to its owner's hand.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Put 2 Fairy tokens into your EX area."
+      },
+      {
+        "key": "Act",
+        "trigger": "[act]",
+        "cost": "Banish 2 cards named Fairy from your EX area",
+        "body": "Select an enemy follower on the field and return it to its owner's hand."
+      }
+    ]
+  },
+  {
+    "id": "BP22-017EN",
+    "name": "Dungeoncrawl Fairy",
+    "trait": "Pixie",
+    "cardText": "[NOT IMPLEMENTED] Once on each of your turns, when 1 or more cards leave your EX area, put X Fairy tokens into your EX area. X equals the number of cards that left your EX area."
+  },
+  {
+    "id": "BP22-018EN",
+    "name": "Seed Barrage",
+    "trait": "Elf / Verdant",
+    "cardText": "[quick]\nSelect an enemy follower on the field. Deal it 3 damage and, if there's a Verdant follower on your field, deal 1 damage to each enemy leader and draw a card.",
+    "effectText": [
+      {
+        "key": "Spell",
+        "body": "Select an enemy follower on the field. Deal it 3 damage and, if there's a Verdant follower on your field, deal 1 damage to each enemy leader and draw a card."
+      },
+      {
+        "key": "Damage",
+        "body": "Select an enemy follower on the field. Deal it 3 damage and, if there's a Verdant follower on your field, deal 1 damage to each enemy leader and draw a card."
+      }
+    ]
+  },
+  {
+    "id": "BP22-116EN",
+    "name": "Haru Urara [I'll Win Someday!]",
+    "trait": "Umamusume",
+    "cardText": "When this is discarded by an ability of an Umamusume card you control, draw a card.\n----------\n[feed] [cost01]: Race this.\n[fanfare] Select another Umamusume follower on your field and give it [attack]+1/[defense]+1.",
+    "effectText": [
+      {
+        "key": "OnDiscarded",
+        "text": "When this is discarded by an ability of an Umamusume card you control, draw a card.",
+        "trigger": "When this is discarded by an ability of an Umamusume card you control,",
+        "body": "Draw a card."
+      },
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Select another Umamusume follower on your field and give it [attack]+1/[defense]+1."
+      }
+    ]
+  }
+]

@@ -1,0 +1,40 @@
+name Her Holiness's Decree;
+id BP22-T01;
+class Haven;
+type Spell;
+trait Luminary / Token;
+cost 1;
+
+text "Select up to 2 followers on your field with Ward and give them Storm.";
+
+ability Spell {
+    effect GiveKeyword(Storm) to TargetPlayerCard Fk(Ward)m(0,2);
+}
+
+// ------------------------------
+
+name Shadow General;
+id BP22-T02;
+class Neutral;
+type Follower;
+trait Supreme / Token;
+cost 5;
+stats 2/8;
+
+text "Bane. Ward.";
+
+keywords Bane, Ward;
+
+// ------------------------------
+
+name Radiant Artifact;
+id BP22-T03;
+class Neutral;
+type Follower;
+trait Supreme / Token;
+cost 5;
+stats 4/3;
+
+text "Storm.";
+
+keyword Storm;

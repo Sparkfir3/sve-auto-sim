@@ -1,0 +1,302 @@
+[
+  {
+    "id": "BP21-037EN",
+    "name": "Amaryllis, the Princess",
+    "trait": "Mage / Academic / Princess",
+    "cardText": "[fanfare] If there are at least 10 Academic cards in your cemetery, put a Curse of Suffering token into your EX area.\nAt the start of your end phase, you may bury the top card of your deck.\nOnce per turn, when this takes ability damage, give it [attack]+2.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "If there are at least 10 Academic cards in your cemetery, put a Curse of Suffering token into your EX area."
+      },
+      {
+        "key": "StartEndPhase",
+        "text": "At the start of your end phase, you may bury the top card of your deck.",
+        "trigger": "At the start of your end phase,",
+        "body": "You may bury the top card of your deck."
+      },
+      {
+        "key": "OnTakeAbilityDamage",
+        "text": "Once per turn, when this takes ability damage, give it [attack]+2.",
+        "trigger": "Once per turn, when this takes ability damage,",
+        "body": "Give this [attack]+2."
+      }
+    ]
+  },
+  {
+    "id": "BP21-038EN",
+    "name": "Anne, Brilliant Mage",
+    "trait": "Mage / Academic / Princess",
+    "cardText": "[evolve] [cost01]: Evolve this.\n[fanfare] Discard an Academic card: Draw a card.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "cost": "Discard an Academic card",
+        "body": "Draw a card."
+      }
+    ]
+  },
+  {
+    "id": "BP21-039EN",
+    "name": "Anne, Brilliant Mage (Evolved)",
+    "trait": "Mage / Academic / Princess",
+    "cardText": "On Evolve - Summon an Anne's Summoning token. If there are at least 10 Academic cards in your cemetery, give it Assail.\nOn Super-Evolve - Search your deck for an Anne's Sorcery, reveal it, add it to your hand, then shuffle. The next Anne's Sorcery you play this turn costs 5 less.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve - ",
+        "body": "Summon an Anne's Summoning token. If there are at least 10 Academic cards in your cemetery, give it Assail."
+      },
+      {
+        "key": "OnSuperEvolve",
+        "trigger": "On Super-Evolve - ",
+        "body": "Search your deck for an Anne's Sorcery, reveal it, add it to your hand, then shuffle. The next Anne's Sorcery you play this turn costs 5 less."
+      },
+      {
+        "key": "Search",
+        "body": "Search your deck for an Anne's Sorcery, reveal it, add it to your hand, then shuffle. The next Anne's Sorcery you play this turn costs 5 less."
+      }
+    ]
+  },
+  {
+    "id": "BP21-040EN",
+    "name": "Ceridwen, Eternal Duality",
+    "trait": "Alchemist / Forbidden",
+    "cardText": "[fanfare] Earth Rite: Search your deck for a follower with Earth Rite that costs 1 or less or an Earth Sigil amulet that costs 1 or less, summon it, then shuffle.\nAt the start of your end phase, select an enemy leader or enemy follower on the field and, if you've used Earth Rite to remove at least 1 Stack counter from cards on your field with Stack this turn, deal it 2 damage.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "text": "",
+        "trigger": "[fanfare]",
+        "cost": "Earth Rite",
+        "body": "Search your deck for a follower with Earth Rite that costs 1 or less or an Earth Sigil amulet that costs 1 or less, summon it, then shuffle."
+      },
+      {
+        "key": "StartEndPhase",
+        "text": "At the start of your end phase, select an enemy leader or enemy follower on the field and, if you've used Earth Rite to remove at least 1 Stack counter from cards on your field with Stack this turn, deal it 2 damage.",
+        "trigger": "At the start of your end phase,",
+        "body": "Select an enemy leader or enemy follower on the field and, if you've used Earth Rite to remove at least 1 Stack counter from cards on your field with Stack this turn, deal it 2 damage."
+      }
+    ]
+  },
+  {
+    "id": "BP21-041EN",
+    "name": "Grea, Crimson Promise",
+    "trait": "Mage / Academic / Princess",
+    "cardText": "[evolve] [cost01]: Evolve this.\n[fanfare] Discard an Academic card: Draw a card.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "cost": "Discard an Academic card",
+        "body": "Draw a card."
+      }
+    ]
+  },
+  {
+    "id": "BP21-042EN",
+    "name": "Grea, Crimson Promise (Evolved)",
+    "trait": "Mage / Academic / Princess",
+    "cardText": "On Evolve - Select an enemy follower on the field and deal it 2 damage. If there are at least 10 Academic cards in your cemetery, deal 4 damage instead and deal 1 damage to its leader.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve - ",
+        "body": "Select an enemy follower on the field and deal it 2 damage. If there are at least 10 Academic cards in your cemetery, deal 4 damage instead and deal 1 damage to its leader."
+      }
+    ]
+  },
+  {
+    "id": "BP21-043EN",
+    "name": "Mysterian Exchange Party",
+    "trait": "Mage / Academic / Princess",
+    "cardText": "When this is discarded by an ability of an Academic card you control, draw a card.\n----------\nLook at the top 5 cards of your deck. You may summon up to 3 Academic followers that cost a total of 6 or less from among them. Put the rest on the bottom of your deck in any order.",
+    "effectText": [
+      {
+        "key": "Spell",
+        "body": "Look at the top 5 cards of your deck. You may summon up to 3 Academic followers that cost a total of 6 or less from among them. Put the rest on the bottom of your deck in any order."
+      },
+      {
+        "key": "OnDiscardedByAbility",
+        "text": "When this is discarded by an ability of an Academic card you control, draw a card.",
+        "trigger": "When this is discarded by an ability of an Academic card you control,",
+        "body": "Draw a card."
+      }
+    ]
+  },
+  {
+    "id": "BP21-044EN",
+    "name": "Mystic Rune",
+    "trait": "Alchemist / Earth Sigil",
+    "cardText": "Stack.\n[fanfare] Put an Emergency Summoning or Reactive Barrier token into your EX area.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Put an Emergency Summoning or Reactive Barrier token into your EX area."
+      },
+      {
+        "key": "Emergency",
+        "text": "Emergency Summoning",
+      },
+      {
+        "key": "Barrier",
+        "text": "Reactive Barrier",
+      }
+    ]
+  },
+  {
+    "id": "BP21-045EN",
+    "name": "Gruinne, Leonardian Provost",
+    "trait": "Mage / Academic",
+    "cardText": "[evolve] [cost01]: Evolve this.\n[fanfare] Add 1 to a Stack on your field.\n[act] [engage], Earth Rite (2): Deal 1 damage to each enemy follower on the field.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Add 1 to a Stack on your field."
+      },
+      {
+        "key": "Act",
+        "trigger": "[act]",
+        "cost": "[engage], Earth Rite (2)",
+        "body": "Deal 1 damage to each enemy follower on the field."
+      }
+    ]
+  },
+  {
+    "id": "BP21-046EN",
+    "name": "Gruinne, Leonardian Provost (Evolved)",
+    "trait": "Mage / Academic",
+    "cardText": "On Evolve - Add 1 to a Stack on your field.\n[act] [engage], Earth Rite (2): Deal 1 damage to each enemy follower on the field.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve - ",
+        "body": "Add 1 to a Stack on your field."
+      },
+      {
+        "key": "Act",
+        "trigger": "[act]",
+        "cost": "[engage], Earth Rite (2)",
+        "body": "Deal 1 damage to each enemy follower on the field."
+      }
+    ]
+  },
+  {
+    "id": "BP21-047EN",
+    "name": "Leeds, Pining Witch",
+    "trait": "Mage / Academic",
+    "cardText": "[fanfare] Banish the top card of your deck.\n[act] [engage], banish this: Select an enemy follower on the field. Deal it 4 damage and draw a card. Activate only if there are at least 5 cards in your banished zone.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Banish the top card of your deck."
+      },
+      {
+        "key": "Act",
+        "trigger": "[act]",
+        "cost": "[engage], banish this",
+        "body": "Select an enemy follower on the field. Deal it 4 damage and draw a card. Activate only if there are at least 5 cards in your banished zone."
+      },
+      {
+        "key": "Damage",
+        "body": "Select an enemy follower on the field. Deal it 4 damage and draw a card. Activate only if there are at least 5 cards in your banished zone."
+      }
+    ]
+  },
+  {
+    "id": "BP21-048EN",
+    "name": "Bell Witch",
+    "trait": "Mage / Academic",
+    "cardText": "[fanfare] Look at the top 4 cards of your deck. You may put up to 1 Academic follower and up to 1 Academic spell from among them into your EX area. Put the rest on the bottom of your deck in any order.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Look at the top 4 cards of your deck. You may put up to 1 Academic follower and up to 1 Academic spell from among them into your EX area. Put the rest on the bottom of your deck in any order."
+      }
+    ]
+  },
+  {
+    "id": "BP21-049EN",
+    "name": "Wolf Whisperer",
+    "trait": "Mage / Beast",
+    "cardText": "[evolve] [cost01]: Evolve this."
+  },
+  {
+    "id": "BP21-050EN",
+    "name": "Wolf Whisperer (Evolved)",
+    "trait": "Mage / Beast",
+    "cardText": "On Evolve - Look at the top 5 cards of your deck. You may summon up to 2 followers of different classes that cost 4 or less from among them. Put the rest on the bottom of your deck in any order.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve - ",
+        "body": "Look at the top 5 cards of your deck. You may summon up to 2 followers of different classes that cost 4 or less from among them. Put the rest on the bottom of your deck in any order."
+      }
+    ]
+  },
+  {
+    "id": "BP21-051EN",
+    "name": "Evamia, Spinner of Threads",
+    "trait": "Supreme",
+    "cardText": "[fanfare] Banish the top card of your deck. Then, if there are at least 5 cards in your banished zone, summon a Mystic Artifact token.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Banish the top card of your deck. Then, if there are at least 5 cards in your banished zone, summon a Mystic Artifact token."
+      }
+    ]
+  },
+  {
+    "id": "BP21-052EN",
+    "name": "Arcane Instruction",
+    "trait": "Mage / Academic",
+    "cardText": "When playing this, [engage] 2 Academic followers on your field: This costs 2 less to play.\n----------\nSelect a follower on your field. Give it [attack]+1/[defense]+1 and draw a card.",
+    "effectText": [
+      {
+        "key": "Spell",
+        "body": "Select a follower on your field. Give it [attack]+1/[defense]+1 and draw a card."
+      },
+      {
+        "key": "AtkDef",
+        "body": "Select a follower on your field. Give it [attack]+1/[defense]+1 and draw a card."
+      },
+      {
+        "key": "ModifiedCost",
+        "cost": "When playing this, [engage] 2 Academic followers on your field",
+        "body": "This costs 2 less to play."
+      }
+    ]
+  },
+  {
+    "id": "BP21-053EN",
+    "name": "Aqueous Sphere",
+    "trait": "Mage",
+    "cardText": "[quick]\nSpellchain (10) - This costs 2 less to play.\n----------\nSelect an enemy follower on the field and deal it 4 damage.",
+    "effectText": [
+      {
+        "key": "Spell",
+        "body": "Select an enemy follower on the field and deal it 4 damage."
+      }
+    ]
+  },
+  {
+    "id": "BP21-054EN",
+    "name": "Binding Ritual",
+    "trait": "Mage / Earth Sigil",
+    "cardText": "Stack.\n[fanfare] Select an enemy follower on the field and engage it. It doesn't refresh during its controller's next start phase.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Select an enemy follower on the field and engage it. It doesn't refresh during its controller's next start phase."
+      }
+    ]
+  }
+]

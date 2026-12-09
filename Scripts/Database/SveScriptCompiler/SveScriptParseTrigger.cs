@@ -26,6 +26,7 @@ namespace SVESimulator.SveScript
             { "FanfareCemetery", new EffectTriggerInfo("SVESimulator.SveOnCardEnterFieldFromCemeteryTrigger") },
             { "FanfareNotHand", new EffectTriggerInfo("SVESimulator.SveOnCardEnterFieldFromNotHandTrigger") },
             { "FanfareByAbility", new EffectTriggerInfo("SVESimulator.SveOnCardEnterFieldByAbilityTrigger") },
+            { "FanfareNotByAbility", new EffectTriggerInfo("SVESimulator.SveOnCardEnterFieldNotByAbilityTrigger") },
 
             { "LastWords", new EffectTriggerInfo("SVESimulator.SveLastWordsTrigger", TriggerParameterType.Filter) },
             { "OnReturnToHandFromField", new EffectTriggerInfo("SVESimulator.SveOnCardReturnToHandFromField") },
@@ -46,6 +47,9 @@ namespace SVESimulator.SveScript
 
             // Card Movement - Other
             { "OnDiscarded", new EffectTriggerInfo("SVESimulator.SveOnDiscardedTrigger") },
+            { "OnDiscardedByAbility", new EffectTriggerInfo("SVESimulator.SveOnDiscardedByAbilityTrigger", TriggerParameterType.Filter) },
+            { "OnOtherEnterExArea", new EffectTriggerInfo("SVESimulator.SveOnOtherEnterExAreaTrigger", TriggerParameterType.Filter) },
+            { "OnOtherEnterBanished", new EffectTriggerInfo("SVESimulator.SveOnOtherEnterBanishedTrigger", TriggerParameterType.Filter) },
 
             // Card/Player Actions
             { "OnEvolve", new EffectTriggerInfo("SVESimulator.SveOnEvolveTrigger") },
@@ -67,6 +71,12 @@ namespace SVESimulator.SveScript
             { "OnOtherAttack", new EffectTriggerInfo("SVESimulator.SveOnOtherCardAttackTrigger", TriggerParameterType.Filter) },
             { "OnDealCombatDamage", new EffectTriggerInfo("SVESimulator.SveOnDealCombatDamageTrigger") },
             { "OnTakeAbilityDamage", new EffectTriggerInfo("SVESimulator.SveOnTakeAbilityDamageTrigger") },
+
+            // Card Info
+            { "OnGainAttack", new EffectTriggerInfo("SVESimulator.SveOnGainAttackTrigger") },
+            { "OnLoseAttack", new EffectTriggerInfo("SVESimulator.SveOnLoseAttackTrigger") },
+            { "OnGainDefense", new EffectTriggerInfo("SVESimulator.SveOnGainDefenseTrigger") },
+            { "OnLoseDefense", new EffectTriggerInfo("SVESimulator.SveOnLoseDefenseTrigger") },
 
             // Game Phases
             { "StartMainPhase", new EffectTriggerInfo("SVESimulator.SveStartMainPhaseTrigger") },

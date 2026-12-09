@@ -78,6 +78,9 @@ namespace SVESimulator.SveScript
                         newCost.Add("amount", pointCost);
                         newCost.Add("$type", "SVESimulator.PlayPointCost");
                         break;
+                    case "DynamicPP":
+                        newCost.Add("$type", "SVESimulator.DynamicPlayPointCost");
+                        break;
                     case "EP":
                         string evolvePointCost = string.Join("", args[1..]).Trim();
                         newCost.Add("amount", evolvePointCost);
@@ -119,6 +122,11 @@ namespace SVESimulator.SveScript
                         newCost.Add("filter", args.Length > 2 ? args[2] : "");
                         newCost.Add("$type", $"SVESimulator.{args[0].Trim()}Cost");
                         break;
+                    case "RevealFromHand":
+                        newCost.Add("amount", args.Length > 1 ? args[1].Trim() : "1");
+                        newCost.Add("filter", args.Length > 2 ? args[2].Trim() : "");
+                        newCost.Add("$type", "SVESimulator.RevealFromHandCost");
+                        break;
 
                     // Other Costs
                     case "FuseCost":
@@ -136,6 +144,10 @@ namespace SVESimulator.SveScript
                     case "ThreeTimesPerTurn":
                     case "FourTimesPerTurn":
                         newCost.Add("$type", $"SVESimulator.{args[0].Trim()}Cost");
+                        break;
+                    case "XTimesPerTurn":
+                        newCost.Add("amount", args.Length > 1 ? args[1].Trim() : "1");
+                        newCost.Add("$type", $"SVESimulator.XTimesPerTurnCost");
                         break;
                     case "Quick":
                         newCost.Add("$type", $"SVESimulator.QuickEffectAsCost");

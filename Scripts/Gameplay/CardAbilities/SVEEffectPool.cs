@@ -108,9 +108,12 @@ namespace SVESimulator
                     // Condition & cost checks
                     if((trigger.condition?.StartsWith("<<") ?? false) && !SVEFormulaParser.ParseValueAsCondition(trigger.condition[2..], localPlayer, sourceCard))
                         break;
-                    if(trigger.Costs is { Count: > 0 } &&
-                       trigger.Costs.All(x => x is SveCost { IsInternalCost: true } sveCost and not ConditionAsCost && !sveCost.CanPayCost(localPlayer, sourceCard, triggeredAbility.name)))
-                        break;
+                    if(trigger.Costs is { Count: > 0 })
+                    {
+                        List<Cost> internalCosts = trigger.Costs.Where(x => x is SveCost { IsInternalCost: true } and not ConditionAsCost).ToList();
+                        if(internalCosts.Count > 0 && internalCosts.All(x => !((SveCost)x)!.CanPayCost(localPlayer, sourceCard, triggeredAbility.name)))
+                            break;
+                    }
 
                     // Add effect
                     SVEPendingEffect effect = new()
@@ -516,6 +519,7 @@ namespace SVESimulator
                     localPlayer.InputController.allowedInputs = localPlayer.isActivePlayer ? PlayerInputController.InputTypes.All : PlayerInputController.InputTypes.None;
                     localPlayer.ZoneController.handZone.SetAllCardsInteractable(localPlayer.isActivePlayer);
                     localPlayer.ZoneController.fieldZone.SetAllCardsInteractable(localPlayer.isActivePlayer);
+                    localPlayer.ZoneController.exAreaZone.SetAllCardsInteractable(localPlayer.isActivePlayer);
                     if(localPlayer.isActivePlayer)
                         foreach(CardObject card in localPlayer.ZoneController.fieldZone.GetAllPrimaryCards())
                             card.CalculateCanAttackStatus();
@@ -698,7 +702,8 @@ namespace SVESimulator
 
         private List<Ability> GetCardTriggeredAbilities(Card libraryCard, RuntimeCard card)
         {
-            List<Ability> abilityList = libraryCard?.abilities?.FindAll(x => x is TriggeredAbility) ?? new();
+            List<Ability> abilityList = libraryCard?.abilities?.FindAll(x => x is TriggeredAbility { trigger: SveTrigger s } && (!s.Costs?.Any(y => y is GivenAbilityAsCost) ?? true))
+                ?? new List<Ability>();
             foreach(RegisteredPassiveAbility passive in registeredPassives)
             {
                 if(passive.target == SVEProperties.SVEEffectTarget.Leader ||
@@ -766,7 +771,6 @@ namespace SVESimulator
                     continue;
                 amount += plusDamagePassive.GetPlusDamageAmount(card, player);
             }
-            Debug.Log(amount);
             return amount;
         }
 
@@ -829,12 +833,13 @@ namespace SVESimulator
 
         public bool Equals(RegisteredPassiveAbility other)
         {
-            return sourceCardInstanceId == other.sourceCardInstanceId
+            return other != null
+                && sourceCardInstanceId == other.sourceCardInstanceId
                 && effect.GetType() == other.effect.GetType()
                 && affectedCards.Count == other.affectedCards.Count
                 && target == other.target
                 && duration == other.duration
-                && condition == null ? other.condition == null : condition.Equals(other.condition);
+                && (condition == null ? other.condition == null : condition.Equals(other.condition));
         }
 
         public override bool Equals(object obj) => obj is RegisteredPassiveAbility other && Equals(other);

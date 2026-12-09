@@ -30,6 +30,7 @@ namespace SVESimulator
             NameContains,
             NameXor,
             Class,
+            ClassXor,
 
             // Card Stats
             Attack,
@@ -362,6 +363,11 @@ namespace SVESimulator
                     endIndex += indexDelta + 1; // Move past close parentheses
                     value = player ? player.ZoneController.cemeteryZone.AllCards.CountMatchingFilter(filterCemetery) : 0;
                     break;
+                case 'b': // Count in banished matching filter
+                    Dictionary<CardFilterSetting, string> filterBanished = ParseCardFilterFormula(formula[endIndex..].TextInsideParentheses(out _, out indexDelta), card);
+                    endIndex += indexDelta + 1; // Move past close parentheses
+                    value = player ? player.ZoneController.banishedZone.AllCards.CountMatchingFilter(filterBanished) : 0;
+                    break;
 
                 // Opponent zone counts
                 case 'p': // Count on opponent's field matching filter
@@ -432,6 +438,10 @@ namespace SVESimulator
                     return player ? player.GetPlayerInfo().namedStats[SVEProperties.PlayerStats.SuperEvolutionPoints].effectiveValue : 0;
                 case "timesLeaderLostDefenseThisTurn":
                     return player ? player.AdditionalStats.TimesLostDefenseThisTurn : 0;
+                case "timesLeaderGainedDefenseThisTurn":
+                    return player ? player.AdditionalStats.TimesGainedDefenseThisTurn : 0;
+                case "stacksRemovedByEarthRiteThisTurn":
+                    return player ? player.AdditionalStats.StacksRemovedByEarthRiteThisTurn : 0;
                 case "turnNumber":
                     return player ? player.CurrentTurnNumber : 0;
 
@@ -455,6 +465,13 @@ namespace SVESimulator
                         return 0;
                     cardObject = CardManager.Instance.GetCardByInstanceId(card.instanceId);
                     if(!cardObject || cardObject.CurrentZone != player.ZoneController.fieldZone || cardObject.GetMostRecentZone() != player.ZoneController.cemeteryZone)
+                        return 0;
+                    return 1;
+                case "isOnFieldFromAbility":
+                    if(card == null)
+                        return 0;
+                    cardObject = CardManager.Instance.GetCardByInstanceId(card.instanceId);
+                    if(!cardObject || !cardObject.IsOnFieldByAbility || cardObject.CurrentZone != player.ZoneController.fieldZone)
                         return 0;
                     return 1;
 
@@ -603,6 +620,29 @@ namespace SVESimulator
                             nextIndex++; // move past open parentheses
                             goto case '(';
                         case '(': // Regular Cost Filter
+                            currentFilterData = $"{currentFilterData}{ParseFilterFormulaSubstring(formula, nextIndex, out nextIndex)}";
+                            nextIndex++; // move past close parentheses
+                            break;
+                        default: // Invalid
+                            nextIndex--;
+                            continue;
+                    }
+                    filters.Add(filterSetting.Value, currentFilterData);
+                    continue;
+                }
+
+                // Class Filters
+                if(filterSetting == CardFilterSetting.Class)
+                {
+                    if(nextIndex >= formula.Length)
+                        continue;
+
+                    switch(formula[nextIndex++])
+                    {
+                        case '^': // XOR
+                            filterSetting = CardFilterSetting.ClassXor;
+                            break;
+                        case '(': // Regular Class Filter
                             currentFilterData = $"{currentFilterData}{ParseFilterFormulaSubstring(formula, nextIndex, out nextIndex)}";
                             nextIndex++; // move past close parentheses
                             break;

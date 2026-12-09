@@ -167,7 +167,7 @@ namespace SVESimulator
             NetworkClient.Send(msg);
         }
 
-        public void DiscardRandomCards(PlayerInfo targetPlayer, int amount)
+        public void DiscardRandomCards(PlayerInfo targetPlayer, int amount, Dictionary<string, string> metadata = null)
         {
             bool isLocalPlayer = targetPlayer.netId.isLocalPlayer;
             PlayerCardZoneController targetZoneController = isLocalPlayer ? localZoneController : oppZoneController;
@@ -175,7 +175,7 @@ namespace SVESimulator
             {
                 List<CardObject> cards = new(targetZoneController.handZone.AllCards);
                 foreach(CardObject card in cards)
-                    SendToCemetery(card, SVEProperties.Zones.Hand);
+                    SendToCemetery(card, SVEProperties.Zones.Hand, metadata: metadata);
                 return;
             }
 
@@ -187,7 +187,7 @@ namespace SVESimulator
                     Debug.LogError($"Failed to find card with instance ID {card.instanceId} in player's hand when attempting to discard random card!");
                     continue;
                 }
-                SendToCemetery(cardObject, SVEProperties.Zones.Hand, onlyMoveObject: true);
+                SendToCemetery(cardObject, SVEProperties.Zones.Hand, onlyMoveObject: true, metadata: metadata);
             }
 
             LocalDiscardRandomCardsMessage msg = new()
@@ -257,6 +257,25 @@ namespace SVESimulator
         public void CloseRevealTopDeckToOpponent()
         {
             LocalCloseRevealTopDeckMessage msg = new()
+            {
+                playerNetId = playerInfo.netId
+            };
+            NetworkClient.Send(msg);
+        }
+
+        public void RevealHandToOpponent(List<CardObject> cards)
+        {
+            LocalRevealHandMessage msg = new()
+            {
+                playerNetId = playerInfo.netId,
+                cardInstanceIds = cards.Select(x => x.RuntimeCard.instanceId).ToArray()
+            };
+            NetworkClient.Send(msg);
+        }
+
+        public void CloseRevealHandToOpponent()
+        {
+            LocalCloseRevealHandMessage msg = new()
             {
                 playerNetId = playerInfo.netId
             };
@@ -486,6 +505,7 @@ namespace SVESimulator
             // Play card to field
             sveEffectSolver.PlayCard(netIdentity, card.RuntimeCard, originZone, playPointCost, isFromAbility, executeConfirmationTiming: false, triggerFanfare: triggerFanfare);
             localZoneController.PlayCardToField(card, slot);
+            card.IsOnFieldByAbility = isFromAbility;
 
             // Network message
             LocalPlayCardMessage msg = new()
@@ -570,7 +590,7 @@ namespace SVESimulator
             return true;
         }
 
-        public void SendToCemetery(CardObject card, string originZone = null, bool onlyMoveObject = false, bool handleStack = true, bool isDestroy = false)
+        public void SendToCemetery(CardObject card, string originZone = null, bool onlyMoveObject = false, bool handleStack = true, bool isDestroy = false, Dictionary<string, string> metadata = null)
         {
             if(handleStack && CounterUtilities.HandleStackLeaveField(playerController, card))
                 return;
@@ -581,7 +601,7 @@ namespace SVESimulator
             PlayerCardZoneController targetZoneController = isLocalPlayersCard ? localZoneController : oppZoneController;
 
             if(!onlyMoveObject)
-                sveEffectSolver.SendToCemetery(isLocalPlayersCard ? netIdentity : opponentInfo.netId, runtimeCard, originZone, isDestroy);
+                sveEffectSolver.SendToCemetery(isLocalPlayersCard ? netIdentity : opponentInfo.netId, runtimeCard, originZone, isDestroy, metadata);
             if(isLocalPlayersCard)
             {
                 if(originZone.Equals(SVEProperties.Zones.Field))
@@ -869,6 +889,7 @@ namespace SVESimulator
             RuntimeCard runtimeCard = sveEffectSolver.CreateAndAddToken(netIdentity, libraryCard.id, playerInfo.currentCardInstanceId++, targetObjectZone.Runtime);
             CardObject cardObject = CardManager.Instance.RequestCard(runtimeCard);
             localZoneController.AddAndPlaceToken(cardObject, targetObjectZone, targetSlotId);
+            // engaging for Ward is handled in SummonTokenEffect
 
             // Send message
             LocalCreateTokenMessage msg = new()
@@ -1214,6 +1235,44 @@ namespace SVESimulator
             NetworkClient.Send(msg);
         }
 
+        public void AddDamageModifierToCard(RuntimeCard card, SVEProperties.DamageModifier modType, int amount)
+        {
+            if(amount <= 0)
+            {
+                Debug.LogError($"Attempted to add negative or zero amount {amount} of {modType} to card with instance ID {card.instanceId}");
+                return;
+            }
+
+            int currentAmount = 0;
+            RuntimeKeyword modifierAsKeyword = card.keywords.FirstOrDefault(x => x.keywordId == (int)modType);
+            if(modifierAsKeyword != null)
+            {
+                currentAmount = modifierAsKeyword.valueId;
+                ApplyKeywordToCard(card, modifierAsKeyword.keywordId, modifierAsKeyword.valueId, adding: false);
+            }
+            ApplyKeywordToCard(card, (int)modType, currentAmount + amount, adding: true);
+        }
+
+        public void RemoveDamageModifierFromCard(RuntimeCard card, SVEProperties.DamageModifier modType, int amount)
+        {
+            if(amount < 0)
+            {
+                Debug.LogError($"Attempted to remove negative amount {amount} of {modType} to card with instance ID {card.instanceId}");
+                return;
+            }
+
+            RuntimeKeyword modifierAsKeyword = card.keywords.FirstOrDefault(x => x.keywordId == (int)modType);
+            if(modifierAsKeyword == null)
+                return;
+            int targetAmount = modifierAsKeyword.valueId - amount;
+
+            if(targetAmount == modifierAsKeyword.valueId)
+                return;
+            ApplyKeywordToCard(card, modifierAsKeyword.keywordId, modifierAsKeyword.valueId, adding: false);
+            if(targetAmount > 0)
+                ApplyKeywordToCard(card, (int)modType, targetAmount, adding: true);
+        }
+
         public void AddCountersToCard(RuntimeCard card, SVEProperties.Counters counterType, int amount)
         {
             if(amount <= 0)
@@ -1391,56 +1450,40 @@ namespace SVESimulator
                 IsPayingCosts = true;
                 // Pay cost locally/visuals only - do not use event functions or actual data handling in order to avoid sending overlapping network messages
                 string cardOriginZone = card.CurrentZone.Runtime.name;
-                List<MoveCardToZoneData> cardsToMove = new(); // TODO - compress these lists into a container class
-                List<MoveCardToZoneData> fusedCards = new();
-                List<RemoveCounterData> countersToRemove = new();
-                List<int> cardInstanceIdsToEngage = new();
+                RuntimeCard runtimeCard = card.RuntimeCard;
+                PaidCostData_Raw costDataRaw = new();
                 foreach(Cost cost in costs)
                 {
                     if(cost is not SveCost sveCost)
                         continue;
-
-                    if(sveCost is RemoveCountersCost removeCounterCost)
-                        yield return StartCoroutine(removeCounterCost.PayCost(playerController, card, abilityName, countersToRemove));
-                    else if(sveCost is EngageCardCost engageCardCost)
-                        yield return StartCoroutine(engageCardCost.PayCost(playerController, card, abilityName, cardInstanceIdsToEngage));
-                    else if(sveCost is FuseCost fuseCost)
-                        yield return StartCoroutine(fuseCost.PayCost(playerController, card, abilityName, fusedCards));
-                    else
-                        yield return StartCoroutine(sveCost.PayCost(playerController, card, abilityName, cardsToMove));
+                    yield return StartCoroutine(sveCost.PayCost(playerController, card, abilityName, costDataRaw));
                 }
 
                 // Cards with Stack - implicit convert "move card" into "remove stack counter"
-                for(int i = 0; i < cardsToMove.Count; i++)
+                for(int i = 0; i < costDataRaw.CardsToMove.Count; i++)
                 {
-                    if(!cardsToMove[i].startZone.Equals(SVEProperties.Zones.Field))
+                    if(!costDataRaw.CardsToMove[i].startZone.Equals(SVEProperties.Zones.Field))
                         continue;
-                    CardObject cardObject = CardManager.Instance.GetCardByInstanceId(cardsToMove[i].cardInstanceId);
+                    CardObject cardObject = CardManager.Instance.GetCardByInstanceId(costDataRaw.CardsToMove[i].cardInstanceId);
                     if(cardObject)
                     {
                         RuntimeKeyword counterAsKeyword = cardObject.RuntimeCard.keywords.FirstOrDefault(x => x.keywordId == (int)SVEProperties.Counters.Stack);
                         if(counterAsKeyword != null)
                         {
-                            countersToRemove.Add(new RemoveCounterData(cardsToMove[i].cardInstanceId, cardsToMove[i].startZone, counterAsKeyword.keywordId, counterAsKeyword.valueId, 1));
-                            cardsToMove.RemoveAt(i--);
+                            costDataRaw.CountersToRemove.Add(new RemoveCounterData(costDataRaw.CardsToMove[i].cardInstanceId, costDataRaw.CardsToMove[i].startZone, counterAsKeyword.keywordId, counterAsKeyword.valueId, 1));
+                            costDataRaw.CardsToMove.RemoveAt(i--);
                         }
                     }
                 }
 
                 // Resolve paying cost
-                PaidCostData costData = new()
-                {
-                    CardsToMove = cardsToMove.ToArray(),
-                    FusedCards = fusedCards.ToArray(),
-                    CountersToRemove = countersToRemove.ToArray(),
-                    EngagedCardsInstanceIds = cardInstanceIdsToEngage.ToArray()
-                };
-                sveEffectSolver.PayAbilityCosts(playerInfo, card.RuntimeCard, costs, costData);
+                PaidCostData costData = costDataRaw.ToStruct();
+                sveEffectSolver.PayAbilityCosts(playerInfo, runtimeCard, costs, costData);
 
                 LocalPayEffectCostMessage msg = new()
                 {
                     playerNetId = netIdentity,
-                    cardInstanceId = card.RuntimeCard.instanceId,
+                    cardInstanceId = runtimeCard.instanceId,
                     originZone = cardOriginZone,
                     abilityName = abilityName,
                     costData = costData
@@ -1448,7 +1491,7 @@ namespace SVESimulator
                 NetworkClient.Send(msg);
 
                 // Handle cards with 0 Stack counters
-                foreach(RemoveCounterData removeCounterData in countersToRemove)
+                foreach(RemoveCounterData removeCounterData in costData.CountersToRemove)
                 {
                     if(removeCounterData.keywordType == (int)SVEProperties.Counters.Stack && removeCounterData.keywordValue <= removeCounterData.amount)
                     {
@@ -1568,7 +1611,7 @@ namespace SVESimulator
             }
             // TODO - add cancel option
 
-            GameUIManager.MultipleChoice.Open(playerController, card.LibraryCard.name, playOptions, "");
+            GameUIManager.MultipleChoice.Open(playerController, card.LibraryCard.name, playOptions, "Choose Cost Option");
         }
 
         #endregion

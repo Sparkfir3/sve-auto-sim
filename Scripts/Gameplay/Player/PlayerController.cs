@@ -141,6 +141,10 @@ namespace SVESimulator
                     damageTakenThisTurn += -difference;
                     AdditionalStats.TimesLostDefenseThisTurn++;
                 }
+                else if(difference > 0)
+                {
+                    AdditionalStats.TimesGainedDefenseThisTurn++;
+                }
             };
             FieldManager.PlayerLeaderHealth.Initialize(playerInfo.namedStats[SVEProperties.PlayerStats.Defense]);
 
@@ -383,7 +387,7 @@ namespace SVESimulator
             List<CardObject> cardsToReserve = localPlayerZoneController.fieldZone.GetAllPrimaryCards();
             foreach(CardObject card in cardsToReserve)
             {
-                if(!card || card.RuntimeCard == null)
+                if(!card || card.RuntimeCard == null || card.RuntimeCard.HasKeyword(SVEProperties.PassiveAbilities.DoesNotRefreshAtStartPhase))
                     continue;
                 LocalEvents.ReserveCard(card.RuntimeCard);
             }

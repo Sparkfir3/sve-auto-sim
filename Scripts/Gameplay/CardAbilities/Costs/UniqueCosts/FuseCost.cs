@@ -40,6 +40,8 @@ namespace SVESimulator
             };
         }
 
+        protected override List<MoveCardToZoneData> CostDataListToUpdate(PaidCostData_Raw costDataRaw) => costDataRaw.FusedCards;
+
         protected override void MoveCardObjectsToTargetZone(PlayerController player, List<CardObject> cards)
         {
             foreach(CardObject card in cards)

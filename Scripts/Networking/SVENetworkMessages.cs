@@ -135,6 +135,28 @@ namespace SVESimulator
         public NetworkIdentity playerNetId;
     }
 
+    public struct LocalRevealHandMessage : NetworkMessage
+    {
+        public NetworkIdentity playerNetId;
+        public int[] cardInstanceIds;
+    }
+
+    public struct OpponentRevealHandMessage : NetworkMessage
+    {
+        public NetworkIdentity playerNetId;
+        public NetCard[] cards;
+    }
+
+    public struct LocalCloseRevealHandMessage : NetworkMessage
+    {
+        public NetworkIdentity playerNetId;
+    }
+
+    public struct OpponentCloseRevealHandMessage : NetworkMessage
+    {
+        public NetworkIdentity playerNetId;
+    }
+
     public struct LocalFlipEvolveDeckCardsMessage : NetworkMessage
     {
         public NetworkIdentity playerNetId;

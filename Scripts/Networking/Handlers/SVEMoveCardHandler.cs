@@ -28,6 +28,8 @@ namespace SVESimulator
             NetworkServer.RegisterHandler<LocalFlipTopDeckMessage>(OnFlipTopDeck);
             NetworkServer.RegisterHandler<LocalRevealTopDeckMessage>(OnRevealTopDeck);
             NetworkServer.RegisterHandler<LocalCloseRevealTopDeckMessage>(OnCloseRevealTopDeck);
+            NetworkServer.RegisterHandler<LocalRevealHandMessage>(OnRevealHand);
+            NetworkServer.RegisterHandler<LocalCloseRevealHandMessage>(OnCloseRevealHand);
             NetworkServer.RegisterHandler<LocalFlipEvolveDeckCardsMessage>(OnFlipEvolveDeck);
 
             // Deck movement
@@ -77,6 +79,8 @@ namespace SVESimulator
             NetworkServer.UnregisterHandler<LocalFlipTopDeckMessage>();
             NetworkServer.UnregisterHandler<LocalRevealTopDeckMessage>();
             NetworkServer.UnregisterHandler<LocalCloseRevealTopDeckMessage>();
+            NetworkServer.UnregisterHandler<LocalRevealHandMessage>();
+            NetworkServer.UnregisterHandler<LocalCloseRevealHandMessage>();
             NetworkServer.UnregisterHandler<LocalFlipEvolveDeckCardsMessage>();
 
             // Deck movement
@@ -272,6 +276,28 @@ namespace SVESimulator
         private void OnCloseRevealTopDeck(NetworkConnection conn, LocalCloseRevealTopDeckMessage msg)
         {
             OpponentCloseRevealTopDeckMessage closeMsg = new()
+            {
+                playerNetId = msg.playerNetId
+            };
+            server.SafeSendToClient(server.gameState.currentOpponent, closeMsg);
+        }
+
+        private void OnRevealHand(NetworkConnection conn, LocalRevealHandMessage msg)
+        {
+            PlayerInfo player = GetPlayerInfo(msg.playerNetId);
+            RuntimeZone handZone = player.namedZones[SVEProperties.Zones.Hand];
+
+            OpponentRevealHandMessage revealMsg = new()
+            {
+                playerNetId = msg.playerNetId,
+                cards = msg.cardInstanceIds.Select(x => NetworkingUtils.GetNetCard(handZone.cards.Find(y => y.instanceId == x))).ToArray()
+            };
+            server.SafeSendToClient(server.gameState.currentOpponent, revealMsg);
+        }
+
+        private void OnCloseRevealHand(NetworkConnection conn, LocalCloseRevealHandMessage msg)
+        {
+            OpponentCloseRevealHandMessage closeMsg = new()
             {
                 playerNetId = msg.playerNetId
             };

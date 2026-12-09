@@ -1,0 +1,118 @@
+[
+  {
+    "id": "BP21-T01EN",
+    "name": "Lyelth's Marionette",
+    "trait": "Puppetry / Academic / Token",
+    "cardText": "Storm. Bane. Ward.\nWhile this is on the field, its name is also Puppet."
+  },
+  {
+    "id": "BP21-T02EN",
+    "name": "Verdant Prayer",
+    "trait": "Elf / Academic / Academic / Token",
+    "cardText": "Look at the top 7 cards of your deck. You may summon up to 3 Academic and/or Beast followers that cost a total of 5 or less from among them. Put the rest on the bottom of your deck in any order. Give each follower on your field [attack]+1/[defense]+1.",
+    "effectText": [
+      {
+        "key": "Summon",
+        "body": "Look at the top 7 cards of your deck. You may summon up to 3 Academic and/or Beast followers that cost a total of 5 or less from among them. Put the rest on the bottom of your deck in any order."
+      }
+    ]
+  },
+  {
+    "id": "BP21-T03EN",
+    "name": "Curse of Suffering",
+    "trait": "Mage / Academic / Princess / Token",
+    "cardText": "Deal 2 damage to each enemy leader, enemy follower on the field, and Amaryllis, the Princess on your field."
+  },
+  {
+    "id": "BP21-T04EN",
+    "name": "Emergency Summoning",
+    "trait": "Alchemist / Earth Sigil / Token",
+    "cardText": "Stack.\n[fanfare] Summon a Guardform Golem token. If there's an Alchemist follower on your field that costs 3 or more, put a Guardian Golem token into your EX area.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Summon a Guardform Golem token. If there's an Alchemist follower on your field that costs 3 or more, put a Guardian Golem token into your EX area."
+      }
+    ]
+  },
+  {
+    "id": "BP21-T05EN",
+    "name": "Reactive Barrier",
+    "trait": "Alchemist / Earth Sigil / Token",
+    "cardText": "Stack.\n[fanfare] Draw a card. If there's an Alchemist follower on your field that costs 3 or more, draw 2 instead.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Draw a card. If there's an Alchemist follower on your field that costs 3 or more, draw 2 instead."
+      }
+    ]
+  },
+  {
+    "id": "BP21-T06EN",
+    "name": "Lilium's Hatchling",
+    "trait": "Wyrmkin / Academic / Token",
+    "cardText": "Ward.\n[lastwords] Give your leader [defense]+1.",
+    "effectText": [
+      {
+        "key": "LastWords",
+        "trigger": "[lastwords]",
+        "body": "Give your leader [defense]+1."
+      }
+    ]
+  },
+  {
+    "id": "BP21-T07EN",
+    "name": "Lilium's Dragon",
+    "trait": "Wyrmkin / Academic / Token",
+    "cardText": "Rush. Assail.\nFollower Strike - Change the attack target's attack and defense to 1.",
+    "effectText": [
+      {
+        "key": "FollowerStrike",
+        "trigger": "Follower Strike - ",
+        "body": "Change the attack target's attack and defense to 1."
+      }
+    ]
+  },
+  {
+    "id": "BP21-T08EN",
+    "name": "Holy Cavalier",
+    "trait": "Luminary / Token",
+    "cardText": "Ward.\nWhenever this gains [attack], give it Rush.",
+    "effectText": [
+      {
+        "key": "OnGainAttack",
+        "text": "Whenever this gains [attack], give it Rush.",
+        "trigger": "Whenever this gains [attack],",
+        "body": "Give this Rush."
+      }
+    ]
+  },
+  {
+    "id": "BP21-T09EN",
+    "name": "Cyclical Guidance",
+    "trait": "Luminary / Academic / Token",
+    "cardText": "Select up to X enemy followers on the field and deal them 5 damage. Give each Academic follower on your field [attack]+1/[defense]+1. X equals the number of times your leader has gained [defense] this turn.",
+    "effectText": [
+      {
+        "key": "Damage",
+        "body": "Select up to X enemy followers on the field and deal them 5 damage. Give each Academic follower on your field [attack]+1/[defense]+1. X equals the number of times your leader has gained [defense] this turn."
+      }
+    ]
+  },
+  {
+    "id": "BP21-T10EN",
+    "name": "Crest: Wilbert, Desolate Paladin",
+    "trait": "Arena / Luminary / Token",
+    "cardText": "[act] [cost00]: Select a follower on your field with Ward and, if there are at least 3 followers on your field with Ward, give it [attack]+1/[defense]+1. If there are 5, give [attack]+2/[defense]+2 instead. Activate only once per turn.",
+    "effectText": [
+      {
+        "key": "ActFromExArea",
+        "trigger": "[act]",
+        "cost": "[cost00]",
+        "body": "Select a follower on your field with Ward and, if there are at least 3 followers on your field with Ward, give it [attack]+1/[defense]+1. If there are 5, give [attack]+2/[defense]+2 instead. Activate only once per turn."
+      }
+    ]
+  }
+]

@@ -1,0 +1,443 @@
+name Chrono Witch;
+id BP22-037;
+class Rune;
+type Follower;
+trait Mage;
+rarity L;
+cost 5;
+stats 4/4;
+
+text "[evolve] [cost01]: Evolve this.
+      [fanfare] If there are at least 10 cards in your banished zone, the next time 1 or more [runecraft] followers are put onto your field this turn, evolve one of them. [Partially Implemented]
+      During your turn, whenever a card is put into your banished zone, select an enemy follower on the field and deal it 1 damage.";
+
+evolve 1;
+ability Fanfare {
+    condition b()>9;
+    effect GiveAbility(OnOtherEnterField) to Self;
+}
+ability OnOtherEnterField {
+    filter Fc(Rune);
+    cost (OncePerTurn), (GivenAbility);
+    effect EvolveNotOncePerTurn() to TriggerCard;
+}
+ability OnOtherEnterBanished {
+    condition <<t;
+    effect DealDamage(1) to TargetOpponentCard F;
+}
+
+// ------------------------------
+
+name Chrono Witch (Evolved);
+id BP22-038;
+class Rune;
+type Evolved Follower;
+trait Mage;
+rarity L;
+stats 5/5;
+
+text "On Evolve - Select up to 2 [runecraft] followers in your banished zone that cost a total of 4 or less and put them into your EX area. They cost 0 to play this turn.
+      During your turn, whenever a card is put into your banished zone, select an enemy follower on the field and deal it 1 damage.";
+
+ability OnEvolve {
+    effect BanishedZoneToExAreaAndTarget(m(0,2), Fc(Rune)pE(4), MinusCost);
+}
+ability Spell name MinusCost {
+    effect SetStatEndOfTurn(Cost, 0) to AllPlayerCardsEx;
+}
+ability OnOtherEnterBanished {
+    condition <<t;
+    effect DealDamage(1) to TargetOpponentCard F;
+}
+
+// ------------------------------
+
+name Pursuer Golem;
+id BP22-039;
+class Rune;
+type Follower;
+trait Golem;
+rarity L;
+cost 9;
+stats 6/6;
+
+text "When playing this, Earth Rite (9): This costs 1 to play.
+      ----------
+      Ward.
+      [fanfare] Select up to 3 enemy followers on the field and destroy them. Deal 3 damage to each enemy leader. Give your leader [defense]+3.";
+
+ability ModifiedCost {
+    cost (EarthRite, 9);
+    effect AlternateCost();
+}
+ability Fanfare {
+    effect Sequence(Destroy, Leader, Defense);
+}
+ability Spell name Destroy {
+    effect Destroy() to TargetOpponentCard Fm(0,3);
+}
+ability Spell name Leader {
+    effect DealDamage(3) to OpponentLeader;
+}
+ability Spell name Defense {
+    effect GiveStat(Def, 3) to Leader;
+}
+keyword Ward;
+
+// ------------------------------
+
+name Levi, Wizard of Ages;
+id BP22-040;
+class Rune;
+type Follower;
+trait Mage;
+rarity L;
+cost 4;
+stats 4/4;
+
+text "[evolve] [cost01]: Evolve this.
+      [fanfare] Earth Rite: Select an enemy follower on the field and deal it 5 damage.";
+
+evolve 1;
+ability Fanfare {
+    cost (EarthRite);
+    effect DealDamage(5) to TargetOpponentCard F;
+}
+
+// ------------------------------
+
+name Levi, Wizard of Ages (Evolved);
+id BP22-041;
+class Rune;
+type Evolved Follower;
+trait Mage;
+rarity L;
+stats 5/5;
+
+text "On Evolve - Select an enemy leader or enemy follower on the field and deal it 3 damage.
+      [act] [cost01], Earth Rite: Select an enemy leader or enemy follower on the field and deal it 3 damage. Activate only once per turn.";
+
+ability OnEvolve {
+    effect DealDamage(3) to TargetOpponentCardOrLeader F;
+}
+ability Act {
+    cost (PP, 1), (EarthRite), (OncePerTurn);
+    effect DealDamage(3) to TargetOpponentCardOrLeader F;
+}
+
+// ------------------------------
+
+name Witching Moggy;
+id BP22-042;
+class Rune;
+type Follower;
+trait Arcanaform / Beast;
+rarity G;
+cost 2;
+stats 2/1;
+
+text "[evolve] [cost02]: Evolve this.
+      [fanfare] Banish 2 [runecraft] cards from your cemetery: Evolve this.";
+
+evolve 2;
+ability Fanfare {
+    cost (BanishFromCemetery, 2, c(Rune));
+    effect EvolveNotOncePerTurn() to Self;
+}
+
+// ------------------------------
+
+name Witching Moggy (Evolved);
+id BP22-043;
+class Rune;
+type Evolved Follower;
+trait Arcanaform / Beast;
+rarity G;
+stats 3/3;
+
+text "Assail.
+      On Evolve - Draw a card.";
+
+keyword Assail;
+ability OnEvolve {
+    effect Draw(1);
+}
+
+// ------------------------------
+
+name Great Magician;
+id BP22-044;
+class Rune;
+type Follower;
+trait Mage;
+rarity G;
+cost 2;
+stats 2/3;
+
+text "[fanfare] Add 1 to a Stack on your field.
+      [act] [engage], Earth Rite (3): Add 6 to a Stack on your field.";
+
+ability Fanfare {
+    effect GiveCounter(Stack, 1) to TargetPlayerCard r(Stack);
+}
+ability Act {
+    cost (EngageSelf), (EarthRite, 3);
+    effect GiveCounter(Stack, 6) to TargetPlayerCard r(Stack);
+}
+
+// ------------------------------
+
+name Lazuli, Gateway Homunculus;
+id BP22-045;
+class Rune;
+type Follower;
+trait Supreme;
+rarity G;
+cost 2;
+stats 2/3;
+
+text "[fanfare] Banish the top 2 cards of your deck.
+      [act] [cost02], [engage]: Summon an Ancient Artifact and Radiant Artifact token. Activate only if there are at least 10 cards in your banished zone.";
+
+ability Fanfare {
+    effect BanishTopDeck(2);
+}
+ability Act {
+    cost (PP, 2), (EngageSelf);
+    condition b()>9;
+    effect Sequence(Ancient, Radiant);
+}
+ability Spell name Ancient {
+    effect SummonToken("Ancient Artifact", Field, 1);
+}
+ability Spell name Radiant {
+    effect SummonToken("Radiant Artifact", Field, 1);
+}
+
+// ------------------------------
+
+name Elina, Winged Evangelist;
+id BP22-046;
+class Rune;
+type Follower;
+trait Supreme;
+rarity S;
+cost 2;
+stats 2/2;
+
+text "[evolve] [cost01]: Evolve this.
+      [fanfare] Banish the top card of your deck.";
+
+evolve 1;
+ability Fanfare {
+    effect BanishTopDeck(1);
+}
+
+// ------------------------------
+
+name Elina, Winged Evangelist (Evolved);
+id BP22-047;
+class Rune;
+type Evolved Follower;
+trait Supreme;
+rarity S;
+stats 3/3;
+
+text "On Evolve - Summon an Ancient Artifact token. If there are at least 10 cards in your banished zone, summon a Keenedge Artifact token instead.";
+
+ability OnEvolve {
+    effect Sequence(Ancient, Keenedge);
+}
+ability Spell name Ancient {
+    condition b()<10;
+    effect SummonToken(Ancient Artifact, Field, 1);
+}
+ability Spell name Keenedge {
+    condition b()>9;
+    effect SummonToken(Keenedge Artifact, Field, 1);
+}
+
+// ------------------------------
+
+name Parasol Witch;
+id BP22-048;
+class Rune;
+type Follower;
+trait Mage;
+rarity S;
+cost 4;
+stats 3/3;
+
+text "[fanfare] Select an enemy follower on the field. If there are at least 6 cards in your cemetery with different base costs, deal it 3 damage, give your leader [defense]+3, and recover 3 play points.";
+
+ability Fanfare {
+    condition p(#F);
+    effect TargetForSequence(Damage, Def, PP) to TargetOpponentCard F;
+}
+ability Spell name Damage {
+    condition y(p^)>5;
+    effect DealDamage(3) to AllOpponentCards;
+}
+ability Spell name Def {
+    condition y(p^)>5;
+    effect GiveStat(Def, 3) to Leader;
+}
+ability Spell name PP {
+    condition y(p^)>5;
+    effect GiveStat(PP, 3) to Leader;
+}
+
+// ------------------------------
+
+name Carnelia, Servant of Darkness;
+id BP22-049;
+class Rune;
+type Follower;
+trait Supreme;
+rarity S;
+cost 3;
+stats 1/5;
+
+text "Whenever a Golem follower is put onto your field, select an enemy follower on the field. Deal 2 damage to it and 1 damage to its leader.
+      [fanfare] Put a Strikeform Golem token into your EX area.
+      [act] [cost03]: For the rest of this turn, any Golem card you play from the EX area costs 3 less.";
+
+ability OnOtherEnterField {
+    filter Ft(Golem);
+    effect TargetForSequence(Damage, Leader) to TargetOpponentCard F;
+}
+ability Spell name Damage {
+    effect DealDamage(2) to AllOpponentCards;
+}
+ability Spell name Leader {
+    effect DealDamage(1) to OpponentLeader;
+}
+ability Fanfare {
+    effect SummonToken("Strikeform Golem", ExArea, 1);
+}
+ability Act {
+    cost (PP, 3);
+    effect MinusCostAllCardsEndOfTurnEx(3, t(Golem));
+}
+
+// ------------------------------
+
+name Blade Mage;
+id BP22-050;
+class Rune;
+type Follower;
+trait Mage;
+rarity B;
+cost 6;
+stats 2/2;
+
+text "This costs 6 less to play if there are at least 6 cards in your cemetery with different base costs.
+      ----------
+      [evolve] [cost03]: Evolve this.
+      [fanfare] Select an enemy follower on the field and deal it 2 damage.";
+
+evolve 3;
+ability ModifiedCost {
+    condition y(p^)>5;
+    effect ReducedCost(6);
+}
+ability Fanfare {
+    effect DealDamage(2) to TargetOpponentCard F;
+}
+
+// ------------------------------
+
+name Blade Mage (Evolved);
+id BP22-051;
+class Rune;
+type Evolved Follower;
+trait Mage;
+rarity B;
+stats 4/4;
+
+text "Storm.";
+
+keyword Storm;
+
+// ------------------------------
+
+name Frost Golem;
+id BP22-052;
+class Rune;
+type Follower;
+trait Golem;
+rarity B;
+cost 8;
+stats 7/7;
+
+text "[fanfare] Search your deck for a Golem follower not named Frost Golem, summon it, then shuffle.";
+
+ability Fanfare {
+    effect Search(1, Ft(Golem)!n(Frost Golem), Field);
+}
+
+// ------------------------------
+
+name Iceshard Beast;
+id BP22-053;
+class Rune;
+type Follower;
+trait Golem / Arcanaform;
+rarity B;
+cost 4;
+stats 4/4;
+
+text "Rush.
+      [fanfare] Select up to 2 enemy followers on the field and engage them.
+      Strike - Summon a Strikeform Golem token.";
+
+keyword Rush;
+ability Fanfare {
+    effect EngageCard() to TargetOpponentCard Fm(0,2);
+}
+ability Strike {
+    effect SummonToken("Strikeform Golem", Field, 1);
+}
+
+// ------------------------------
+
+name Golem Assault;
+id BP22-054;
+class Rune;
+type Spell;
+trait Alchemist / Golem;
+rarity B;
+cost 1;
+
+text "Put a Guardform Golem and Strikeform Golem token into your EX area. Earth Rite: Give each Golem follower in your EX area [attack]+1/[defense]+1.";
+
+ability Spell {
+    effect Sequence(Guard, Strike, AtkDef);
+}
+ability Spell name Guard {
+    effect SummonToken("Guardform Golem", ExArea, 1);
+}
+ability Spell name Strike {
+    effect SummonToken("Strikeform Golem", ExArea, 1);
+}
+ability Spell name AtkDef {
+    cost (EarthRite);
+    effect GiveStat(AtkDef, 1) to AllPlayerCardsEx Ft(Golem);
+}
+
+// ------------------------------
+
+name Mirrored Summoning;
+id BP22-055;
+class Rune;
+type Spell;
+trait Alchemist / Golem;
+rarity B;
+cost 2;
+
+text "Select a token follower on your field that costs 5 or less and summon a token of the same name.";
+
+ability Spell {
+    condition f(FKp(m(0,5)));
+    effect CopyToken(Field, 1) to TargetPlayerCard FKp(m(0,5));
+}

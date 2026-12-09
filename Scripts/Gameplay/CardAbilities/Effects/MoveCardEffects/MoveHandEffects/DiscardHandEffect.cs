@@ -34,13 +34,18 @@ namespace SVESimulator
                     Debug.LogError($"Invalid effect target mode {target} for DiscardHandEffect");
                     break;
             }
+            Dictionary<string, string> metadata = new()
+            {
+                { SVEProperties.MetadataKeys.SourceCardInstanceId, sourceCardInstanceId.ToString() },
+                { SVEProperties.MetadataKeys.SourceCardZone, sourceCardZone }
+            };
 
             if(selfTarget)
             {
                 List<CardObject> cards = new(player.ZoneController.handZone.AllCards);
                 foreach(CardObject card in cards)
                 {
-                    player.LocalEvents.SendToCemetery(card, SVEProperties.Zones.Hand);
+                    player.LocalEvents.SendToCemetery(card, SVEProperties.Zones.Hand, metadata: metadata);
                 }
             }
             if(oppTarget)

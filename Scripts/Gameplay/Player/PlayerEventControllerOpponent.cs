@@ -136,6 +136,40 @@ namespace SVESimulator
             localZoneController.selectionArea.Disable();
         }
 
+        public void RevealOpponentHand(OpponentRevealHandMessage msg)
+        {
+            List<RuntimeCard> cards = new();
+            foreach(NetCard card in msg.cards)
+            {
+                CardObject cardObject = CardManager.Instance.GetCardByInstanceId(card.instanceId);
+                if(cardObject)
+                {
+                    cards.Add(cardObject.RuntimeCard);
+                }
+                else
+                {
+                    RuntimeCard runtimeCard = new RuntimeCard();
+                    InitRuntimeCard(ref runtimeCard, card);
+                    cards.Add(runtimeCard);
+                }
+            }
+
+            CardSelectionArea selectionArea = localZoneController.selectionArea;
+            if(selectionArea.IsActive)
+            {
+                Debug.LogError($"Selection area was open while opponent is revealing hand!" +
+                    $"\nThis should never happen unless a debug effect is going on. Errors may occur.");
+                selectionArea.Disable();
+            }
+            selectionArea.Enable(CardSelectionArea.SelectionMode.ViewCardsOppHand, cards.Count, cards.Count);
+            selectionArea.AddCardsFromOpponentHand(cards);
+        }
+
+        public void CloseRevealOpponentHand(OpponentCloseRevealHandMessage msg)
+        {
+            localZoneController.selectionArea.Disable();
+        }
+
         public void FlipEvolveDeckCards(OpponentFlipEvolveDeckCardsMessage msg)
         {
             List<CardObject> cardsToFlip = new();

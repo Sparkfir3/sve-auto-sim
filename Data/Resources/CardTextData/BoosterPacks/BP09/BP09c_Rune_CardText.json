@@ -1,0 +1,31 @@
+[
+  {
+    "id": "BP09-046EN",
+    "name": "Anne's Sorcery",
+    "trait": "Mage / Academic / Princess",
+    "cardText": "Choose 1. (1) Select an enemy leader or enemy follower on the field. Deal it 4 damage and draw a card. (2) [cost03]: Select an enemy leader or enemy follower on the field. If there are at least 10 Academic cards in your cemetery, deal it 8 damage and draw 2 cards.",
+    "effectText": [
+      {
+        "key": "Spell",
+        "body": "Choose 1. (1) Select an enemy leader or enemy follower on the field. Deal it 4 damage and draw a card. (2) [cost03]: Select an enemy leader or enemy follower on the field. If there are at least 10 Academic cards in your cemetery, deal it 8 damage and draw 2 cards."
+      },
+      {
+        "key": "DamageDrawA",
+        "body": "Select an enemy leader or enemy follower on the field. Deal it 4 damage and draw a card."
+      },
+      {
+        "key": "DamageA",
+        "body": "Select an enemy leader or enemy follower on the field. Deal it 4 damage and draw a card."
+      },
+      {
+        "key": "DamageDrawB",
+        "cost": "[cost03]",
+        "body": "Select an enemy leader or enemy follower on the field. If there are at least 10 Academic cards in your cemetery, deal it 8 damage and draw 2 cards."
+      },
+      {
+        "key": "DamageB",
+        "body": "Select an enemy leader or enemy follower on the field. If there are at least 10 Academic cards in your cemetery, deal it 8 damage and draw 2 cards."
+      }
+    ]
+  }
+]

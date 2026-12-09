@@ -426,6 +426,7 @@ namespace SVESimulator.SveScript
             { "DeckToField", new EffectParams("DeckToFieldEffect",                          true, false) },
             { "Draw", new EffectParams("DrawCardEffect",                                    true, false, EffectParameterType.Amount) },
             { "DrawCard", new EffectParams("DrawCardEffect",                                true, false, EffectParameterType.Amount) },
+            { "BanishTopDeck", new EffectParams("BanishTopDeckEffect",                      false, false, EffectParameterType.Amount) },
             { "Mill", new EffectParams("MillDeckEffect",                                    false, false, EffectParameterType.Amount) },
             { "RedrawHand", new EffectParams("RedrawHandEffect",                            false, false, EffectParameterType.AmountDefaultNull) },
             { "Search", new EffectParams("SearchDeckEffect",                                false, false, EffectParameterType.Amount, EffectParameterType.Filter, EffectParameterType.SearchDeckAction) },
@@ -479,6 +480,10 @@ namespace SVESimulator.SveScript
             // Movement - Evolve Deck to Zone
             { "SummonFromEvolveDeck", new EffectParams("SummonFromEvolveDeckEffect",                    false, false, EffectParameterType.Filter, EffectParameterType.Amount) },
 
+            // Movement - Banished Zone to Zone
+            { "BanishedZoneToExArea", new EffectParams("BanishedZoneToExAreaEffect",                    true,  false, EffectParameterType.Amount, EffectParameterType.FilterOptional) },
+            { "BanishedZoneToExAreaAndTarget", new EffectParams("BanishedZoneToExAreaAndTargetEffect",  true,  false, EffectParameterType.Amount, EffectParameterType.Filter, EffectParameterType.ListOfEffects) },
+
             // ------------------------------
 
             // Stat Effects
@@ -508,6 +513,7 @@ namespace SVESimulator.SveScript
             // ------------------------------
 
             // Token Effects
+            { "CopyToken", new EffectParams("CopyTokenEffect",                              EffectParameterType.CreateTokenOption, EffectParameterType.Amount) },
             { "Transform", new EffectParams("TransformCardEffect",                          EffectParameterType.TokenName) },
             { "SummonToken", new EffectParams("SummonTokenEffect",                          false, false, EffectParameterType.TokenName, EffectParameterType.CreateTokenOption, EffectParameterType.Amount) },
             { "SummonTokenAndTarget", new EffectParams("SummonTokenAndTargetEffect",        false, false, EffectParameterType.TokenName, EffectParameterType.CreateTokenOption, EffectParameterType.Amount, EffectParameterType.ListOfEffects) },
@@ -550,6 +556,8 @@ namespace SVESimulator.SveScript
             { "ExtraTurn", new EffectParams("ExtraTurnEffect",                                          false, false) },
             { "FlipEvolveDeckFaceDown", new EffectParams("FlipEvolveDeckFaceDownEffect",                false, false, EffectParameterType.FilterOptional, EffectParameterType.AmountDefaultNull) },
             { "Fuse", new EffectParams("FuseEffect",                                                    false, false, EffectParameterType.ListOfEffects) },
+            { "MinusCostAllCardsEndOfTurn", new EffectParams("MinusCostAllCardsEndOfTurnEffect",        false, false, EffectParameterType.Amount, EffectParameterType.FilterOptional) },
+            { "MinusCostAllCardsEndOfTurnEx", new EffectParams("MinusCostAllCardsEndOfTurnExEffect",    false, false, EffectParameterType.Amount, EffectParameterType.FilterOptional) },
             { "MinusCostNextCardEndOfTurn", new EffectParams("MinusCostNextCardEndOfTurnEffect",        false, false, EffectParameterType.Amount, EffectParameterType.FilterOptional) },
             { "MinusCostNextCardEndOfTurnEx", new EffectParams("MinusCostNextCardEndOfTurnExEffect",    false, false, EffectParameterType.Amount, EffectParameterType.FilterOptional) },
             { "MinusNextLeaderDamageThisTurn", new EffectParams("MinusNextLeaderDamageThisTurnEffect",  false, false, EffectParameterType.Amount) },
