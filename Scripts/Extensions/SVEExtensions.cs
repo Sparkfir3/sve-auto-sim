@@ -122,8 +122,8 @@ namespace SVESimulator
                         Debug.Assert(!inverse, "Filter type \"Class - Exclusive OR\" does not support using inverse");
 
                         string cardClass = libraryCard.TryGetStringProperty(SVEProperties.CardStats.Class);
-                        string[] currentClass = value?.Split('\n');
-                        if(currentClass != null && currentClass.Any(x => x.Equals(cardClass)))
+                        string[] currentClasses = value?.Split('\n');
+                        if(currentClasses != null && currentClasses.Any(x => x.Equals(cardClass)))
                             return false;
                         break;
                     case CardFilterSetting.Name:

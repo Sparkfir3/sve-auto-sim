@@ -799,6 +799,12 @@ namespace SVESimulator
                     => x.RuntimeCard.namedStats.TryGetValue(SVEProperties.CardStats.Cost, out Stat stat) ? stat.effectiveValue : 0).ToString();
                 filterUpdated = true;
             }
+            if(currentFilter?.HasClassExclusiveOr() ?? false)
+            {
+                currentFilter[SVEFormulaParser.CardFilterSetting.ClassXor] = string.Join("\n",
+                    currentSelectedCards.Select(x => x.LibraryCard.TryGetStringProperty(SVEProperties.CardStats.Class)).Distinct());
+                filterUpdated = true;
+            }
             if(filterUpdated)
                 OnUpdateFilter();
             OnUpdateSelection?.Invoke();
