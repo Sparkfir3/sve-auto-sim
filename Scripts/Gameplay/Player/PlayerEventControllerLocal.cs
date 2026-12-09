@@ -889,6 +889,7 @@ namespace SVESimulator
             RuntimeCard runtimeCard = sveEffectSolver.CreateAndAddToken(netIdentity, libraryCard.id, playerInfo.currentCardInstanceId++, targetObjectZone.Runtime);
             CardObject cardObject = CardManager.Instance.RequestCard(runtimeCard);
             localZoneController.AddAndPlaceToken(cardObject, targetObjectZone, targetSlotId);
+            // engaging for Ward is handled in SummonTokenEffect
 
             // Send message
             LocalCreateTokenMessage msg = new()

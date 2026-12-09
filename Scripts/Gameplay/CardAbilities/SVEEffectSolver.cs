@@ -509,6 +509,7 @@ namespace SVESimulator
                     SVEEffectPool.Instance.ApplyAllActivePassivesToCard(card);
                     SVEEffectPool.Instance.RegisterPassiveAbilities(gameState, card);
 
+                    SVEEffectPool.Instance.TriggerPendingEffects<SveOnCardEnterFieldTrigger>(gameState, card, player, _ => true, false);
                     SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnOtherCardEnterFieldTrigger>(gameState, card, SVEProperties.Zones.Field, targetZone,
                         player, x => x.MatchesFilter(card), false);
                 }
