@@ -480,6 +480,10 @@ namespace SVESimulator.SveScript
             // Movement - Evolve Deck to Zone
             { "SummonFromEvolveDeck", new EffectParams("SummonFromEvolveDeckEffect",                    false, false, EffectParameterType.Filter, EffectParameterType.Amount) },
 
+            // Movement - Banished Zone to Zone
+            { "BanishedZoneToExArea", new EffectParams("BanishedZoneToExAreaEffect",                    true,  false, EffectParameterType.Amount, EffectParameterType.FilterOptional) },
+            { "BanishedZoneToExAreaAndTarget", new EffectParams("BanishedZoneToExAreaAndTargetEffect",  true,  false, EffectParameterType.Amount, EffectParameterType.Filter, EffectParameterType.ListOfEffects) },
+
             // ------------------------------
 
             // Stat Effects

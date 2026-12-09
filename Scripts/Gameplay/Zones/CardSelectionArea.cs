@@ -162,6 +162,7 @@ namespace SVESimulator
                     for(int i = cardsToMove.Count - 1; i >= 0; i--)
                         zoneController.SendCardToEvolveDeck(cardsToMove[i], delay: (cardsToMove.Count - i) * AddRemoveCardDelay);
                     break;
+                case SelectionMode.SelectCardsFromBanishedZone:
                 case SelectionMode.ViewCardsBanished:
                     for(int i = cardsToMove.Count - 1; i >= 0; i--)
                         zoneController.SendCardToBanishedZone(cardsToMove[i], delay: (cardsToMove.Count - i) * AddRemoveCardDelay);
@@ -252,6 +253,7 @@ namespace SVESimulator
                 case SelectionMode.SelectCardsFromDeck:
                 case SelectionMode.SelectCardsFromCemetery:
                 case SelectionMode.SelectCardsFromOppHand:
+                case SelectionMode.SelectCardsFromBanishedZone:
                 case SelectionMode.ViewCardsOppHand:
                 case SelectionMode.SelectCardsFromEvolveDeck:
                 case SelectionMode.ViewCardsOppDeck:

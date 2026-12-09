@@ -13,6 +13,7 @@ namespace SVESimulator
             SelectCardsFromCemetery = 2,
             SelectCardsFromOppHand = 3,
             SelectCardsFromEvolveDeck = 12,
+            SelectCardsFromBanishedZone = 16,
 
             // Select cards & move
             SelectCardsFromDeckAndMove = 11,
@@ -33,6 +34,6 @@ namespace SVESimulator
 
         public static bool IsModeSelectCards(SelectionMode mode) => mode is SelectionMode.SelectCardsFromDeck or SelectionMode.SelectCardsFromCemetery
             or SelectionMode.SelectCardsFromOppHand or SelectionMode.SelectCardsFromEvolveDeck or SelectionMode.SelectCardsFromDeckAndMove
-            or SelectionMode.SelectToken;
+            or SelectionMode.SelectToken or SelectionMode.SelectCardsFromBanishedZone;
     }
 }
