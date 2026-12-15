@@ -1,0 +1,300 @@
+[
+  {
+    "id": "BP21-055EN",
+    "name": "Lilium, the Wyrmwitch",
+    "trait": "Dragonheart / Academic",
+    "cardText": "[evolve] [cost01]: Evolve this."
+  },
+  {
+    "id": "BP21-056EN",
+    "name": "Lilium, the Wyrmwitch (Evolved)",
+    "trait": "Dragonheart / Academic",
+    "cardText": "On Evolve - Search your deck for an Academic follower not named Lilium, the Wyrmwitch, reveal it, add it to your hand, then shuffle.\nOn Super-Evolve - Summon a Lilium's Dragon token.\nAt the start of your end phase, if there are at least 3 Academic followers on your field, summon a Lilium's Hatchling token.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve - ",
+        "body": "Search your deck for an Academic follower not named Lilium, the Wyrmwitch, reveal it, add it to your hand, then shuffle."
+      },
+      {
+        "key": "OnSuperEvolve",
+        "trigger": "On Super-Evolve - ",
+        "body": "Summon a Lilium's Dragon token."
+      },
+      {
+        "key": "StartEndPhase",
+        "text": "At the start of your end phase, if there are at least 3 Academic followers on your field, summon a Lilium's Hatchling token.",
+        "trigger": "At the start of your end phase,",
+        "body": "If there are at least 3 Academic followers on your field, summon a Lilium's Hatchling token."
+      }
+    ]
+  },
+  {
+    "id": "BP21-057EN",
+    "name": "Coach Joe, Fiery Counselor",
+    "trait": "Dragonewt / Academic",
+    "cardText": "Whenever an Academic follower is put onto your field, place a passion counter on this in your EX area.\n----------\n[act] [engage]: If this or a card in your EX area has at least 10 passion counters, deal 5 damage to each enemy leader and enemy follower on the field, and give this [defense]+6.\n[act] [cost00]: Put this from your hand into your EX area.",
+    "effectText": [
+      {
+        "key": "FromExAreaOnOtherCardEnterField",
+        "text": "Whenever an Academic follower is put onto your field, place a passion counter on this in your EX area.",
+        "trigger": "Whenever an Academic follower is put onto your field,",
+        "body": "Place a passion counter on this in your EX area."
+      },
+      {
+        "key": "DamageDef",
+        "cost": "[engage]",
+        "body": "If this or a card in your EX area has at least 10 passion counters, deal 5 damage to each enemy leader and enemy follower on the field, and give this [defense]+6."
+      },
+      {
+        "key": "ActFromHand",
+        "trigger": "[act]",
+        "cost": "[cost00]",
+        "body": "Put this from your hand into your EX area."
+      }
+    ]
+  },
+  {
+    "id": "BP21-058EN",
+    "name": "Lumiore, Prestigious Gold",
+    "trait": "Dragonewt",
+    "cardText": "[fanfare] Discard a card: Search your deck for a 2-cost Dragonewt follower and 1-cost Dragonewt follower, summon them, then shuffle.\nAt the start of your end phase, if there are at least 3 Dragonewt followers on your field, deal 3 damage to each enemy leader and enemy follower on the field.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "cost": "Discard a card",
+        "body": "Search your deck for a 2-cost Dragonewt follower and 1-cost Dragonewt follower, summon them, then shuffle."
+      },
+      {
+        "key": "StartEndPhase",
+        "text": "At the start of your end phase, if there are at least 3 Dragonewt followers on your field, deal 3 damage to each enemy leader and enemy follower on the field.",
+        "trigger": "At the start of your end phase,",
+        "body": "If there are at least 3 Dragonewt followers on your field, deal 3 damage to each enemy leader and enemy follower on the field."
+      }
+    ]
+  },
+  {
+    "id": "BP21-059EN",
+    "name": "Grand Slam Tamer",
+    "trait": "Dragonheart / Academic",
+    "cardText": "[evolve] [cost01]: Evolve this.\n[fanfare] If Overflow is active for you, look at the top 3 cards of your deck. You may reveal an Academic card from among them and add it to your hand. Put the rest on the bottom of your deck in any order.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "If Overflow is active for you, look at the top 3 cards of your deck. You may reveal an Academic card from among them and add it to your hand. Put the rest on the bottom of your deck in any order."
+      }
+    ]
+  },
+  {
+    "id": "BP21-060EN",
+    "name": "Grand Slam Tamer (Evolved)",
+    "trait": "Dragonheart / Academic",
+    "cardText": "On Evolve - Select an enemy follower on the field and deal it 2 damage. If a card in your EX area has at least 4 passion counters, deal 4 damage instead. If it has at least 10, give this [defense]+6.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve - ",
+        "body": "Select an enemy follower on the field and deal it 2 damage. If a card in your EX area has at least 4 passion counters, deal 4 damage instead. If it has at least 10, give this [defense]+6."
+      },
+      {
+        "key": "Damage",
+        "body": "Select an enemy follower on the field and deal it 2 damage. If a card in your EX area has at least 4 passion counters, deal 4 damage instead. If it has at least 10, give this [defense]+6."
+      }
+    ]
+  },
+  {
+    "id": "BP21-061EN",
+    "name": "Dion, Scarlet Scion",
+    "trait": "Dragonewt / Academic",
+    "cardText": "Rush. Assail.\nStrike - If a card in your EX area has at least 4 passion counters, increase your max play points by 1. If it has at least 10, give this [defense]+6.",
+    "effectText": [
+      {
+        "key": "Strike",
+        "trigger": "Strike - ",
+        "body": "If a card in your EX area has at least 4 passion counters, increase your max play points by 1. If it has at least 10, give this [defense]+6."
+      }
+    ]
+  },
+  {
+    "id": "BP21-062EN",
+    "name": "Argente, Purest Silver",
+    "trait": "Dragonewt",
+    "cardText": "Ward.\n[fanfare] Draw a card.\nAt the start of your end phase, if there's a Lumiore, Prestigious Gold on your field, give your leader [defense]+3.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Draw a card."
+      },
+      {
+        "key": "StartEndPhase",
+        "text": "At the start of your end phase, if there's a Lumiore, Prestigious Gold on your field, give your leader [defense]+3.",
+        "trigger": "At the start of your end phase, ",
+        "body": "If there's a Lumiore, Prestigious Gold on your field, give your leader [defense]+3."
+      }
+    ]
+  },
+  {
+    "id": "BP21-063EN",
+    "name": "Dragonborn Striker",
+    "trait": "Dragonewt / Academic",
+    "cardText": "[evolve] [cost03]: Evolve this.\nStorm.\nStrike - If a card in your EX area has at least 4 passion counters, evolve this. If it has at least 10, give this [defense]+6.",
+    "effectText": [
+      {
+        "key": "Strike",
+        "trigger": "Strike - ",
+        "body": "If a card in your EX area has at least 4 passion counters, evolve this. If it has at least 10, give this [defense]+6."
+      },
+      {
+        "key": "Evolve",
+        "body": "If a card in your EX area has at least 4 passion counters, evolve this. If it has at least 10, give this [defense]+6."
+      }
+    ]
+  },
+  {
+    "id": "BP21-064EN",
+    "name": "Dragonborn Striker (Evolved)",
+    "trait": "Dragonewt / Academic",
+    "cardText": "Storm."
+  },
+  {
+    "id": "BP21-065EN",
+    "name": "Gunbein, Lofty Dragonewt",
+    "trait": "Dragonewt / Academic",
+    "cardText": "Ward.\n[fanfare] [cost02]: Search your deck for a Gunbein, Lofty Dragonewt, summon it, then shuffle.\n[act] [engage]: Select an enemy follower on the field and, if a card in your EX area has at least 4 passion counters, deal the selected follower 4 damage. If it has at least 10, give this [defense]+6.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "cost": "[cost02]",
+        "body": "Search your deck for a Gunbein, Lofty Dragonewt, summon it, then shuffle."
+      },
+      {
+        "key": "Act",
+        "trigger": "[act]",
+        "cost": "[engage]",
+        "body": "Select an enemy follower on the field and, if a card in your EX area has at least 4 passion counters, deal the selected follower 4 damage. If it has at least 10, give this [defense]+6."
+      },
+      {
+        "key": "Damage",
+        "body": "Select an enemy follower on the field and, if a card in your EX area has at least 4 passion counters, deal the selected follower 4 damage. If it has at least 10, give this [defense]+6."
+      }
+    ]
+  },
+  {
+    "id": "BP21-066EN",
+    "name": "Dragonewt Charlotte",
+    "trait": "Dragonheart / Dragonewt",
+    "cardText": "Storm. Ward.\n[fanfare] Reveal the top card of your deck. If it's a [dragoncraft] follower, summon it. If not, draw a card.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Reveal the top card of your deck. If it's a [dragoncraft] follower, summon it. If not, draw a card."
+      }
+    ]
+  },
+  {
+    "id": "BP21-067EN",
+    "name": "Ipupiara",
+    "trait": "Marine",
+    "cardText": "[evolve] [cost02]: Evolve this.\n[fanfare] If this wasn't put onto the field from hand, evolve it.",
+    "effectText": [
+      {
+        "key": "FanfareNotHand",
+        "trigger": "[fanfare]",
+        "body": "If this wasn't put onto the field from hand, evolve it."
+      }
+    ]
+  },
+  {
+    "id": "BP21-068EN",
+    "name": "Ipupiara (Evolved)",
+    "trait": "Marine",
+    "cardText": "Assail. Bane.\nStrike - Deal 2 damage to each enemy leader.",
+    "effectText": [
+      {
+        "key": "Strike",
+        "trigger": "Strike - ",
+        "body": "Deal 2 damage to each enemy leader."
+      }
+    ]
+  },
+  {
+    "id": "BP21-069EN",
+    "name": "Megalorca Rider",
+    "trait": "Marine / Academic",
+    "cardText": "Ward.\n[act] [engage]: If a card in your EX area has at least 4 passion counters, give your leader [defense]+2. If it has at least 10, give this [defense]+6.\n[lastwords] Draw a card.",
+    "effectText": [
+      {
+        "key": "Act",
+        "trigger": "[act]",
+        "cost": "[engage]",
+        "body": "If a card in your EX area has at least 4 passion counters, give your leader [defense]+2. If it has at least 10, give this [defense]+6."
+      },
+      {
+        "key": "LastWords",
+        "trigger": "[lastwords]",
+        "body": "Draw a card."
+      }
+    ]
+  },
+  {
+    "id": "BP21-070EN",
+    "name": "Augite Wyrm",
+    "trait": "Wyrmkin",
+    "cardText": "[fanfare] Deal 6 damage to each enemy follower on the field.\n[act] [cost01], discard this: Draw a card.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Deal 6 damage to each enemy follower on the field."
+      },
+      {
+        "key": "ActFromHand",
+        "trigger": "[act]",
+        "cost": "[cost01], discard this",
+        "body": "Draw a card."
+      }
+    ]
+  },
+  {
+    "id": "BP21-071EN",
+    "name": "Stormscale",
+    "trait": "Wyrmkin",
+    "cardText": "[fanfare] Do the following 2 times. \"Put the top card of your deck into your EX area.\"\nOnce per turn, when a non-[dragoncraft] card is put into your EX area, select an enemy follower on the field. Deal it 5 damage and give your leader [defense]+2.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Do the following 2 times. \"Put the top card of your deck into your EX area.\""
+      },
+      {
+        "key": "OnOtherEnterExArea",
+        "text": "Once per turn, when a non-[dragoncraft] card is put into your EX area, select an enemy follower on the field. Deal it 5 damage and give your leader [defense]+2.",
+        "trigger": "Once per turn, when a non-[dragoncraft] card is put into your EX area,",
+        "body": "Select an enemy follower on the field. Deal it 5 damage and give your leader [defense]+2."
+      },
+      {
+        "key": "Damage",
+        "text": "Once per turn, when a non-[dragoncraft] card is put into your EX area, select an enemy follower on the field. Deal it 5 damage and give your leader [defense]+2.",
+        "trigger": "Once per turn, when a non-[dragoncraft] card is put into your EX area,",
+        "body": "Select an enemy follower on the field. Deal it 5 damage and give your leader [defense]+2."
+      }
+    ]
+  },
+  {
+    "id": "BP21-072EN",
+    "name": "Dragon Hunt",
+    "trait": "Wyrmkin / Cutthroat",
+    "cardText": "Select an enemy follower on the field. Destroy it and, if it costs 4 or more, draw a card.",
+    "effectText": [
+      {
+        "key": "Spell",
+        "body": "Select an enemy follower on the field. Destroy it and, if it costs 4 or more, draw a card."
+      }
+    ]
+  }
+]
