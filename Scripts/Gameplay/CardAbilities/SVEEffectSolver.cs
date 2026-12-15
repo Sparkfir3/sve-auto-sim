@@ -196,6 +196,8 @@ namespace SVESimulator
                     // Fanfare/other fanfare
                     SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnOtherCardEnterFieldTrigger>(gameState, card, originZone, field, player,
                         x => x.MatchesFilter(card), false);
+                    SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveFromExAreaOnOtherCardEnterFieldTrigger>(gameState, card, originZone, player.namedZones[SVEProperties.Zones.ExArea],
+                        player, x => x.MatchesFilter(card), false);
                     if(originZone.Equals(SVEProperties.Zones.Cemetery))
                         SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnOtherCardCemeteryToField>(gameState, card, originZone, field, player,
                             x => x.MatchesFilter(card), false);
@@ -338,6 +340,8 @@ namespace SVESimulator
                     // Hand
                     case SVEProperties.Zones.Hand when player.netId.isLocalPlayer:
                         SVEEffectPool.Instance.TriggerPendingEffects<SveOnDiscardedTrigger>(gameState, card, card.ownerPlayer, _ => true, false);
+                        SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnPlayerDiscardTrigger>(gameState, card, player.namedZones[SVEProperties.Zones.Field], player,
+                            x => x.MatchesFilter(card), false);
                         if(metadata?.TryGetValue(SVEProperties.MetadataKeys.SourceCardInstanceId, out string sourceCardInstanceId) ?? false)
                         {
                             try
@@ -511,6 +515,8 @@ namespace SVESimulator
 
                     SVEEffectPool.Instance.TriggerPendingEffects<SveOnCardEnterFieldTrigger>(gameState, card, player, _ => true, false);
                     SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnOtherCardEnterFieldTrigger>(gameState, card, SVEProperties.Zones.Field, targetZone,
+                        player, x => x.MatchesFilter(card), false);
+                    SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveFromExAreaOnOtherCardEnterFieldTrigger>(gameState, card, SVEProperties.Zones.Field, player.namedZones[SVEProperties.Zones.ExArea],
                         player, x => x.MatchesFilter(card), false);
                 }
                 else if(targetZone == player.namedZones[SVEProperties.Zones.ExArea])

@@ -37,7 +37,9 @@ namespace SVESimulator.SveScript
             { "OnOtherLeaveField", new EffectTriggerInfo("SVESimulator.SveOnOtherCardLeaveFieldTrigger", TriggerParameterType.Filter) },
             { "OnOtherFieldToCemetery", new EffectTriggerInfo("SVESimulator.SveOnOtherCardFieldToCemetery", TriggerParameterType.Filter) },
             { "OnOtherReturnToHandFromField", new EffectTriggerInfo("SVESimulator.SveOnOtherCardReturnToHandFromField", TriggerParameterType.Filter) },
-            { "OnOtherCemeteryToField", new EffectTriggerInfo("SVESimulator.SveOnOtherCardCemeteryToField") },
+            { "OnOtherCemeteryToField", new EffectTriggerInfo("SVESimulator.SveOnOtherCardCemeteryToField", TriggerParameterType.Filter) },
+
+            { "FromExAreaOnOtherCardEnterField", new EffectTriggerInfo("SVESimulator.SveFromExAreaOnOtherCardEnterFieldTrigger", TriggerParameterType.Filter) },
 
             // Card Movement - From Field (Other, Opponent Cards)
             { "OnOpponentCardEnterField", new EffectTriggerInfo("SVESimulator.SveOnOpponentCardEnterFieldTrigger", TriggerParameterType.Filter) },
@@ -60,6 +62,7 @@ namespace SVESimulator.SveScript
             { "OnOtherRace", new EffectTriggerInfo("SVESimulator.SveOnOtherRaceTrigger", TriggerParameterType.Filter) },
             { "OnPlayCard", new EffectTriggerInfo("SVESimulator.SveOnPlayCardTrigger", TriggerParameterType.Filter) },
             { "OnPlaySpell", new EffectTriggerInfo("SVESimulator.SveOnPlaySpellTrigger", TriggerParameterType.Filter) },
+            { "OnPlayerDiscard", new EffectTriggerInfo("SVESimulator.SveOnPlayerDiscardTrigger", TriggerParameterType.Filter) },
             { "OnPlayOrFuse", new EffectTriggerInfo("SVESimulator.SveOnPlayCardOrFuseTrigger", TriggerParameterType.Filter) },
             { "OnPlayOrFuseFromEx", new EffectTriggerInfo("SVESimulator.SveOnPlayCardOrFuseFromExTrigger", TriggerParameterType.Filter) },
             { "OnThisFused", new EffectTriggerInfo("SVESimulator.SveOnThisFusedTrigger", TriggerParameterType.Filter) },

@@ -67,6 +67,8 @@ namespace SVESimulator
     public class SveOnOtherCardReturnToHandFromField : SveTriggerWithFilter { }
     public class SveOnOtherCardCemeteryToField : SveTriggerWithFilter { }
 
+    public class SveFromExAreaOnOtherCardEnterFieldTrigger : SveTriggerWithFilter { }
+
     // Opponent cards
     public class SveOnOpponentCardEnterFieldTrigger : SveTriggerWithFilter { }
     public class SveOnOpponentCardLeaveFieldTrigger : SveTriggerWithFilter { }
@@ -102,6 +104,7 @@ namespace SVESimulator
 
     public class SveOnPlayCardTrigger : SveTriggerWithFilter { }
     public class SveOnPlaySpellTrigger : SveTriggerWithFilter { }
+    public class SveOnPlayerDiscardTrigger : SveTriggerWithFilter { }
 
     public class SveOnPlayCardOrFuseTrigger : SveTriggerWithFilter { }
     public class SveOnPlayCardOrFuseFromExTrigger : SveTriggerWithFilter { }
