@@ -60,7 +60,7 @@ cost 2;
 text "At the start of your main phase, roll a 6-sided die. If you roll a 1, deal 5 damage to your leader. If you roll a 2, 3, 4, or 5, draw a card. If you roll a 6, give your leader [defense]+3 and destroy this card.";
 
 ability StartMainPhase {
-    effect RollDice(DamageSelf, Draw, Draw, Draw, Draw, DefenseAndDestroy);
+    effect RollDiceForEffect(DamageSelf, Draw, Draw, Draw, Draw, DefenseAndDestroy);
 }
 ability Spell name DamageSelf {
     effect DealDamage(5) to Leader;

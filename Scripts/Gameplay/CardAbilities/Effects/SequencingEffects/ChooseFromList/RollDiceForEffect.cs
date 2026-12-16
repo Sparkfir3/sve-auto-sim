@@ -6,7 +6,7 @@ using CCGKit;
 
 namespace SVESimulator
 {
-    public class RollDiceEffect : SveEffect
+    public class RollDiceForEffect : SveEffect
     {
         [StringField("Effect 1", width = 200), Order(1)]
         public string effectName1;
