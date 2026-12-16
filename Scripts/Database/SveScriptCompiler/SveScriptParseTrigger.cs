@@ -91,6 +91,10 @@ namespace SVESimulator.SveScript
             // Other
             { "OnLeaderGainDefense", new EffectTriggerInfo("SVESimulator.SveOnLeaderGainDefenseTrigger") },
             { "OnLeaderLoseDefense", new EffectTriggerInfo("SVESimulator.SveOnLeaderLoseDefenseTrigger") },
+            { "OnLeaderTakeDamage", new EffectTriggerInfo("SVESimulator.SveOnLeaderTakeDamageTrigger") },
+            { "OnLeaderTakeCombatDamage", new EffectTriggerInfo("SVESimulator.SveOnLeaderTakeCombatDamageTrigger") },
+            { "OnLeaderTakeAbilityDamage", new EffectTriggerInfo("SVESimulator.SveOnLeaderTakeAbilityDamageTrigger") },
+
             { "OnSelectedForAbility", new EffectTriggerInfo("SVESimulator.SveOnSelectedForAbilityTrigger") },
 
             { "OnRollDie", new EffectTriggerInfo("SVESimulator.SveOnRollDieTrigger") },

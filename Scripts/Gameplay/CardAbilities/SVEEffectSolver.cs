@@ -894,8 +894,22 @@ namespace SVESimulator
                     SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnLeaderGainDefenseTrigger>(gameState, player.namedZones[SVEProperties.Zones.Leader].cards[0],
                         SVEProperties.Zones.Leader, player.namedZones[SVEProperties.Zones.Field], player, _ => true, false);
                 else if(amount < 0)
+                {
                     SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnLeaderLoseDefenseTrigger>(gameState, player.namedZones[SVEProperties.Zones.Leader].cards[0],
                         SVEProperties.Zones.Leader, player.namedZones[SVEProperties.Zones.Field], player, _ => true, false);
+                    // damage types
+                    if(modifierType.HasFlag(SVEProperties.StatModifierType.Damage))
+                    {
+                        SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnLeaderTakeDamageTrigger>(gameState, player.namedZones[SVEProperties.Zones.Leader].cards[0],
+                            SVEProperties.Zones.Leader, player.namedZones[SVEProperties.Zones.Field], player, _ => true, false);
+                        if(modifierType.HasFlag(SVEProperties.StatModifierType.CombatDamage))
+                            SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnLeaderTakeCombatDamageTrigger>(gameState, player.namedZones[SVEProperties.Zones.Leader].cards[0],
+                                SVEProperties.Zones.Leader, player.namedZones[SVEProperties.Zones.Field], player, _ => true, false);
+                        else if(modifierType.HasFlag(SVEProperties.StatModifierType.AbilityDamage))
+                            SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnLeaderTakeAbilityDamageTrigger>(gameState, player.namedZones[SVEProperties.Zones.Leader].cards[0],
+                                SVEProperties.Zones.Leader, player.namedZones[SVEProperties.Zones.Field], player, _ => true, false);
+                    }
+                }
             }
         }
 

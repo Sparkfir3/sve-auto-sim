@@ -158,6 +158,10 @@ namespace SVESimulator
 
     public class SveOnLeaderGainDefenseTrigger : SveTrigger { }
     public class SveOnLeaderLoseDefenseTrigger : SveTrigger { }
+    public class SveOnLeaderTakeDamageTrigger : SveTrigger { }
+    public class SveOnLeaderTakeCombatDamageTrigger : SveTrigger { }
+    public class SveOnLeaderTakeAbilityDamageTrigger : SveTrigger { }
+
     public class SveOnSelectedForAbilityTrigger : SveTrigger { }
 
     public class SveOnRollDieTrigger : SveTrigger {}
