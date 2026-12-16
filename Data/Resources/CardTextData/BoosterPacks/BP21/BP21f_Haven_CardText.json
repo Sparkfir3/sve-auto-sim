@@ -1,0 +1,323 @@
+[
+  {
+    "id": "BP21-091EN",
+    "name": "Verdilia, Rogue Professor",
+    "trait": "Luminary / Academic",
+    "cardText": "[evolve] [cost01]: Evolve this.\nWard.\n[fanfare] Select an enemy follower on the field and, if this was put onto the field by an ability, deal the selected follower 2 damage.",
+    "effectText": [
+      {
+        "key": "FanfareNotByAbility",
+        "trigger": "[fanfare]",
+        "body": "Select an enemy follower on the field and, if this was put onto the field by an ability, deal the selected follower 2 damage."
+      },
+      {
+        "key": "FanfareByAbility",
+        "trigger": "[fanfare]",
+        "body": "Select an enemy follower on the field and, if this was put onto the field by an ability, deal the selected follower 2 damage."
+      }
+    ]
+  },
+  {
+    "id": "BP21-092EN",
+    "name": "Verdilia, Rogue Professor (Evolved)",
+    "trait": "Luminary / Academic",
+    "cardText": "Ward.\nOn Evolve - Give your leader [defense]+1. Draw a card.\nOn Super-Evolve - Put a Cyclical Guidance token into your EX area.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "text": "",
+        "trigger": "On Evolve - ",
+        "cost": "",
+        "body": "Give your leader [defense]+1. Draw a card."
+      },
+      {
+        "key": "OnSuperEvolve",
+        "trigger": "On Super-Evolve - ",
+        "body": "Put a Cyclical Guidance token into your EX area."
+      }
+    ]
+  },
+  {
+    "id": "BP21-093EN",
+    "name": "Elluvia, Graceful Lady",
+    "trait": "Faith / Academic / Lightborne",
+    "cardText": "[fanfare] You may summon an Academic follower not named Elluvia, Graceful Lady that costs X or less from your hand. X equals your play points.\nTwice per turn, when your leader gains [defense], give each other follower on your field [attack]+1/[defense]+1.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "You may summon an Academic follower not named Elluvia, Graceful Lady that costs X or less from your hand. X equals your play points."
+      },
+      {
+        "key": "OnLeaderGainDefense",
+        "text": "Twice per turn, when your leader gains [defense], give each other follower on your field [attack]+1/[defense]+1.",
+        "trigger": "Twice per turn, when your leader gains [defense],",
+        "body": "Give each other follower on your field [attack]+1/[defense]+1."
+      }
+    ]
+  },
+  {
+    "id": "BP21-094EN",
+    "name": "Wilbert, Desolate Paladin",
+    "trait": "Arena / Luminary",
+    "cardText": "[evolve] [cost01]: Evolve this.\nWard.\n[fanfare] Summon a Holy Cavalier token.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Summon a Holy Cavalier token."
+      }
+    ]
+  },
+  {
+    "id": "BP21-095EN",
+    "name": "Wilbert, Desolate Paladin (Evolved)",
+    "trait": "Arena / Luminary",
+    "cardText": "Ward.\nOn Evolve - Choose 1. (1) Summon a Holy Cavalier token. Give each Holy Cavalier on your field [attack]+1 and Assail. (2) Put a Crest: Wilbert, Desolate Paladin token into your EX area.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve - ",
+        "body": "Choose 1. (1) Summon a Holy Cavalier token. Give each Holy Cavalier on your field [attack]+1 and Assail. (2) Put a Crest: Wilbert, Desolate Paladin token into your EX area."
+      },
+      {
+        "key": "Cavalier",
+        "body": "Summon a Holy Cavalier token. Give each Holy Cavalier on your field [attack]+1 and Assail."
+      },
+      {
+        "key": "Crest",
+        "body": "Put a Crest: Wilbert, Desolate Paladin token into your EX area."
+      }
+    ]
+  },
+  {
+    "id": "BP21-096EN",
+    "name": "Lou, Lady-in-Training",
+    "trait": "Faith / Academic / Lightborne",
+    "cardText": "[evolve] [cost01]: Evolve this. Activate only if this has gained [defense] this turn.\n[fanfare] If there's another Academic follower on your field, give your leader [defense]+1.",
+    "effectText": [
+      {
+        "key": "Act",
+        "trigger": "[evolve]",
+        "cost": "[cost01]",
+        "body": "Evolve this. Activate only if this has gained [defense] this turn."
+      },
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "If there's another Academic follower on your field, give your leader [defense]+1."
+      }
+    ]
+  },
+  {
+    "id": "BP21-097EN",
+    "name": "Lou, Lady-in-Training (Evolved)",
+    "trait": "Faith / Academic / Lightborne",
+    "cardText": "On Evolve - Select an enemy follower on the field and deal it damage equal to this follower's attack.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve - ",
+        "body": "Select an enemy follower on the field and deal it damage equal to this follower's attack."
+      }
+    ]
+  },
+  {
+    "id": "BP21-098EN",
+    "name": "Kira, Resilient Maiden",
+    "trait": "Faith / Academic / Lightborne",
+    "cardText": "Ward.\n[fanfare] [cost03]: Search your deck for an Elluvia, Graceful Lady, summon it, then shuffle.\n[act] [engage]: Give your leader [defense]+1. Activate only if there's another Academic follower on your field.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "cost": "[cost03]",
+        "body": "Search your deck for an Elluvia, Graceful Lady, summon it, then shuffle."
+      },
+      {
+        "key": "Act",
+        "trigger": "[act]",
+        "cost": "[engage]",
+        "body": "Give your leader [defense]+1. Activate only if there's another Academic follower on your field."
+      }
+    ]
+  },
+  {
+    "id": "BP21-099EN",
+    "name": "Orchid's Examination Hall",
+    "trait": "Faith / Academic / Lightborne",
+    "cardText": "[act] [engage]: Select an Academic follower on your field and give it [attack]+1/[defense]+1. Activate only if your leader has gained [defense] this turn.\n[act] [cost01], discard an Academic amulet: Search your deck for a 1-cost Academic follower, reveal it, add it to your hand, then shuffle. Activate only once per turn.",
+    "effectText": [
+      {
+        "key": "AtkDef",
+        "trigger": "[act]",
+        "cost": "[engage]",
+        "body": "Select an Academic follower on your field and give it [attack]+1/[defense]+1. Activate only if your leader has gained [defense] this turn."
+      },
+      {
+        "key": "Search",
+        "trigger": "[act]",
+        "cost": "[cost01], discard an Academic amulet",
+        "body": "Search your deck for a 1-cost Academic follower, reveal it, add it to your hand, then shuffle. Activate only once per turn."
+      }
+    ]
+  },
+  {
+    "id": "BP21-100EN",
+    "name": "Pureflame Lady",
+    "trait": "Faith / Academic / Lightborne",
+    "cardText": "[evolve] [cost01]: Evolve this.\n[fanfare] If there's another Academic follower on your field, give this [attack]+1/[defense]+1.\nWhenever this gains [defense], deal 1 damage to each enemy follower on the field.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "If there's another Academic follower on your field, give this [attack]+1/[defense]+1."
+      },
+      {
+        "key": "OnGainDefense",
+        "text": "Whenever this gains [defense], deal 1 damage to each enemy follower on the field.",
+        "trigger": "Whenever this gains [defense],",
+        "body": "Deal 1 damage to each enemy follower on the field."
+      }
+    ]
+  },
+  {
+    "id": "BP21-101EN",
+    "name": "Pureflame Lady (Evolved)",
+    "trait": "Faith / Academic / Lightborne",
+    "cardText": "On Evolve - Select your leader or a follower on your field and give it [defense]+2.\nWhenever this gains [defense], deal 1 damage to each enemy follower on the field.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve - ",
+        "body": "Select your leader or a follower on your field and give it [defense]+2."
+      },
+      {
+        "key": "OnGainDefense",
+        "text": "Whenever this gains [defense], deal 1 damage to each enemy follower on the field.",
+        "trigger": "Whenever this gains [defense],",
+        "body": "Deal 1 damage to each enemy follower on the field."
+      }
+    ]
+  },
+  {
+    "id": "BP21-102EN",
+    "name": "Kyrie, Fragment of Hope",
+    "trait": "Supreme",
+    "cardText": "Ward.\n[fanfare] Draw a card. Recover 3 play points.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Draw a card. Recover 3 play points."
+      }
+    ]
+  },
+  {
+    "id": "BP21-103EN",
+    "name": "Pureflower Maiden",
+    "trait": "Faith / Academic / Lightborne / Beast",
+    "cardText": "Once per turn, when this gains [defense], draw a card.\n[act] [engage]: Give your leader [defense]+1. Activate only if there's another Academic follower on your field.",
+    "effectText": [
+      {
+        "key": "OnGainDefense",
+        "text": "Once per turn, when this gains [defense], draw a card.",
+        "trigger": "Once per turn, when this gains [defense],",
+        "body": "Draw a card."
+      },
+      {
+        "key": "Act",
+        "trigger": "[act]",
+        "cost": "[engage]",
+        "body": "Give your leader [defense]+1. Activate only if there's another Academic follower on your field."
+      }
+    ]
+  },
+  {
+    "id": "BP21-104EN",
+    "name": "Zlatorog",
+    "trait": "Lightborne / Beast",
+    "cardText": "[evolve] [cost02]: Evolve this.\nWard.\n[fanfare] Draw a card. If this wasn't put onto the field from hand, give it [attack]+2/[defense]+2.",
+    "effectText": [
+      {
+        "key": "Draw",
+        "trigger": "[fanfare]",
+        "body": "Draw a card. If this wasn't put onto the field from hand, give it [attack]+2/[defense]+2."
+      },
+      {
+        "key": "FanfareNotHand",
+        "trigger": "[fanfare]",
+        "body": "Draw a card. If this wasn't put onto the field from hand, give it [attack]+2/[defense]+2."
+      }
+    ]
+  },
+  {
+    "id": "BP21-105EN",
+    "name": "Zlatorog (Evolved)",
+    "trait": "Lightborne / Beast",
+    "cardText": "Ward.\nOn Evolve - You may summon a follower with Ward that costs 5 or less from your hand.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve - ",
+        "body": "You may summon a follower with Ward that costs 5 or less from your hand."
+      }
+    ]
+  },
+  {
+    "id": "BP21-106EN",
+    "name": "Aqua Priestess",
+    "trait": "Faith",
+    "cardText": "Ward.\n[fanfare] Search your deck for a spell that costs 5 or less, put it into your EX area, then shuffle. It costs 5 less to play this turn.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Search your deck for a spell that costs 5 or less, put it into your EX area, then shuffle. It costs 5 less to play this turn."
+      }
+    ]
+  },
+  {
+    "id": "BP21-107EN",
+    "name": "Holy Armored Cheetah",
+    "trait": "Faith / Beast",
+    "cardText": "Whenever your leader gains [defense], give this Storm.",
+    "effectText": [
+      {
+        "key": "OnLeaderGainDefense",
+        "text": "Whenever your leader gains [defense], give this Storm.",
+        "trigger": "Whenever your leader gains [defense],",
+        "body": "Give this Storm."
+      }
+    ]
+  },
+  {
+    "id": "BP21-108EN",
+    "name": "Hierophant's Implements",
+    "trait": "Faith",
+    "cardText": "[act] [engage], bury an amulet: Deal 1 damage to each enemy leader. Give your leader [defense]+1.",
+    "effectText": [
+      {
+        "key": "Act",
+        "trigger": "[act]",
+        "cost": "[engage], bury an amulet",
+        "body": "Deal 1 damage to each enemy leader. Give your leader [defense]+1."
+      }
+    ]
+  },
+  {
+    "id": "BP21-109EN",
+    "name": "Sublime Talisman",
+    "trait": "Faith",
+    "cardText": "Whenever your leader takes ability damage, bury this: Give your leader [defense]+4. Draw a card.",
+    "effectText": [
+      {
+        "key": "OnLeaderTakeAbilityDamage",
+        "text": "Whenever your leader takes ability damage, bury this: Give your leader [defense]+4. Draw a card.",
+        "trigger": "Whenever your leader takes ability damage,",
+        "cost": "Bury this",
+        "body": "Give your leader [defense]+4. Draw a card."
+      }
+    ]
+  }
+]
