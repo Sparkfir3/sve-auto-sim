@@ -1,0 +1,352 @@
+[
+  {
+    "id": "BP21-073EN",
+    "name": "Cornelius, the Corpse King",
+    "trait": "Necromancer / Academic",
+    "cardText": "[evolve] [cost01]: Evolve this.\n[fanfare] Select an Academic follower in your cemetery that costs 2 or less. Summon it and give it \"At the start of your end phase, bury this.\"",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Select an Academic follower in your cemetery that costs 2 or less. Summon it and give it \"At the start of your end phase, bury this.\""
+      },
+      {
+        "key": "Bury",
+        "text": "At the start of your end phase, bury this.",
+        "trigger": "At the start of your end phase,",
+        "body": "Bury this."
+      }
+    ]
+  },
+  {
+    "id": "BP21-074EN",
+    "name": "Cornelius, the Corpse King (Evolved)",
+    "trait": "Necromancer / Academic",
+    "cardText": "On Evolve - Select an Academic follower in your cemetery that costs 3 or less and summon it.\nOn Super-Evolve - Do the following 3 times. \"Roll a 6-sided die.\"",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve - ",
+        "body": "Select an Academic follower in your cemetery that costs 3 or less and summon it."
+      },
+      {
+        "key": "OnSuperEvolve",
+        "trigger": "On Super-Evolve - ",
+        "body": "Do the following 3 times. \"Roll a 6-sided die.\""
+      }
+    ]
+  },
+  {
+    "id": "BP21-075EN",
+    "name": "Galom, Empress Fist",
+    "trait": "Demon / Academic",
+    "cardText": "[fanfare] Roll a 6-sided die.\nWhenever you roll a 6-sided die, select an enemy follower on the field and deal it damage equal to your roll.\nWhenever you roll a 6-sided die, if you roll a 6, deal 4 damage to each enemy leader.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Roll a 6-sided die."
+      },
+      {
+        "key": "OnRollDie1",
+        "text": "Whenever you roll a 6-sided die, select an enemy follower on the field and deal it damage equal to your roll. (Rolled: 1)",
+        "trigger": "Whenever you roll a 6-sided die,",
+        "body": "Select an enemy follower on the field and deal it damage equal to your roll."
+      },
+      {
+        "key": "OnRollDie2",
+        "text": "Whenever you roll a 6-sided die, select an enemy follower on the field and deal it damage equal to your roll. (Rolled: 2)",
+        "trigger": "Whenever you roll a 6-sided die,",
+        "body": "Select an enemy follower on the field and deal it damage equal to your roll."
+      },
+      {
+        "key": "OnRollDie3",
+        "text": "Whenever you roll a 6-sided die, select an enemy follower on the field and deal it damage equal to your roll. (Rolled: 3)",
+        "trigger": "Whenever you roll a 6-sided die,",
+        "body": "Select an enemy follower on the field and deal it damage equal to your roll."
+      },
+      {
+        "key": "OnRollDie4",
+        "text": "Whenever you roll a 6-sided die, select an enemy follower on the field and deal it damage equal to your roll. (Rolled: 4)",
+        "trigger": "Whenever you roll a 6-sided die,",
+        "body": "Select an enemy follower on the field and deal it damage equal to your roll."
+      },
+      {
+        "key": "OnRollDie5",
+        "text": "Whenever you roll a 6-sided die, select an enemy follower on the field and deal it damage equal to your roll. (Rolled: 5)",
+        "trigger": "Whenever you roll a 6-sided die,",
+        "body": "Select an enemy follower on the field and deal it damage equal to your roll."
+      },
+      {
+        "key": "OnRollDie6Target",
+        "text": "Whenever you roll a 6-sided die, select an enemy follower on the field and deal it damage equal to your roll. (Rolled: 6)",
+        "trigger": "Whenever you roll a 6-sided die,",
+        "body": "Select an enemy follower on the field and deal it damage equal to your roll."
+      },
+      {
+        "key": "OnRollDie6Leader",
+        "text": "Whenever you roll a 6-sided die, if you roll a 6, deal 4 damage to each enemy leader.",
+        "trigger": "Whenever you roll a 6-sided die, if you roll a 6,",
+        "body": "Deal 4 damage to each enemy leader."
+      }
+    ]
+  },
+  {
+    "id": "BP21-076EN",
+    "name": "Vulgus, Infernal Headmistress",
+    "trait": "Demon / Academic",
+    "cardText": "[fanfare] Look at the top 2 cards of your deck. You may reveal an Academic card from among them and add it to your hand. Put the rest on the bottom of your deck in any order. The next Academic card that costs 2 or less you play this turn costs 2 less.\n[act] [engage], bury another card: Select an enemy follower on the field. Deal it 3 damage and draw a card. Activate only if you've rolled a 6-sided die this turn.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Look at the top 2 cards of your deck. You may reveal an Academic card from among them and add it to your hand. Put the rest on the bottom of your deck in any order. The next Academic card that costs 2 or less you play this turn costs 2 less."
+      },
+      {
+        "key": "CheckTop",
+        "body": "Look at the top 2 cards of your deck. You may reveal an Academic card from among them and add it to your hand. Put the rest on the bottom of your deck in any order. The next Academic card that costs 2 or less you play this turn costs 2 less."
+      },
+      {
+        "key": "Act",
+        "trigger": "[act]",
+        "cost": "[engage], bury another card",
+        "body": "Select an enemy follower on the field. Deal it 3 damage and draw a card. Activate only if you've rolled a 6-sided die this turn."
+      }
+    ]
+  },
+  {
+    "id": "BP21-077EN",
+    "name": "Arka, Sin Spinner",
+    "trait": "Demon / Academic",
+    "cardText": "[evolve] [cost01]: Evolve this.\nWhenever you roll a 6-sided die, select an enemy follower on the field and deal it 1 damage. If you roll a 6, deal 3 damage instead.",
+    "effectText": [
+      {
+        "key": "OnRollDieNot6",
+        "text": "Whenever you roll a 6-sided die, select an enemy follower on the field and deal it 1 damage. If you roll a 6, deal 3 damage instead. (Rolled: Not 6)",
+        "trigger": "Whenever you roll a 6-sided die,",
+        "body": "Select an enemy follower on the field and deal it 1 damage. If you roll a 6, deal 3 damage instead."
+      },
+      {
+        "key": "OnRollDie6",
+        "text": "Whenever you roll a 6-sided die, select an enemy follower on the field and deal it 1 damage. If you roll a 6, deal 3 damage instead. (Rolled: 6)",
+        "trigger": "Whenever you roll a 6-sided die,",
+        "body": "Select an enemy follower on the field and deal it 1 damage. If you roll a 6, deal 3 damage instead."
+      }
+    ]
+  },
+  {
+    "id": "BP21-078EN",
+    "name": "Arka, Sin Spinner (Evolved)",
+    "trait": "Demon / Academic",
+    "cardText": "Whenever you roll a 6-sided die, select an enemy follower on the field and deal it 1 damage. If you roll a 6, deal 3 damage instead.\nOn Evolve - Do the following 2 times. \"Roll a 6-sided die.\"",
+    "effectText": [
+      {
+        "key": "OnRollDieNot6",
+        "text": "Whenever you roll a 6-sided die, select an enemy follower on the field and deal it 1 damage. If you roll a 6, deal 3 damage instead. (Rolled: Not 6)",
+        "trigger": "Whenever you roll a 6-sided die,",
+        "body": "Select an enemy follower on the field and deal it 1 damage. If you roll a 6, deal 3 damage instead."
+      },
+      {
+        "key": "OnRollDie6",
+        "text": "Whenever you roll a 6-sided die, select an enemy follower on the field and deal it 1 damage. If you roll a 6, deal 3 damage instead. (Rolled: 6)",
+        "trigger": "Whenever you roll a 6-sided die,",
+        "body": "Select an enemy follower on the field and deal it 1 damage. If you roll a 6, deal 3 damage instead."
+      },
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve - ",
+        "body": "Do the following 2 times. \"Roll a 6-sided die.\""
+      }
+    ]
+  },
+  {
+    "id": "BP21-079EN",
+    "name": "Exella, Nocturnal General",
+    "trait": "Demon",
+    "cardText": "Storm.\nStrike - Give this [attack]+X, where X equals the number of other followers on your field with Storm.",
+    "effectText": [
+      {
+        "key": "Strike",
+        "trigger": "Strike - ",
+        "body": "Give this [attack]+X, where X equals the number of other followers on your field with Storm."
+      }
+    ]
+  },
+  {
+    "id": "BP21-080EN",
+    "name": "Bad-Girl Life",
+    "trait": "Demon / Academic",
+    "cardText": "Draw a card. Do the following 2 times. \"Roll a 6-sided die.\""
+  },
+  {
+    "id": "BP21-081EN",
+    "name": "Mach-Speed Maron",
+    "trait": "Demon / Academic",
+    "cardText": "[evolve] [cost03]: Evolve this.\n[fanfare] Roll a 6-sided die. If you've rolled a 6 this turn, evolve this.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Roll a 6-sided die. If you've rolled a 6 this turn, evolve this."
+      },
+      {
+        "key": "Evolve",
+        "body": "If you've rolled a 6 this turn, evolve this."
+      }
+    ]
+  },
+  {
+    "id": "BP21-082EN",
+    "name": "Mach-Speed Maron (Evolved)",
+    "trait": "Demon / Academic",
+    "cardText": "Storm."
+  },
+  {
+    "id": "BP21-083EN",
+    "name": "Demon-Eyed Gangster",
+    "trait": "Demon / Academic",
+    "cardText": "Whenever you roll a 6-sided die, if you roll a 6, deal 2 damage to each enemy leader.\n[act] [cost00]: Roll a 6-sided die. Activate only once per turn.",
+    "effectText": [
+      {
+        "key": "OnRollDie6",
+        "body": "Whenever you roll a 6-sided die, if you roll a 6, deal 2 damage to each enemy leader. (Rolled: 6)"
+      },
+      {
+        "key": "Act",
+        "trigger": "[act]",
+        "cost": "[cost00]",
+        "body": "Roll a 6-sided die. Activate only once per turn."
+      }
+    ]
+  },
+  {
+    "id": "BP21-084EN",
+    "name": "Noble Demoness",
+    "trait": "Demon",
+    "cardText": "Whenever another 2-cost follower is put onto your field, deal 1 damage to each enemy leader.",
+    "effectText": [
+      {
+        "key": "OnOtherEnterField",
+        "text": "Whenever another 2-cost follower is put onto your field, deal 1 damage to each enemy leader.",
+        "trigger": "Whenever another 2-cost follower is put onto your field,",
+        "body": "Deal 1 damage to each enemy leader."
+      }
+    ]
+  },
+  {
+    "id": "BP21-085EN",
+    "name": "Bonebreaker Bladesman",
+    "trait": "Departed / Cutthroat",
+    "cardText": "[evolve] [cost05]: Evolve this.\nAssail.\nFollower Strike - Deal each enemy leader damage equal to this follower's attack.",
+    "effectText": [
+      {
+        "key": "FollowerStrike",
+        "trigger": "Follower Strike - ",
+        "body": "Deal each enemy leader damage equal to this follower's attack."
+      }
+    ]
+  },
+  {
+    "id": "BP21-086EN",
+    "name": "Bonebreaker Bladesman (Evolved)",
+    "trait": "Departed / Cutthroat",
+    "cardText": "Assail.\nOn Evolve - Select an enemy follower on the field and deal it 4 damage.\nFollower Strike - Deal each enemy leader damage equal to this follower's attack.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve - ",
+        "body": "Select an enemy follower on the field and deal it 4 damage."
+      },
+      {
+        "key": "FollowerStrike",
+        "trigger": "Follower Strike - ",
+        "body": "Deal each enemy leader damage equal to this follower's attack."
+      }
+    ]
+  },
+  {
+    "id": "BP21-087EN",
+    "name": "Denan, Big Bad Boss",
+    "trait": "Demon / Academic",
+    "cardText": "Whenever you roll a 6-sided die, select a follower on your field. If you roll a 6, give it [attack]+1/[defense]+1.\n[act] [cost00]: Roll a 6-sided die. Activate only once per turn.",
+    "effectText": [
+      {
+        "key": "OnRollDieNot6",
+        "text": "Whenever you roll a 6-sided die, select a follower on your field. If you roll a 6, give it [attack]+1/[defense]+1. (Rolled: Not 6)",
+        "trigger": "Whenever you roll a 6-sided die,",
+        "body": "Select a follower on your field. If you roll a 6, give it [attack]+1/[defense]+1."
+      },
+      {
+        "key": "OnRollDie6",
+        "text": "Whenever you roll a 6-sided die, select a follower on your field. If you roll a 6, give it [attack]+1/[defense]+1. (Rolled: 6)",
+        "trigger": "Whenever you roll a 6-sided die,",
+        "body": "Select a follower on your field. If you roll a 6, give it [attack]+1/[defense]+1."
+      },
+      {
+        "key": "Act",
+        "trigger": "[act]",
+        "cost": "[cost00]",
+        "body": "Roll a 6-sided die. Activate only once per turn."
+      }
+    ]
+  },
+  {
+    "id": "BP21-088EN",
+    "name": "Malicious Blader",
+    "trait": "Cutthroat",
+    "cardText": "[fanfare] If there are at least five 2-cost cards in your cemetery, recover 2 play points.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "If there are at least five 2-cost cards in your cemetery, recover 2 play points."
+      }
+    ]
+  },
+  {
+    "id": "BP21-089EN",
+    "name": "Serenading Succubus",
+    "trait": "Demon",
+    "cardText": "At the start of your end phase, select up to 2 enemy followers on the field and engage them. They don't refresh during their controller's next start phase. Give your leader [defense]+3.",
+    "effectText": [
+      {
+        "key": "StartEndPhase",
+        "text": "At the start of your end phase, select up to 2 enemy followers on the field and engage them. They don't refresh during their controller's next start phase. Give your leader [defense]+3.",
+        "trigger": "At the start of your end phase,",
+        "body": "Select up to 2 enemy followers on the field and engage them. They don't refresh during their controller's next start phase. Give your leader [defense]+3."
+      }
+    ]
+  },
+  {
+    "id": "BP21-090EN",
+    "name": "Spirit Invasion",
+    "trait": "Departed",
+    "cardText": "Choose up to 2. (1) Banish an [abysscraft] follower from your cemetery: Select an enemy follower on the field and deal it damage equal to 2 times the banished follower's attack. (2) Banish a non-[abysscraft] follower from your cemetery: Select an enemy follower on the field and deal it damage equal to the banished follower's attack.",
+    "effectText": [
+      {
+        "key": "Spell",
+        "body": "Choose up to 2. (1) Banish an [abysscraft] follower from your cemetery: Select an enemy follower on the field and deal it damage equal to 2 times the banished follower's attack. (2) Banish a non-[abysscraft] follower from your cemetery: Select an enemy follower on the field and deal it damage equal to the banished follower's attack."
+      },
+      {
+        "key": "Abyss",
+        "cost": "Banish an [abysscraft] follower from your cemetery",
+        "body": "Select an enemy follower on the field and deal it damage equal to 2 times the banished follower's attack."
+      },
+      {
+        "key": "AbyssDamage",
+        "cost": "Banish an [abysscraft] follower from your cemetery",
+        "body": "Select an enemy follower on the field and deal it damage equal to 2 times the banished follower's attack."
+      },
+      {
+        "key": "NonAbyss",
+        "cost": "Banish a non-[abysscraft] follower from your cemetery",
+        "body": "Select an enemy follower on the field and deal it damage equal to the banished follower's attack."
+      },
+      {
+        "key": "NonAbyssDamage",
+        "cost": "Banish a non-[abysscraft] follower from your cemetery",
+        "body": "Select an enemy follower on the field and deal it damage equal to the banished follower's attack."
+      }
+    ]
+  }
+]
