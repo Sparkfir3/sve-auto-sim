@@ -93,6 +93,15 @@ namespace SVESimulator.SveScript
             { "OnLeaderLoseDefense", new EffectTriggerInfo("SVESimulator.SveOnLeaderLoseDefenseTrigger") },
             { "OnSelectedForAbility", new EffectTriggerInfo("SVESimulator.SveOnSelectedForAbilityTrigger") },
 
+            { "OnRollDie", new EffectTriggerInfo("SVESimulator.SveOnRollDieTrigger") },
+            { "OnRollDie1", new EffectTriggerInfo("SVESimulator.SveOnRollDie1Trigger") },
+            { "OnRollDie2", new EffectTriggerInfo("SVESimulator.SveOnRollDie2Trigger") },
+            { "OnRollDie3", new EffectTriggerInfo("SVESimulator.SveOnRollDie3Trigger") },
+            { "OnRollDie4", new EffectTriggerInfo("SVESimulator.SveOnRollDie4Trigger") },
+            { "OnRollDie5", new EffectTriggerInfo("SVESimulator.SveOnRollDie5Trigger") },
+            { "OnRollDie6", new EffectTriggerInfo("SVESimulator.SveOnRollDie6Trigger") },
+            { "OnRollDieNot6", new EffectTriggerInfo("SVESimulator.SveOnRollDieNot6Trigger") },
+
             { "Spell", new EffectTriggerInfo("SVESimulator.SpellAbility") },
             { "Passive", new EffectTriggerInfo("SVESimulator.PassiveAbilityOnField", TriggerParameterType.CanTargetSelf, TriggerParameterType.Filter) },
             { "ModifiedCost", new EffectTriggerInfo("SVESimulator.ModifiedCostTrigger") },

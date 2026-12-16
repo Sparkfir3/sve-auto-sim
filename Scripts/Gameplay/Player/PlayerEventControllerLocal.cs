@@ -1542,6 +1542,26 @@ namespace SVESimulator
             return output;
         }
 
+        public void RollDice(int amount, out int[] results)
+        {
+            results = new int[amount];
+            for(int i = 0; i < amount; i++)
+            {
+                results[i] = sveEffectSolver.GetRandomNumber(1, 7);
+                playerController.AdditionalStats.DiceRollResultsThisTurn.Add(results[i]);
+            }
+            Debug.Log($"Rolled {amount} dice, results: ({string.Join(", ", results)})");
+            sveEffectSolver.TriggerDiceRollEffectTriggers(playerInfo, results);
+
+            LocalRollDiceMessage msg = new()
+            {
+                playerNetId = netIdentity,
+                amount = amount
+            };
+            NetworkClient.Send(msg);
+            // TODO - dice roll animation
+        }
+
         public void ShuffleCardList(ref List<CardObject> cardList)
         {
             int rngAdvances = 0;

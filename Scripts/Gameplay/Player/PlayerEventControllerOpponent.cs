@@ -755,6 +755,11 @@ namespace SVESimulator
             sveEffectSolver.AdvanceRNG(rngAdvanceCount);
         }
 
+        public void RollDice(int amount)
+        {
+            sveEffectSolver.AdvanceRNG(amount);
+        }
+
         public void TellPerformEffect(OpponentTellOpponentPerformEffectMessage msg)
         {
             CardObject card = CardManager.Instance.GetCardByInstanceId(msg.cardInstanceId);

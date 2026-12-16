@@ -160,6 +160,15 @@ namespace SVESimulator
     public class SveOnLeaderLoseDefenseTrigger : SveTrigger { }
     public class SveOnSelectedForAbilityTrigger : SveTrigger { }
 
+    public class SveOnRollDieTrigger : SveTrigger {}
+    public class SveOnRollDie1Trigger : SveTrigger {}
+    public class SveOnRollDie2Trigger : SveTrigger {}
+    public class SveOnRollDie3Trigger : SveTrigger {}
+    public class SveOnRollDie4Trigger : SveTrigger {}
+    public class SveOnRollDie5Trigger : SveTrigger {}
+    public class SveOnRollDie6Trigger : SveTrigger {}
+    public class SveOnRollDieNot6Trigger : SveTrigger {}
+
     public class SpellAbility : SveTrigger { }
 
     public class PassiveAbilityOnField : SveTrigger

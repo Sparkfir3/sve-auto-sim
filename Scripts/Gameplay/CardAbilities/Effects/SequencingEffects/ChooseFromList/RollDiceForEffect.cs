@@ -27,7 +27,8 @@ namespace SVESimulator
 
         public override void Resolve(PlayerController player, int triggeringCardInstanceId, string triggeringCardZone, int sourceCardInstanceId, string sourceCardZone, Action onComplete = null)
         {
-            int diceResult = player.LocalEvents.GetRandomNumber(0, 6);
+            player.LocalEvents.RollDice(1, out int[] result);
+            int diceResult = (result?[0] ?? 1) - 1; // convert 1-6 result to 0-based index
             string targetEffect = allEffects[diceResult];
             Debug.Log($"Dice roll result = {diceResult}, target effect = {targetEffect}");
 

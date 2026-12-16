@@ -33,6 +33,7 @@ namespace SVESimulator
         public readonly SyncList<PlayedCardData> CardsEvolvedThisTurn = new();
         public readonly SyncList<PlayedCardData> CardsLeftFieldThisTurn = new();
         public readonly SyncList<PlayedCardData> CardsReturnedToHandFromField = new();
+        public readonly SyncList<int> DiceRollResultsThisTurn = new();
 
         public List<PlayedCardData> SpellsPlayedThisTurn => CardsPlayedThisTurn.Where(x =>
             LibraryCardCache.GetCard(x.cardId).IsSpell()).ToList();
@@ -64,6 +65,7 @@ namespace SVESimulator
             CardsEvolvedThisTurn.Clear();
             CardsLeftFieldThisTurn.Clear();
             CardsReturnedToHandFromField.Clear();
+            DiceRollResultsThisTurn.Clear();
         }
 
         // ------------------------------

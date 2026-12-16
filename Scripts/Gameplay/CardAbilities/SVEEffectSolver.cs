@@ -1012,7 +1012,57 @@ namespace SVESimulator
             }
         }
 
-        public int GetRandomNumber(int min, int max) => rng.Next(min, max);
+        public new int GetRandomNumber(int min, int max) => rng.Next(min, max);
+
+        public void TriggerDiceRollEffectTriggers(PlayerInfo player, in int[] diceRollResults)
+        {
+            if(!isPlayerEffectSolver || !player.netId.isLocalPlayer)
+                return;
+            RuntimeCard sourceCardForTrigger = player.namedZones[SVEProperties.Zones.Leader].cards[0];
+            RuntimeZone field = player.namedZones[SVEProperties.Zones.Field];
+            for(int i = 0; i < diceRollResults.Length; i++)
+            {
+                SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnRollDieTrigger>(gameState, sourceCardForTrigger,
+                    SVEProperties.Zones.Leader, field, player, _ => true, false);
+                switch(diceRollResults[i])
+                {
+                    case 1:
+                        SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnRollDie1Trigger>(gameState, sourceCardForTrigger,
+                            SVEProperties.Zones.Leader, field, player, _ => true, false);
+                        SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnRollDieNot6Trigger>(gameState, sourceCardForTrigger,
+                            SVEProperties.Zones.Leader, field, player, _ => true, false);
+                        break;
+                    case 2:
+                        SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnRollDie2Trigger>(gameState, sourceCardForTrigger,
+                            SVEProperties.Zones.Leader, field, player, _ => true, false);
+                        SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnRollDieNot6Trigger>(gameState, sourceCardForTrigger,
+                            SVEProperties.Zones.Leader, field, player, _ => true, false);
+                        break;
+                    case 3:
+                        SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnRollDie3Trigger>(gameState, sourceCardForTrigger,
+                            SVEProperties.Zones.Leader, field, player, _ => true, false);
+                        SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnRollDieNot6Trigger>(gameState, sourceCardForTrigger,
+                            SVEProperties.Zones.Leader, field, player, _ => true, false);
+                        break;
+                    case 4:
+                        SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnRollDie4Trigger>(gameState, sourceCardForTrigger,
+                            SVEProperties.Zones.Leader, field, player, _ => true, false);
+                        SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnRollDieNot6Trigger>(gameState, sourceCardForTrigger,
+                            SVEProperties.Zones.Leader, field, player, _ => true, false);
+                        break;
+                    case 5:
+                        SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnRollDie5Trigger>(gameState, sourceCardForTrigger,
+                            SVEProperties.Zones.Leader, field, player, _ => true, false);
+                        SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnRollDieNot6Trigger>(gameState, sourceCardForTrigger,
+                            SVEProperties.Zones.Leader, field, player, _ => true, false);
+                        break;
+                    case 6:
+                        SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnRollDie6Trigger>(gameState, sourceCardForTrigger,
+                            SVEProperties.Zones.Leader, field, player, _ => true, false);
+                        break;
+                }
+            }
+        }
 
         #endregion
     }

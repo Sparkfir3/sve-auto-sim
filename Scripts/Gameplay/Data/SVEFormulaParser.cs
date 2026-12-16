@@ -425,6 +425,12 @@ namespace SVESimulator
                     return player ? GetMiscPlayerStatFromCardList(player.AdditionalStats.CardsReturnedToHandFromField, filter) : 0;
                 case "spellsPlayed":
                     return player ? GetMiscPlayerStatFromCardList(player.AdditionalStats.SpellsPlayedThisTurn, filter) : 0;
+                case "dieRolled":
+                case "diceRolled":
+                    if(!player)
+                        return 0;
+                    int resultTarget = args.Length >= 2 && int.TryParse(args[1].Trim(), out int parsedResult) ? parsedResult : -1;
+                    return resultTarget < 0 ? player.AdditionalStats.DiceRollResultsThisTurn.Count : player.AdditionalStats.DiceRollResultsThisTurn.Count(x => x == resultTarget);
 
                 // Player Info - Stats
                 case "maxPlayPoints":
