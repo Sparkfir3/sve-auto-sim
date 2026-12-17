@@ -193,6 +193,20 @@ namespace SVESimulator
         }
 
         [Button]
+        public void GiveCounter(SVEProperties.Counters counter = SVEProperties.Counters.Stack, int amount = 1)
+        {
+            GiveCounterEffect giveCounterEffect = new()
+            {
+                target = SVEProperties.SVEEffectTarget.TargetPlayerCardFieldOrEx,
+                keywordType = (int)counter,
+                amount = amount.ToString(),
+                text = $"[Debug Mode] Give {amount} {counter} Counter(s)"
+            };
+            SVEEffectPool.Instance.ResolveEffectImmediate(giveCounterEffect, Player.ZoneController.deckZone.Runtime.cards[0], // dummy card to perform the effect
+                onComplete: () => SVEEffectPool.Instance.CmdExecuteConfirmationTiming());
+        }
+
+        [Button]
         public void TokenToExArea()
         {
             StartCoroutine(Coroutine());

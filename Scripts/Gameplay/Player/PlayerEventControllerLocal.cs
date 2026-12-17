@@ -584,8 +584,8 @@ namespace SVESimulator
                 atkDiff++;
                 defDiff++;
             }
-            ApplyModifierToCard(evolvedCard.RuntimeCard, evolvedCard.RuntimeCard.namedStats[SVEProperties.CardStats.Attack].statId, atkDiff, true, SVEProperties.StatModifierType.StatChange);
-            ApplyModifierToCard(evolvedCard.RuntimeCard, evolvedCard.RuntimeCard.namedStats[SVEProperties.CardStats.Defense].statId, defDiff, true, SVEProperties.StatModifierType.StatChange);
+            ApplyModifierToCard(evolvedCard.RuntimeCard, evolvedCard.RuntimeCard.namedStats[SVEProperties.CardStats.Attack].statId, atkDiff, true, SVEProperties.StatModifierType.OnEvolveCarryOver);
+            ApplyModifierToCard(evolvedCard.RuntimeCard, evolvedCard.RuntimeCard.namedStats[SVEProperties.CardStats.Defense].statId, defDiff, true, SVEProperties.StatModifierType.OnEvolveCarryOver);
 
             return true;
         }

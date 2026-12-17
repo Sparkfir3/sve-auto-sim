@@ -137,7 +137,7 @@ namespace SVESimulator.UI
             string[] filterParams = filterFormula?.Split(" // "); // TODO - better solution than arbitrary string split
             filter = SVEFormulaParser.ParseCardFilterFormula(filterParams?[0], sourceCardInstanceId);
             if(filter.TryGetValue(SVEFormulaParser.CardFilterSetting.MinMaxCount, out string minMaxFormula))
-                SVEFormulaParser.ParseMinMaxCount(minMaxFormula, out minTargetAmount, out maxTargetAmount);
+                SVEFormulaParser.ParseMinMaxCount(minMaxFormula, player, CardManager.Instance.GetRuntimeCardByInstanceId(sourceCardInstanceId), out minTargetAmount, out maxTargetAmount);
             else
                 (minTargetAmount, maxTargetAmount) = (1, 1);
             maxMultiSelectTargets = filterParams != null && filterParams.Length > 1 ? SVEFormulaParser.ParseValue(filterParams[1], player) : 1;

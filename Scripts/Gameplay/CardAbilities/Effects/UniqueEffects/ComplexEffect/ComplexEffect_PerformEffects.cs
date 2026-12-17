@@ -49,7 +49,7 @@ namespace SVESimulator
             if(toPerform.IsNullOrWhiteSpace())
                 yield break;
             string arguments = toPerform.TextInsideBraces(out int openIndex, out _);
-            string effectName = toPerform![..openIndex].Trim();
+            string effectName = openIndex > 0 ? toPerform![..openIndex].Trim() : toPerform!.Trim();
             yield return PerformWithArgs(effectName, arguments, ignoreCosts);
             yield return new WaitForEndOfFrame();
         }

@@ -340,7 +340,7 @@ namespace SVESimulator
                     // Hand
                     case SVEProperties.Zones.Hand when player.netId.isLocalPlayer:
                         SVEEffectPool.Instance.TriggerPendingEffects<SveOnDiscardedTrigger>(gameState, card, card.ownerPlayer, _ => true, false);
-                        SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnPlayerDiscardTrigger>(gameState, card, player.namedZones[SVEProperties.Zones.Field], player,
+                        SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnPlayerDiscardTrigger>(gameState, card, SVEProperties.Zones.Hand, player.namedZones[SVEProperties.Zones.Field], player,
                             x => x.MatchesFilter(card), false);
                         if(metadata?.TryGetValue(SVEProperties.MetadataKeys.SourceCardInstanceId, out string sourceCardInstanceId) ?? false)
                         {
@@ -756,7 +756,7 @@ namespace SVESimulator
             if(checkDefense)
                 isDestroyed = DestroyZeroDefenseFollower(card.ownerPlayer.netId, card);
 
-            if(isPlayerEffectSolver && card.ownerPlayer.netId.isLocalPlayer && addingNewModifier)
+            if(isPlayerEffectSolver && card.ownerPlayer.netId.isLocalPlayer && addingNewModifier && !modifierType.HasFlag(SVEProperties.StatModifierType.OnEvolveCarryOver))
             {
                 if(modifierType == SVEProperties.StatModifierType.AbilityDamage)
                     SVEEffectPool.Instance.TriggerPendingEffects<SveOnTakeAbilityDamageTrigger>(gameState, card, card.ownerPlayer, _ => true, executeConfirmationTiming: false);

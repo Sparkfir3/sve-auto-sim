@@ -89,7 +89,8 @@ namespace SVESimulator
             StatChange = 1,
             Damage = 2,
             CombatDamage = 6,
-            AbilityDamage = 10
+            AbilityDamage = 10,
+            OnEvolveCarryOver = 16,
         }
 
         public static Quaternion CardFaceUpRotation = Quaternion.Euler(0f, 0f, 0f);

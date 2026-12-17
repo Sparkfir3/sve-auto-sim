@@ -112,6 +112,9 @@ namespace SVESimulator
                 case SVEProperties.SVEEffectTarget.TargetPlayerCardFieldOrEx:
                     SelectTargetCardsToResolve(new List<string>() { SVEProperties.Zones.Field, SVEProperties.Zones.ExArea }, null);
                     break;
+                case SVEProperties.SVEEffectTarget.TargetPlayerCardOrLeader:
+                    SelectTargetCardsToResolve(new List<string>() { SVEProperties.Zones.Field, SVEProperties.Zones.Leader }, null);
+                    break;
                 case SVEProperties.SVEEffectTarget.TargetPlayerCardHand:
                     SelectTargetCardsToResolve(new List<string>() { SVEProperties.Zones.Hand }, null);
                     break;

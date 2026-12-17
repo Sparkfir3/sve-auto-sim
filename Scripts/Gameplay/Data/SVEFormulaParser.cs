@@ -334,7 +334,7 @@ namespace SVESimulator
                     usedPlayerReference = false;
                     break;
                 case 'P': // Play Point Cost
-                    value = card != null ? card.namedStats[SVEProperties.CardStats.Cost].effectiveValue : 0;
+                    value = card != null && card.namedStats.TryGetValue(SVEProperties.CardStats.Cost, out Stat costStat) ? costStat.effectiveValue : 0;
                     Debug.Assert(card != null, $"Attempted to parse card's Play Point Cost for value formula {formula}, but no card was provided");
                     usedPlayerReference = false;
                     break;
@@ -550,7 +550,8 @@ namespace SVESimulator
                     if(formula[nextIndex] == 'K') // Token
                         currentFilterData = $"{currentFilterData}{SVEProperties.CardTypes.Token}";
 
-                    filters.Add(filterSetting.Value, currentFilterData);
+                    bool addSuccess = filters.TryAdd(filterSetting.Value, currentFilterData);
+                    Debug.Assert(addSuccess, $"Tried to add duplicate filter setting {filterSetting.Value} with data \"{currentFilterData}\" to filter formula {formula}");
                     nextIndex++;
                     continue;
                 }
