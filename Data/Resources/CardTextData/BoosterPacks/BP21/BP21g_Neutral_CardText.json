@@ -1,0 +1,104 @@
+[
+  {
+    "id": "BP21-110EN",
+    "name": "Lucius, Travelled Trainer",
+    "trait": "Academic",
+    "cardText": "[evolve] [cost01]: Evolve this.\n[fanfare] Give your leader [defense]+1. Draw a card.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Give your leader [defense]+1. Draw a card."
+      }
+    ]
+  },
+  {
+    "id": "BP21-111EN",
+    "name": "Lucius, Travelled Trainer (Evolved)",
+    "trait": "Academic",
+    "cardText": "On Evolve - Discard an Academic card: Select an enemy follower on the field and deal it 4 damage.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve - ",
+        "cost": "Discard an Academic card",
+        "body": "Select an enemy follower on the field and deal it 4 damage."
+      }
+    ]
+  },
+  {
+    "id": "BP21-112EN",
+    "name": "Gretina, Champion Fighter",
+    "trait": "Machina / Academic / Supreme",
+    "cardText": "While you have 0 Super-Evolution Points, this has Storm.\n[act] Discard an Academic card: Select an enemy follower on the field. Deal it 5 damage and draw a card. Activate only once per turn.",
+    "effectText": [
+      {
+        "key": "Act",
+        "trigger": "[act]",
+        "cost": "Discard an Academic card",
+        "body": "Select an enemy follower on the field. Deal it 5 damage and draw a card. Activate only once per turn."
+      }
+    ]
+  },
+  {
+    "id": "BP21-113EN",
+    "name": "Arriet, Luxvoice Learner",
+    "trait": "Academic / Musical",
+    "cardText": "[fanfare] Look at the top 3 cards of your deck. You may reveal an Academic card from among them and add it to your hand. Put the rest on the bottom of your deck in any order. If there are at least 3 Academic followers on your field, give this [attack]+1.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Look at the top 3 cards of your deck. You may reveal an Academic card from among them and add it to your hand. Put the rest on the bottom of your deck in any order. If there are at least 3 Academic followers on your field, give this [attack]+1."
+      },
+      {
+        "key": "CheckTop",
+        "body": "Look at the top 3 cards of your deck. You may reveal an Academic card from among them and add it to your hand. Put the rest on the bottom of your deck in any order."
+      }
+    ]
+  },
+  {
+    "id": "BP21-114EN",
+    "name": "Lainecrest Academy",
+    "trait": "Academic",
+    "cardText": "[fanfare] Look at the top 3 cards of your deck. You may reveal an Academic card from among them and add it to your hand. Put the rest on the bottom of your deck in any order.\n[act] [engage], bury this: Give your leader [defense]+1. Activate only if there are at least 2 Academic followers on your field.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Look at the top 3 cards of your deck. You may reveal an Academic card from among them and add it to your hand. Put the rest on the bottom of your deck in any order."
+      },
+      {
+        "key": "Act",
+        "trigger": "[act]",
+        "cost": "[engage], bury this",
+        "body": "Give your leader [defense]+1. Activate only if there are at least 2 Academic followers on your field."
+      }
+    ]
+  },
+  {
+    "id": "BP21-115EN",
+    "name": "Goblin Genius",
+    "trait": "Academic / Goblinoid",
+    "cardText": "[fanfare] If there are at least 3 Academic followers on your field, give your leader [defense]+1.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "If there are at least 3 Academic followers on your field, give your leader [defense]+1."
+      }
+    ]
+  },
+  {
+    "id": "BP21-116EN",
+    "name": "Goblin's Gratitude",
+    "trait": "Academic / Goblinoid",
+    "cardText": "Look at the top 4 cards of your deck. From among them, you may reveal up to 2 Academic cards and add them to your hand. Put the rest on the bottom of your deck in any order. Recover 1 play point.",
+    "effectText": [
+      {
+        "key": "CheckTop",
+        "body": "Look at the top 4 cards of your deck. From among them, you may reveal up to 2 Academic cards and add them to your hand. Put the rest on the bottom of your deck in any order."
+      }
+    ]
+  }
+]
