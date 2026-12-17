@@ -191,6 +191,7 @@ ability OnOtherEnterField {
 }
 ability Act {
     cost (PP, 1), (OncePerTurn);
+    condition f()<5;
     effect SummonToken("Holy Falcon", Field, 1);
 }
 

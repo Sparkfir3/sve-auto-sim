@@ -94942,6 +94942,7 @@
         "abilities": [
           {
             "trigger": {
+              "filter": "Ft(Academic)",
               "$type": "SVESimulator.SveFromExAreaOnOtherCardEnterFieldTrigger"
             },
             "name": "FromExAreaOnOtherCardEnterField",
@@ -94962,7 +94963,7 @@
                 "$type": "SVESimulator.EngageSelfCost"
               },
               {
-                "condition": "[r(Passion)>9] | [x(r(Passion,10))]",
+                "condition": "[r(Passion)>9] | x(r(Passion,10))",
                 "$type": "SVESimulator.ConditionAsCost"
               }
             ],
@@ -95941,6 +95942,7 @@
           {
             "trigger": {
               "cost": "[\r\n  {\r\n    \"amount\": \"2\",\r\n    \"$type\": \"SVESimulator.PlayPointCost\"\r\n  }\r\n]",
+              "condition": "f()<5",
               "$type": "SVESimulator.SveOnCardEnterFieldTrigger"
             },
             "name": "Fanfare",
@@ -96944,7 +96946,7 @@
               "target": "Self",
               "amount": "1",
               "filter": "Ft(Academic)p(m(0,2))",
-              "effectName1": "Bury",
+              "effectName1": "GiveBury",
               "$type": "SVESimulator.CemeteryToFieldAndTargetEffect"
             },
             "$type": "CCGKit.TriggeredAbility"
@@ -97413,7 +97415,7 @@
               },
               {
                 "target": "TargetPlayerCard",
-                "filter": "m(1,1)",
+                "filter": "X",
                 "$type": "SVESimulator.SendToCemeteryCost"
               },
               {
@@ -97797,7 +97799,7 @@
             "effect": {
               "target": "Self",
               "targetStats": "Attack",
-              "amount": "f(Fk(Storm)FX)",
+              "amount": "f(Fk(Storm)X)",
               "$type": "SVESimulator.GiveStatBoostEffect"
             },
             "$type": "CCGKit.TriggeredAbility"
@@ -98973,13 +98975,13 @@
           },
           {
             "trigger": {
-              "condition": "p(#F)",
+              "condition": "p(#F) & y(Fc(Abyss))",
               "$type": "SVESimulator.SpellAbility"
             },
             "name": "Abyss",
             "type": "Triggered",
             "effect": {
-              "function": "let x = payCost(AbyssDamage).firstMovedCard.getValue(A)\nperformCostless AbyssDamage { amount = x }",
+              "function": "let x = payCost(AbyssDamage).firstMovedCard.getValue(A)\nperformCostless AbyssDamage { amount = x*2 }",
               "$type": "SVESimulator.ComplexEffect"
             },
             "$type": "CCGKit.TriggeredAbility"
@@ -99001,7 +99003,7 @@
           },
           {
             "trigger": {
-              "condition": "p(#F)",
+              "condition": "p(#F) & y(F!c(Abyss))",
               "$type": "SVESimulator.SpellAbility"
             },
             "name": "NonAbyss",
@@ -99377,7 +99379,6 @@
         "abilities": [
           {
             "trigger": {
-              "cost": "[\r\n  {\r\n    \"$type\": \"SVESimulator.OptionalEffectAsCost\"\r\n  }\r\n]",
               "$type": "SVESimulator.SveOnCardEnterFieldTrigger"
             },
             "name": "Fanfare",
@@ -101053,7 +101054,7 @@
         "abilities": [
           {
             "trigger": {
-              "condition": "<<!k(Storm)",
+              "condition": "<<~(!k(Storm))",
               "$type": "SVESimulator.SveOnLeaderGainDefenseTrigger"
             },
             "name": "OnLeaderGainDefense",
@@ -102019,7 +102020,7 @@
         "abilities": [
           {
             "trigger": {
-              "condition": "<<!k(Rush)",
+              "condition": "<<~(!k(Rush))",
               "$type": "SVESimulator.SveOnGainAttackTrigger"
             },
             "name": "OnGainAttack",
@@ -102169,7 +102170,7 @@
               "target": "TargetPlayerCard",
               "filter": "Fk(Ward)",
               "targetStats": "AttackDefense",
-              "amount": "1?(f(Fk(Ward))>4)2",
+              "amount": "0?(f(Fk(Ward))>2)[1?(f(Fk(Ward))>4)2]",
               "$type": "SVESimulator.GiveStatBoostEffect"
             },
             "$type": "CCGKit.ActivatedAbility"
@@ -109291,7 +109292,7 @@
                 "$type": "SVESimulator.PlayPointCost"
               },
               {
-                "condition": "f(Lumiore, Prestigious Gold)",
+                "condition": "f(n(Lumiore, Prestigious Gold))",
                 "$type": "SVESimulator.ConditionAsCost"
               }
             ],
@@ -109539,6 +109540,7 @@
           },
           {
             "trigger": {
+              "condition": "y(n(Piercing Roar))",
               "$type": "SVESimulator.SpellAbility"
             },
             "name": "Piercing",
@@ -109554,6 +109556,7 @@
           {
             "trigger": {
               "cost": "[\r\n  {\r\n    \"amount\": \"5\",\r\n    \"$type\": \"SVESimulator.PlayPointCost\"\r\n  }\r\n]",
+              "condition": "y(n(Ignis Dragon)) & [f()<5]",
               "$type": "SVESimulator.SpellAbility"
             },
             "name": "Ignis",
@@ -110218,7 +110221,8 @@
             "effect": {
               "target": "TargetOpponentCard",
               "filter": "Fm(0,2)",
-              "effectName1": "",
+              "effectName1": "Engage",
+              "effectName2": "NoRefresh",
               "$type": "SVESimulator.TargetForEffectSequence"
             },
             "$type": "CCGKit.TriggeredAbility"
@@ -110547,9 +110551,11 @@
             "name": "Fanfare",
             "type": "Triggered",
             "effect": {
+              "target": "TargetOpponentCard",
+              "filter": "F",
               "effectName1": "Damage",
               "effectName2": "Draw",
-              "$type": "SVESimulator.EffectSequence"
+              "$type": "SVESimulator.TargetForEffectSequence"
             },
             "$type": "CCGKit.TriggeredAbility"
           },
@@ -110560,8 +110566,7 @@
             "name": "Damage",
             "type": "Triggered",
             "effect": {
-              "target": "TargetOpponentCard",
-              "filter": "F",
+              "target": "AllOpponentCards",
               "amount": "5",
               "$type": "SVESimulator.DealDamageEffect"
             },
@@ -111298,7 +111303,7 @@
             "type": "Activated",
             "effect": {
               "target": "Self",
-              "amount": "2",
+              "amount": "m(0,2)",
               "filter": "Fc(Abyss)p(2)n^!n(Cernunnos)",
               "$type": "SVESimulator.CemeteryToFieldEffect"
             },
@@ -111642,7 +111647,7 @@
         "abilities": [
           {
             "trigger": {
-              "condition": "y(n(Dog of the Dead))>1",
+              "condition": "y(n(Dog of the Dead))=2",
               "$type": "SVESimulator.SveOnAttackTrigger"
             },
             "name": "Strike",
@@ -115548,8 +115553,8 @@
             "type": "Triggered",
             "effect": {
               "target": "Self",
-              "targetStats": "",
-              "amount": "f(Ft(Umamusume)N)",
+              "targetStats": "AttackDefense",
+              "amount": "_",
               "$type": "SVESimulator.GiveStatBoostEffect"
             },
             "$type": "CCGKit.TriggeredAbility"

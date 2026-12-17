@@ -101,7 +101,7 @@ text "[evolve] [cost04]: Evolve this.
 evolve 4;
 ability Act {
     cost (PP, 1);
-    condition f(Lumiore, Prestigious Gold);
+    condition f(n(Lumiore, Prestigious Gold));
     effect Evolve() to Self;
 }
 
@@ -149,10 +149,12 @@ ability Fanfare {
     effect ChooseAmountFromList(m(0,2), Piercing, Ignis);
 }
 ability Spell name Piercing {
+    condition y(n(Piercing Roar));
     effect CemeteryToExArea(1, n(Piercing Roar));
 }
 ability Spell name Ignis {
     cost (PP, 5);
+    condition y(n(Ignis Dragon)) & [f()<5];
     effect CemeteryToField(1, n(Ignis Dragon));
 }
 
@@ -287,7 +289,7 @@ text "[evolve] [cost01]: Evolve this.
 evolve 1;
 ability Fanfare {
     cost (Discard, 1, c(Dragon)p(m(7,99)));
-    effect TargetForSequence() to TargetOpponentCard Fm(0,2);
+    effect TargetForSequence(Engage, NoRefresh) to TargetOpponentCard Fm(0,2);
 }
 ability Spell name Engage {
     effect EngageCard() to AllOpponentCards;
@@ -348,10 +350,10 @@ text "Storm.
 
 keyword Storm;
 ability Fanfare {
-    effect Sequence(Damage, Draw);
+    effect TargetForSequence(Damage, Draw) to TargetOpponentCard F;
 }
 ability Spell name Damage {
-    effect DealDamage(5) to TargetOpponentCard F;
+    effect DealDamage(5) to AllOpponentCards;
 }
 ability Spell name Draw {
     effect Draw(1);
@@ -462,5 +464,5 @@ ability OnSuperEvolve {
 }
 ability Spell name AtkDef {
     cost (Engage, TargetPlayerCard, Ft(Umamusume)Xm(0,5));
-    effect GiveStat(_, f(Ft(Umamusume)N)) to Self;
+    effect GiveStat(AtkDef, _) to Self;
 }

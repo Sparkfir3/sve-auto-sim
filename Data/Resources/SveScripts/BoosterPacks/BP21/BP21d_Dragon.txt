@@ -53,11 +53,12 @@ text "Whenever an Academic follower is put onto your field, place a passion coun
       [act] [cost00]: Put this from your hand into your EX area.";
 
 ability FromExAreaOnOtherCardEnterField {
+    filter Ft(Academic);
     effect GiveCounter(Passion) to Self;
 }
 ability Act name DamageDef {
     cost (EngageSelf);
-    condition [r(Passion)>9] | [x(r(Passion,10))];
+    condition [r(Passion)>9] | x(r(Passion,10));
     effect Sequence(Damage, Defense);
 }
 ability Spell name Damage {
@@ -249,6 +250,7 @@ text "Ward.
 keyword Ward;
 ability Fanfare {
     cost (PP, 2);
+    condition f()<5;
     effect Search(1, n(Gunbein, Lofty Dragonewt), Field);
 }
 ability Act {

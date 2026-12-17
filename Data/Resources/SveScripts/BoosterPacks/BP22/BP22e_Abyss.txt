@@ -102,7 +102,7 @@ ability Fanfare {
 ability Act {
     cost (PP, 4), (EngageSelf);
     condition y(p(2))>9;
-    effect CemeteryToField(2, Fc(Abyss)p(2)n^!n(Cernunnos));
+    effect CemeteryToField(m(0,2), Fc(Abyss)p(2)n^!n(Cernunnos));
 }
 
 // ------------------------------
@@ -167,7 +167,7 @@ text "Rush.
 
 keyword Rush;
 ability Strike {
-    condition y(n(Dog of the Dead))>1;
+    condition y(n(Dog of the Dead))=2;
     effect Sequence(AtkDef, Damage);
 }
 ability Spell name AtkDef {

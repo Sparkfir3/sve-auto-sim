@@ -148,7 +148,7 @@ text "Ward.
 
 keyword Ward;
 ability OnGainAttack {
-    condition <<!k(Rush);
+    condition <<~(!k(Rush));
     effect GiveKeyword(Rush) to Self;
 }
 
@@ -186,5 +186,5 @@ text "[act] [cost00]: Select a follower on your field with Ward and, if there ar
 ability ActFromExArea {
     cost (PP, 0), (OncePerTurn);
     condition f(Fk(Ward));
-    effect GiveStat(AtkDef, 1?(f(Fk(Ward))>4)2) to TargetPlayerCard Fk(Ward);
+    effect GiveStat(AtkDef, 0?(f(Fk(Ward))>2)[1?(f(Fk(Ward))>4)2]) to TargetPlayerCard Fk(Ward);
 }

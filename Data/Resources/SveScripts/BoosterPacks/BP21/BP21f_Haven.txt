@@ -63,7 +63,6 @@ text "[fanfare] You may summon an Academic follower not named Elluvia, Graceful 
       Twice per turn, when your leader gains [defense], give each other follower on your field [attack]+1/[defense]+1.";
 
 ability Fanfare {
-    cost (Optional);
     effect HandToField(m(0,1), Ft(Academic)!n(Elluvia, Graceful Lady)p(m(0,#(playPoints))));
 }
 ability OnLeaderGainDefense {
@@ -388,7 +387,7 @@ stats 2/3;
 text "Whenever your leader gains [defense], give this Storm.";
 
 ability OnLeaderGainDefense {
-    condition <<!k(Storm);
+    condition <<~(!k(Storm));
     effect GiveKeyword(Storm) to Self;
 }
 

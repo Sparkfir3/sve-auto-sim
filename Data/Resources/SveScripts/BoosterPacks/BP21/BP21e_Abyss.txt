@@ -12,7 +12,7 @@ text "[evolve] [cost01]: Evolve this.
 
 evolve 1;
 ability Fanfare {
-    effect CemeteryToFieldAndTarget(1, Ft(Academic)p(m(0,2)), Bury);
+    effect CemeteryToFieldAndTarget(1, Ft(Academic)p(m(0,2)), GiveBury);
 }
 ability Spell name GiveBury {
     effect GiveAbility(Bury) to AllPlayerCards;
@@ -106,7 +106,7 @@ ability Spell name MinusCost {
     effect MinusCostNextCardEndOfTurn(2, t(Academic)p(m(0,2)));
 }
 ability Act {
-    cost (EngageSelf), (SendToCemetery, TargetPlayerCard, m(1,1));
+    cost (EngageSelf), (SendToCemetery, TargetPlayerCard, X);
     condition #(diceRolled) & p(#F);
     effect TargetForSequence(Damage, Draw) to TargetOpponentCard F;
 }
@@ -178,7 +178,7 @@ text "Storm.
 
 keyword Storm;
 ability Strike {
-    effect GiveStat(Atk, f(Fk(Storm)FX)) to Self;
+    effect GiveStat(Atk, f(Fk(Storm)X)) to Self;
 }
 
 // ------------------------------
@@ -413,10 +413,10 @@ ability Spell {
     effect ChooseAmountFromList(m(0,2), Abyss, NonAbyss);
 }
 ability Spell name Abyss {
-    condition p(#F);
+    condition p(#F) & y(Fc(Abyss));
     effect Complex(
         let x = payCost(AbyssDamage).firstMovedCard.getValue(A)
-        performCostless AbyssDamage { amount = x }
+        performCostless AbyssDamage { amount = x*2 }
     );
 }
 ability Spell name AbyssDamage {
@@ -424,7 +424,7 @@ ability Spell name AbyssDamage {
     effect DealDamage(_) to TargetOpponentCard F;
 }
 ability Spell name NonAbyss {
-    condition p(#F);
+    condition p(#F) & y(F!c(Abyss));
     effect Complex(
         let x = payCost(NonAbyssDamage).firstMovedCard.getValue(A)
         performCostless NonAbyssDamage { amount = x }
