@@ -35,7 +35,7 @@ text "Select an enemy card on the field. Destroy it and, if you have 0 Super-Evo
 
 ability Spell {
     condition p(#F);
-    effect Sequence(Destroy, Token);
+    effect Sequence(Destroy, Summon);
 }
 ability Spell name Destroy {
     effect Destroy() to TargetOpponentCard F;
@@ -115,7 +115,7 @@ ability OnOtherEnterField {
 // ------------------------------
 
 name Goblin Mage;
-id BP22-026;
+id BP22-115;
 class Neutral;
 type Follower;
 trait Goblinoid;

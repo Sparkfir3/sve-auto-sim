@@ -106065,21 +106065,21 @@
       },
       {
         "cardTypeId": 0,
-        "name": "Goblin Mage",
+        "name": "Claymore Master",
         "costs": [],
         "properties": [
           {
-            "value": "Neutral",
+            "value": "Swordcraft",
             "name": "Class",
             "$type": "CCGKit.StringProperty"
           },
           {
-            "value": "Goblinoid",
+            "value": "Commander",
             "name": "Trait",
             "$type": "CCGKit.StringProperty"
           },
           {
-            "value": "[fanfare] Look at the top 2 cards of your deck. You may reveal a Goblinoid card from among them and add it to your hand. Bury the rest.",
+            "value": "If there are at least 5 faceup evolved followers in your evolve deck, this costs 3 less to play. If there are 10, it costs 5 less instead.\n----------\nStorm.",
             "name": "Text",
             "$type": "CCGKit.StringProperty"
           },
@@ -106091,19 +106091,19 @@
         ],
         "stats": [
           {
-            "baseValue": 2,
+            "baseValue": 4,
             "statId": 0,
             "name": "Attack",
-            "originalValue": 2,
+            "originalValue": 4,
             "minValue": 0,
             "maxValue": 99,
             "modifiers": []
           },
           {
-            "baseValue": 3,
+            "baseValue": 4,
             "statId": 1,
             "name": "Defense",
-            "originalValue": 3,
+            "originalValue": 4,
             "minValue": 0,
             "maxValue": 99,
             "modifiers": []
@@ -106127,10 +106127,10 @@
             "modifiers": []
           },
           {
-            "baseValue": 2,
+            "baseValue": 5,
             "statId": 4,
             "name": "Cost",
-            "originalValue": 2,
+            "originalValue": 5,
             "minValue": 0,
             "maxValue": 99,
             "modifiers": []
@@ -106145,22 +106145,22 @@
             "modifiers": []
           }
         ],
-        "keywords": [],
+        "keywords": [
+          {
+            "keywordId": 0,
+            "valueId": 1
+          }
+        ],
         "abilities": [
           {
             "trigger": {
-              "$type": "SVESimulator.SveOnCardEnterFieldTrigger"
+              "$type": "SVESimulator.ModifiedCostTrigger"
             },
-            "name": "Fanfare",
+            "name": "ModifiedCost",
             "type": "Triggered",
             "effect": {
-              "amount": "2",
-              "checkAction1": "Hand",
-              "checkFilter1": "t(Goblinoid)",
-              "checkAmount1": "1",
-              "checkAction2": "Cemetery",
-              "checkAction3": "None",
-              "$type": "SVESimulator.CheckTopDeckEffect"
+              "amount": "[0?(#(evolveDeckFaceUp)>4)3]?(#(evolveDeckFaceUp)>9)5",
+              "$type": "SVESimulator.ReducedCostEffect"
             },
             "$type": "CCGKit.TriggeredAbility"
           }
@@ -116173,7 +116173,7 @@
             "type": "Triggered",
             "effect": {
               "effectName1": "Destroy",
-              "effectName2": "Token",
+              "effectName2": "Summon",
               "$type": "SVESimulator.EffectSequence"
             },
             "$type": "CCGKit.TriggeredAbility"
@@ -116570,6 +116570,110 @@
           }
         ],
         "id": 100221114
+      },
+      {
+        "cardTypeId": 0,
+        "name": "Goblin Mage",
+        "costs": [],
+        "properties": [
+          {
+            "value": "Neutral",
+            "name": "Class",
+            "$type": "CCGKit.StringProperty"
+          },
+          {
+            "value": "Goblinoid",
+            "name": "Trait",
+            "$type": "CCGKit.StringProperty"
+          },
+          {
+            "value": "[fanfare] Look at the top 2 cards of your deck. You may reveal a Goblinoid card from among them and add it to your hand. Bury the rest.",
+            "name": "Text",
+            "$type": "CCGKit.StringProperty"
+          },
+          {
+            "value": "BP22-115",
+            "name": "ID",
+            "$type": "CCGKit.StringProperty"
+          }
+        ],
+        "stats": [
+          {
+            "baseValue": 2,
+            "statId": 0,
+            "name": "Attack",
+            "originalValue": 2,
+            "minValue": 0,
+            "maxValue": 99,
+            "modifiers": []
+          },
+          {
+            "baseValue": 3,
+            "statId": 1,
+            "name": "Defense",
+            "originalValue": 3,
+            "minValue": 0,
+            "maxValue": 99,
+            "modifiers": []
+          },
+          {
+            "baseValue": 0,
+            "statId": 2,
+            "name": "Engaged",
+            "originalValue": 0,
+            "minValue": 0,
+            "maxValue": 1,
+            "modifiers": []
+          },
+          {
+            "baseValue": -1,
+            "statId": 3,
+            "name": "Evolve Cost",
+            "originalValue": -1,
+            "minValue": 0,
+            "maxValue": 99,
+            "modifiers": []
+          },
+          {
+            "baseValue": 2,
+            "statId": 4,
+            "name": "Cost",
+            "originalValue": 2,
+            "minValue": 0,
+            "maxValue": 99,
+            "modifiers": []
+          },
+          {
+            "baseValue": -1,
+            "statId": 5,
+            "name": "Attached Instance IDs",
+            "originalValue": -1,
+            "minValue": -1,
+            "maxValue": 999999,
+            "modifiers": []
+          }
+        ],
+        "keywords": [],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveOnCardEnterFieldTrigger"
+            },
+            "name": "Fanfare",
+            "type": "Triggered",
+            "effect": {
+              "amount": "2",
+              "checkAction1": "Hand",
+              "checkFilter1": "t(Goblinoid)",
+              "checkAmount1": "1",
+              "checkAction2": "Cemetery",
+              "checkAction3": "None",
+              "$type": "SVESimulator.CheckTopDeckEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
+        "id": 100221115
       },
       {
         "cardTypeId": 0,
