@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using Sparkfire.Utility;
 using UnityEngine;
@@ -31,14 +32,19 @@ namespace SVESimulator
             int diceResult = (result?[0] ?? 1) - 1; // convert 1-6 result to 0-based index
             string targetEffect = allEffects[diceResult];
             Debug.Log($"Dice roll result = {diceResult}, target effect = {targetEffect}");
+            SVEEffectPool.Instance.StartCoroutine(ResolveCoroutine());
 
-            if(targetEffect.IsNullOrWhiteSpace() || targetEffect.Equals("_"))
+            IEnumerator ResolveCoroutine()
             {
-                onComplete?.Invoke();
-                return;
+                yield return new WaitForSeconds(FieldManager.DiceController.RollDuration);
+                if(targetEffect.IsNullOrWhiteSpace() || targetEffect.Equals("_"))
+                {
+                    onComplete?.Invoke();
+                    yield break;
+                }
+                yield return EffectSequence.ResolveEffectsAsSequence(new List<string>() { targetEffect }, player,
+                    triggeringCardInstanceId, triggeringCardZone, sourceCardInstanceId, sourceCardZone, onComplete);
             }
-            SVEEffectPool.Instance.StartCoroutine(EffectSequence.ResolveEffectsAsSequence(new List<string>() { targetEffect }, player,
-                triggeringCardInstanceId, triggeringCardZone, sourceCardInstanceId, sourceCardZone, onComplete));
         }
     }
 }

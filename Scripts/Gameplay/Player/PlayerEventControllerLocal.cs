@@ -1542,7 +1542,7 @@ namespace SVESimulator
             return output;
         }
 
-        public void RollDice(int amount, out int[] results)
+        public void RollDice(int amount, out int[] results, Action onComplete = null)
         {
             results = new int[amount];
             for(int i = 0; i < amount; i++)
@@ -1552,6 +1552,7 @@ namespace SVESimulator
             }
             Debug.Log($"Rolled {amount} dice, results: ({string.Join(", ", results)})");
             sveEffectSolver.TriggerDiceRollEffectTriggers(playerInfo, results);
+            FieldManager.DiceController.RollDice(true, results, onComplete);
 
             LocalRollDiceMessage msg = new()
             {
@@ -1559,7 +1560,6 @@ namespace SVESimulator
                 amount = amount
             };
             NetworkClient.Send(msg);
-            // TODO - dice roll animation
         }
 
         public void ShuffleCardList(ref List<CardObject> cardList)

@@ -757,7 +757,13 @@ namespace SVESimulator
 
         public void RollDice(int amount)
         {
-            sveEffectSolver.AdvanceRNG(amount);
+            int[] results = new int[amount];
+            for(int i = 0; i < amount; i++)
+            {
+                results[i] = sveEffectSolver.GetRandomNumber(1, 7);
+            }
+            Debug.Log($"Opponent rolled {amount} dice, results: ({string.Join(", ", results)})");
+            FieldManager.DiceController.RollDice(false, results);
         }
 
         public void TellPerformEffect(OpponentTellOpponentPerformEffectMessage msg)

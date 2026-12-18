@@ -20,6 +20,9 @@ namespace SVESimulator
         [SerializeField]
         private LeaderHealthDisplay opponentLeaderHealth;
 
+        [TitleGroup("Other"), SerializeField]
+        private DiceController diceController;
+
         // ------------------------------
 
         public static PlayerCardZoneController PlayerZones => Instance.playerZoneController;
@@ -30,5 +33,6 @@ namespace SVESimulator
         public static PlayPointMeter OpponentPlayPoints => Instance.opponentPlayPointMeter;
         public static LeaderHealthDisplay OpponentLeaderHealth => Instance.opponentLeaderHealth;
 
+        public static DiceController DiceController => Instance.diceController;
     }
 }

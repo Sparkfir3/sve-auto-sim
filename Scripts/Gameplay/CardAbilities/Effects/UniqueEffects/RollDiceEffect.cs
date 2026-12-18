@@ -14,8 +14,7 @@ namespace SVESimulator
         public override void Resolve(PlayerController player, int triggeringCardInstanceId, string triggeringCardZone, int sourceCardInstanceId, string sourceCardZone, Action onComplete = null)
         {
             int rollAmount = SVEFormulaParser.ParseValue(amount, player);
-            player.LocalEvents.RollDice(rollAmount, out _);
-            onComplete?.Invoke();
+            player.LocalEvents.RollDice(rollAmount, out _, onComplete);
         }
     }
 }
