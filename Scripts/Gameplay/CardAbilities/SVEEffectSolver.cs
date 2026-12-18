@@ -207,15 +207,17 @@ namespace SVESimulator
 
                         // Fanfare from zone
                         if(originZone.Equals(SVEProperties.Zones.Hand))
-                        {
                             SVEEffectPool.Instance.TriggerPendingEffects<SveOnCardEnterFieldFromHandTrigger>(gameState, card, player, _ => true, false);
-                        }
                         else
-                        {
-                            if(originZone.Equals(SVEProperties.Zones.Cemetery))
-                                SVEEffectPool.Instance.TriggerPendingEffects<SveOnCardEnterFieldFromCemeteryTrigger>(gameState, card, player, _ => true, false);
                             SVEEffectPool.Instance.TriggerPendingEffects<SveOnCardEnterFieldFromNotHandTrigger>(gameState, card, player, _ => true, false);
-                        }
+
+                        if(originZone.Equals(SVEProperties.Zones.ExArea))
+                            SVEEffectPool.Instance.TriggerPendingEffects<SveOnCardEnterFieldFromExAreaTrigger>(gameState, card, player, _ => true, false);
+                        else
+                            SVEEffectPool.Instance.TriggerPendingEffects<SveOnCardEnterFieldFromNotExAreaTrigger>(gameState, card, player, _ => true, false);
+
+                        if(originZone.Equals(SVEProperties.Zones.Cemetery))
+                            SVEEffectPool.Instance.TriggerPendingEffects<SveOnCardEnterFieldFromCemeteryTrigger>(gameState, card, player, _ => true, false);
 
                         // By Ability
                         if(isFromAbility)

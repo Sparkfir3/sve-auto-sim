@@ -23,8 +23,10 @@ namespace SVESimulator.SveScript
             // Card Movement - From Field (Self)
             { "Fanfare", new EffectTriggerInfo("SVESimulator.SveOnCardEnterFieldTrigger") },
             { "FanfareHand", new EffectTriggerInfo("SVESimulator.SveOnCardEnterFieldFromHandTrigger") },
+            { "FanfareExArea", new EffectTriggerInfo("SVESimulator.SveOnCardEnterFieldFromExAreaTrigger") },
             { "FanfareCemetery", new EffectTriggerInfo("SVESimulator.SveOnCardEnterFieldFromCemeteryTrigger") },
             { "FanfareNotHand", new EffectTriggerInfo("SVESimulator.SveOnCardEnterFieldFromNotHandTrigger") },
+            { "FanfareNotExArea", new EffectTriggerInfo("SVESimulator.SveOnCardEnterFieldFromNotExAreaTrigger") },
             { "FanfareByAbility", new EffectTriggerInfo("SVESimulator.SveOnCardEnterFieldByAbilityTrigger") },
             { "FanfareNotByAbility", new EffectTriggerInfo("SVESimulator.SveOnCardEnterFieldNotByAbilityTrigger") },
 

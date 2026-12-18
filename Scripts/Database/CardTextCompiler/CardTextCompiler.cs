@@ -114,11 +114,10 @@ namespace SVESimulator.CardTextData
 
         private static string GetDefaultTriggerText(in string key)
         {
+            if(key.Contains("Fanfare"))
+                return "[fanfare]";
             return key switch
             {
-                "Fanfare" => "[fanfare]",
-                "FanfareHand" => "[fanfare]",
-                "FanfareNotHand" => "[fanfare]",
                 "LastWords" => "[lastwords]",
                 "OnEvolve" => "On Evolve - ",
                 "OnSuperEvolve" => "On Super-Evolve - ",

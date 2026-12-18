@@ -44,8 +44,10 @@ namespace SVESimulator
     // Fanfare
     public class SveOnCardEnterFieldTrigger : SveTrigger { }
     public class SveOnCardEnterFieldFromHandTrigger : SveTrigger { }
+    public class SveOnCardEnterFieldFromExAreaTrigger : SveTrigger { }
     public class SveOnCardEnterFieldFromCemeteryTrigger : SveTrigger { }
     public class SveOnCardEnterFieldFromNotHandTrigger : SveTrigger { }
+    public class SveOnCardEnterFieldFromNotExAreaTrigger : SveTrigger { }
     public class SveOnCardEnterFieldNotByAbilityTrigger : SveTrigger { }
     public class SveOnCardEnterFieldByAbilityTrigger : SveTrigger { }
 
