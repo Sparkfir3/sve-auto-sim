@@ -406,10 +406,10 @@ namespace SVESimulator
             }
         }
 
-        public void SendCardToBottomDeck(PlayerInfo player, RuntimeCard card, string cardZone)
+        public void SendCardToBottomDeck(PlayerInfo player, RuntimeCard card, string cardZone, int index = 0)
         {
             ReserveCard(card);
-            StandardSendRuntimeCardToZone(player, card, cardZone, SVEProperties.Zones.Deck);
+            StandardSendRuntimeCardToZone(player, card, cardZone, SVEProperties.Zones.Deck, index: index);
             card.RemoveAllModifiersWithoutNotify();
 
             if(cardZone.Equals(SVEProperties.Zones.Field) && isPlayerEffectSolver && player.netId.isLocalPlayer)
@@ -421,10 +421,10 @@ namespace SVESimulator
             }
         }
 
-        public void SendCardToTopDeck(PlayerInfo player, RuntimeCard card, string cardZone)
+        public void SendCardToTopDeck(PlayerInfo player, RuntimeCard card, string cardZone, int index = 0)
         {
             ReserveCard(card);
-            StandardSendRuntimeCardToZone(player, card, cardZone, SVEProperties.Zones.Deck, addToTop: true);
+            StandardSendRuntimeCardToZone(player, card, cardZone, SVEProperties.Zones.Deck, addToTop: true, index: index);
             card.RemoveAllModifiersWithoutNotify();
 
             if(cardZone.Equals(SVEProperties.Zones.Field) && isPlayerEffectSolver && player.netId.isLocalPlayer)
@@ -462,7 +462,7 @@ namespace SVESimulator
         /// Sends given card to desired zone, with evolved cards and tokens having additional logic compared to regular cards
         /// Does not include Playing cards to the field or Playing spells (to resolution)
         /// </summary>
-        private void StandardSendRuntimeCardToZone(PlayerInfo player, RuntimeCard card, string startZoneName, string endZoneName, bool addToTop = false)
+        private void StandardSendRuntimeCardToZone(PlayerInfo player, RuntimeCard card, string startZoneName, string endZoneName, bool addToTop = false, int index = 0)
         {
             RuntimeZone startZone = player.namedZones[startZoneName];
             RuntimeZone endZone = player.namedZones[endZoneName];
@@ -484,9 +484,9 @@ namespace SVESimulator
                 else
                 {
                     if(addToTop)
-                        endZone.AddCardToTop(cardToMove);
+                        endZone.AddCardToTop(cardToMove, index);
                     else
-                        endZone.AddCard(cardToMove);
+                        endZone.AddCard(cardToMove, index);
                 }
 
                 if(startZoneName.Equals(SVEProperties.Zones.Field) || (startZoneName.Equals(SVEProperties.Zones.ExArea) && endZoneName.Equals(SVEProperties.Zones.Field)))
