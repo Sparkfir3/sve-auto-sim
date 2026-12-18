@@ -1,0 +1,32 @@
+name Eternal Whale;
+id BP10-062;
+class Dragon;
+type Follower;
+trait Marine;
+rarity G;
+cost 5;
+stats 5/5;
+
+text "Ward.
+      [fanfare] If this card was played from the EX area, recover 4 play points.
+      [lastwords] Deal 2 damage to each enemy leader. Put this card into its owner's deck 2nd from the top or on the bottom.";
+
+keyword Ward;
+ability FanfareExArea {
+    effect GiveStat(PP, 4) to Leader;
+}
+ability LastWords {
+    effect Sequence(Damage, Choose);
+}
+ability Spell name Damage {
+    effect DealDamage(2) to OpponentLeader;
+}
+ability Spell name Choose {
+    effect ChooseFromList(Top, Bottom);
+}
+ability Spell name Top {
+    effect TopDeck(1) to TriggerCard;
+}
+ability Spell name Bottom {
+    effect BottomDeck() to TriggerCard;
+}

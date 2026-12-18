@@ -1,0 +1,24 @@
+[
+  {
+    "id": "BP17-065EN",
+    "name": "Rock Whale",
+    "trait": "Marine",
+    "cardText": "Ward.\n[fanfare] Discard a Marine card: Draw 2 cards. If this was played from the EX area, recover 3 play points.",
+    "effectText": [
+      {
+        "key": "FanfareNotExArea",
+        "text": "",
+        "trigger": "[fanfare]",
+        "cost": "Discard a Marine card",
+        "body": "Draw 2 cards. If this was played from the EX area, recover 3 play points."
+      },
+      {
+        "key": "FanfareExArea",
+        "text": "",
+        "trigger": "[fanfare]",
+        "cost": "Discard a Marine card",
+        "body": "Draw 2 cards. If this was played from the EX area, recover 3 play points."
+      }
+    ]
+  }
+]
