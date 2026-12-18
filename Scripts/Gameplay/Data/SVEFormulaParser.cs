@@ -663,7 +663,8 @@ namespace SVESimulator
 
                 // Regular Filters
                 nextIndex++; // move past open parentheses TODO - actually check for a parentheses
-                filters.Add(filterSetting.Value, $"{currentFilterData}{ParseFilterFormulaSubstring(formula, nextIndex, out nextIndex)}");
+                bool success = filters.TryAdd(filterSetting.Value, $"{currentFilterData}{ParseFilterFormulaSubstring(formula, nextIndex, out nextIndex)}");
+                Debug.Assert(success, $"Tried to add duplicate filter setting {filterSetting.Value} with data \"{currentFilterData}\" to filter formula {formula}");
                 nextIndex++; // move past close parentheses
             }
             return filters;
