@@ -14,7 +14,7 @@ namespace SVESimulator
     {
         #region Perform Effect
 
-        private IEnumerator PerformEffect(bool ignoreCosts = false, Action onComplete = null)
+        private IEnumerator PerformEffect(bool ignoreCosts = false)
         {
             string effectName = function.NextWord(pointerL, out pointerR);
             ComplexLog(LogMode.Perform, $"Effect Name = {effectName}");
@@ -24,11 +24,43 @@ namespace SVESimulator
             ComplexLog(LogMode.Perform, $"Args: {arguments}");
             pointerL = pointerR;
 
+            yield return PerformWithArgs(effectName, arguments, ignoreCosts);
+            yield return new WaitForEndOfFrame();
+        }
+
+        private IEnumerator PerformIfElse(bool ignoreCosts = false)
+        {
+            pointerR = function.IndexOf("\n", pointerL, StringComparison.Ordinal);
+            if(pointerR == -1)
+                pointerR = function.Length;
+            string line = function[pointerL..pointerR];
+            string[] splitA = line.Split(" then ");
+            if(splitA.Length <= 1)
+                yield break;
+            string[] splitB = splitA[1].Split(" else ");
+
+            string variable = ReplaceWithVariableValues(splitA[0]).Trim();
+            string ifTrue = splitB[0].Trim();
+            string ifFalse = splitB.Length > 1 ? splitB[1].Trim() : null;
+            bool isTrue = SVEFormulaParser.ParseValueAsCondition(variable, player, null as RuntimeCard);
+            ComplexLog(LogMode.Perform, $"Condition = {splitA[0]} => {variable} => {isTrue}\nTrue = {ifTrue} // False = {ifFalse}");
+
+            string toPerform = isTrue ? ifTrue : ifFalse;
+            if(toPerform.IsNullOrWhiteSpace())
+                yield break;
+            string arguments = toPerform.TextInsideBraces(out int openIndex, out _);
+            string effectName = openIndex > 0 ? toPerform![..openIndex].Trim() : toPerform!.Trim();
+            yield return PerformWithArgs(effectName, arguments, ignoreCosts);
+            yield return new WaitForEndOfFrame();
+        }
+
+        private IEnumerator PerformWithArgs(string effectName, string args, bool ignoreCosts = false)
+        {
             string overrideAmount = null;
             int? overrideTriggerInstanceId = null;
             string overrideTriggerZone = null;
             string additionalFilter = null;
-            string[] argsSplit = arguments?.Split(",") ?? new string[0];
+            string[] argsSplit = args?.Split(",") ?? new string[0];
             foreach(string arg in argsSplit)
             {
                 if(!arg.IsNullOrWhiteSpace())
@@ -69,32 +101,7 @@ namespace SVESimulator
             yield return EffectSequence.ResolveEffectsAsSequence(new List<string>() { effectName }, player,
                 overrideTriggerInstanceId ?? triggerInstanceId, overrideTriggerZone ?? triggerZone,
                 sourceInstanceId, sourceZone,
-                onComplete, additionalFilters: additionalFilter, overrideAmount: overrideAmount, ignoreCosts: ignoreCosts);
-            yield return new WaitForEndOfFrame();
-        }
-
-        private IEnumerator PerformIfElse(bool ignoreCosts = false)
-        {
-            pointerR = function.IndexOf("\n", pointerL, StringComparison.Ordinal);
-            if(pointerR == -1)
-                pointerR = function.Length;
-            string line = function[pointerL..pointerR];
-            string[] splitA = line.Split(" then ");
-            if(splitA.Length <= 1)
-                yield break;
-            string[] splitB = splitA[1].Split(" else ");
-
-            string variable = ReplaceWithVariableValues(splitA[0]).Trim();
-            string ifTrue = splitB[0].Trim();
-            string ifFalse = splitB.Length > 1 ? splitB[1].Trim() : null;
-            bool isTrue = SVEFormulaParser.ParseValueAsCondition(variable, player, null as RuntimeCard);
-            ComplexLog(LogMode.Perform, $"Condition = {splitA[0]} => {variable} => {isTrue}\nTrue = {ifTrue} // False = {ifFalse}");
-
-            if(isTrue)
-                yield return EffectSequence.ResolveEffectsAsSequence(new List<string>() { ifTrue }, player, triggerInstanceId, triggerZone, sourceInstanceId, sourceZone, null);
-            else if(!ifFalse.IsNullOrWhiteSpace())
-                yield return EffectSequence.ResolveEffectsAsSequence(new List<string>() { ifFalse }, player, triggerInstanceId, triggerZone, sourceInstanceId, sourceZone, null);
-            yield return new WaitForEndOfFrame();
+                onComplete: null, additionalFilters: additionalFilter, overrideAmount: overrideAmount, ignoreCosts: ignoreCosts);
         }
 
         #endregion

@@ -13,6 +13,11 @@ namespace SVESimulator
         {
             ResolveOnTarget(player, triggeringCardInstanceId, triggeringCardZone, sourceCardInstanceId, sourceCardZone, target, filter, onTargetFound: targets =>
             {
+                if(targets is not { Count: > 0 })
+                {
+                    onComplete?.Invoke();
+                    return;
+                }
                 SVEEffectPool.Instance.StartCoroutine(ResolveOverTime(player, triggeringCardInstanceId, triggeringCardZone, sourceCardInstanceId, sourceCardZone, targets, onComplete));
             });
         }

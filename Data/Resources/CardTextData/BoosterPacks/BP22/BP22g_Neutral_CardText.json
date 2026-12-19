@@ -1,0 +1,104 @@
+[
+  {
+    "id": "BP22-110EN",
+    "name": "Goblin Emperor",
+    "trait": "Goblinoid",
+    "cardText": "[fanfare] Look a the top 5 cards of your deck. You may put up to 2 Goblinoid cards that cost a total of 4 or less from among them into your EX area. They cost 0 to play this turn. Put the rest on the bottom of your deck in any order.\nWhenever another Goblinoid follower is put onto your field, select an enemy follower on the field and deal it 2 damage.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Look at the top 5 cards of your deck. You may put up to 2 Goblinoid cards that cost a total of 4 or less from among them into your EX area. They cost 0 to play this turn. Put the rest on the bottom of your deck in any order."
+      },
+      {
+        "key": "OnOtherEnterField",
+        "text": "Whenever another Goblinoid follower is put onto your field, select an enemy follower on the field and deal it 2 damage.",
+        "trigger": "Whenever another Goblinoid follower is put onto your field,",
+        "body": "Select an enemy follower on the field and deal it 2 damage."
+      }
+    ]
+  },
+  {
+    "id": "BP22-111EN",
+    "name": "Advent of Peace",
+    "trait": "Supreme",
+    "cardText": "Select an enemy card on the field. Destroy it and, if you have 0 Super-Evolution Points, summon a Shadow General token.",
+    "effectText": [
+      {
+        "key": "Spell",
+        "body": "Select an enemy card on the field. Destroy it and, if you have 0 Super-Evolution Points, summon a Shadow General token."
+      },
+      {
+        "key": "Destroy",
+        "body": "Select an enemy card on the field. Destroy it and, if you have 0 Super-Evolution Points, summon a Shadow General token."
+      }
+    ]
+  },
+  {
+    "id": "BP22-112EN",
+    "name": "Feena, Super Cute Hunter",
+    "trait": "Mercenary",
+    "cardText": "[fanfare] Look at the top 4 cards of your deck. You may reveal a Goblinoid card from among them and add it to your hand. Put the rest on the bottom of your deck in any order. You may summon a Goblinoid follower that costs 2 or less from your hand.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Look at the top 4 cards of your deck. You may reveal a Goblinoid card from among them and add it to your hand. Put the rest on the bottom of your deck in any order. You may summon a Goblinoid follower that costs 2 or less from your hand."
+      },
+      {
+        "key": "CheckTop",
+        "body": "Look at the top 4 cards of your deck. You may reveal a Goblinoid card from among them and add it to your hand. Put the rest on the bottom of your deck in any order."
+      },
+      {
+        "key": "Summon",
+        "body": "You may summon a Goblinoid follower that costs 2 or less from your hand."
+      }
+    ]
+  },
+  {
+    "id": "BP22-113EN",
+    "name": "Goblin Leader",
+    "trait": "Goblinoid",
+    "cardText": "[evolve] [cost01]: Evolve this.\nWhenever another Goblinoid follower is put onto your field, give it [attack]+1.",
+    "effectText": [
+      {
+        "key": "OnOtherEnterField",
+        "text": "Whenever another Goblinoid follower is put onto your field, give it [attack]+1.",
+        "trigger": "Whenever another Goblinoid follower is put onto your field,",
+        "body": "Give it [attack]+1."
+      }
+    ]
+  },
+  {
+    "id": "BP22-114EN",
+    "name": "Goblin Leader (Evolved)",
+    "trait": "Goblinoid",
+    "cardText": "On Evolve - Look at the top 4 cards of your deck. You may put a Goblinoid card that costs 2 or less from among them into your EX area. It costs 2 less to play this turn. Put the rest on the bottom of your deck in any order.\nWhenever another Goblinoid follower is put onto your field, give it [attack]+1.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve - ",
+        "body": "Look at the top 4 cards of your deck. You may put a Goblinoid card that costs 2 or less from among them into your EX area. It costs 2 less to play this turn. Put the rest on the bottom of your deck in any order."
+      },
+      {
+        "key": "OnOtherEnterField",
+        "text": "Whenever another Goblinoid follower is put onto your field, give it [attack]+1.",
+        "trigger": "Whenever another Goblinoid follower is put onto your field,",
+        "body": "Give it [attack]+1."
+      }
+    ]
+  },
+  {
+    "id": "BP22-115EN",
+    "name": "Goblin Mage",
+    "trait": "Goblinoid",
+    "cardText": "[fanfare] Look at the top 2 cards of your deck. You may reveal a Goblinoid card from among them and add it to your hand. Bury the rest.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Look at the top 2 cards of your deck. You may reveal a Goblinoid card from among them and add it to your hand. Bury the rest."
+      }
+    ]
+  }
+]

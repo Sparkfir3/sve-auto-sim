@@ -60,6 +60,7 @@ namespace SVESimulator
             NetworkServer.RegisterHandler<LocalServeAndRaceMessage>(OnServeAndRace);
             NetworkServer.RegisterHandler<LocalSelectedOppCardsForAbility>(OnSelectedOppCardsForAbility);
             NetworkServer.RegisterHandler<LocalAdvanceRngMessage>(OnAdvanceRng);
+            NetworkServer.RegisterHandler<LocalRollDiceMessage>(OnRollDice);
             NetworkServer.RegisterHandler<LocalTellOpponentPerformEffectMessage>(OnTellOpponentPerformEffect);
         }
 
@@ -111,6 +112,7 @@ namespace SVESimulator
             NetworkServer.UnregisterHandler<LocalServeAndRaceMessage>();
             NetworkServer.UnregisterHandler<LocalSelectedOppCardsForAbility>();
             NetworkServer.UnregisterHandler<LocalAdvanceRngMessage>();
+            NetworkServer.UnregisterHandler<LocalRollDiceMessage>();
             NetworkServer.UnregisterHandler<LocalTellOpponentPerformEffectMessage>();
         }
 
@@ -715,6 +717,17 @@ namespace SVESimulator
             };
             server.SafeSendToClient(server.gameState.currentOpponent, rngMsg);
             (server.effectSolver as SVEEffectSolver).AdvanceRNG(msg.rngAdvanceCount);
+        }
+
+        private void OnRollDice(NetworkConnection conn, LocalRollDiceMessage msg)
+        {
+            OpponentRollDiceMessage rollDiceMsg = new()
+            {
+                playerNetId = msg.playerNetId,
+                amount = msg.amount
+            };
+            server.SafeSendToClient(server.gameState.currentOpponent, rollDiceMsg);
+            (server.effectSolver as SVEEffectSolver).AdvanceRNG(msg.amount);
         }
 
         private void OnTellOpponentPerformEffect(NetworkConnection conn, LocalTellOpponentPerformEffectMessage msg)

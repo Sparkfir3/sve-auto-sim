@@ -1,0 +1,306 @@
+[
+  {
+    "id": "BP22-074EN",
+    "name": "Skeleton Raider",
+    "trait": "Departed",
+    "cardText": "While there are 9 or less 2-cost cards in your cemetery, this can't attack enemies.\n[fanfare] For every ten 2-cost cards in your cemetery, choose up to 1. (1) Select an enemy follower on the field. Destroy it and deal 1 damage to each enemy leader and enemy follower on the field. (2) Give this Storm.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "For every ten 2-cost cards in your cemetery, choose up to 1. (1) Select an enemy follower on the field. Destroy it and deal 1 damage to each enemy leader and enemy follower on the field. (2) Give this Storm."
+      },
+      {
+        "key": "DestroyDamage",
+        "body": "Select an enemy follower on the field. Destroy it and deal 1 damage to each enemy leader and enemy follower on the field."
+      },
+      {
+        "key": "Destroy",
+        "body": "Select an enemy follower on the field. Destroy it and deal 1 damage to each enemy leader and enemy follower on the field."
+      },
+      {
+        "key": "Storm",
+        "body": "Give this Storm."
+      }
+    ]
+  },
+  {
+    "id": "BP22-075EN",
+    "name": "Dark Emperor",
+    "trait": "Demon",
+    "cardText": "[evolve] [cost01]: Evolve this.\nAura.\n[fanfare] If your leader's defense is 10 or less, evolve this.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "If your leader's defense is 10 or less, evolve this."
+      }
+    ]
+  },
+  {
+    "id": "BP22-076EN",
+    "name": "Dark Emperor (Evolved)",
+    "trait": "Demon",
+    "cardText": "Aura.\nOn Evolve - Select up to 2 enemy followers on the field and destroy them. Give your leader [defense]+5.\n[lastwords] Deal 5 damage to each enemy leader.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve - ",
+        "body": "Select up to 2 enemy followers on the field and destroy them. Give your leader [defense]+5."
+      },
+      {
+        "key": "Destroy",
+        "body": "Select up to 2 enemy followers on the field and destroy them. Give your leader [defense]+5."
+      },
+      {
+        "key": "LastWords",
+        "trigger": "[lastwords]",
+        "body": "Deal 5 damage to each enemy leader."
+      }
+    ]
+  },
+  {
+    "id": "BP22-077EN",
+    "name": "Cernunnos",
+    "trait": "Demon",
+    "cardText": "[fanfare] Discard a 2-cost card: Draw a card.\n[act] [cost04], [engage]: Select up to 2 differently named 2-cost [abysscraft] followers in your cemetery not named Cernunnos and summon them. Activate only if there are at least ten 2-cost cards in your cemetery.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "cost": "Discard a 2-cost card",
+        "body": "Draw a card."
+      },
+      {
+        "key": "Act",
+        "trigger": "[act]",
+        "cost": "[cost04], [engage]",
+        "body": "Select up to 2 differently named 2-cost [abysscraft] followers in your cemetery not named Cernunnos and summon them. Activate only if there are at least ten 2-cost cards in your cemetery."
+      }
+    ]
+  },
+  {
+    "id": "BP22-078EN",
+    "name": "Suzy, Hexcaster",
+    "trait": "Demon",
+    "cardText": "[evolve] [cost01]: Evolve this. Activate only if there are at least ten 2-cost cards in your cemetery.\n[fanfare] Bury the top 2 cards of your deck.",
+    "effectText": [
+      {
+        "key": "Act",
+        "trigger": "[evolve]",
+        "cost": "[cost01]",
+        "body": "Evolve this. Activate only if there are at least ten 2-cost cards in your cemetery."
+      },
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Bury the top 2 cards of your deck."
+      }
+    ]
+  },
+  {
+    "id": "BP22-079EN",
+    "name": "Suzy, Hexcaster (Evolved)",
+    "trait": "Demon",
+    "cardText": "On Evolve - Select an enemy follower on the field. Deal it 6 damage and give your leader [defense]+2.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve - ",
+        "body": "Select an enemy follower on the field. Deal it 6 damage and give your leader [defense]+2."
+      }
+    ]
+  },
+  {
+    "id": "BP22-080EN",
+    "name": "Dog of the Dead",
+    "trait": "Departed / Beast",
+    "cardText": "Rush.\nStrike - If there are 2 cards in your cemetery named Dog of the Dead, give this [attack]+2/[defense]+2 and deal 2 damage to each enemy leader.\n[lastwords] Search your deck for a Dog of the Dead, put it into your EX area, then shuffle.",
+    "effectText": [
+      {
+        "key": "Strike",
+        "trigger": "Strike - ",
+        "body": "If there are 2 cards in your cemetery named Dog of the Dead, give this [attack]+2/[defense]+2 and deal 2 damage to each enemy leader."
+      },
+      {
+        "key": "LastWords",
+        "trigger": "[lastwords]",
+        "body": "Search your deck for a Dog of the Dead, put it into your EX area, then shuffle."
+      }
+    ]
+  },
+  {
+    "id": "BP22-081EN",
+    "name": "Goblin Reaper",
+    "trait": "Demon / Goblinoid",
+    "cardText": "Storm.\n[fanfare] Bury another Goblinoid follower: Select an enemy follower on the field and destroy it.\nDuring your turn, whenever a Goblinoid follower is put from your field into the cemetery, deal 1 damage to each enemy leader and give your leader [defense]+1.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "cost": "Bury another Goblinoid follower",
+        "body": "Select an enemy follower on the field and destroy it."
+      },
+      {
+        "key": "OnOtherFieldToCemetery",
+        "text": "During your turn, whenever a Goblinoid follower is put from your field into the cemetery, deal 1 damage to each enemy leader and give your leader [defense]+1.",
+        "trigger": "During your turn, whenever a Goblinoid follower is put from your field into the cemetery,",
+        "body": "Deal 1 damage to each enemy leader and give your leader [defense]+1."
+      }
+    ]
+  },
+  {
+    "id": "BP22-082EN",
+    "name": "Scarlet Vampire",
+    "trait": "Vampire",
+    "cardText": "[evolve] [cost01]: Evolve this."
+  },
+  {
+    "id": "BP22-083EN",
+    "name": "Scarlet Vampire (Evolved)",
+    "trait": "Vampire",
+    "cardText": "On Evolve - Deal 2 damage to each enemy leader and enemy follower on the field. If there are at least 5 Vampire cards in your cemetery, deal 4 damage instead.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve - ",
+        "body": "Deal 2 damage to each enemy leader and enemy follower on the field. If there are at least 5 Vampire cards in your cemetery, deal 4 damage instead."
+      }
+    ]
+  },
+  {
+    "id": "BP22-084EN",
+    "name": "Deathcat Reaper",
+    "trait": "Demon / Beast",
+    "cardText": "[fanfare] Bury another follower: Select an enemy follower on the field. Deal 5 damage to it, 1 damage to its leader, and give your leader [defense]+1.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "cost": "Bury another follower",
+        "body": "Select an enemy follower on the field. Deal 5 damage to it, 1 damage to its leader, and give your leader [defense]+1."
+      }
+    ]
+  },
+  {
+    "id": "BP22-085EN",
+    "name": "Huginn & Muninn",
+    "trait": "Demon",
+    "cardText": "[fanfare] Choose 1. (1) Give this [attack]+1. (2) Give this Storm. (3) [cost01]: Search your deck for a Huginn & Muninn, summon it, then shuffle.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Choose 1. (1) Give this [attack]+1. (2) Give this Storm. (3) [cost01]: Search your deck for a Huginn & Muninn, summon it, then shuffle."
+      },
+      {
+        "key": "Attack",
+        "body": "Give this [attack]+1."
+      },
+      {
+        "key": "Storm",
+        "body": "Give this Storm."
+      },
+      {
+        "key": "Search",
+        "cost": "[cost01]",
+        "body": "Search your deck for a Huginn & Muninn, summon it, then shuffle."
+      }
+    ]
+  },
+  {
+    "id": "BP22-086EN",
+    "name": "Thunderbolt Fiend",
+    "trait": "Demon",
+    "cardText": "[evolve] [cost01]: Evolve this.\n[fanfare] Select an enemy follower on the field. Deal it 2 damage, give your leader [defense]+2, and draw a card.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Select an enemy follower on the field. Deal it 2 damage, give your leader [defense]+2, and draw a card."
+      }
+    ]
+  },
+  {
+    "id": "BP22-087EN",
+    "name": "Thunderbolt Fiend (Evolved)",
+    "trait": "Demon",
+    "cardText": "On Evolve - Select an enemy follower on the field. Deal it 2 damage, give your leader [defense]+2, and draw a card.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve - ",
+        "body": "Select an enemy follower on the field. Deal it 2 damage, give your leader [defense]+2, and draw a card."
+      }
+    ]
+  },
+  {
+    "id": "BP22-088EN",
+    "name": "Lurching Corpse",
+    "trait": "Departed",
+    "cardText": "[fanfare] If this was put onto the field from the cemetery, give it [attack]+1/[defense]+1.\n[lastwords] Each opponent buries a follower.",
+    "effectText": [
+      {
+        "key": "FanfareNotHand",
+        "trigger": "[fanfare]",
+        "body": "If this was put onto the field from the cemetery, give it [attack]+1/[defense]+1."
+      },
+      {
+        "key": "LastWords",
+        "trigger": "[lastwords]",
+        "body": "Each opponent buries a follower."
+      },
+      {
+        "key": "Bury",
+        "body": "Each opponent buries a follower."
+      }
+    ]
+  },
+  {
+    "id": "BP22-089EN",
+    "name": "Goblin Zombie",
+    "trait": "Departed / Goblinoid",
+    "cardText": "[fanfare] Discard a Goblinoid card: Draw a card. If there are at least 3 Goblinoid cards in your cemetery, give this [attack]+1.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "cost": "Discard a Goblinoid card",
+        "body": "Draw a card. If there are at least 3 Goblinoid cards in your cemetery, give this [attack]+1."
+      }
+    ]
+  },
+  {
+    "id": "BP22-090EN",
+    "name": "Bubbly Reaper",
+    "trait": "Demon",
+    "cardText": "[fanfare] Choose 1. Necrocharge (10) - Choose up to 2 instead. (1) Bury the top 2 cards of your deck. (2) Recover 2 play points.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Choose 1. Necrocharge (10) - Choose up to 2 instead. (1) Bury the top 2 cards of your deck. (2) Recover 2 play points."
+      },
+      {
+        "key": "Bury",
+        "body": "Bury the top 2 cards of your deck."
+      },
+      {
+        "key": "PP",
+        "body": "Recover 2 play points."
+      }
+    ]
+  },
+  {
+    "id": "BP22-091EN",
+    "name": "Undead Stampede",
+    "trait": "Demon / Departed",
+    "cardText": "Select up to 3 Departed followers in your cemetery that cost a total of 6 or less. Summon them and give them Rush.",
+    "effectText": [
+      {
+        "key": "Spell",
+        "body": "Select up to 3 Departed followers in your cemetery that cost a total of 6 or less. Summon them and give them Rush."
+      }
+    ]
+  }
+]

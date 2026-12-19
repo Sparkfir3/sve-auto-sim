@@ -1,0 +1,445 @@
+name Skeleton Raider;
+id BP22-074;
+class Abyss;
+type Follower;
+trait Departed;
+rarity L;
+cost 2;
+stats 4/4;
+
+text "While there are 9 or less 2-cost cards in your cemetery, this can't attack enemies.
+      [fanfare] For every ten 2-cost cards in your cemetery, choose up to 1. (1) Select an enemy follower on the field. Destroy it and deal 1 damage to each enemy leader and enemy follower on the field. (2) Give this Storm.";
+
+ability Passive {
+    condition y(p(2))<10;
+    effect GiveKeyword(CannotAttack) to Self;
+}
+ability Fanfare {
+    effect ChooseAmountFromList([0?(y(p(2))>9)1]?(y(p(2))>19)2, DestroyDamage, Storm);
+}
+ability Spell name DestroyDamage {
+    effect Sequence(Destroy, Damage);
+}
+ability Spell name Destroy {
+    effect Destroy() to TargetOpponentCard F;
+}
+ability Spell name Damage {
+    effect DealDamage(1) to AllOpponentCardsAndLeader F;
+}
+ability Spell name Storm {
+    effect GiveKeyword(Storm) to Self;
+}
+
+// ------------------------------
+
+name Dark Emperor;
+id BP22-075;
+class Abyss;
+type Follower;
+trait Demon;
+rarity L;
+cost 7;
+stats 4/6;
+
+text "[evolve] [cost01]: Evolve this.
+      Aura.
+      [fanfare] If your leader's defense is 10 or less, evolve this.";
+
+evolve 1;
+keyword Aura;
+ability Fanfare {
+    condition L<11;
+    cost (Optional);
+    effect EvolveNotOncePerTurn() to Self;
+}
+
+// ------------------------------
+
+name Dark Emperor (Evolved);
+id BP22-076;
+class Abyss;
+type Evolved Follower;
+trait Demon;
+rarity L;
+stats 5/7;
+
+text "Aura.
+      On Evolve - Select up to 2 enemy followers on the field and destroy them. Give your leader [defense]+5.
+      [lastwords] Deal 5 damage to each enemy leader.";
+
+keyword Aura;
+ability OnEvolve {
+    effect Sequence(Destroy, Defense);
+}
+ability Spell name Destroy {
+    effect Destroy() to TargetOpponentCard Fm(0,2);
+}
+ability Spell name Defense {
+    effect GiveStat(Def, 5) to Leader;
+}
+ability LastWords {
+    effect DealDamage(5) to OpponentLeader;
+}
+
+// ------------------------------
+
+name Cernunnos;
+id BP22-077;
+class Abyss;
+type Follower;
+trait Demon;
+rarity L;
+cost 2;
+stats 2/3;
+
+text "[fanfare] Discard a 2-cost card: Draw a card.
+      [act] [cost04], [engage]: Select up to 2 differently named 2-cost [abysscraft] followers in your cemetery not named Cernunnos and summon them. Activate only if there are at least ten 2-cost cards in your cemetery.";
+
+ability Fanfare {
+    cost (Discard, 1, p(2));
+    effect Draw(1);
+}
+ability Act {
+    cost (PP, 4), (EngageSelf);
+    condition y(p(2))>9;
+    effect CemeteryToField(m(0,2), Fc(Abyss)p(2)n^!n(Cernunnos));
+}
+
+// ------------------------------
+
+name Suzy, Hexcaster;
+id BP22-078;
+class Abyss;
+type Follower;
+trait Demon;
+rarity G;
+cost 2;
+stats 2/2;
+
+text "[evolve] [cost01]: Evolve this. Activate only if there are at least ten 2-cost cards in your cemetery.
+      [fanfare] Bury the top 2 cards of your deck.";
+
+ability Act {
+    cost (PP, 1);
+    condition y(p(2))>9;
+    effect Evolve() to Self;
+}
+ability Fanfare {
+    effect Mill(2);
+}
+
+// ------------------------------
+
+name Suzy, Hexcaster (Evolved);
+id BP22-079;
+class Abyss;
+type Evolved Follower;
+trait Demon;
+rarity G;
+stats 3/3;
+
+text "On Evolve - Select an enemy follower on the field. Deal it 6 damage and give your leader [defense]+2.";
+
+ability OnEvolve {
+    effect TargetForSequence(Damage, Defense) to TargetOpponentCard F;
+}
+ability Spell name Damage {
+    effect DealDamage(6) to AllOpponentCards;
+}
+ability Spell name Defense {
+    effect GiveStat(Def, 2) to Leader;
+}
+
+// ------------------------------
+
+name Dog of the Dead;
+id BP22-080;
+class Abyss;
+type Follower;
+trait Departed / Beast;
+rarity G;
+cost 2;
+stats 3/2;
+
+text "Rush.
+      Strike - If there are 2 cards in your cemetery named Dog of the Dead, give this [attack]+2/[defense]+2 and deal 2 damage to each enemy leader.
+      [lastwords] Search your deck for a Dog of the Dead, put it into your EX area, then shuffle.";
+
+keyword Rush;
+ability Strike {
+    condition y(n(Dog of the Dead))=2;
+    effect Sequence(AtkDef, Damage);
+}
+ability Spell name AtkDef {
+    effect GiveStat(AtkDef, 2) to Self;
+}
+ability Spell name Damage {
+    effect DealDamage(2) to OpponentLeader;
+}
+ability LastWords {
+    effect Search(1, n(Dog of the Dead), ExArea);
+}
+
+// ------------------------------
+
+name Goblin Reaper;
+id BP22-081;
+class Abyss;
+type Follower;
+trait Demon / Goblinoid;
+rarity G;
+cost 4;
+stats 4/3;
+
+text "Storm.
+      [fanfare] Bury another Goblinoid follower: Select an enemy follower on the field and destroy it.
+      During your turn, whenever a Goblinoid follower is put from your field into the cemetery, deal 1 damage to each enemy leader and give your leader [defense]+1.";
+
+keyword Storm;
+ability Fanfare {
+    cost (SendToCemetery, TargetPlayerCard, Ft(Goblinoid)X);
+    condition p(#F);
+    effect Destroy() to TargetOpponentCard F;
+}
+ability OnOtherFieldToCemetery {
+    condition t;
+    filter Ft(Goblinoid);
+    effect Sequence(Damage, Defense);
+}
+ability Spell name Damage {
+    effect DealDamage(1) to OpponentLeader;
+}
+ability Spell name Defense {
+    effect GiveStat(Def, 1) to Leader;
+}
+
+// ------------------------------
+
+name Scarlet Vampire;
+id BP22-082;
+class Abyss;
+type Follower;
+trait Vampire;
+rarity S;
+cost 5;
+stats 3/4;
+
+text "[evolve] [cost01]: Evolve this.";
+
+evolve 1;
+
+// ------------------------------
+
+name Scarlet Vampire (Evolved);
+id BP22-083;
+class Abyss;
+type Evolved Follower;
+trait Vampire;
+rarity S;
+stats 4/5;
+
+text "On Evolve - Deal 2 damage to each enemy leader and enemy follower on the field. If there are at least 5 Vampire cards in your cemetery, deal 4 damage instead.";
+
+ability OnEvolve {
+    effect DealDamage(2?(y(t(Vampire))>4)4) to AllOpponentCardsAndLeader F;
+}
+
+// ------------------------------
+
+name Deathcat Reaper;
+id BP22-084;
+class Abyss;
+type Follower;
+trait Demon / Beast;
+rarity S;
+cost 2;
+stats 2/2;
+
+text "[fanfare] Bury another follower: Select an enemy follower on the field. Deal 5 damage to it, 1 damage to its leader, and give your leader [defense]+1.";
+
+ability Fanfare {
+    cost (SendToCemetery, TargetPlayerCard, FX);
+    effect TargetForSequence(Damage, Leader, Defense) to TargetOpponentCard F;
+}
+ability Spell name Damage {
+    effect DealDamage(5) to AllOpponentCards;
+}
+ability Spell name Leader {
+    effect DealDamage(1) to OpponentLeader;
+}
+ability Spell name Defense {
+    effect GiveStat(Def, 1) to Leader;
+}
+
+// ------------------------------
+
+name Huginn & Muninn;
+id BP22-085;
+class Abyss;
+type Follower;
+trait Demon;
+rarity S;
+cost 2;
+stats 2/2;
+
+text "[fanfare] Choose 1. (1) Give this [attack]+1. (2) Give this Storm. (3) [cost01]: Search your deck for a Huginn & Muninn, summon it, then shuffle.";
+
+ability Fanfare {
+    effect ChooseFromList(Attack, Storm, Search);
+}
+ability Spell name Attack {
+    effect GiveStat(Atk, 1) to Self;
+}
+ability Spell name Storm {
+    effect GiveKeyword(Storm) to Self;
+}
+ability Spell name Search {
+    cost (PP, 1);
+    effect Search(1, n(Huginn & Muninn), Field);
+}
+
+// ------------------------------
+
+name Thunderbolt Fiend;
+id BP22-086;
+class Abyss;
+type Follower;
+trait Demon;
+rarity B;
+cost 5;
+stats 3/4;
+
+text "[evolve] [cost01]: Evolve this.
+      [fanfare] Select an enemy follower on the field. Deal it 2 damage, give your leader [defense]+2, and draw a card.";
+
+evolve 1;
+ability Fanfare {
+    effect TargetForSequence(Damage, Defense, Draw) to TargetOpponentCard F;
+}
+ability Spell name Damage {
+    effect DealDamage(2) to AllOpponentCards;
+}
+ability Spell name Defense {
+    effect GiveStat(Def, 2) to Leader;
+}
+ability Spell name Draw {
+    effect Draw(1);
+}
+
+// ------------------------------
+
+name Thunderbolt Fiend (Evolved);
+id BP22-087;
+class Abyss;
+type Evolved Follower;
+trait Demon;
+rarity B;
+stats 4/5;
+
+text "On Evolve - Select an enemy follower on the field. Deal it 2 damage, give your leader [defense]+2, and draw a card.";
+
+ability OnEvolve {
+    effect TargetForSequence(Damage, Defense, Draw) to TargetOpponentCard F;
+}
+ability Spell name Damage {
+    effect DealDamage(2) to AllOpponentCards;
+}
+ability Spell name Defense {
+    effect GiveStat(Def, 2) to Leader;
+}
+ability Spell name Draw {
+    effect Draw(1);
+}
+
+// ------------------------------
+
+name Lurching Corpse;
+id BP22-088;
+class Abyss;
+type Follower;
+trait Departed;
+rarity B;
+cost 2;
+stats 2/3;
+
+text "[fanfare] If this was put onto the field from the cemetery, give it [attack]+1/[defense]+1.
+      [lastwords] Each opponent buries a follower.";
+
+ability FanfareNotHand {
+    condition #(isOnFieldFromCemetery);
+    effect GiveStat(AtkDef, 1) to Self;
+}
+ability LastWords {
+    condition p(F);
+    effect OpponentPerformEffect(Bury);
+}
+ability Spell name Bury {
+    effect SendToCemetery() to TargetPlayerCard F;
+}
+
+// ------------------------------
+
+name Goblin Zombie;
+id BP22-089;
+class Abyss;
+type Follower;
+trait Departed / Goblinoid;
+rarity B;
+cost 1;
+stats 2/2;
+
+text "[fanfare] Discard a Goblinoid card: Draw a card. If there are at least 3 Goblinoid cards in your cemetery, give this [attack]+1.";
+
+ability Fanfare {
+    cost (Discard, 1, t(Goblinoid));
+    effect Sequence(Draw, Attack);
+}
+ability Spell name Draw {
+    effect Draw(1);
+}
+ability Spell name Attack {
+    condition y(t(Goblinoid))>2;
+    effect GiveStat(Atk, 1) to Self;
+}
+
+// ------------------------------
+
+name Bubbly Reaper;
+id BP22-090;
+class Abyss;
+type Follower;
+trait Demon;
+rarity B;
+cost 4;
+stats 4/4;
+
+text "[fanfare] Choose 1. Necrocharge (10) - Choose up to 2 instead. (1) Bury the top 2 cards of your deck. (2) Recover 2 play points.";
+
+ability Fanfare {
+    effect ChooseAmountFromList(m(1,1n(10)2), Bury, PP);
+}
+ability Spell name Bury {
+    effect Mill(2);
+}
+ability Spell name PP {
+    effect GiveStat(PP, 2) to Leader;
+}
+
+// ------------------------------
+
+name Undead Stampede;
+id BP22-091;
+class Abyss;
+type Spell;
+trait Demon / Departed;
+rarity B;
+cost 8;
+
+text "Select up to 3 Departed followers in your cemetery that cost a total of 6 or less. Summon them and give them Rush.";
+
+ability Spell {
+    effect CemeteryToFieldAndTarget(m(0,3), Ft(Departed)pE(6), Rush);
+}
+ability Spell name Rush {
+    effect GiveKeyword(Rush) to AllPlayerCards F;
+}

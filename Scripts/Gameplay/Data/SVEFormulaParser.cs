@@ -334,7 +334,7 @@ namespace SVESimulator
                     usedPlayerReference = false;
                     break;
                 case 'P': // Play Point Cost
-                    value = card != null ? card.namedStats[SVEProperties.CardStats.Cost].effectiveValue : 0;
+                    value = card != null && card.namedStats.TryGetValue(SVEProperties.CardStats.Cost, out Stat costStat) ? costStat.effectiveValue : 0;
                     Debug.Assert(card != null, $"Attempted to parse card's Play Point Cost for value formula {formula}, but no card was provided");
                     usedPlayerReference = false;
                     break;
@@ -425,6 +425,12 @@ namespace SVESimulator
                     return player ? GetMiscPlayerStatFromCardList(player.AdditionalStats.CardsReturnedToHandFromField, filter) : 0;
                 case "spellsPlayed":
                     return player ? GetMiscPlayerStatFromCardList(player.AdditionalStats.SpellsPlayedThisTurn, filter) : 0;
+                case "dieRolled":
+                case "diceRolled":
+                    if(!player)
+                        return 0;
+                    int resultTarget = args.Length >= 2 && int.TryParse(args[1].Trim(), out int parsedResult) ? parsedResult : -1;
+                    return resultTarget < 0 ? player.AdditionalStats.DiceRollResultsThisTurn.Count : player.AdditionalStats.DiceRollResultsThisTurn.Count(x => x == resultTarget);
 
                 // Player Info - Stats
                 case "maxPlayPoints":
@@ -460,18 +466,18 @@ namespace SVESimulator
                         return 0;
                     CardObject cardObject = CardManager.Instance.GetCardByInstanceId(card.instanceId);
                     return cardObject ? cardObject.NumberOfTurnsOnBoard : -1;
-                case "isOnFieldFromCemetery":
-                    if(card == null)
-                        return 0;
-                    cardObject = CardManager.Instance.GetCardByInstanceId(card.instanceId);
-                    if(!cardObject || cardObject.CurrentZone != player.ZoneController.fieldZone || cardObject.GetMostRecentZone() != player.ZoneController.cemeteryZone)
-                        return 0;
-                    return 1;
                 case "isOnFieldFromAbility":
                     if(card == null)
                         return 0;
                     cardObject = CardManager.Instance.GetCardByInstanceId(card.instanceId);
                     if(!cardObject || !cardObject.IsOnFieldByAbility || cardObject.CurrentZone != player.ZoneController.fieldZone)
+                        return 0;
+                    return 1;
+                case "isOnFieldFromCemetery":
+                    if(card == null)
+                        return 0;
+                    cardObject = CardManager.Instance.GetCardByInstanceId(card.instanceId);
+                    if(!cardObject || cardObject.CurrentZone != player.ZoneController.fieldZone || cardObject.GetMostRecentZone() != player.ZoneController.cemeteryZone)
                         return 0;
                     return 1;
 
@@ -544,7 +550,8 @@ namespace SVESimulator
                     if(formula[nextIndex] == 'K') // Token
                         currentFilterData = $"{currentFilterData}{SVEProperties.CardTypes.Token}";
 
-                    filters.Add(filterSetting.Value, currentFilterData);
+                    bool addSuccess = filters.TryAdd(filterSetting.Value, currentFilterData);
+                    Debug.Assert(addSuccess, $"Tried to add duplicate filter setting {filterSetting.Value} with data \"{currentFilterData}\" to filter formula {formula}");
                     nextIndex++;
                     continue;
                 }
@@ -656,7 +663,8 @@ namespace SVESimulator
 
                 // Regular Filters
                 nextIndex++; // move past open parentheses TODO - actually check for a parentheses
-                filters.Add(filterSetting.Value, $"{currentFilterData}{ParseFilterFormulaSubstring(formula, nextIndex, out nextIndex)}");
+                bool success = filters.TryAdd(filterSetting.Value, $"{currentFilterData}{ParseFilterFormulaSubstring(formula, nextIndex, out nextIndex)}");
+                Debug.Assert(success, $"Tried to add duplicate filter setting {filterSetting.Value} with data \"{currentFilterData}\" to filter formula {formula}");
                 nextIndex++; // move past close parentheses
             }
             return filters;

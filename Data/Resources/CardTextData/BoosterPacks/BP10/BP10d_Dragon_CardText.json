@@ -1,0 +1,32 @@
+[
+  {
+    "id": "BP10-062EN",
+    "name": "Eternal Whale",
+    "trait": "Marine",
+    "cardText": "Ward.\n[fanfare] If this card was played from the EX area, recover 4 play points.\n[lastwords] Deal 2 damage to each enemy leader. Put this card into its owner's deck 2nd from the top or on the bottom.",
+    "effectText": [
+      {
+        "key": "FanfareExArea",
+        "trigger": "[fanfare]",
+        "body": "If this card was played from the EX area, recover 4 play points."
+      },
+      {
+        "key": "LastWords",
+        "trigger": "[lastwords]",
+        "body": "Deal 2 damage to each enemy leader. Put this card into its owner's deck 2nd from the top or on the bottom."
+      },
+      {
+        "key": "Choose",
+        "body": "Put this card into its owner's deck 2nd from the top or on the bottom."
+      },
+      {
+        "key": "Top",
+        "body": "2nd from Top Deck"
+      },
+      {
+        "key": "Bottom",
+        "body": "Bottom Deck"
+      }
+    ]
+  }
+]

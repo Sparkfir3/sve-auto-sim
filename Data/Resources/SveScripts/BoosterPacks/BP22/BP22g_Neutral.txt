@@ -1,0 +1,130 @@
+name Goblin Emperor;
+id BP22-110;
+class Neutral;
+type Follower;
+trait Goblinoid;
+rarity L;
+cost 5;
+stats 3/3;
+
+text "[fanfare] Look a the top 5 cards of your deck. You may put up to 2 Goblinoid cards that cost a total of 4 or less from among them into your EX area. They cost 0 to play this turn. Put the rest on the bottom of your deck in any order.
+      Whenever another Goblinoid follower is put onto your field, select an enemy follower on the field and deal it 2 damage.";
+
+ability Fanfare {
+    effect CheckTop(4, (ExAreaAndTarget, t(Goblinoid)pE(4), m(0,2), MinusCost), (BottomDeckAnyOrder));
+}
+ability Spell name MinusCost {
+    effect SetStatEndOfTurn(Cost, 0) to AllPlayerCardsEx;
+}
+ability OnOtherEnterField {
+    filter Ft(Goblinoid);
+    effect DealDamage(2) to TargetOpponentCard F;
+}
+
+// ------------------------------
+
+name Advent of Peace;
+id BP22-111;
+class Neutral;
+type Spell;
+trait Supreme;
+rarity L;
+cost 3;
+
+text "Select an enemy card on the field. Destroy it and, if you have 0 Super-Evolution Points, summon a Shadow General token.";
+
+ability Spell {
+    condition p(#F);
+    effect Sequence(Destroy, Summon);
+}
+ability Spell name Destroy {
+    effect Destroy() to TargetOpponentCard F;
+}
+ability Spell name Summon {
+    condition #(superEvolvePoints)=0;
+    effect SummonToken(Shadow General, Field, 1);
+}
+
+// ------------------------------
+
+name Feena, Super Cute Hunter;
+id BP22-112;
+class Neutral;
+type Follower;
+trait Mercenary;
+rarity G;
+cost 3;
+stats 2/2;
+
+text "[fanfare] Look at the top 4 cards of your deck. You may reveal a Goblinoid card from among them and add it to your hand. Put the rest on the bottom of your deck in any order. You may summon a Goblinoid follower that costs 2 or less from your hand.";
+
+ability Fanfare {
+    effect Sequence(CheckTop, Summon);
+}
+ability Spell name CheckTop {
+    effect CheckTop(4, (Hand, t(Goblinoid), 1), (BottomDeckAnyOrder));
+}
+ability Spell name Summon {
+    effect HandToField(m(0,1), Ft(Goblinoid)p(m(0,2)));
+}
+
+// ------------------------------
+
+name Goblin Leader;
+id BP22-113;
+class Neutral;
+type Follower;
+trait Goblinoid;
+rarity S;
+cost 2;
+stats 1/1;
+
+text "[evolve] [cost01]: Evolve this.
+      Whenever another Goblinoid follower is put onto your field, give it [attack]+1.";
+
+evolve 1;
+ability OnOtherEnterField {
+    filter Ft(Goblinoid);
+    effect GiveStat(Atk, 1) to TriggerCard;
+}
+
+// ------------------------------
+
+name Goblin Leader (Evolved);
+id BP22-114;
+class Neutral;
+type Evolved Follower;
+trait Goblinoid;
+rarity S;
+stats 2/2;
+
+text "On Evolve - Look at the top 4 cards of your deck. You may put a Goblinoid card that costs 2 or less from among them into your EX area. It costs 2 less to play this turn. Put the rest on the bottom of your deck in any order.
+      Whenever another Goblinoid follower is put onto your field, give it [attack]+1.";
+
+ability OnEvolve {
+    effect CheckTop(4, (ExAreaAndTarget, t(Goblinoid)p(m(0,2)), 1, MinusCost), (BottomDeckAnyOrder));
+}
+ability Spell name MinusCost {
+    effect GiveStatEndOfTurn(Cost, -2) to AllPlayerCardsEx;
+}
+ability OnOtherEnterField {
+    filter Ft(Goblinoid);
+    effect GiveStat(Atk, 1) to TriggerCard;
+}
+
+// ------------------------------
+
+name Goblin Mage;
+id BP22-115;
+class Neutral;
+type Follower;
+trait Goblinoid;
+rarity S;
+cost 2;
+stats 2/3;
+
+text "[fanfare] Look at the top 2 cards of your deck. You may reveal a Goblinoid card from among them and add it to your hand. Bury the rest.";
+
+ability Fanfare {
+    effect CheckTop(2, (Hand, t(Goblinoid), 1), (Cemetery));
+}

@@ -1,0 +1,410 @@
+name God of Curses;
+id BP22-092;
+class Haven;
+type Follower;
+trait Zealot;
+rarity L;
+cost 9;
+stats 1/5;
+
+text "This costs X less to play. X equals your turns passed.
+      ----------
+      [fanfare] Select an enemy follower on the field and give it [attack]-5/[defense]-5.
+      At the start of your end phase, deal 2 damage to each enemy leader and give your leader [defense]+2.";
+
+ability ModifiedCost {
+    effect ReducedCost(#(turnNumber));
+}
+ability Fanfare {
+    effect GiveStat(AtkDef, -5) to TargetOpponentCard F;
+}
+ability StartEndPhase {
+    effect Sequence(Damage, Defense);
+}
+ability Spell name Damage {
+    effect DealDamage(2) to OpponentLeader;
+}
+ability Spell name Defense {
+    effect GiveStat(Def, 2) to Leader;
+}
+
+// ------------------------------
+
+name Holy Saber;
+id BP22-093;
+class Haven;
+type Follower;
+trait Luminary;
+rarity L;
+cost 2;
+stats 2/2;
+
+text "[evolve] [cost01]: Evolve this.
+      Ward.
+      [fanfare] Select an enemy follower on the field and, if there are at least 3 followers on your field with Ward, deal it 2 damage.";
+
+evolve 1;
+keyword Ward;
+ability Fanfare {
+    effect DealDamage(0?(f(Fk(Ward))>2)2) to TargetOpponentCard F;
+}
+
+// ------------------------------
+
+name Holy Saber (Evolved);
+id BP22-094;
+class Haven;
+type Evolved Follower;
+trait Luminary;
+rarity L;
+stats 3/3;
+
+text "Ward.
+      On Evolve - Select an enemy follower on the field and deal it 2 damage.
+      On Super-Evolve - Put a Her Holiness's Decree token into your EX area.";
+
+keyword Ward;
+ability OnEvolve {
+    effect DealDamage(2) to TargetOpponentCard F;
+}
+ability OnSuperEvolve {
+    effect SummonToken("Her Holiness's Decree", ExArea, 1);
+}
+
+// ------------------------------
+
+name Aether, Guardian of Light;
+id BP22-095;
+class Haven;
+type Follower;
+trait Faith / Luminary / Lightborne;
+rarity L;
+cost 4;
+stats 2/3;
+
+text "Ward.
+      [fanfare] Discard a follower with Ward: Search your deck for a 2-cost follower with Ward and a 1-cost follower with Ward, summon them, then shuffle.";
+
+keyword Ward;
+ability Fanfare {
+    cost (Discard, 1, Fk(Ward));
+    effect SearchMultiFilter(Field, 1, Fk(Ward)p(2), 1, Fk(Ward)p(1));
+}
+
+// ------------------------------
+
+name Sacred Lion;
+id BP22-096;
+class Haven;
+type Follower;
+trait Lightborne / Beast;
+rarity G;
+cost 5;
+stats 0/5;
+
+text "[evolve] [cost01], bury an amulet: Evolve this.
+      Assail. Bane.
+      This doesn't take combat damage.";
+
+keywords Assail, Bane, DoesNotTakeCombatDamage;
+ability Act name Evolve {
+    cost (PP, 1), (SendToCemetery, TargetPlayerCard, A);
+    effect Evolve() to Self;
+}
+
+// ------------------------------
+
+name Sacred Lion (Evolved);
+id BP22-097;
+class Haven;
+type Evolved Follower;
+trait Lightborne / Beast;
+rarity G;
+stats 0/5;
+
+text "Assail. Bane.
+      This doesn't take combat damage.
+      Strike - Draw 2 cards. Discard a card. If you discarded a follower, deal 3 damage to each enemy leader. If you discarded an amulet, deal 3 damage to each enemy follower on the field.";
+
+keywords Assail, Bane, DoesNotTakeCombatDamage;
+ability Strike {
+    effect Complex(
+        performCostless Draw { }
+        let discard = payCost(Draw).firstMovedCard
+        let follower = getCardFromVar(discard).getValue(~(F))
+        let amulet = getCardFromVar(discard).getValue(~(A))
+        performIf follower then Leader { }
+        performIf amulet then Follower { }
+    );
+}
+ability Spell name Draw {
+    cost (Discard, 1), (IgnorePrompt);
+    effect Draw(2);
+}
+ability Spell name Leader {
+    effect DealDamage(3) to OpponentLeader;
+}
+ability Spell name Follower {
+    effect DealDamage(3) to AllOpponentCards F;
+}
+
+// ------------------------------
+
+name Cursed Maiden;
+id BP22-098;
+class Haven;
+type Follower;
+trait Zealot;
+rarity G;
+cost 2;
+stats 2/2;
+
+text "[fanfare] Search your deck for a God of Curses, reveal it, add it to your hand, then shuffle.
+      [act] [engage], bury this: Give each enemy follower on the field [attack]-2/[defense]-2. Activate only if there's a God of Curses on your field.";
+
+ability Fanfare {
+    effect Search(1, n(God of Curses), Hand);
+}
+ability Act {
+    condition f(n(God of Curses));
+    cost (EngageSelf), (SendToCemetery, Self);
+    effect GiveStat(AtkDef, -2) to AllOpponentCards F;
+}
+
+// ------------------------------
+
+name Winged Sentinel Garuda;
+id BP22-099;
+class Haven;
+type Follower;
+trait Avian / Lightborne;
+rarity G;
+cost 3;
+stats 3/4;
+
+text "Whenever another Avian follower is put onto your field, select an enemy follower on the field and deal it 3 damage.
+      [act] [cost01]: Summon a Holy Falcon token. Activate only once per turn.";
+
+ability OnOtherEnterField {
+    filter Ft(Avian);
+    effect DealDamage(3) to TargetOpponentCard F;
+}
+ability Act {
+    cost (PP, 1), (OncePerTurn);
+    condition f()<5;
+    effect SummonToken("Holy Falcon", Field, 1);
+}
+
+// ------------------------------
+
+name Carmia, Miracle Optimist;
+id BP22-100;
+class Haven;
+type Follower;
+trait Lightborne;
+rarity S;
+cost 2;
+stats 2/2;
+
+text "[evolve] [cost04]: Evolve this.
+      [fanfare] If there are 5 cards on your field, evolve this.";
+
+evolve 4;
+ability Fanfare {
+    condition f()=5;
+    cost (Optional);
+    effect EvolveNotOncePerTurn() to Self;
+}
+
+// ------------------------------
+
+name Carmia, Miracle Optimist (Evolved);
+id BP22-101;
+class Haven;
+type Evolved Follower;
+trait Lightborne;
+rarity S;
+stats 4/4;
+
+text "On Evolve - Draw 2 cards. Discard a card.";
+
+ability OnEvolve {
+    effect Sequence(Draw, Discard);
+}
+ability Spell name Draw {
+    effect Draw(2);
+}
+ability Spell name Discard {
+    effect Discard(1);
+}
+
+// ------------------------------
+
+name Ascended Prism Priestess;
+id BP22-102;
+class Haven;
+type Follower;
+trait Luminary / Avian;
+rarity S;
+cost 2;
+stats 2/3;
+
+text "[fanfare] You may summon an amulet that costs 2 or less from your hand.
+      [act] [engage] 3 amulets on your field: Give this [attack]+1/[defense]+1. Give your leader [defense]+2.";
+
+ability Fanfare {
+    effect HandToField(m(0,1), Ap(m(0,2)));
+}
+ability Act {
+    cost (Engage, TargetPlayerCard, Am(3,3));
+    effect Sequence(AtkDef, Defense);
+}
+ability Spell name AtkDef {
+    effect GiveStat(AtkDef, 1) to Self;
+}
+ability Spell name Defense {
+    effect GiveStat(Def, 2) to Leader;
+}
+
+// ------------------------------
+
+name Sonia, Protector of Hope;
+id BP22-103;
+class Haven;
+type Follower;
+trait Faith;
+rarity S;
+cost 2;
+stats 2/3;
+
+text "Ward.
+      [fanfare] Look at the top 3 cards of your deck. You may reveal a follower with Ward from among them and add it to your hand. Put the rest on the bottom of your deck in any order.";
+
+keyword Ward;
+ability Fanfare {
+    effect CheckTop(3, (Hand, Fk(Ward), 1), (BottomDeckAnyOrder));
+}
+
+// ------------------------------
+
+name Holy Kitty;
+id BP22-104;
+class Haven;
+type Follower;
+trait Lightborne / Beast;
+rarity B;
+cost 2;
+stats 2/3;
+
+text "[evolve] [cost01]: Evolve this.
+      [fanfare] If there's an amulet on your field, evolve this.";
+
+evolve 1;
+ability Fanfare {
+    condition f(A);
+    cost (Optional);
+    effect EvolveNotOncePerTurn() to Self;
+}
+
+// ------------------------------
+
+name Holy Kitty (Evolved);
+id BP22-105;
+class Haven;
+type Evolved Follower;
+trait Lightborne / Beast;
+rarity B;
+stats 3/4;
+
+// ------------------------------
+
+name Sacred Ice-Crusher;
+id BP22-106;
+class Haven;
+type Follower;
+trait Lightborne / Beast;
+rarity B;
+cost 7;
+stats 5/8;
+
+text "Ward.
+      Each follower on your field has Rush.
+      Whenever a follower on your field attacks, give your leader [defense]+2.";
+
+keyword Ward;
+ability Passive {
+    effect GiveKeyword(Rush, WhileOnField) to AllPlayerCards F;
+}
+ability Strike {
+    effect GiveStat(Def, 2) to Leader;
+}
+ability OnOtherAttack {
+    effect GiveStat(Def, 2) to Leader;
+}
+
+// ------------------------------
+
+name Tender Rabbit Healer;
+id BP22-107;
+class Haven;
+type Follower;
+trait Beast;
+rarity B;
+cost 1;
+stats 1/1;
+
+text "[fanfare] Select a Beast follower on your field and give it [attack]+1/[defense]+1.
+      [act] [cost04]: Select a Beast follower on your field and give it [attack]+4/[defense]+4.";
+
+ability Fanfare {
+    effect GiveStat(AtkDef, 1) to TargetPlayerCard Ft(Beast);
+}
+ability Act {
+    cost (PP, 4);
+    effect GiveStat(AtkDef, 4) to TargetPlayerCard Ft(Beast);
+}
+
+// ------------------------------
+
+name Khonsu;
+id BP22-108;
+class Haven;
+type Follower;
+trait Luminary;
+rarity B;
+cost 3;
+stats 3/3;
+
+text "[fanfare] [cost02], bury an amulet: Select an enemy follower on the field. Destroy it and give this [attack]+2/[defense]+2.";
+
+ability Fanfare {
+    cost (PP, 2), (SendToCemetery, TargetPlayerCard, A);
+    condition p(#F);
+    effect Sequence(Destroy, Buff);
+}
+ability Spell name Destroy {
+    effect Destroy() to TargetOpponentCard F;
+}
+ability Spell name Buff {
+    effect GiveStat(AtkDef, 2) to Self;
+}
+
+// ------------------------------
+
+name Forbidden Ritual;
+id BP22-109;
+class Haven;
+type Amulet;
+trait Zealot;
+rarity B;
+cost 2;
+
+text "At the start of your end phase, deal 2 damage to your leader.
+      [fanfare] Select an enemy follower on the field and destroy it.";
+
+ability StartEndPhase {
+    effect DealDamage(2) to Leader;
+}
+ability Fanfare {
+    effect Destroy() to TargetOpponentCard F;
+}

@@ -584,8 +584,8 @@ namespace SVESimulator
                 atkDiff++;
                 defDiff++;
             }
-            ApplyModifierToCard(evolvedCard.RuntimeCard, evolvedCard.RuntimeCard.namedStats[SVEProperties.CardStats.Attack].statId, atkDiff, true, SVEProperties.StatModifierType.StatChange);
-            ApplyModifierToCard(evolvedCard.RuntimeCard, evolvedCard.RuntimeCard.namedStats[SVEProperties.CardStats.Defense].statId, defDiff, true, SVEProperties.StatModifierType.StatChange);
+            ApplyModifierToCard(evolvedCard.RuntimeCard, evolvedCard.RuntimeCard.namedStats[SVEProperties.CardStats.Attack].statId, atkDiff, true, SVEProperties.StatModifierType.OnEvolveCarryOver);
+            ApplyModifierToCard(evolvedCard.RuntimeCard, evolvedCard.RuntimeCard.namedStats[SVEProperties.CardStats.Defense].statId, defDiff, true, SVEProperties.StatModifierType.OnEvolveCarryOver);
 
             return true;
         }
@@ -717,7 +717,7 @@ namespace SVESimulator
             NetworkClient.Send(msg);
         }
 
-        public void SendToBottomDeck(CardObject card, string originZone = null)
+        public void SendToBottomDeck(CardObject card, string originZone = null, int index = 0)
         {
             if(CounterUtilities.HandleStackLeaveField(playerController, card))
                 return;
@@ -730,7 +730,7 @@ namespace SVESimulator
             if(isLocalPlayersCard && originZone.Equals(SVEProperties.Zones.Field))
                 playerController.AdditionalStats.CardsLeftFieldThisTurn.Add(new PlayedCardData(card.RuntimeCard.instanceId, card.RuntimeCard.cardId));
 
-            sveEffectSolver.SendCardToBottomDeck(isLocalPlayersCard ? playerInfo : opponentInfo, runtimeCard, originZone);
+            sveEffectSolver.SendCardToBottomDeck(isLocalPlayersCard ? playerInfo : opponentInfo, runtimeCard, originZone, index: index);
             StandardSendCardObjectToZone(card, targetZoneController, (x, onComplete) => targetZoneController.SendCardToBottomDeck(x, onComplete));
 
             // ---
@@ -745,7 +745,7 @@ namespace SVESimulator
             NetworkClient.Send(msg);
         }
 
-        public void SendToTopDeck(CardObject card, string originZone = null)
+        public void SendToTopDeck(CardObject card, string originZone = null, int index = 0)
         {
             if(CounterUtilities.HandleStackLeaveField(playerController, card))
                 return;
@@ -758,7 +758,7 @@ namespace SVESimulator
             if(isLocalPlayersCard && originZone.Equals(SVEProperties.Zones.Field))
                 playerController.AdditionalStats.CardsLeftFieldThisTurn.Add(new PlayedCardData(card.RuntimeCard.instanceId, card.RuntimeCard.cardId));
 
-            sveEffectSolver.SendCardToTopDeck(isLocalPlayersCard ? playerInfo : opponentInfo, runtimeCard, originZone);
+            sveEffectSolver.SendCardToTopDeck(isLocalPlayersCard ? playerInfo : opponentInfo, runtimeCard, originZone, index: index);
             StandardSendCardObjectToZone(card, targetZoneController, (x, onComplete) => targetZoneController.SendCardToTopDeck(x, onComplete));
 
             // ---
@@ -1540,6 +1540,26 @@ namespace SVESimulator
             };
             NetworkClient.Send(msg);
             return output;
+        }
+
+        public void RollDice(int amount, out int[] results, Action onComplete = null)
+        {
+            results = new int[amount];
+            for(int i = 0; i < amount; i++)
+            {
+                results[i] = sveEffectSolver.GetRandomNumber(1, 7);
+                playerController.AdditionalStats.DiceRollResultsThisTurn.Add(results[i]);
+            }
+            Debug.Log($"Rolled {amount} dice, results: ({string.Join(", ", results)})");
+            sveEffectSolver.TriggerDiceRollEffectTriggers(playerInfo, results);
+            FieldManager.DiceController.RollDice(true, results, onComplete);
+
+            LocalRollDiceMessage msg = new()
+            {
+                playerNetId = netIdentity,
+                amount = amount
+            };
+            NetworkClient.Send(msg);
         }
 
         public void ShuffleCardList(ref List<CardObject> cardList)

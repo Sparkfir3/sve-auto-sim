@@ -1,0 +1,438 @@
+name Verdilia, Rogue Professor;
+id BP21-091;
+class Haven;
+type Follower;
+trait Luminary / Academic;
+rarity L;
+cost 1;
+stats 1/1;
+
+text "[evolve] [cost01]: Evolve this.
+      Ward.
+      [fanfare] Select an enemy follower on the field and, if this was put onto the field by an ability, deal the selected follower 2 damage.";
+
+evolve 1;
+keyword Ward;
+ability FanfareNotByAbility {
+    effect DealDamage(0) to TargetOpponentCard F;
+}
+ability FanfareByAbility {
+    effect DealDamage(2) to TargetOpponentCard F;
+}
+
+// ------------------------------
+
+name Verdilia, Rogue Professor (Evolved);
+id BP21-092;
+class Haven;
+type Evolved Follower;
+trait Luminary / Academic;
+rarity L;
+stats 2/2;
+
+text "Ward.
+      On Evolve - Give your leader [defense]+1. Draw a card.
+      On Super-Evolve - Put a Cyclical Guidance token into your EX area.";
+
+keyword Ward;
+ability OnEvolve {
+    effect Sequence(Defense, Draw);
+}
+ability Spell name Defense {
+    effect GiveStat(Def, 1) to Leader;
+}
+ability Spell name Draw {
+    effect Draw(1);
+}
+ability OnSuperEvolve {
+    effect SummonToken("Cyclical Guidance", ExArea, 1);
+}
+
+// ------------------------------
+
+name Elluvia, Graceful Lady;
+id BP21-093;
+class Haven;
+type Follower;
+trait Faith / Academic / Lightborne;
+rarity L;
+cost 3;
+stats 3/3;
+
+text "[fanfare] You may summon an Academic follower not named Elluvia, Graceful Lady that costs X or less from your hand. X equals your play points.
+      Twice per turn, when your leader gains [defense], give each other follower on your field [attack]+1/[defense]+1.";
+
+ability Fanfare {
+    effect HandToField(m(0,1), Ft(Academic)!n(Elluvia, Graceful Lady)p(m(0,#(playPoints))));
+}
+ability OnLeaderGainDefense {
+    cost (TwicePerTurn);
+    effect GiveStat(AtkDef, 1) to AllPlayerCards FX;
+}
+
+// ------------------------------
+
+name Wilbert, Desolate Paladin;
+id BP21-094;
+class Haven;
+type Follower;
+trait Arena / Luminary;
+rarity L;
+cost 3;
+stats 2/2;
+
+text "[evolve] [cost01]: Evolve this.
+      Ward.
+      [fanfare] Summon a Holy Cavalier token.";
+
+evolve 1;
+keyword Ward;
+ability Fanfare {
+    effect SummonToken("Holy Cavalier", Field, 1);
+}
+
+// ------------------------------
+
+name Wilbert, Desolate Paladin (Evolved);
+id BP21-095;
+class Haven;
+type Evolved Follower;
+trait Arena / Luminary;
+rarity L;
+stats 3/3;
+
+text "Ward.
+      On Evolve - Choose 1. (1) Summon a Holy Cavalier token. Give each Holy Cavalier on your field [attack]+1 and Assail. (2) Put a Crest: Wilbert, Desolate Paladin token into your EX area.";
+
+keyword Ward;
+ability OnEvolve {
+    effect ChooseFromList(Cavalier, Crest);
+}
+ability Spell name Cavalier {
+    effect Sequence(Summon, Atk, Assail);
+}
+ability Spell name Summon {
+    effect SummonToken("Holy Cavalier", Field, 1);
+}
+ability Spell name Atk {
+    effect GiveStat(Atk, 1) to AllPlayerCards n(Holy Cavalier);
+}
+ability Spell name Assail {
+    effect GiveKeyword(Assail) to AllPlayerCards n(Holy Cavalier);
+}
+ability Spell name Crest {
+    effect SummonToken("Crest: Wilbert, Desolate Paladin", ExArea, 1);
+}
+
+// ------------------------------
+
+name Lou, Lady-in-Training;
+id BP21-096;
+class Haven;
+type Follower;
+trait Faith / Academic / Lightborne;
+rarity G;
+cost 1;
+stats 1/1;
+
+text "[evolve] [cost01]: Evolve this. Activate only if this has gained [defense] this turn.
+      [fanfare] If there's another Academic follower on your field, give your leader [defense]+1.";
+
+ability Act {
+    cost (PP, 1);
+    condition #(timesLeaderGainedDefenseThisTurn);
+    effect Evolve() to Self;
+}
+ability Fanfare {
+    condition f(Ft(Academic)X);
+    effect GiveStat(Def, 1) to Leader;
+}
+
+// ------------------------------
+
+name Lou, Lady-in-Training (Evolved);
+id BP21-097;
+class Haven;
+type Evolved Follower;
+trait Faith / Academic / Lightborne;
+rarity G;
+stats 2/2;
+
+text "On Evolve - Select an enemy follower on the field and deal it damage equal to this follower's attack.";
+
+ability OnEvolve {
+    effect DealDamage(A) to TargetOpponentCard F;
+}
+
+// ------------------------------
+
+name Kira, Resilient Maiden;
+id BP21-098;
+class Haven;
+type Follower;
+trait Faith / Academic / Lightborne;
+rarity G;
+cost 1;
+stats 1/2;
+
+text "Ward.
+      [fanfare] [cost03]: Search your deck for an Elluvia, Graceful Lady, summon it, then shuffle.
+      [act] [engage]: Give your leader [defense]+1. Activate only if there's another Academic follower on your field.";
+
+keyword Ward;
+ability Fanfare {
+    cost (PP, 3);
+    effect Search(1, n(Elluvia, Graceful Lady), Field);
+}
+ability Act {
+    condition f(Ft(Academic)X);
+    cost (EngageSelf);
+    effect GiveStat(Def, 1) to Leader;
+}
+
+// ------------------------------
+
+name Orchid's Examination Hall;
+id BP21-099;
+class Haven;
+type Amulet;
+trait Faith / Academic / Lightborne;
+rarity G;
+cost 2;
+
+text "[act] [engage]: Select an Academic follower on your field and give it [attack]+1/[defense]+1. Activate only if your leader has gained [defense] this turn.
+      [act] [cost01], discard an Academic amulet: Search your deck for a 1-cost Academic follower, reveal it, add it to your hand, then shuffle. Activate only once per turn.";
+
+ability Act name AtkDef {
+    condition #(timesLeaderGainedDefenseThisTurn);
+    cost (EngageSelf);
+    effect GiveStat(AtkDef, 1) to TargetPlayerCard Ft(Academic);
+}
+ability Act name Search {
+    cost (PP, 1), (Discard, 1, At(Academic)), (OncePerTurn);
+    effect Search(1, Ft(Academic)p(1), Hand);
+}
+
+// ------------------------------
+
+name Pureflame Lady;
+id BP21-100;
+class Haven;
+type Follower;
+trait Faith / Academic / Lightborne;
+rarity S;
+cost 3;
+stats 1/1;
+
+text "[evolve] [cost01]: Evolve this.
+      [fanfare] If there's another Academic follower on your field, give this [attack]+1/[defense]+1.
+      Whenever this gains [defense], deal 1 damage to each enemy follower on the field.";
+
+evolve 1;
+ability Fanfare {
+    condition f(Ft(Academic)X);
+    effect GiveStat(AtkDef, 1) to Self;
+}
+ability OnGainDefense {
+    effect DealDamage(1) to AllOpponentCards F;
+}
+
+// ------------------------------
+
+name Pureflame Lady (Evolved);
+id BP21-101;
+class Haven;
+type Evolved Follower;
+trait Faith / Academic / Lightborne;
+rarity S;
+stats 2/2;
+
+text "On Evolve - Select your leader or a follower on your field and give it [defense]+2.
+      Whenever this gains [defense], deal 1 damage to each enemy follower on the field.";
+
+ability OnEvolve {
+    effect GiveStat(Def, 2) to TargetPlayerCardOrLeader F;
+}
+ability OnGainDefense {
+    effect DealDamage(1) to AllOpponentCards F;
+}
+
+// ------------------------------
+
+name Kyrie, Fragment of Hope;
+id BP21-102;
+class Haven;
+type Follower;
+trait Supreme;
+rarity S;
+cost 4;
+stats 1/1;
+
+text "Ward.
+      [fanfare] Draw a card. Recover 3 play points.";
+
+keyword Ward;
+ability Fanfare {
+    effect Sequence(Draw, Recover);
+}
+ability Spell name Draw {
+    effect Draw(1);
+}
+ability Spell name Recover {
+    effect GiveStat(PP, 3) to Leader;
+}
+
+// ------------------------------
+
+name Pureflower Maiden;
+id BP21-103;
+class Haven;
+type Follower;
+trait Faith / Academic / Lightborne / Beast;
+rarity S;
+cost 2;
+stats 2/3;
+
+text "Once per turn, when this gains [defense], draw a card.
+      [act] [engage]: Give your leader [defense]+1. Activate only if there's another Academic follower on your field.";
+
+ability OnGainDefense {
+    cost (OncePerTurn);
+    effect Draw(1);
+}
+ability Act {
+    condition f(Ft(Academic)X);
+    cost (EngageSelf);
+    effect GiveStat(Def, 1) to Leader;
+}
+
+// ------------------------------
+
+name Zlatorog;
+id BP21-104;
+class Haven;
+type Follower;
+trait Lightborne / Beast;
+rarity B;
+cost 5;
+stats 4/4;
+
+text "[evolve] [cost02]: Evolve this.
+      Ward.
+      [fanfare] Draw a card. If this wasn't put onto the field from hand, give it [attack]+2/[defense]+2.";
+
+evolve 2;
+keyword Ward;
+ability FanfareHand name Draw {
+    effect Draw(1);
+}
+ability FanfareNotHand {
+    effect Sequence(Draw, AtkDef);
+}
+ability Spell name AtkDef {
+    effect GiveStat(AtkDef, 2) to Self;
+}
+
+// ------------------------------
+
+name Zlatorog (Evolved);
+id BP21-105;
+class Haven;
+type Evolved Follower;
+trait Lightborne / Beast;
+rarity B;
+stats 5/5;
+
+text "Ward.
+      On Evolve - You may summon a follower with Ward that costs 5 or less from your hand.";
+
+keyword Ward;
+ability OnEvolve {
+    effect HandToField(m(0,1), Fk(Ward)p(m(0,5)));
+}
+
+// ------------------------------
+
+name Aqua Priestess;
+id BP21-106;
+class Haven;
+type Follower;
+trait Faith;
+rarity B;
+cost 7;
+stats 4/5;
+
+text "Ward.
+      [fanfare] Search your deck for a spell that costs 5 or less, put it into your EX area, then shuffle. It costs 5 less to play this turn.";
+
+keyword Ward;
+ability Fanfare {
+    effect SearchAndTarget(1, Sp(m(0,5)), ExArea, MinusCost);
+}
+ability Spell name MinusCost {
+    effect GiveStatEndOfTurn(Cost, -5) to AllPlayerCardsEx;
+}
+
+// ------------------------------
+
+name Holy Armored Cheetah;
+id BP21-107;
+class Haven;
+type Follower;
+trait Faith / Beast;
+rarity B;
+cost 2;
+stats 2/3;
+
+text "Whenever your leader gains [defense], give this Storm.";
+
+ability OnLeaderGainDefense {
+    condition <<~(!k(Storm));
+    effect GiveKeyword(Storm) to Self;
+}
+
+// ------------------------------
+
+name Hierophant's Implements;
+id BP21-108;
+class Haven;
+type Amulet;
+trait Faith;
+rarity B;
+cost 3;
+
+text "[act] [engage], bury an amulet: Deal 1 damage to each enemy leader. Give your leader [defense]+1.";
+
+ability Act {
+    cost (EngageSelf), (SendToCemetery, TargetPlayerCard, A);
+    effect Sequence(Damage, Defense);
+}
+ability Spell name Damage {
+    effect DealDamage(1) to OpponentLeader;
+}
+ability Spell name Defense {
+    effect GiveStat(Def, 1) to Leader;
+}
+
+// ------------------------------
+
+name Sublime Talisman;
+id BP21-109;
+class Haven;
+type Amulet;
+trait Faith;
+rarity B;
+cost 2;
+
+text "Whenever your leader takes ability damage, bury this: Give your leader [defense]+4. Draw a card.";
+
+ability OnLeaderTakeAbilityDamage {
+    cost (SendToCemetery, Self);
+    effect Sequence(Def, Draw);
+}
+ability Spell name Def {
+    effect GiveStat(Def, 4) to Leader;
+}
+ability Spell name Draw {
+    effect Draw(1);
+}

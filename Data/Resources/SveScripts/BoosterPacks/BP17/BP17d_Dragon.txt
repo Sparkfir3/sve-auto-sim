@@ -1,0 +1,27 @@
+name Rock Whale;
+id BP17-065;
+class Dragon;
+type Follower;
+trait Marine;
+rarity S;
+cost 4;
+stats 3/5;
+
+text "Ward.
+      [fanfare] Discard a Marine card: Draw 2 cards. If this was played from the EX area, recover 3 play points.";
+
+keyword Ward;
+ability FanfareNotExArea {
+    cost (Discard, 1, t(Marine));
+    effect Sequence(Draw);
+}
+ability FanfareExArea {
+    cost (Discard, 1, t(Marine));
+    effect Sequence(Draw, PP);
+}
+ability Spell name Draw {
+    effect Draw(2);
+}
+ability Spell name PP {
+    effect GiveStat(PP, 3) to Leader;
+}

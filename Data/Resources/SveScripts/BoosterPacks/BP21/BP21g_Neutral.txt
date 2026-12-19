@@ -1,0 +1,156 @@
+name Lucius, Travelled Trainer;
+id BP21-110;
+class Neutral;
+type Follower;
+trait Academic;
+rarity L;
+cost 3;
+stats 2/4;
+
+text "[evolve] [cost01]: Evolve this.
+      [fanfare] Give your leader [defense]+1. Draw a card.";
+
+evolve 1;
+ability Fanfare {
+    effect Sequence(Def, Draw);
+}
+ability Spell name Def {
+    effect GiveStat(Def, 1) to Leader;
+}
+ability Spell name Draw {
+    effect Draw(1);
+}
+
+// ------------------------------
+
+name Lucius, Travelled Trainer (Evolved);
+id BP21-111;
+class Neutral;
+type Evolved Follower;
+trait Academic;
+rarity L;
+stats 3/5;
+
+text "On Evolve - Discard an Academic card: Select an enemy follower on the field and deal it 4 damage.";
+
+ability OnEvolve {
+    cost (Discard, 1, t(Academic));
+    condition p(#F);
+    effect DealDamage(4) to TargetOpponentCard F;
+}
+
+// ------------------------------
+
+name Gretina, Champion Fighter;
+id BP21-112;
+class Neutral;
+type Follower;
+trait Machina / Academic / Supreme;
+rarity L;
+cost 4;
+stats 4/5;
+
+text "While you have 0 Super-Evolution Points, this has Storm.
+      [act] Discard an Academic card: Select an enemy follower on the field. Deal it 5 damage and draw a card. Activate only once per turn.";
+
+ability Passive {
+    condition #(superEvolvePoints)=0;
+    effect GiveKeyword(Storm) to Self;
+}
+ability Act {
+    cost (Discard, 1, t(Academic)), (OncePerTurn);
+    condition p(#F);
+    effect TargetForSequence(Damage, Draw) to TargetOpponentCard F;
+}
+ability Spell name Damage {
+    effect DealDamage(5) to AllOpponentCards;
+}
+ability Spell name Draw {
+    effect Draw(1);
+}
+
+// ------------------------------
+
+name Arriet, Luxvoice Learner;
+id BP21-113;
+class Neutral;
+type Follower;
+trait Academic / Musical;
+rarity G;
+cost 2;
+stats 2/3;
+
+text "[fanfare] Look at the top 3 cards of your deck. You may reveal an Academic card from among them and add it to your hand. Put the rest on the bottom of your deck in any order. If there are at least 3 Academic followers on your field, give this [attack]+1.";
+
+ability Fanfare {
+    effect Sequence(CheckTop, Atk);
+}
+ability Spell name CheckTop {
+    effect CheckTop(3, (Hand, t(Academic), 1), (BottomDeckAnyOrder));
+}
+ability Spell name Atk {
+    condition f(Ft(Academic))>2;
+    effect GiveStat(Atk, 1) to Self;
+}
+
+// ------------------------------
+
+name Lainecrest Academy;
+id BP21-114;
+class Neutral;
+type Amulet;
+trait Academic;
+rarity G;
+cost 1;
+
+text "[fanfare] Look at the top 3 cards of your deck. You may reveal an Academic card from among them and add it to your hand. Put the rest on the bottom of your deck in any order.
+      [act] [engage], bury this: Give your leader [defense]+1. Activate only if there are at least 2 Academic followers on your field.";
+
+ability Fanfare {
+    effect CheckTop(3, (Hand, t(Academic), 1), (BottomDeckAnyOrder));
+}
+ability Act {
+    cost (EngageSelf), (SendToCemetery, Self);
+    condition f(Ft(Academic))>1;
+    effect GiveStat(Def, 1) to Leader;
+}
+
+// ------------------------------
+
+name Goblin Genius;
+id BP21-115;
+class Neutral;
+type Follower;
+trait Academic / Goblinoid;
+rarity S;
+cost 1;
+stats 2/2;
+
+text "[fanfare] If there are at least 3 Academic followers on your field, give your leader [defense]+1.";
+
+ability Fanfare {
+    condition f(Ft(Academic))>2;
+    effect GiveStat(Def, 1) to Leader;
+}
+
+// ------------------------------
+
+name Goblin's Gratitude;
+id BP21-116;
+class Neutral;
+type Spell;
+trait Academic / Goblinoid;
+rarity S;
+cost 3;
+
+text "Look at the top 4 cards of your deck. From among them, you may reveal up to 2 Academic cards and add them to your hand. Put the rest on the bottom of your deck in any order. Recover 1 play point.";
+
+ability Spell {
+    effect Sequence(CheckTop, PP);
+}
+ability Spell name CheckTop {
+    effect CheckTop(4, (Hand, t(Academic), m(0,2)), (BottomDeckAnyOrder));
+}
+ability Spell name PP {
+    effect GiveStat(PP, 1) to Leader;
+}

@@ -148,6 +148,7 @@ namespace SVESimulator
                 // Auto-complete if applicable
                 if(ActionCanAutoComplete(action.action) && !hasSecondaryActions && action.filter == null && action.amount == null)
                 {
+                    yield return new WaitForEndOfFrame();
                     confirmAction?.Invoke(new List<CardObject>(selectionArea.AllCards));
                     break;
                 }
@@ -193,6 +194,7 @@ namespace SVESimulator
             }
 
             selectionArea.Disable();
+            yield return new WaitForSeconds(1f);
             player.InputController.allowedInputs = player.isActivePlayer ? PlayerInputController.InputTypes.All : PlayerInputController.InputTypes.None;
             player.ZoneController.handZone.SetAllCardsInteractable(player.isActivePlayer);
             OnCompleteInternal(player);

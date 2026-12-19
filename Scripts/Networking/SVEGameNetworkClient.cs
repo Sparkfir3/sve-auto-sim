@@ -81,6 +81,7 @@ namespace SVESimulator
             NetworkClient.RegisterHandler<OpponentCloseRevealHandMessage>(OnOpponentCloseRevealHand);
             NetworkClient.RegisterHandler<OpponentSelectedOppCardsForAbility>(OnOpponentSelectedOppCardsForAbility);
             NetworkClient.RegisterHandler<OpponentAdvanceRngMessage>(OnOpponentAdvanceRng);
+            NetworkClient.RegisterHandler<OpponentRollDiceMessage>(OnOpponentRollDice);
             NetworkClient.RegisterHandler<OpponentTellOpponentPerformEffectMessage>(OnOpponentTellOpponentPerformEffect);
         }
 
@@ -154,6 +155,7 @@ namespace SVESimulator
             NetworkClient.UnregisterHandler<OpponentServeAndRaceMessage>();
             NetworkClient.UnregisterHandler<OpponentSelectedOppCardsForAbility>();
             NetworkClient.UnregisterHandler<OpponentAdvanceRngMessage>();
+            NetworkClient.UnregisterHandler<OpponentRollDiceMessage>();
             NetworkClient.UnregisterHandler<OpponentTellOpponentPerformEffectMessage>();
 
             base.UnregisterNetworkHandlers();
@@ -605,6 +607,14 @@ namespace SVESimulator
             if(!player)
                 return;
             player.OpponentEvents.AdvanceRng(msg.rngAdvanceCount);
+        }
+
+        private void OnOpponentRollDice(OpponentRollDiceMessage msg)
+        {
+            PlayerController player = GetPlayerOpponent(msg.playerNetId);
+            if(!player)
+                return;
+            player.OpponentEvents.RollDice(msg.amount);
         }
 
         private void OnOpponentTellOpponentPerformEffect(OpponentTellOpponentPerformEffectMessage msg)

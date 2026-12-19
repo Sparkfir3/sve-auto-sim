@@ -1,0 +1,312 @@
+[
+  {
+    "id": "BP22-056EN",
+    "name": "Ignis Dragon",
+    "trait": "Wyrmkin",
+    "cardText": "When this is discarded, [cost02]: Increase your max play points by 1.\n-----------\n[evolve] [cost01]: Evolve this.\n[fanfare] If there are 3 cards or less in your hand, evolve this.",
+    "effectText": [
+      {
+        "key": "OnDiscarded",
+        "text": "When this is discarded, [cost02]: Increase your max play points by 1.",
+        "trigger": "When this is discarded,",
+        "cost": "[cost02]",
+        "body": "Increase your max play points by 1."
+      },
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "If there are 3 cards or less in your hand, evolve this."
+      }
+    ]
+  },
+  {
+    "id": "BP22-057EN",
+    "name": "Ignis Dragon (Evolved)",
+    "trait": "Wyrmkin",
+    "cardText": "Strike - Deal each enemy follower on the field damage equal to this follower's attack.",
+    "effectText": [
+      {
+        "key": "Strike",
+        "trigger": "Strike - ",
+        "body": "Deal each enemy follower on the field damage equal to this follower's attack."
+      }
+    ]
+  },
+  {
+    "id": "BP22-058EN",
+    "name": "Brutal Dragonewt",
+    "trait": "Dragonewt",
+    "cardText": "Storm.\n[fanfare] If there are at least 2 Dragonewt cards in your EX area, recover 2 play points.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "If there are at least 2 Dragonewt cards in your EX area, recover 2 play points."
+      }
+    ]
+  },
+  {
+    "id": "BP22-059EN",
+    "name": "Giselle, Ocean Star",
+    "trait": "Marine",
+    "cardText": "[fanfare] Search your deck for a Marine follower with \"Whale\" in its name, put it into your EX area, then shuffle. It costs 5 less to play this turn.\nWhenever another Marine follower is put onto your field, give it [attack]+1/[defense]+1.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Search your deck for a Marine follower with \"Whale\" in its name, put it into your EX area, then shuffle. It costs 5 less to play this turn."
+      },
+      {
+        "key": "OnOtherEnterField",
+        "text": "Whenever another Marine follower is put onto your field, give it [attack]+1/[defense]+1.",
+        "trigger": "Whenever another Marine follower is put onto your field,",
+        "body": "Give it [attack]+1/[defense]+1."
+      }
+    ]
+  },
+  {
+    "id": "BP22-060EN",
+    "name": "Noir & Blanc, Brothers",
+    "trait": "Dragonewt",
+    "cardText": "[evolve] [cost04]: Evolve this.\n[evolve] [cost01]: Evolve this. Activate only if there's a Lumiore, Prestigious Gold on your field.",
+    "effectText": [
+      {
+        "key": "Act",
+        "trigger": "[evolve]",
+        "cost": "[cost01]",
+        "body": "Evolve this. Activate only if there's a Lumiore, Prestigious Gold on your field."
+      }
+    ]
+  },
+  {
+    "id": "BP22-061EN",
+    "name": "Noir & Blanc, Brothers (Evolved)",
+    "trait": "Dragonewt",
+    "cardText": "Ward.\nWhile this is engaged, it doesn't take ability damage and can't be destroyed by abilities."
+  },
+  {
+    "id": "BP22-062EN",
+    "name": "Bejeweled Dragon",
+    "trait": "Wyrmkin",
+    "cardText": "Each Ignis Dragon on your field has Assail.\n[fanfare] Choose up to 2. (1) Select a Piercing Roar in your cemetery and put it into your EX area. (2) [cost05]: Select an Ignis Dragon in your cemetery and summon it.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Choose up to 2. (1) Select a Piercing Roar in your cemetery and put it into your EX area. (2) [cost05]: Select an Ignis Dragon in your cemetery and summon it."
+      },
+      {
+        "key": "Piercing",
+        "body": "Select a Piercing Roar in your cemetery and put it into your EX area."
+      },
+      {
+        "key": "Ignis",
+        "cost": "[cost05]",
+        "body": "Select an Ignis Dragon in your cemetery and summon it."
+      }
+    ]
+  },
+  {
+    "id": "BP22-063EN",
+    "name": "Ethica, Firebrand Claw",
+    "trait": "Dragonewt",
+    "cardText": "Rush.\n[fanfare] Look at the top 2 cards of your deck. You may put a Dragonewt follower from among them into your EX area. Put the rest on the bottom of your deck in any order.\nStrike - Select an enemy follower on the field and deal it damage equal to the number of Dragonewt cards in your EX area.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Look at the top 2 cards of your deck. You may put a Dragonewt follower from among them into your EX area. Put the rest on the bottom of your deck in any order."
+      },
+      {
+        "key": "Strike",
+        "trigger": "Strike - ",
+        "body": "Select an enemy follower on the field and deal it damage equal to the number of Dragonewt cards in your EX area."
+      }
+    ]
+  },
+  {
+    "id": "BP22-064EN",
+    "name": "Coral Spirit",
+    "trait": "Marine",
+    "cardText": "[evolve] [cost01]: Evolve this."
+  },
+  {
+    "id": "BP22-065EN",
+    "name": "Coral Spirit (Evolved)",
+    "trait": "Marine",
+    "cardText": "On Evolve - Put a Marine card from your hand into your EX area: Select an enemy follower on the field. Deal it 4 damage and give your leader [defense]+1.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve - ",
+        "cost": "Put a Marine card from your hand into your EX area",
+        "body": "Select an enemy follower on the field. Deal it 4 damage and give your leader [defense]+1."
+      },
+      {
+        "key": "Damage",
+        "body": "Select an enemy follower on the field. Deal it 4 damage and give your leader [defense]+1."
+      }
+    ]
+  },
+  {
+    "id": "BP22-066EN",
+    "name": "Shield Dragon",
+    "trait": "Wyrmkin",
+    "cardText": "Ward.\n[fanfare] Discard a [dragoncraft] card that costs 7 or more: Recover 2 play points.\nOnce on each of your turns, when you discard a card, select an enemy follower on the field and deal it 2 damage.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "cost": "Discard a [dragoncraft] card that costs 7 or more",
+        "body": "Recover 2 play points."
+      },
+      {
+        "key": "OnPlayerDiscard",
+        "text": "Once on each of your turns, when you discard a card, select an enemy follower on the field and deal it 2 damage.",
+        "trigger": "Once on each of your turns, when you discard a card,",
+        "body": "Select an enemy follower on the field and deal it 2 damage."
+      }
+    ]
+  },
+  {
+    "id": "BP22-067EN",
+    "name": "Piercing Roar",
+    "trait": "Wyrmkin",
+    "cardText": "This costs 7 less to play if there's an Ignis Dragon on your field.\n----------\nDeal 2 damage to each enemy leader. Draw 2 cards.",
+    "effectText": [
+      {
+        "key": "Spell",
+        "body": "Deal 2 damage to each enemy leader. Draw 2 cards."
+      }
+    ]
+  },
+  {
+    "id": "BP22-068EN",
+    "name": "Hailwyrm",
+    "trait": "Wyrmkin",
+    "cardText": "[evolve] [cost01]: Evolve this.\n[fanfare] Discard a [dragoncraft] card that costs 7 or more: Select up to 2 enemy followers on the field and engage them. They don't refresh during their controllers' next start phase.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "cost": "Discard a [dragoncraft] card that costs 7 or more",
+        "body": "Select up to 2 enemy followers on the field and engage them. They don't refresh during their controllers' next start phase."
+      }
+    ]
+  },
+  {
+    "id": "BP22-069EN",
+    "name": "Hailwyrm (Evolved)",
+    "trait": "Wyrmkin",
+    "cardText": "On Evolve - Select an enemy follower on the field and deal it 5 damage.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve - ",
+        "body": "Select an enemy follower on the field and deal it 5 damage."
+      }
+    ]
+  },
+  {
+    "id": "BP22-070EN",
+    "name": "Ironscale Serpent Drake",
+    "trait": "Wyrmkin",
+    "cardText": "Rush.\n[lastwords] [cost02]: Search your deck for an Ironscale Serpent Drake, summon it, then shuffle.",
+    "effectText": [
+      {
+        "key": "LastWords",
+        "trigger": "[lastwords]",
+        "cost": "[cost02]",
+        "body": "Search your deck for an Ironscale Serpent Drake, summon it, then shuffle."
+      }
+    ]
+  },
+  {
+    "id": "BP22-071EN",
+    "name": "Electrodrake",
+    "trait": "Wyrmkin",
+    "cardText": "Storm.\n[fanfare] Select an enemy follower on the field. Deal it 5 damage and draw a card.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Select an enemy follower on the field. Deal it 5 damage and draw a card."
+      },
+      {
+        "key": "Damage",
+        "body": "Select an enemy follower on the field. Deal it 5 damage and draw a card."
+      }
+    ]
+  },
+  {
+    "id": "BP22-072EN",
+    "name": "Breath of the Salamander",
+    "trait": "Wyrmkin",
+    "cardText": "You may play this for 2 more play points.\n----------\nSelect an enemy follower on the field. Deal it 4 damage and, if you played this for 2 more play points, deal 1 damage to each enemy follower on the field.",
+    "effectText": [
+      {
+        "key": "Target",
+        "body": "Select an enemy follower on the field. Deal it 4 damage and, if you played this for 2 more play points, deal 1 damage to each enemy follower on the field."
+      },
+      {
+        "key": "All",
+        "cost": "You may play this for 2 more play points.",
+      }
+    ]
+  },
+  {
+    "id": "BP22-073EN",
+    "name": "Canyon of the Dragons",
+    "trait": "Wyrmkin",
+    "cardText": "[fanfare] Look at the top 3 cards of your deck. You may summon a [dragoncraft] follower from among them. Put the rest on the bottom of your deck in any order.\nWhenever a [dragoncraft] follower is put onto your field, select an enemy follower on the field and deal it damage equal to the attack of the follower put onto your field.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Look at the top 3 cards of your deck. You may summon a [dragoncraft] follower from among them. Put the rest on the bottom of your deck in any order."
+      },
+      {
+        "key": "OnOtherEnterField",
+        "text": "Whenever a [dragoncraft] follower is put onto your field, select an enemy follower on the field and deal it damage equal to the attack of the follower put onto your field.",
+        "trigger": "Whenever a [dragoncraft] follower is put onto your field,",
+        "body": "Select an enemy follower on the field and deal it damage equal to the attack of the follower put onto your field."
+      },
+      {
+        "key": "Damage",
+        "body": "Select an enemy follower on the field and deal it damage equal to the attack of the follower put onto your field."
+      }
+    ]
+  },
+  {
+    "id": "BP22-117EN",
+    "name": "Oguri Cap [Surging Beast]",
+    "trait": "Umamusume",
+    "cardText": "This costs X less to play. X equals 2 times the number of Umamusume cards on your field.\n----------\n[evolve] [cost01]: Evolve this.\n[feed] [cost01]: Race this.\nStorm."
+  },
+  {
+    "id": "BP22-118EN",
+    "name": "Oguri Cap [Surging Beast] (Evolved)",
+    "trait": "Umamusume",
+    "cardText": "Storm.\nOn Evolve - Select an enemy follower on the field and deal it 4 damage.\nOn Super-Evolve - [engage] X other Umamusume cards on your field: Give this [attack]+X/[defense]+X.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "text": "",
+        "trigger": "On Evolve - ",
+        "cost": "",
+        "body": "Select an enemy follower on the field and deal it 4 damage."
+      },
+      {
+        "key": "OnSuperEvolve",
+        "trigger": "On Super-Evolve - ",
+        "cost": "[engage] X other Umamusume cards on your field",
+        "body": "Give this [attack]+X/[defense]+X."
+      },
+      {
+        "key": "AtkDef",
+        "cost": "[engage] X other Umamusume cards on your field",
+        "body": "Give this [attack]+X/[defense]+X."
+      }
+    ]
+  }
+]

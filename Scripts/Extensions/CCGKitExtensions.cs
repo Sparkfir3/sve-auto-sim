@@ -340,11 +340,21 @@ namespace SVESimulator
 
         #region Manage Zones
 
-        public static void AddCardToTop(this RuntimeZone zone, RuntimeCard card)
+        public static void AddCard(this RuntimeZone zone, RuntimeCard card, int index = 0)
         {
             if(zone.cards.Count < zone.maxCards && !zone.cards.Contains(card))
             {
-                zone.cards.Insert(0, card);
+                zone.cards.Insert(zone.cards.Count - index, card);
+                zone.numCards++; // calls onZoneChanged
+                zone.onCardAdded?.Invoke(card);
+            }
+        }
+
+        public static void AddCardToTop(this RuntimeZone zone, RuntimeCard card, int index = 0)
+        {
+            if(zone.cards.Count < zone.maxCards && !zone.cards.Contains(card))
+            {
+                zone.cards.Insert(index, card);
                 zone.numCards++; // calls onZoneChanged
                 zone.onCardAdded?.Invoke(card);
             }

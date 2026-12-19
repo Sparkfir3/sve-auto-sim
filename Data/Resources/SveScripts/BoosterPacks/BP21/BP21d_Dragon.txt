@@ -1,0 +1,440 @@
+name Lilium, the Wyrmwitch;
+id BP21-055;
+class Dragon;
+type Follower;
+trait Dragonheart / Academic;
+rarity L;
+cost 2;
+stats 2/2;
+
+text "[evolve] [cost01]: Evolve this.";
+
+evolve 1;
+
+// ------------------------------
+
+name Lilium, the Wyrmwitch (Evolved);
+id BP21-056;
+class Dragon;
+type Evolved Follower;
+trait Dragonheart / Academic;
+rarity L;
+stats 3/3;
+
+text "On Evolve - Search your deck for an Academic follower not named Lilium, the Wyrmwitch, reveal it, add it to your hand, then shuffle.
+      On Super-Evolve - Summon a Lilium's Dragon token.
+      At the start of your end phase, if there are at least 3 Academic followers on your field, summon a Lilium's Hatchling token.";
+
+ability OnEvolve {
+    effect Search(1, Ft(Academic)!n(Lilium, the Wyrmwitch), Hand);
+}
+ability OnSuperEvolve {
+    effect SummonToken("Lilium's Dragon", Field, 1);
+}
+ability StartEndPhase {
+    condition f(Ft(Academic))>2;
+    effect SummonToken("Lilium's Hatchling", Field, 1);
+}
+
+// ------------------------------
+
+name Coach Joe, Fiery Counselor;
+id BP21-057;
+class Dragon;
+type Follower;
+trait Dragonewt / Academic;
+rarity L;
+cost 5;
+stats 5/5;
+
+text "Whenever an Academic follower is put onto your field, place a passion counter on this in your EX area.
+      ----------
+      [act] [engage]: If this or a card in your EX area has at least 10 passion counters, deal 5 damage to each enemy leader and enemy follower on the field, and give this [defense]+6.
+      [act] [cost00]: Put this from your hand into your EX area.";
+
+ability FromExAreaOnOtherCardEnterField {
+    filter Ft(Academic);
+    effect GiveCounter(Passion) to Self;
+}
+ability Act name DamageDef {
+    cost (EngageSelf);
+    condition [r(Passion)>9] | x(r(Passion,10));
+    effect Sequence(Damage, Defense);
+}
+ability Spell name Damage {
+    effect DealDamage(5) to AllOpponentCardsAndLeader F;
+}
+ability Spell name Defense {
+    effect GiveStat(Def, 6) to Self;
+}
+ability ActFromHand {
+    cost (PP, 0);
+    effect SendToExArea() to SelfFromHand;
+}
+
+// ------------------------------
+
+name Lumiore, Prestigious Gold;
+id BP21-058;
+class Dragon;
+type Follower;
+trait Dragonewt;
+rarity L;
+cost 6;
+stats 4/4;
+
+text "[fanfare] Discard a card: Search your deck for a 2-cost Dragonewt follower and 1-cost Dragonewt follower, summon them, then shuffle.
+      At the start of your end phase, if there are at least 3 Dragonewt followers on your field, deal 3 damage to each enemy leader and enemy follower on the field.";
+
+ability Fanfare {
+    cost (Discard, 1);
+    effect SearchMultiFilter(Field, 1, Ft(Dragonewt)p(2), 1, Ft(Dragonewt)p(1));
+}
+ability StartEndPhase {
+    condition f(Ft(Dragonewt))>2;
+    effect DealDamage(3) to AllOpponentCardsAndLeader F;
+}
+
+// ------------------------------
+
+name Grand Slam Tamer;
+id BP21-059;
+class Dragon;
+type Follower;
+trait Dragonheart / Academic;
+rarity G;
+cost 2;
+stats 2/2;
+
+text "[evolve] [cost01]: Evolve this.
+      [fanfare] If Overflow is active for you, look at the top 3 cards of your deck. You may reveal an Academic card from among them and add it to your hand. Put the rest on the bottom of your deck in any order.";
+
+evolve 1;
+ability Fanfare {
+    condition o;
+    effect CheckTop(3, (Hand, t(Academic), 1), (BottomDeckAnyOrder));
+}
+
+// ------------------------------
+
+name Grand Slam Tamer (Evolved);
+id BP21-060;
+class Dragon;
+type Evolved Follower;
+trait Dragonheart / Academic;
+rarity G;
+stats 3/3;
+
+text "On Evolve - Select an enemy follower on the field and deal it 2 damage. If a card in your EX area has at least 4 passion counters, deal 4 damage instead. If it has at least 10, give this [defense]+6.";
+
+ability OnEvolve {
+    effect Sequence(Damage, Defense);
+}
+ability Spell name Damage {
+    effect DealDamage(2?(x(r(Passion,4)))4) to TargetOpponentCard F;
+}
+ability Spell name Defense {
+    condition x(r(Passion,10));
+    effect GiveStat(Def, 6) to Self;
+}
+
+// ------------------------------
+
+name Dion, Scarlet Scion;
+id BP21-061;
+class Dragon;
+type Follower;
+trait Dragonewt / Academic;
+rarity G;
+cost 2;
+stats 3/1;
+
+text "Rush. Assail.
+      Strike - If a card in your EX area has at least 4 passion counters, increase your max play points by 1. If it has at least 10, give this [defense]+6.";
+
+keywords Rush, Assail;
+ability Strike {
+    effect Sequence(MaxPP, Defense);
+}
+ability Spell name MaxPP {
+    condition x(r(Passion,4));
+    effect GiveStat(MaxPP, 1) to Leader;
+}
+ability Spell name Defense {
+    condition x(r(Passion,10));
+    effect GiveStat(Def, 6) to Self;
+}
+
+// ------------------------------
+
+name Argente, Purest Silver;
+id BP21-062;
+class Dragon;
+type Follower;
+trait Dragonewt;
+rarity G;
+cost 2;
+stats 2/3;
+
+text "Ward.
+      [fanfare] Draw a card.
+      At the start of your end phase, if there's a Lumiore, Prestigious Gold on your field, give your leader [defense]+3.";
+
+keyword Ward;
+ability Fanfare {
+    effect Draw(1);
+}
+ability StartEndPhase {
+    condition f(n(Lumiore, Prestigious Gold));
+    effect GiveStat(Def, 3) to Leader;
+}
+
+// ------------------------------
+
+name Dragonborn Striker;
+id BP21-063;
+class Dragon;
+type Follower;
+trait Dragonewt / Academic;
+rarity S;
+cost 1;
+stats 1/1;
+
+text "[evolve] [cost03]: Evolve this.
+      Storm.
+      Strike - If a card in your EX area has at least 4 passion counters, evolve this. If it has at least 10, give this [defense]+6.";
+
+evolve 3;
+keyword Storm;
+ability Strike {
+    effect Sequence(Evolve, Defense);
+}
+ability Spell name Evolve {
+    condition x(r(Passion,4))>0;
+    effect EvolveNotOncePerTurn() to Self;
+}
+ability Spell name Defense {
+    condition x(r(Passion,10))>0;
+    effect GiveStat(Def, 6) to Self;
+}
+
+// ------------------------------
+
+name Dragonborn Striker (Evolved);
+id BP21-064;
+class Dragon;
+type Evolved Follower;
+trait Dragonewt / Academic;
+rarity S;
+stats 3/3;
+
+text "Storm.";
+
+keyword Storm;
+
+// ------------------------------
+
+name Gunbein, Lofty Dragonewt;
+id BP21-065;
+class Dragon;
+type Follower;
+trait Dragonewt / Academic;
+rarity S;
+cost 3;
+stats 3/3;
+
+text "Ward.
+      [fanfare] [cost02]: Search your deck for a Gunbein, Lofty Dragonewt, summon it, then shuffle.
+      [act] [engage]: Select an enemy follower on the field and, if a card in your EX area has at least 4 passion counters, deal the selected follower 4 damage. If it has at least 10, give this [defense]+6.";
+
+keyword Ward;
+ability Fanfare {
+    cost (PP, 2);
+    condition f()<5;
+    effect Search(1, n(Gunbein, Lofty Dragonewt), Field);
+}
+ability Act {
+    cost (EngageSelf);
+    condition p(#F);
+    effect Sequence(Damage, Defense);
+}
+ability Spell name Damage {
+    effect DealDamage(0?(x(r(Passion,4)))4) to TargetOpponentCard F;
+}
+ability Spell name Defense {
+    condition x(r(Passion,10))>0;
+    effect GiveStat(Def, 6) to Self;
+}
+
+// ------------------------------
+
+name Dragonewt Charlotte;
+id BP21-066;
+class Dragon;
+type Follower;
+trait Dragonheart / Dragonewt;
+rarity S;
+cost 10;
+stats 4/4;
+
+text "Storm. Ward.
+      [fanfare] Reveal the top card of your deck. If it's a [dragoncraft] follower, summon it. If not, draw a card.";
+
+keywords Storm, Ward;
+ability Fanfare {
+    effect Complex(
+        let card = revealTopDeck
+        let x = getCardFromVar(card).getValue(0~(Fc(Dragon))1)
+        performIf x then Summon { trigger = card } else Draw
+    );
+}
+ability Spell name Summon {
+    effect DeckToField() to TriggerCard;
+}
+ability Spell name Draw {
+    effect Draw(1);
+}
+
+// ------------------------------
+
+name Ipupiara;
+id BP21-067;
+class Dragon;
+type Follower;
+trait Marine;
+rarity B;
+cost 3;
+stats 3/3;
+
+text "[evolve] [cost02]: Evolve this.
+      [fanfare] If this wasn't put onto the field from hand, evolve it.";
+
+evolve 2;
+ability FanfareNotHand {
+    cost (Optional);
+    effect EvolveNotOncePerTurn() to Self;
+}
+
+// ------------------------------
+
+name Ipupiara (Evolved);
+id BP21-068;
+class Dragon;
+type Evolved Follower;
+trait Marine;
+rarity B;
+stats 3/5;
+
+text "Assail. Bane.
+      Strike - Deal 2 damage to each enemy leader.";
+
+keywords Assail, Bane;
+ability Strike {
+    effect DealDamage(2) to OpponentLeader;
+}
+
+// ------------------------------
+
+name Megalorca Rider;
+id BP21-069;
+class Dragon;
+type Follower;
+trait Marine / Academic;
+rarity B;
+cost 1;
+stats 1/1;
+
+text "Ward.
+      [act] [engage]: If a card in your EX area has at least 4 passion counters, give your leader [defense]+2. If it has at least 10, give this [defense]+6.
+      [lastwords] Draw a card.";
+
+keyword Ward;
+ability Act {
+    cost (EngageSelf);
+    condition x(r(Passion,4));
+    effect Sequence(DefLeader, DefSelf);
+}
+ability Spell name DefLeader {
+    effect GiveStat(Def, 2) to Leader;
+}
+ability Spell name DefSelf {
+    condition x(r(Passion,10));
+    effect GiveStat(Def, 6) to Self;
+}
+ability LastWords {
+    effect Draw(1);
+}
+
+// ------------------------------
+
+name Augite Wyrm;
+id BP21-070;
+class Dragon;
+type Follower;
+trait Wyrmkin;
+rarity B;
+cost 9;
+stats 5/5;
+
+text "[fanfare] Deal 6 damage to each enemy follower on the field.
+      [act] [cost01], discard this: Draw a card.";
+
+ability Fanfare {
+    effect DealDamage(6) to AllOpponentCards F;
+}
+ability ActFromHand {
+    cost (PP, 1), (SendToCemetery, SelfFromHand);
+    effect Draw(1);
+}
+
+// ------------------------------
+
+name Stormscale;
+id BP21-071;
+class Dragon;
+type Follower;
+trait Wyrmkin;
+rarity B;
+cost 6;
+stats 5/5;
+
+text "[fanfare] Do the following 2 times. "Put the top card of your deck into your EX area."
+      Once per turn, when a non-[dragoncraft] card is put into your EX area, select an enemy follower on the field. Deal it 5 damage and give your leader [defense]+2.";
+
+ability Fanfare {
+    effect TopDeckToEx(2);
+}
+ability OnOtherEnterExArea {
+    cost (OncePerTurn);
+    filter !c(Dragon);
+    condition p(#F);
+    effect Sequence(Damage, Def);
+}
+ability Spell name Damage {
+    effect DealDamage(5) to TargetOpponentCard;
+}
+ability Spell name Def{
+    effect GiveStat(Def, 2) to Leader;
+}
+
+// ------------------------------
+
+name Dragon Hunt;
+id BP21-072;
+class Dragon;
+type Spell;
+trait Wyrmkin / Cutthroat;
+rarity B;
+cost 3;
+
+text "Select an enemy follower on the field. Destroy it and, if it costs 4 or more, draw a card.";
+
+ability Spell {
+    effect TargetForSequenceWithTargetAmount(0?(P>4)1, Destroy, Draw) to TargetOpponentCard F;
+}
+ability Spell name Destroy {
+    effect Destroy() to AllOpponentCards;
+}
+ability Spell name Draw {
+    effect Draw(_);
+}

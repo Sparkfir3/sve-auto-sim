@@ -750,6 +750,18 @@ namespace SVESimulator
         public int rngAdvanceCount;
     }
 
+    public struct LocalRollDiceMessage : NetworkMessage
+    {
+        public NetworkIdentity playerNetId;
+        public int amount;
+    }
+
+    public struct OpponentRollDiceMessage : NetworkMessage
+    {
+        public NetworkIdentity playerNetId;
+        public int amount;
+    }
+
     public struct LocalTellOpponentPerformEffectMessage : NetworkMessage
     {
         public NetworkIdentity playerNetId;

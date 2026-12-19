@@ -440,7 +440,7 @@ namespace SVESimulator.SveScript
             // Movement - Field/EX to Zone
             { "Banish", new EffectParams("BanishCardEffect")                                },
             { "BanishCard", new EffectParams("BanishCardEffect")                            },
-            { "BottomDeck", new EffectParams("SendToBottomDeckEffect")                      },
+            { "BottomDeck", new EffectParams("SendToBottomDeckEffect",                      EffectParameterType.AmountDefaultNull) },
             { "Destroy", new EffectParams("DestroyCardEffect")                              },
             { "DestroyCard", new EffectParams("DestroyCardEffect")                          },
             { "PutExToFieldAndTarget", new EffectParams("PutExToFieldAndTargetEffect",      EffectParameterType.ListOfEffects) },
@@ -448,8 +448,8 @@ namespace SVESimulator.SveScript
             { "SendToCemetery", new EffectParams("SendToCemeteryEffect")                    },
             { "SendToEx", new EffectParams("SendToExAreaEffect")                            },
             { "SendToExArea", new EffectParams("SendToExAreaEffect")                        },
-            { "TopDeck", new EffectParams("SendToTopDeckEffect")                            },
-            { "TopOrBottomDeck", new EffectParams("SendToTopOrBottomDeckEffect")            },
+            { "TopDeck", new EffectParams("SendToTopDeckEffect",                            EffectParameterType.AmountDefaultNull) },
+            { "TopOrBottomDeck", new EffectParams("SendToTopOrBottomDeckEffect",            EffectParameterType.AmountDefaultNull) },
 
             // Movement - Hand to Zone
             { "DiscardHand", new EffectParams("DiscardHandEffect",                                      true, false) },
@@ -535,7 +535,7 @@ namespace SVESimulator.SveScript
             { "ChooseAmountFromList", new EffectParams("ChooseAmountFromList",                              false, false, EffectParameterType.Amount, EffectParameterType.ListOfEffects) },
             { "ChooseAmountFromListWithRepeats", new EffectParams("ChooseAmountFromListWithRepeats",        false, false, EffectParameterType.Amount, EffectParameterType.ListOfEffects) },
             { "ChooseFromList", new EffectParams("ChooseEffectFromList",                                    false, false, EffectParameterType.ListOfEffects) },
-            { "RollDice", new EffectParams("RollDiceEffect",                                                false, false, EffectParameterType.ListOfEffects6) },
+            { "RollDiceForEffect", new EffectParams("RollDiceForEffect",                                    false, false, EffectParameterType.ListOfEffects6) },
 
             // ------------------------------
 
@@ -562,6 +562,7 @@ namespace SVESimulator.SveScript
             { "MinusCostNextCardEndOfTurnEx", new EffectParams("MinusCostNextCardEndOfTurnExEffect",    false, false, EffectParameterType.Amount, EffectParameterType.FilterOptional) },
             { "MinusNextLeaderDamageThisTurn", new EffectParams("MinusNextLeaderDamageThisTurnEffect",  false, false, EffectParameterType.Amount) },
             { "RevealTop", new EffectParams("RevealTopDeckEffect",                                      false, false, EffectParameterType.CheckCardActions) },
+            { "RollDice", new EffectParams("RollDiceEffect",                                            false, false, EffectParameterType.Amount) },
 
             // ------------------------------
 

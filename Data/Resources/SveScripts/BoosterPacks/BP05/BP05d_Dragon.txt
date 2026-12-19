@@ -1,0 +1,28 @@
+name Airship Whale;
+id BP05-065;
+class Dragon;
+type Follower;
+trait Marine / Supreme;
+rarity B;
+cost 5;
+stats 5/5;
+
+text "[evolve] [cost01]: Evolve this follower.";
+
+evolve 1;
+
+// ------------------------------
+
+name Airship Whale (Evolved);
+id BP05-066;
+class Dragon;
+type Evolved Follower;
+trait Marine / Supreme;
+rarity B;
+stats 6/6;
+
+text "On Evolve: Look at the top 5 cards of your deck. You may put a follower that costs 3 play points or less from among them onto your field. Put the remaining cards on the bottom of your deck in any order.";
+
+ability OnEvolve {
+    effect CheckTop(5, (Field, Fp(m(0,3)), 1), (BottomDeckAnyOrder));
+}

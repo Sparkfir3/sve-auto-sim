@@ -257,6 +257,7 @@ MonoBehaviour:
   opponentZoneController: {fileID: 1479999435}
   opponentPlayPointMeter: {fileID: 1269270032}
   opponentLeaderHealth: {fileID: 496150524}
+  diceController: {fileID: 925720227}
 --- !u!4 &313855952
 Transform:
   m_ObjectHideFlags: 0
@@ -269,7 +270,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 925720228}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &318747017
@@ -593,6 +595,79 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &925720226
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 313855952}
+    m_Modifications:
+    - target: {fileID: 895668555018039553, guid: 41e1b4041aec0c341956d35df107b3ea, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 895668555018039553, guid: 41e1b4041aec0c341956d35df107b3ea, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 895668555018039553, guid: 41e1b4041aec0c341956d35df107b3ea, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 895668555018039553, guid: 41e1b4041aec0c341956d35df107b3ea, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 895668555018039553, guid: 41e1b4041aec0c341956d35df107b3ea, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 895668555018039553, guid: 41e1b4041aec0c341956d35df107b3ea, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 895668555018039553, guid: 41e1b4041aec0c341956d35df107b3ea, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 895668555018039553, guid: 41e1b4041aec0c341956d35df107b3ea, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 895668555018039553, guid: 41e1b4041aec0c341956d35df107b3ea, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 895668555018039553, guid: 41e1b4041aec0c341956d35df107b3ea, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8590584482465035338, guid: 41e1b4041aec0c341956d35df107b3ea, type: 3}
+      propertyPath: m_Name
+      value: DiceController
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 41e1b4041aec0c341956d35df107b3ea, type: 3}
+--- !u!114 &925720227 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7111509451563810258, guid: 41e1b4041aec0c341956d35df107b3ea, type: 3}
+  m_PrefabInstance: {fileID: 925720226}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df42d3211716c2d4a9d9ea2a9e2b635d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!4 &925720228 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 895668555018039553, guid: 41e1b4041aec0c341956d35df107b3ea, type: 3}
+  m_PrefabInstance: {fileID: 925720226}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &952597552
 GameObject:
   m_ObjectHideFlags: 0

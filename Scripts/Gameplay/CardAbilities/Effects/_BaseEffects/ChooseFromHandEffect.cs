@@ -26,33 +26,21 @@ namespace SVESimulator
                 onComplete?.Invoke();
                 return;
             }
-            SVEEffectPool.Instance.StartCoroutine(ResolveCoroutine(player, triggeringCardInstanceId, triggeringCardZone, sourceCardInstanceId, sourceCardZone, onComplete));
-        }
 
-        protected virtual IEnumerator ResolveCoroutine(PlayerController player, int triggeringCardInstanceId, string triggeringCardZone, int sourceCardInstanceId, string sourceCardZone, Action onComplete = null)
-        {
-            yield return new WaitForEndOfFrame(); // delay waits for confirmation timing SyncVar on client users to update TODO - find a better solution
-            bool waiting = true;
             int minTargets, maxTargets;
             if(amount.IsNullOrWhiteSpace())
                 minTargets = maxTargets = 1;
             else
                 GetMinMax(player, out minTargets, out maxTargets);
-            minTargets = Mathf.Min(minTargets, player.ZoneController.handZone.AllCards.Count);
-            CardSelectionArea selectionArea = player.ZoneController.selectionArea;
-
-            selectionArea.Enable(CardSelectionArea.SelectionMode.PlaceCardsFromHand, maxTargets, maxTargets);
-            selectionArea.SetFilter(filter);
-            selectionArea.SetConfirmAction(LibraryCardCache.GetCardFromInstanceId(sourceCardInstanceId).name,
-                ActionText,
-                text,
-                minTargets, maxTargets,
-                targets => ConfirmationAction(player, targets, sourceCardInstanceId, sourceCardZone, onComplete: () => waiting = false));
-
-            yield return new WaitUntil(() => !waiting);
-            selectionArea.Disable();
-            yield return null;
-            onComplete?.Invoke();
+            string handledFilter = filter;
+            if(minTargets != 1 || maxTargets != 1)
+            {
+                handledFilter = $"{filter}m({minTargets},{maxTargets})";
+            }
+            ResolveOnTarget(player, triggeringCardInstanceId, triggeringCardZone, sourceCardInstanceId, sourceCardZone, SVEProperties.SVEEffectTarget.TargetPlayerCardHand, handledFilter, onTargetFound: targets =>
+            {
+                ConfirmationAction(player, targets, sourceCardInstanceId, sourceCardZone, onComplete);
+            });
         }
 
         protected virtual void GetMinMax(PlayerController player, out int min, out int max)

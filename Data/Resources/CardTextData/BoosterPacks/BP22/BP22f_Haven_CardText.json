@@ -1,0 +1,293 @@
+[
+  {
+    "id": "BP22-092EN",
+    "name": "God of Curses",
+    "trait": "Zealot",
+    "cardText": "This costs X less to play. X equals your turns passed.\n----------\n[fanfare] Select an enemy follower on the field and give it [attack]-5/[defense]-5.\nAt the start of your end phase, deal 2 damage to each enemy leader and give your leader [defense]+2.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Select an enemy follower on the field and give it [attack]-5/[defense]-5."
+      },
+      {
+        "key": "StartEndPhase",
+        "text": "At the start of your end phase, deal 2 damage to each enemy leader and give your leader [defense]+2.",
+        "trigger": "At the start of your end phase,",
+        "body": "Deal 2 damage to each enemy leader and give your leader [defense]+2."
+      }
+    ]
+  },
+  {
+    "id": "BP22-093EN",
+    "name": "Holy Saber",
+    "trait": "Luminary",
+    "cardText": "[evolve] [cost01]: Evolve this.\nWard.\n[fanfare] Select an enemy follower on the field and, if there are at least 3 followers on your field with Ward, deal it 2 damage.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Select an enemy follower on the field and, if there are at least 3 followers on your field with Ward, deal it 2 damage."
+      }
+    ]
+  },
+  {
+    "id": "BP22-094EN",
+    "name": "Holy Saber (Evolved)",
+    "trait": "Luminary",
+    "cardText": "Ward.\nOn Evolve - Select an enemy follower on the field and deal it 2 damage.\nOn Super-Evolve - Put a Her Holiness's Decree token into your EX area.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve - ",
+        "body": "Select an enemy follower on the field and deal it 2 damage."
+      },
+      {
+        "key": "OnSuperEvolve",
+        "trigger": "On Super-Evolve - ",
+        "body": "Put a Her Holiness's Decree token into your EX area."
+      }
+    ]
+  },
+  {
+    "id": "BP22-095EN",
+    "name": "Aether, Guardian of Light",
+    "trait": "Faith / Luminary / Lightborne",
+    "cardText": "Ward.\n[fanfare] Discard a follower with Ward: Search your deck for a 2-cost follower with Ward and a 1-cost follower with Ward, summon them, then shuffle.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "cost": "Discard a follower with Ward",
+        "body": "Search your deck for a 2-cost follower with Ward and a 1-cost follower with Ward, summon them, then shuffle."
+      }
+    ]
+  },
+  {
+    "id": "BP22-096EN",
+    "name": "Sacred Lion",
+    "trait": "Lightborne / Beast",
+    "cardText": "[evolve] [cost01], bury an amulet: Evolve this.\nAssail. Bane.\nThis doesn't take combat damage.",
+    "effectText": [
+      {
+        "key": "Evolve",
+        "trigger": "[evolve]",
+        "cost": "[cost01], bury an amulet",
+        "body": "Evolve this."
+      }
+    ]
+  },
+  {
+    "id": "BP22-097EN",
+    "name": "Sacred Lion (Evolved)",
+    "trait": "Lightborne / Beast",
+    "cardText": "Assail. Bane.\nThis doesn't take combat damage.\nStrike - Draw 2 cards. Discard a card. If you discarded a follower, deal 3 damage to each enemy leader. If you discarded an amulet, deal 3 damage to each enemy follower on the field.",
+    "effectText": [
+      {
+        "key": "Strike",
+        "trigger": "Strike - ",
+        "body": "Draw 2 cards. Discard a card. If you discarded a follower, deal 3 damage to each enemy leader. If you discarded an amulet, deal 3 damage to each enemy follower on the field."
+      },
+      {
+        "key": "Draw",
+        "text": "Draw 2 cards. Discard a card. If you discarded a follower, deal 3 damage to each enemy leader. If you discarded an amulet, deal 3 damage to each enemy follower on the field.",
+        "cost": "Discard a card.",
+      }
+    ]
+  },
+  {
+    "id": "BP22-098EN",
+    "name": "Cursed Maiden",
+    "trait": "Zealot",
+    "cardText": "[fanfare] Search your deck for a God of Curses, reveal it, add it to your hand, then shuffle.\n[act] [engage], bury this: Give each enemy follower on the field [attack]-2/[defense]-2. Activate only if there's a God of Curses on your field.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Search your deck for a God of Curses, reveal it, add it to your hand, then shuffle."
+      },
+      {
+        "key": "Act",
+        "trigger": "[act]",
+        "cost": "[engage], bury this",
+        "body": "Give each enemy follower on the field [attack]-2/[defense]-2. Activate only if there's a God of Curses on your field."
+      }
+    ]
+  },
+  {
+    "id": "BP22-099EN",
+    "name": "Winged Sentinel Garuda",
+    "trait": "Avian / Lightborne",
+    "cardText": "Whenever another Avian follower is put onto your field, select an enemy follower on the field and deal it 3 damage.\n[act] [cost01]: Summon a Holy Falcon token. Activate only once per turn.",
+    "effectText": [
+      {
+        "key": "OnOtherEnterField",
+        "text": "Whenever another Avian follower is put onto your field, select an enemy follower on the field and deal it 3 damage.",
+        "trigger": "Whenever another Avian follower is put onto your field,",
+        "body": "Select an enemy follower on the field and deal it 3 damage."
+      },
+      {
+        "key": "Act",
+        "trigger": "[act]",
+        "cost": "[cost01]",
+        "body": "Summon a Holy Falcon token. Activate only once per turn."
+      }
+    ]
+  },
+  {
+    "id": "BP22-100EN",
+    "name": "Carmia, Miracle Optimist",
+    "trait": "Lightborne",
+    "cardText": "[evolve] [cost04]: Evolve this.\n[fanfare] If there are 5 cards on your field, evolve this.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "If there are 5 cards on your field, evolve this."
+      }
+    ]
+  },
+  {
+    "id": "BP22-101EN",
+    "name": "Carmia, Miracle Optimist (Evolved)",
+    "trait": "Lightborne",
+    "cardText": "On Evolve - Draw 2 cards. Discard a card.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve - ",
+        "body": "Draw 2 cards. Discard a card."
+      },
+      {
+        "key": "Discard",
+        "body": "Draw 2 cards. Discard a card."
+      }
+    ]
+  },
+  {
+    "id": "BP22-102EN",
+    "name": "Ascended Prism Priestess",
+    "trait": "Luminary / Avian",
+    "cardText": "[fanfare] You may summon an amulet that costs 2 or less from your hand.\n[act] [engage] 3 amulets on your field: Give this [attack]+1/[defense]+1. Give your leader [defense]+2.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "You may summon an amulet that costs 2 or less from your hand."
+      },
+      {
+        "key": "Act",
+        "trigger": "[act]",
+        "cost": "[engage] 3 amulets on your field",
+        "body": "Give this [attack]+1/[defense]+1. Give your leader [defense]+2."
+      }
+    ]
+  },
+  {
+    "id": "BP22-103EN",
+    "name": "Sonia, Protector of Hope",
+    "trait": "Faith",
+    "cardText": "Ward.\n[fanfare] Look at the top 3 cards of your deck. You may reveal a follower with Ward from among them and add it to your hand. Put the rest on the bottom of your deck in any order.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Look at the top 3 cards of your deck. You may reveal a follower with Ward from among them and add it to your hand. Put the rest on the bottom of your deck in any order."
+      }
+    ]
+  },
+  {
+    "id": "BP22-104EN",
+    "name": "Holy Kitty",
+    "trait": "Lightborne / Beast",
+    "cardText": "[evolve] [cost01]: Evolve this.\n[fanfare] If there's an amulet on your field, evolve this.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "If there's an amulet on your field, evolve this."
+      }
+    ]
+  },
+  {
+    "id": "BP22-105EN",
+    "name": "Holy Kitty (Evolved)",
+    "trait": "Lightborne / Beast"
+  },
+  {
+    "id": "BP22-106EN",
+    "name": "Sacred Ice-Crusher",
+    "trait": "Lightborne / Beast",
+    "cardText": "Ward.\nEach follower on your field has Rush.\nWhenever a follower on your field attacks, give your leader [defense]+2.",
+    "effectText": [
+      {
+        "key": "Strike",
+        "text": "Whenever a follower on your field attacks, give your leader [defense]+2.",
+        "trigger": "Whenever a follower on your field attacks,",
+        "body": "Give your leader [defense]+2."
+      },
+      {
+        "key": "OnOtherAttack",
+        "text": "Whenever a follower on your field attacks, give your leader [defense]+2.",
+        "trigger": "Whenever a follower on your field attacks,",
+        "body": "Give your leader [defense]+2."
+      }
+    ]
+  },
+  {
+    "id": "BP22-107EN",
+    "name": "Tender Rabbit Healer",
+    "trait": "Beast",
+    "cardText": "[fanfare] Select a Beast follower on your field and give it [attack]+1/[defense]+1.\n[act] [cost04]: Select a Beast follower on your field and give it [attack]+4/[defense]+4.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Select a Beast follower on your field and give it [attack]+1/[defense]+1."
+      },
+      {
+        "key": "Act",
+        "trigger": "[act]",
+        "cost": "[cost04]",
+        "body": "Select a Beast follower on your field and give it [attack]+4/[defense]+4."
+      }
+    ]
+  },
+  {
+    "id": "BP22-108EN",
+    "name": "Khonsu",
+    "trait": "Luminary",
+    "cardText": "[fanfare] [cost02], bury an amulet: Select an enemy follower on the field. Destroy it and give this [attack]+2/[defense]+2.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "cost": "[cost02], bury an amulet",
+        "body": "Select an enemy follower on the field. Destroy it and give this [attack]+2/[defense]+2."
+      },
+      {
+        "key": "Destroy",
+        "body": "Select an enemy follower on the field. Destroy it and give this [attack]+2/[defense]+2."
+      }
+    ]
+  },
+  {
+    "id": "BP22-109EN",
+    "name": "Forbidden Ritual",
+    "trait": "Zealot",
+    "cardText": "At the start of your end phase, deal 2 damage to your leader.\n[fanfare] Select an enemy follower on the field and destroy it.",
+    "effectText": [
+      {
+        "key": "StartEndPhase",
+        "text": "At the start of your end phase, deal 2 damage to your leader.",
+        "trigger": "At the start of your end phase,",
+        "body": "Deal 2 damage to your leader."
+      },
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Select an enemy follower on the field and destroy it."
+      }
+    ]
+  }
+]

@@ -44,8 +44,10 @@ namespace SVESimulator
     // Fanfare
     public class SveOnCardEnterFieldTrigger : SveTrigger { }
     public class SveOnCardEnterFieldFromHandTrigger : SveTrigger { }
+    public class SveOnCardEnterFieldFromExAreaTrigger : SveTrigger { }
     public class SveOnCardEnterFieldFromCemeteryTrigger : SveTrigger { }
     public class SveOnCardEnterFieldFromNotHandTrigger : SveTrigger { }
+    public class SveOnCardEnterFieldFromNotExAreaTrigger : SveTrigger { }
     public class SveOnCardEnterFieldNotByAbilityTrigger : SveTrigger { }
     public class SveOnCardEnterFieldByAbilityTrigger : SveTrigger { }
 
@@ -66,6 +68,8 @@ namespace SVESimulator
     public class SveOnOtherCardFieldToCemetery : SveTriggerWithFilter { }
     public class SveOnOtherCardReturnToHandFromField : SveTriggerWithFilter { }
     public class SveOnOtherCardCemeteryToField : SveTriggerWithFilter { }
+
+    public class SveFromExAreaOnOtherCardEnterFieldTrigger : SveTriggerWithFilter { }
 
     // Opponent cards
     public class SveOnOpponentCardEnterFieldTrigger : SveTriggerWithFilter { }
@@ -102,6 +106,7 @@ namespace SVESimulator
 
     public class SveOnPlayCardTrigger : SveTriggerWithFilter { }
     public class SveOnPlaySpellTrigger : SveTriggerWithFilter { }
+    public class SveOnPlayerDiscardTrigger : SveTriggerWithFilter { }
 
     public class SveOnPlayCardOrFuseTrigger : SveTriggerWithFilter { }
     public class SveOnPlayCardOrFuseFromExTrigger : SveTriggerWithFilter { }
@@ -155,7 +160,20 @@ namespace SVESimulator
 
     public class SveOnLeaderGainDefenseTrigger : SveTrigger { }
     public class SveOnLeaderLoseDefenseTrigger : SveTrigger { }
+    public class SveOnLeaderTakeDamageTrigger : SveTrigger { }
+    public class SveOnLeaderTakeCombatDamageTrigger : SveTrigger { }
+    public class SveOnLeaderTakeAbilityDamageTrigger : SveTrigger { }
+
     public class SveOnSelectedForAbilityTrigger : SveTrigger { }
+
+    public class SveOnRollDieTrigger : SveTrigger {}
+    public class SveOnRollDie1Trigger : SveTrigger {}
+    public class SveOnRollDie2Trigger : SveTrigger {}
+    public class SveOnRollDie3Trigger : SveTrigger {}
+    public class SveOnRollDie4Trigger : SveTrigger {}
+    public class SveOnRollDie5Trigger : SveTrigger {}
+    public class SveOnRollDie6Trigger : SveTrigger {}
+    public class SveOnRollDieNot6Trigger : SveTrigger {}
 
     public class SpellAbility : SveTrigger { }
 
