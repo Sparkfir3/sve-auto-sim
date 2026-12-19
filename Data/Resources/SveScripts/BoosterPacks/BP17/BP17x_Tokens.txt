@@ -125,12 +125,14 @@ type Spell;
 trait Vampire / Token;
 cost 1;
 
-text "NOT FULLY IMPLEMENTED
-      This can't be played if you've played another A Horrible Night this turn.
+text "This can't be played if you've played another A Horrible Night this turn.
       ----------
       For the rest of this turn, whenever your leader loses defense, deal 1 damage to each enemy leader and give your leader [defense]+1.";
 
 ability Spell {
+    effect GiveAbilityEndOfTurn(OnLeaderLoseDefense) to Leader;
+}
+ability OnLeaderLoseDefense {
     effect Sequence(Damage, Def);
 }
 ability Spell name Damage {

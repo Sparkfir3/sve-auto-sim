@@ -54967,7 +54967,7 @@
             "$type": "CCGKit.StringProperty"
           },
           {
-            "value": "NOT FULLY IMPLEMENTED\nSelect a follower on your field. Give it \"Strike - Deal each enemy follower on the field damage equal to the number of times your leader has lost defense this turn\" and deal 1 damage to your leader.",
+            "value": "Select a follower on your field. Give it \"Strike - Deal each enemy follower on the field damage equal to the number of times your leader has lost defense this turn\" and deal 1 damage to your leader.",
             "name": "Text",
             "$type": "CCGKit.StringProperty"
           },
@@ -55027,7 +55027,7 @@
             "effect": {
               "target": "AllOpponentCards",
               "filter": "F",
-              "amount": "1",
+              "amount": "#(timesLeaderLostDefenseThisTurn)",
               "$type": "SVESimulator.DealDamageEffect"
             },
             "$type": "CCGKit.TriggeredAbility"
@@ -59174,7 +59174,7 @@
             "$type": "CCGKit.StringProperty"
           },
           {
-            "value": "NOT FULLY IMPLEMENTED\nThis can't be played if you've played another A Horrible Night this turn.\n----------\nFor the rest of this turn, whenever your leader loses defense, deal 1 damage to each enemy leader and give your leader [defense]+1.",
+            "value": "This can't be played if you've played another A Horrible Night this turn.\n----------\nFor the rest of this turn, whenever your leader loses defense, deal 1 damage to each enemy leader and give your leader [defense]+1.",
             "name": "Text",
             "$type": "CCGKit.StringProperty"
           },
@@ -59202,6 +59202,19 @@
               "$type": "SVESimulator.SpellAbility"
             },
             "name": "Spell",
+            "type": "Triggered",
+            "effect": {
+              "target": "Leader",
+              "effectName": "OnLeaderLoseDefense",
+              "$type": "SVESimulator.GiveAbilityEndOfTurnEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveOnLeaderLoseDefenseTrigger"
+            },
+            "name": "OnLeaderLoseDefense",
             "type": "Triggered",
             "effect": {
               "effectName1": "Damage",
