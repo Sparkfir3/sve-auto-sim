@@ -82,8 +82,8 @@
     "cardText": "On Evolve - Choose 1. (1) Select an enemy follower on the field and deal it 5 damage. (2) Select an [abysscraft] Omen follower in your cemetery that costs 3 or less and summon it. (3) Give each [abysscraft] Omen follower on your field [attack]+1/[defense]+1.",
     "effectText": [
       {
-        "key": "Fanfare",
-        "trigger": "[fanfare]",
+        "key": "OnEvolve",
+        "trigger": "On Evolve - ",
         "body": "Choose 1. (1) Select an enemy follower on the field and deal it 5 damage. (2) Select an [abysscraft] Omen follower in your cemetery that costs 3 or less and summon it. (3) Give each [abysscraft] Omen follower on your field [attack]+1/[defense]+1."
       },
       {
@@ -331,5 +331,9 @@
         "body": "Select up to 2 enemy followers on the field and deal them 5 damage. Deal 3 damage to each enemy leader."
       }
     ]
+  },
+  {
+    "id": "BP20-LD05EN",
+    "name": "Ginsetsu, Hedonistic Fox Spirit"
   }
 ]
