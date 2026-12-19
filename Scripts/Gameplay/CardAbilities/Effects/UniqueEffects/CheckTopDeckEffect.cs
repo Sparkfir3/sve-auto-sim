@@ -38,6 +38,9 @@ namespace SVESimulator
             TopDeckSameOrder,
             BottomDeckAnyOrder,
             BottomDeckShuffled,
+
+            // Other
+            FilterTargets,
         }
 
         private struct CheckActionParameters
@@ -123,6 +126,8 @@ namespace SVESimulator
         {
             // Init
             SVEFormulaParser.ParseValueAsMinMax(amount, player, out int minCheck, out int maxCheck);
+            minCheck = Mathf.Min(minCheck, player.ZoneController.deckZone.Runtime.cards.Count);
+            maxCheck = Mathf.Min(maxCheck, player.ZoneController.deckZone.Runtime.cards.Count);
             CardSelectionArea selectionArea = player.ZoneController.selectionArea;
             string cardName = LibraryCardCache.GetCardFromInstanceId(sourceCardInstanceId, GameManager.Instance.config)?.name ?? "";
             player.InputController.allowedInputs = PlayerInputController.InputTypes.None;
@@ -141,7 +146,7 @@ namespace SVESimulator
                 // Get actions
                 bool waiting = true;
                 GetSelectionMinMax(action, player, out int minSelect, out int maxSelect);
-                if(!GetActionInfo(action, player, ref minSelect, ref maxSelect, out string actionText, out Action<List<CardObject>> confirmAction, () => waiting = false))
+                if(!GetActionInfo(action, player, ref minSelect, ref maxSelect, out string actionText, out Action<List<CardObject>> confirmAction, () => waiting = false, out float waitTime))
                     continue;
                 bool hasSecondaryActions = GetSecondaryActionsInfo(action, player, out List<string> secondaryActionTexts, out List<Action<List<CardObject>>> secondaryConfirmActions);
 
@@ -189,6 +194,7 @@ namespace SVESimulator
                 }
 
                 yield return new WaitUntil(() => !waiting);
+                yield return new WaitForSeconds(waitTime);
                 cleanupSelectionFilter?.Invoke();
                 isFirstAction = false;
             }
@@ -236,10 +242,12 @@ namespace SVESimulator
             SVEFormulaParser.ParseValueAsMinMax(action.amount, player, out minSelect, out maxSelect);
         }
 
-        private bool GetActionInfo(CheckActionParameters action, PlayerController player, ref int minSelect, ref int maxSelect, out string actionText, out Action<List<CardObject>> confirmAction, Action onComplete)
+        private bool GetActionInfo(CheckActionParameters action, PlayerController player, ref int minSelect, ref int maxSelect, out string actionText, out Action<List<CardObject>> confirmAction,
+            Action onComplete, out float waitTime)
         {
             CardSelectionArea selectionArea = player.ZoneController.selectionArea;
             minSelect = 0;
+            waitTime = 0f;
             switch(action.action)
             {
                 // Send to zone
@@ -402,6 +410,16 @@ namespace SVESimulator
                 // ------------------------------
 
                 // Other
+                case CheckCardAction.FilterTargets:
+                    actionText = "Confirm Targets";
+                    confirmAction = selectedCards =>
+                    {
+                        List<CardObject> cardsToMove = selectionArea.GetAllPrimaryCards().Where(x => !selectedCards.Contains(x)).ToList();
+                        selectionArea.RemoveCards(cardsToMove);
+                        onComplete?.Invoke();
+                    };
+                    waitTime = selectionArea.AddRemoveCardDelay * selectionArea.AllCards.Count;
+                    return true;
                 default:
                     actionText = null;
                     confirmAction = _ => onComplete?.Invoke();

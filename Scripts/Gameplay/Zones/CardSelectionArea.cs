@@ -136,70 +136,8 @@ namespace SVESimulator
         [Button]
         public void Disable()
         {
-            List<CardObject> cardsToMove = GetAllPrimaryCards();
-            foreach(CardObject card in cardsToMove)
-                card.SetHighlightMode(CardObject.HighlightMode.None);
+            RemoveCards(GetAllPrimaryCards());
             zoneController.handZone.SetTargetSlotActive(false);
-            switch(currentMode)
-            {
-                // Local player zones modes
-                case SelectionMode.PlaceCardsFromHand:
-                    for(int i = 0; i < cardsToMove.Count; i++)
-                        zoneController.AddCardToHand(cardsToMove[i], delay: i * AddRemoveCardDelay);
-                    break;
-                case SelectionMode.SelectCardsFromDeck:
-                case SelectionMode.SelectCardsFromDeckAndMove:
-                    for(int i = cardsToMove.Count - 1; i >= 0; i--)
-                        zoneController.SendCardToTopDeck(cardsToMove[i], delay: (cardsToMove.Count - i) * AddRemoveCardDelay);
-                    break;
-                case SelectionMode.SelectCardsFromCemetery:
-                case SelectionMode.ViewCardsCemetery:
-                    for(int i = cardsToMove.Count - 1; i >= 0; i--)
-                        zoneController.SendCardToCemetery(cardsToMove[i], delay: (cardsToMove.Count - i) * AddRemoveCardDelay);
-                    break;
-                case SelectionMode.SelectCardsFromEvolveDeck:
-                case SelectionMode.ViewCardsEvolveDeck:
-                    for(int i = cardsToMove.Count - 1; i >= 0; i--)
-                        zoneController.SendCardToEvolveDeck(cardsToMove[i], delay: (cardsToMove.Count - i) * AddRemoveCardDelay);
-                    break;
-                case SelectionMode.SelectCardsFromBanishedZone:
-                case SelectionMode.ViewCardsBanished:
-                    for(int i = cardsToMove.Count - 1; i >= 0; i--)
-                        zoneController.SendCardToBanishedZone(cardsToMove[i], delay: (cardsToMove.Count - i) * AddRemoveCardDelay);
-                    break;
-
-                // Opponent zone modes
-                case SelectionMode.ViewCardsOppDeck:
-                    for(int i = cardsToMove.Count - 1; i >= 0; i--)
-                        Player.OppZoneController.SendCardToTopDeck(cardsToMove[i], delay: (cardsToMove.Count - i) * AddRemoveCardDelay);
-                    break;
-                case SelectionMode.SelectCardsFromOppHand:
-                    for(int i = 0; i < cardsToMove.Count; i++)
-                        Player.OppZoneController.AddCardToHand(cardsToMove[i], delay: i * AddRemoveCardDelay);
-                    break;
-                case SelectionMode.ViewCardsOppHand:
-                    for(int i = 0; i < cardsToMove.Count; i++)
-                        Player.OppZoneController.AddCardToHand(cardsToMove[i], delay: i * AddRemoveCardDelay);
-                    break;
-                case SelectionMode.ViewCardsOppCemetery:
-                    for(int i = cardsToMove.Count - 1; i >= 0; i--)
-                        Player.OppZoneController.SendCardToCemetery(cardsToMove[i], delay: (cardsToMove.Count - i) * AddRemoveCardDelay);
-                    break;
-                case SelectionMode.ViewCardsOppEvolveDeck:
-                    for(int i = cardsToMove.Count - 1; i >= 0; i--)
-                        Player.OppZoneController.SendCardToEvolveDeck(cardsToMove[i], delay: (cardsToMove.Count - i) * AddRemoveCardDelay);
-                    break;
-                case SelectionMode.ViewCardsOppBanished:
-                    for(int i = cardsToMove.Count - 1; i >= 0; i--)
-                        Player.OppZoneController.SendCardToBanishedZone(cardsToMove[i], delay: (cardsToMove.Count - i) * AddRemoveCardDelay);
-                    break;
-
-                // Other
-                case SelectionMode.SelectToken:
-                    for(int i = 0; i < cardsToMove.Count; i++)
-                        CardManager.Instance.ReleaseCard(cardsToMove[i]);
-                    break;
-            }
 
             DeselectAllCards();
             SetFilter("");
@@ -515,6 +453,78 @@ namespace SVESimulator
             cardsToMove.Reverse();
             MoveCardsToSelectionArea(cardsToMove);
             SetScrollViewTintActive(true);
+        }
+
+        #endregion
+
+        // ------------------------------
+
+        #region Remove Cards
+
+        public void RemoveCards(List<CardObject> cardsToMove)
+        {
+            foreach(CardObject card in cardsToMove)
+                card.SetHighlightMode(CardObject.HighlightMode.None);
+            switch(currentMode)
+            {
+                // Local player zones modes
+                case SelectionMode.PlaceCardsFromHand:
+                    for(int i = 0; i < cardsToMove.Count; i++)
+                        zoneController.AddCardToHand(cardsToMove[i], delay: i * AddRemoveCardDelay);
+                    break;
+                case SelectionMode.SelectCardsFromDeck:
+                case SelectionMode.SelectCardsFromDeckAndMove:
+                    for(int i = cardsToMove.Count - 1; i >= 0; i--)
+                        zoneController.SendCardToTopDeck(cardsToMove[i], delay: (cardsToMove.Count - i) * AddRemoveCardDelay);
+                    break;
+                case SelectionMode.SelectCardsFromCemetery:
+                case SelectionMode.ViewCardsCemetery:
+                    for(int i = cardsToMove.Count - 1; i >= 0; i--)
+                        zoneController.SendCardToCemetery(cardsToMove[i], delay: (cardsToMove.Count - i) * AddRemoveCardDelay);
+                    break;
+                case SelectionMode.SelectCardsFromEvolveDeck:
+                case SelectionMode.ViewCardsEvolveDeck:
+                    for(int i = cardsToMove.Count - 1; i >= 0; i--)
+                        zoneController.SendCardToEvolveDeck(cardsToMove[i], delay: (cardsToMove.Count - i) * AddRemoveCardDelay);
+                    break;
+                case SelectionMode.SelectCardsFromBanishedZone:
+                case SelectionMode.ViewCardsBanished:
+                    for(int i = cardsToMove.Count - 1; i >= 0; i--)
+                        zoneController.SendCardToBanishedZone(cardsToMove[i], delay: (cardsToMove.Count - i) * AddRemoveCardDelay);
+                    break;
+
+                // Opponent zone modes
+                case SelectionMode.ViewCardsOppDeck:
+                    for(int i = cardsToMove.Count - 1; i >= 0; i--)
+                        Player.OppZoneController.SendCardToTopDeck(cardsToMove[i], delay: (cardsToMove.Count - i) * AddRemoveCardDelay);
+                    break;
+                case SelectionMode.SelectCardsFromOppHand:
+                    for(int i = 0; i < cardsToMove.Count; i++)
+                        Player.OppZoneController.AddCardToHand(cardsToMove[i], delay: i * AddRemoveCardDelay);
+                    break;
+                case SelectionMode.ViewCardsOppHand:
+                    for(int i = 0; i < cardsToMove.Count; i++)
+                        Player.OppZoneController.AddCardToHand(cardsToMove[i], delay: i * AddRemoveCardDelay);
+                    break;
+                case SelectionMode.ViewCardsOppCemetery:
+                    for(int i = cardsToMove.Count - 1; i >= 0; i--)
+                        Player.OppZoneController.SendCardToCemetery(cardsToMove[i], delay: (cardsToMove.Count - i) * AddRemoveCardDelay);
+                    break;
+                case SelectionMode.ViewCardsOppEvolveDeck:
+                    for(int i = cardsToMove.Count - 1; i >= 0; i--)
+                        Player.OppZoneController.SendCardToEvolveDeck(cardsToMove[i], delay: (cardsToMove.Count - i) * AddRemoveCardDelay);
+                    break;
+                case SelectionMode.ViewCardsOppBanished:
+                    for(int i = cardsToMove.Count - 1; i >= 0; i--)
+                        Player.OppZoneController.SendCardToBanishedZone(cardsToMove[i], delay: (cardsToMove.Count - i) * AddRemoveCardDelay);
+                    break;
+
+                // Other
+                case SelectionMode.SelectToken:
+                    for(int i = 0; i < cardsToMove.Count; i++)
+                        CardManager.Instance.ReleaseCard(cardsToMove[i]);
+                    break;
+            }
         }
 
         #endregion

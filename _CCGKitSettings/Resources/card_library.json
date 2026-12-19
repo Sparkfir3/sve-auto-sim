@@ -88492,7 +88492,7 @@
             "$type": "CCGKit.StringProperty"
           },
           {
-            "value": "NOT IMPLEMENTED\n[act] [cost09], [engage], bury this: Search your deck for up to 10 differently named Omen followers with \"Mjerrabaine,\" \"Lishenna,\" \"Rulenye,\" \"Marwynn,\" \"Galmieux,\" \"Izudia,\" \"Valnareik,\" \"Octrice,\" \"Raio,\" or \"Gilnelise\" in their names, summon any number of them, put any number of them into your EX area, then shuffle.",
+            "value": "[act] [cost09], [engage], bury this: Search your deck for up to 10 differently named Omen followers with \"Mjerrabaine,\" \"Lishenna,\" \"Rulenye,\" \"Marwynn,\" \"Galmieux,\" \"Izudia,\" \"Valnareik,\" \"Octrice,\" \"Raio,\" or \"Gilnelise\" in their names, summon any number of them, put any number of them into your EX area, then shuffle.",
             "name": "Text",
             "$type": "CCGKit.StringProperty"
           },
@@ -88543,10 +88543,42 @@
             "name": "Act",
             "type": "Activated",
             "effect": {
-              "effectName1": "",
+              "effectName1": "Search",
+              "effectName2": "Shuffle",
               "$type": "SVESimulator.EffectSequence"
             },
             "$type": "CCGKit.ActivatedAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Search",
+            "type": "Triggered",
+            "effect": {
+              "amount": "50",
+              "checkAction1": "FilterTargets",
+              "checkFilter1": "Ft(Omen)n^nE(Mjerrabaine|Lishenna|Rulenye|Marwynn|Galmieux|Izudia|Valnareik|Octrice|Raio|Gilnelise)",
+              "checkAmount1": "10",
+              "checkAction2": "Field",
+              "checkAmount2": "5",
+              "checkAction3": "ExArea",
+              "checkAmount3": "5",
+              "$type": "SVESimulator.CheckTopDeckEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Shuffle",
+            "type": "Triggered",
+            "effect": {
+              "target": "Self",
+              "$type": "SVESimulator.ShuffleDeckEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
           }
         ],
         "id": 100201117

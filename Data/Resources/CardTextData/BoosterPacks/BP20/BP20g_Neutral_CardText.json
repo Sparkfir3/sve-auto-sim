@@ -110,12 +110,16 @@
     "id": "BP20-117EN",
     "name": "Tablet of Tribulations",
     "trait": "Omen",
-    "cardText": "NOT IMPLEMENTED\n[act] [cost09], [engage], bury this: Search your deck for up to 10 differently named Omen followers with \"Mjerrabaine,\" \"Lishenna,\" \"Rulenye,\" \"Marwynn,\" \"Galmieux,\" \"Izudia,\" \"Valnareik,\" \"Octrice,\" \"Raio,\" or \"Gilnelise\" in their names, summon any number of them, put any number of them into your EX area, then shuffle.",
+    "cardText": "[act] [cost09], [engage], bury this: Search your deck for up to 10 differently named Omen followers with \"Mjerrabaine,\" \"Lishenna,\" \"Rulenye,\" \"Marwynn,\" \"Galmieux,\" \"Izudia,\" \"Valnareik,\" \"Octrice,\" \"Raio,\" or \"Gilnelise\" in their names, summon any number of them, put any number of them into your EX area, then shuffle.",
     "effectText": [
       {
         "key": "Act",
         "trigger": "[act]",
         "cost": "[cost09], [engage], bury this",
+        "body": "Search your deck for up to 10 differently named Omen followers with \"Mjerrabaine,\" \"Lishenna,\" \"Rulenye,\" \"Marwynn,\" \"Galmieux,\" \"Izudia,\" \"Valnareik,\" \"Octrice,\" \"Raio,\" or \"Gilnelise\" in their names, summon any number of them, put any number of them into your EX area, then shuffle."
+      },
+      {
+        "key": "Search",
         "body": "Search your deck for up to 10 differently named Omen followers with \"Mjerrabaine,\" \"Lishenna,\" \"Rulenye,\" \"Marwynn,\" \"Galmieux,\" \"Izudia,\" \"Valnareik,\" \"Octrice,\" \"Raio,\" or \"Gilnelise\" in their names, summon any number of them, put any number of them into your EX area, then shuffle."
       }
     ]
