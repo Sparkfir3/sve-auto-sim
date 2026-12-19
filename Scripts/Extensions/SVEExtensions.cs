@@ -133,7 +133,8 @@ namespace SVESimulator
                         List<string> cardNames = new() { libraryCard.name.Replace("(Evolved)", "") };
                         if(SVEEffectPool.Instance.TryGetAdditionalCardNames(card, out List<string> additionalNames))
                             cardNames.AddRange(additionalNames);
-                        if(!cardNames.Any(x => x.Trim().Equals(value)) ^ inverse)
+                        string[] namesToMatch = value.Split('|').Select(name => name.Trim()).ToArray();
+                        if(!cardNames.Any(cardName => namesToMatch.Any(name => cardName.Trim().Equals(name))) ^ inverse)
                             return false;
                         break;
                     case CardFilterSetting.NameContains:
@@ -143,7 +144,8 @@ namespace SVESimulator
                         cardNames = new List<string> { libraryCard.name };
                         if(SVEEffectPool.Instance.TryGetAdditionalCardNames(card, out additionalNames))
                             cardNames.AddRange(additionalNames);
-                        if(!cardNames.Any(x => x.Contains(value)) ^ inverse)
+                        string[] namePartsToMatch = value.Split('|').Select(name => name.Trim()).ToArray();
+                        if(!cardNames.Any(cardName => namePartsToMatch.Any(cardName.Contains)) ^ inverse)
                             return false;
                         break;
                     case CardFilterSetting.NameXor:
