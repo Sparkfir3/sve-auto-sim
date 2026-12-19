@@ -466,18 +466,18 @@ namespace SVESimulator
                         return 0;
                     CardObject cardObject = CardManager.Instance.GetCardByInstanceId(card.instanceId);
                     return cardObject ? cardObject.NumberOfTurnsOnBoard : -1;
-                case "isOnFieldFromCemetery":
-                    if(card == null)
-                        return 0;
-                    cardObject = CardManager.Instance.GetCardByInstanceId(card.instanceId);
-                    if(!cardObject || cardObject.CurrentZone != player.ZoneController.fieldZone || cardObject.GetMostRecentZone() != player.ZoneController.cemeteryZone)
-                        return 0;
-                    return 1;
                 case "isOnFieldFromAbility":
                     if(card == null)
                         return 0;
                     cardObject = CardManager.Instance.GetCardByInstanceId(card.instanceId);
                     if(!cardObject || !cardObject.IsOnFieldByAbility || cardObject.CurrentZone != player.ZoneController.fieldZone)
+                        return 0;
+                    return 1;
+                case "isOnFieldFromCemetery":
+                    if(card == null)
+                        return 0;
+                    cardObject = CardManager.Instance.GetCardByInstanceId(card.instanceId);
+                    if(!cardObject || cardObject.CurrentZone != player.ZoneController.fieldZone || cardObject.GetMostRecentZone() != player.ZoneController.cemeteryZone)
                         return 0;
                     return 1;
 
