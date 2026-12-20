@@ -56,6 +56,10 @@ namespace SVESimulator
                     targets.AddRange(player.ZoneController.leaderZone.AllCards.Where(x => filter.MatchesInstanceId(x)).ToList());
                     onTargetFound?.Invoke(targets);
                     return;
+                case SVEProperties.SVEEffectTarget.Leader:
+                    targets.AddRange(player.ZoneController.leaderZone.AllCards);
+                    onTargetFound?.Invoke(targets);
+                    return;
 
                 case SVEProperties.SVEEffectTarget.AllOpponentCards:
                     filter = SVEFormulaParser.ParseCardFilterFormula(rawFilter, sourceCardInstanceId);

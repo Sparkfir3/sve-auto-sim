@@ -25,8 +25,11 @@ namespace SVESimulator
 
         public override void RemovePassive(RuntimeCard card, PlayerController player)
         {
-            if(!player.GetPlayerInfo().namedZones[SVEProperties.Zones.Field].cards.Contains(card) && !player.GetOpponentInfo().namedZones[SVEProperties.Zones.Field].cards.Contains(card))
+            CardObject cardObject = CardManager.Instance.GetCardByInstanceId(card.instanceId);
+            // check to avoid errors from removing keywords from an invalid target (CardPositionedZone = field or EX area)
+            if(!cardObject || (cardObject.CurrentZone is not CardPositionedZone && !card.IsCardType(SVEProperties.CardTypes.Leader))) 
                 return;
+
             if(CCGKitExtensions.IsDamageModifier(keywordType))
                 player.LocalEvents.RemoveDamageModifierFromCard(card, (SVEProperties.DamageModifier)keywordType, keywordValue);
             else
