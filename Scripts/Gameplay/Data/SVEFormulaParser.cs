@@ -459,7 +459,10 @@ namespace SVESimulator
                     return player ? player.ZoneController.evolveDeckZone.Runtime.cards.Count(x => x.namedStats.TryGetValue(SVEProperties.CardStats.FaceUp, out Stat faceUpStat)
                         && faceUpStat.effectiveValue == 0 && (filter == null || filter.MatchesCard(x))) : 0;
 
-                // Card
+                // Card Info
+                case "damageTakenThisTurn":
+                    usedPlayerReference = false;
+                    return (card?.namedStats?.TryGetValue(SVEProperties.CardStats.DamageTakenThisTurn, out Stat damageTakenStat) ?? false) ? damageTakenStat.effectiveValue : 0;
                 case "turnsOnField":
                     usedPlayerReference = false;
                     if(card == null)

@@ -35,6 +35,10 @@ namespace SVESimulator
         private string runtimeAttachedCards => card && card.RuntimeCard != null
             ? card.RuntimeCard.namedStats.TryGetValue(SVEProperties.CardStats.AttachedCardInstanceIDs, out Stat attachedStat) ? attachedStat.effectiveValue.ToString() : ""
             : "";
+        [ShowInInspector, ReadOnly]
+        private int damageTakenThisTurn => card && card.RuntimeCard != null
+            ? card.RuntimeCard.namedStats.TryGetValue(SVEProperties.CardStats.DamageTakenThisTurn, out Stat damageTakenStat) ? damageTakenStat.effectiveValue : 0
+            : -1;
         [ShowInInspector, TableList, ReadOnly]
         private List<SerializableRuntimeKeyword> keywords => card && card.RuntimeCard != null
             ? card.RuntimeCard.keywords?.Select(x => new SerializableRuntimeKeyword(x.keywordId, x.valueId))?.ToList()

@@ -178,14 +178,18 @@ rarity G;
 cost 5;
 stats 5/5;
 
-text "NOT FULLY IMPLEMENTED
-      Intimidate.
+text "Intimidate.
       [fanfare] Select up to 2 enemy followers on the field and deal 6 damage divided between them.
       During your turn, whenever an enemy follower that took damage this turn from this is put from the field into the cemetery, put the top card of your deck into your EX area.";
 
 keyword Intimidate;
 ability Fanfare {
-    effect DealDamageDivided(6) to TargetOpponentCard Fm(0,2);
+    effect DealDamageDivided(6) to Fm(0,2);
+}
+ability OnOpponentCardFieldToCemetery {
+    condition <<t;
+    filter F#(damageTakenThisTurn);
+    effect TopDeckToEx();
 }
 
 // ------------------------------

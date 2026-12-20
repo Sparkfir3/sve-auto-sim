@@ -108,9 +108,11 @@ namespace SVESimulator.SveScript
 			if(!evolveDeck && !leader && !crest)
 				cardInfo.stats.Add(new CardStat(cardInfo.cost,       4, "Cost",        0, 99));
 			if(follower)
-				cardInfo.stats.Add(new CardStat(-1,                  5, "Attached Instance IDs", -1, 999999));
+				cardInfo.stats.Add(new CardStat(-1,                  5, "Attached Instance IDs",	-1, 999999));
 			if(evolveDeck)
 				cardInfo.stats.Add(new CardStat(0,                   6, "Face Up",     0, 1));
+			if(follower)
+				cardInfo.stats.Add(new CardStat(0,                   7, "Damage Taken This Turn",	0, 1));
 		}
 
 		#endregion

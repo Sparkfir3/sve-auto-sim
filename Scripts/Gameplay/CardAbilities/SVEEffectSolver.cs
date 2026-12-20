@@ -755,6 +755,8 @@ namespace SVESimulator
                 card.stats[statId].AddModifier(modifier);
             else
                 card.stats[statId].RemoveModifier(modifier);
+            if(modifierType.HasFlag(SVEProperties.StatModifierType.Damage) && card.namedStats.TryGetValue(SVEProperties.CardStats.DamageTakenThisTurn, out Stat damageTakenStat))
+                damageTakenStat.AddModifier(new Modifier(Mathf.Abs(modAmount), duration: 1));
             if(checkDefense)
                 isDestroyed = DestroyZeroDefenseFollower(card.ownerPlayer.netId, card);
 
