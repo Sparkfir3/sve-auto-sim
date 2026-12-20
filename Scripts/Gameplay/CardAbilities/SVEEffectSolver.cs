@@ -669,7 +669,7 @@ namespace SVESimulator
 
             // Attacker Drain
             if(attackingCard.HasKeyword(SVEProperties.Keywords.Drain))
-                AddLeaderDefense(attackingCard.ownerPlayer, damage, SVEProperties.StatModifierType.CombatDamage);
+                AddLeaderDefense(attackingCard.ownerPlayer, damage, SVEProperties.StatModifierType.StatChange);
 
             // Confirmation timing
             if(isPlayerEffectSolver && playerNetId.isLocalPlayer)
@@ -881,6 +881,19 @@ namespace SVESimulator
         {
             if(amount < 0 && modifierType.HasFlag(SVEProperties.StatModifierType.Damage))
             {
+                // note to self - damage is adding a negative value to the stat, so math needs to be inverted
+                RuntimeCard leaderCard = player.namedZones[SVEProperties.Zones.Leader].cards[0];
+                amount += leaderCard.GetDamageModifierAmount(SVEProperties.DamageModifier.DamageReduction);
+                if(modifierType == SVEProperties.StatModifierType.AbilityDamage)
+                    amount += leaderCard.GetDamageModifierAmount(SVEProperties.DamageModifier.DamageReductionAbilities);
+                amount += leaderCard.GetDamageModifierAmount(SVEProperties.DamageModifier.TakeReducedDamage);
+                amount -= leaderCard.GetDamageModifierAmount(SVEProperties.DamageModifier.TakeIncreasedDamage);
+                amount = Mathf.Min(amount, 0);
+
+                int damageCap = leaderCard.GetDamageModifierAmount(SVEProperties.DamageModifier.DamageCap, defaultValue: -1);
+                if(damageCap >= 0)
+                    amount = Mathf.Max(amount, -damageCap);
+
                 Stat stat = player.namedStats[SVEProperties.PlayerStats.MinusNextLeaderDamage];
                 while(stat.baseValue > 0)
                 {

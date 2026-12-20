@@ -57990,7 +57990,7 @@
             "$type": "CCGKit.StringProperty"
           },
           {
-            "value": "NOT FULLY IMPLEMENTED\n[quick]\nIf your leader would take damage this turn, it takes that much minus 1 instead. Draw a card.",
+            "value": "[quick]\nIf your leader would take damage this turn, it takes that much minus 1 instead. Draw a card.",
             "name": "Text",
             "$type": "CCGKit.StringProperty"
           },
@@ -58023,6 +58023,33 @@
               "$type": "SVESimulator.SpellAbility"
             },
             "name": "Spell",
+            "type": "Triggered",
+            "effect": {
+              "effectName1": "MinusDamage",
+              "effectName2": "Draw",
+              "$type": "SVESimulator.EffectSequence"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "MinusDamage",
+            "type": "Triggered",
+            "effect": {
+              "target": "Leader",
+              "keywordType": 3,
+              "keywordValue": 1,
+              "$type": "SVESimulator.GiveKeywordEndOfNextTurnEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Draw",
             "type": "Triggered",
             "effect": {
               "target": "Self",
