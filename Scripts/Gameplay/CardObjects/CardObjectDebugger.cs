@@ -22,7 +22,12 @@ namespace SVESimulator
                 keywordId = keyword;
                 valueId = value;
 
-                keywordName = GameManager.Instance?.config?.keywords[keywordId]?.values[valueId]?.value;
+                if(Enum.IsDefined(typeof(SVEProperties.DamageModifier), keyword))
+                    keywordName = $"{(SVEProperties.DamageModifier)keyword} {value}";
+                else if(Enum.IsDefined(typeof(SVEProperties.Counters), keyword))
+                    keywordName = $"{CounterUtilities.FormatName(keyword)} {value}";
+                else
+                    keywordName = GameManager.Instance?.config?.keywords?[keywordId]?.values?[valueId]?.value ?? $"Undefined {keyword}-{value}";
             }
         }
 
