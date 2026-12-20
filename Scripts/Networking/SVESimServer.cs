@@ -113,5 +113,18 @@ namespace SVESimulator
 
             turnCoroutine = StartCoroutine(RunTurn());
         }
+
+        protected override void EndTurn()
+        {
+            base.EndTurn();
+            foreach(PlayerInfo player in gameState.players)
+            {
+                foreach(RuntimeCard card in player.namedZones[SVEProperties.Zones.Field].cards)
+                {
+                    if(card.namedStats.TryGetValue(SVEProperties.CardStats.DamageTakenThisTurn, out Stat damageTakenStat))
+                        damageTakenStat.RemoveAllModifiersWithoutNotify();
+                }
+            }
+        }
     }
 }
