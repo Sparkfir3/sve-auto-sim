@@ -208,12 +208,14 @@ namespace SVESimulator
                 card.Interactable = filterDict.MatchesCard(card);
         }
 
-        public void SetValidQuicksInteractable()
+        public void SetValidQuicksInteractable(bool checkActAbilities = false)
         {
             foreach(CardObject card in GetAllPrimaryCards())
             {
-                card.Interactable = card.LibraryCard.abilities.Any(x => x is ActivatedAbility act && act.costs.Any(y => y is QuickEffectAsCost)
-                    && Player.LocalEvents.CanPayCosts(card.RuntimeCard, act.costs, x.name));
+                card.Interactable = card.IsSpell()
+                    ? card.HasQuickKeyword() && Player.LocalEvents.CanPayPlayPointsCost(card.RuntimeCard.PlayPointCost(Player))
+                    : checkActAbilities && card.LibraryCard.abilities.Any(x => x is ActivatedAbility act && act.costs.Any(y => y is QuickEffectAsCost)
+                        && Player.LocalEvents.CanPayCosts(card.RuntimeCard, act.costs, x.name));
                 if(card.Interactable && !Player.isActivePlayer)
                 {
                     card.CanAttack = false;
