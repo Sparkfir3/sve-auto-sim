@@ -112,7 +112,7 @@ namespace SVESimulator.SveScript
 			if(evolveDeck)
 				cardInfo.stats.Add(new CardStat(0,                   6, "Face Up",     0, 1));
 			if(follower)
-				cardInfo.stats.Add(new CardStat(0,                   7, "Damage Taken This Turn",	0, 1));
+				cardInfo.stats.Add(new CardStat(0,                   7, "Damage Taken This Turn",	0, 99));
 		}
 
 		#endregion
