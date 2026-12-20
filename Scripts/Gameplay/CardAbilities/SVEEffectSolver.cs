@@ -272,9 +272,11 @@ namespace SVESimulator
                     player.namedStats[SVEProperties.PlayerStats.SuperEvolutionPoints].baseValue = 0;
             }
 
-            // Handle engage status & set face up
+            // Handle engage status, transfer damage taken info, set face up
             if(baseCard.namedStats.TryGetValue(SVEProperties.CardStats.Engaged, out Stat engagedStat) && engagedStat.effectiveValue > 0)
                 EngageCard(evolvedCard);
+            if(baseCard.namedStats.TryGetValue(SVEProperties.CardStats.DamageTakenThisTurn, out Stat damageTakenStat) && damageTakenStat.effectiveValue > 0)
+                evolvedCard.namedStats[SVEProperties.CardStats.DamageTakenThisTurn].AddModifier(new Modifier(damageTakenStat.effectiveValue, duration: 1));
             evolvedCard.namedStats[SVEProperties.CardStats.FaceUp].baseValue = 1;
 
             // Transfer keywords (transfer stats handled in PlayerEventControllerLocal)
