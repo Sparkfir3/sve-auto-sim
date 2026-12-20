@@ -242,6 +242,7 @@ namespace SVESimulator
             public const string PlayerChooseAnyNumberOfOptions = "PlayerChooseAnyNumberOfOptions";
             public const string TriggerStartEndPhaseOnceMore = "TriggerStartEndPhaseOnceMore";
             public const string DoesNotRefreshAtStartPhase = "DoesNotRefreshAtStartPhase";
+            public const string LostAllAbilities = "LostAllAbilities";
 
             // Plus Damage
             public const string Plus1Damage = "Plus1Damage";

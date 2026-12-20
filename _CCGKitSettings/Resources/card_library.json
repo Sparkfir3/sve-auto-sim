@@ -63541,7 +63541,7 @@
             "$type": "CCGKit.StringProperty"
           },
           {
-            "value": "NOT FULLY IMPLEMENTED\nSelect an enemy follower on the field. It loses all abilities. Change its attack and defense to 1.",
+            "value": "Select an enemy follower on the field. It loses all abilities. Change its attack and defense to 1.",
             "name": "Text",
             "$type": "CCGKit.StringProperty"
           },
@@ -63574,8 +63574,23 @@
             "effect": {
               "target": "TargetOpponentCard",
               "filter": "F",
-              "effectName1": "AtkDef",
+              "effectName1": "LoseAbilities",
+              "effectName2": "AtkDef",
               "$type": "SVESimulator.TargetForEffectSequence"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "LoseAbilities",
+            "type": "Triggered",
+            "effect": {
+              "target": "AllOpponentCards",
+              "keywordType": 1,
+              "keywordValue": 17,
+              "$type": "SVESimulator.GiveKeywordEffect"
             },
             "$type": "CCGKit.TriggeredAbility"
           },

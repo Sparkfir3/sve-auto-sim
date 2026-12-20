@@ -560,8 +560,10 @@ namespace SVESimulator
             };
         }
 
-        public void RemovePassivesFromCard(RuntimeCard card, PlayerController player)
+        public void RemovePassivesFromCard(RuntimeCard card, PlayerController player = null)
         {
+            if(!player)
+                player = card.ownerPlayer == localPlayer.GetPlayerInfo() ? localPlayer : opponentPlayer;
             IEnumerable<RegisteredPassiveAbility> appliedPassives = registeredPassives.Where(x => x.affectedCards.Contains(card));
             foreach(RegisteredPassiveAbility passive in appliedPassives)
             {
@@ -700,8 +702,9 @@ namespace SVESimulator
 
         private List<Ability> GetCardTriggeredAbilities(Card libraryCard, RuntimeCard card)
         {
-            List<Ability> abilityList = libraryCard?.abilities?.FindAll(x => x is TriggeredAbility { trigger: SveTrigger s } && (!s.Costs?.Any(y => y is GivenAbilityAsCost) ?? true))
-                ?? new List<Ability>();
+            List<Ability> abilityList = card.HasKeyword(SVEProperties.PassiveAbilities.LostAllAbilities) ? new List<Ability>()
+                : libraryCard?.abilities?.FindAll(x => x is TriggeredAbility { trigger: SveTrigger s } && (!s.Costs?.Any(y => y is GivenAbilityAsCost) ?? true))
+                    ?? new List<Ability>();
             foreach(RegisteredPassiveAbility passive in registeredPassives)
             {
                 if(passive.target == SVEProperties.SVEEffectTarget.Leader ||

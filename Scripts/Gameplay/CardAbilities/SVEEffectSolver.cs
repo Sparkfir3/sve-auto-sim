@@ -805,9 +805,25 @@ namespace SVESimulator
         public void ApplyKeywordToCard(RuntimeCard card, int type, int value, bool adding)
         {
             if(adding)
+            {
+                // Handle giving "Lose All Abilities"
+                if(GameManager.Instance.config.keywords?[type]?.values?[value]?.value?.Equals(SVEProperties.PassiveAbilities.LostAllAbilities) ?? false)
+                {
+                    foreach(RuntimeKeyword keyword in card.keywords)
+                        card.RemoveKeyword(keyword.keywordId, keyword.valueId);
+                    if(isPlayerEffectSolver)
+                    {
+                        SVEEffectPool.Instance.UnregisterPassiveAbilities(card);
+                        SVEEffectPool.Instance.RemovePassivesFromCard(card);
+                    }
+                }
+
                 card.AddKeyword(type, value);
+            }
             else
+            {
                 card.RemoveKeyword(type, value);
+            }
         }
 
         #endregion

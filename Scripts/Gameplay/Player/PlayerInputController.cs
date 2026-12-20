@@ -383,7 +383,7 @@ namespace SVESimulator
 
         private bool TryOpenActivateEffectWindow(CardObject card)
         {
-            if(!card.CurrentZone.IsLocalPlayerZone || !allowedInputs.HasFlag(InputTypes.ActivateAbilities))
+            if(!card.CurrentZone.IsLocalPlayerZone || !allowedInputs.HasFlag(InputTypes.ActivateAbilities) || card.RuntimeCard.HasKeyword(SVEProperties.PassiveAbilities.LostAllAbilities))
                 return false;
             bool onlyQuicks = allowedInputs.HasFlag(InputTypes.OnlyQuicks);
             if(onlyQuicks && card.RuntimeCard.HasKeyword(SVEProperties.PassiveAbilities.CannotUseAct))
