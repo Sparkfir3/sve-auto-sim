@@ -167,9 +167,7 @@ namespace SVESimulator
             {
                 for(int i = 0; i < floatingAbilitiesPassives.Count; i++)
                 {
-                    // TODO - more efficient find (probably need a generic GetRuntimeCardFromInstanceId function at some point)
-                    RuntimeCard floatingAbilitySourceCard = localPlayer.GetPlayerInfo().namedZones.FirstOrDefault(x => x.Value.cards.Any(y => y.instanceId == floatingAbilitiesPassives[i].sourceCardInstanceId))
-                        .Value?.cards?.FirstOrDefault(x => x.instanceId == floatingAbilitiesPassives[i].sourceCardInstanceId);
+                    RuntimeCard floatingAbilitySourceCard = CardManager.Instance.GetRuntimeCardByInstanceId(floatingAbilitiesPassives[i].sourceCardInstanceId);
                     Ability abilityToTrigger = (floatingAbilitiesPassives[i].effect as GiveAbilityPassive)?.GetAbility(floatingAbilitiesPassives[i].sourceCardInstanceId);
                     TriggerPendingEffects(gameState, floatingAbilitySourceCard, resolvingPlayer, predicate, false,
                         triggeringCard: sourceCard, triggeringCardZone: sourceZoneName, abilityList: new List<Ability>() { abilityToTrigger });

@@ -360,7 +360,7 @@ namespace SVESimulator
                 }
             }
 
-            // Move cards after triggering effects so that LastWords can use properly use it's filter
+            // Move cards after triggering effects so that LastWords can use properly use its filter
             StandardSendRuntimeCardToZone(player, card, cardZone, SVEProperties.Zones.Cemetery);
             card.RemoveAllModifiersWithoutNotify();
         }
