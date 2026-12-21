@@ -197,7 +197,8 @@ namespace SVESimulator.SveScript
                             effectData.Add("amount2", argument);
                         break;
                     case EffectParameterType.FilterOptional:
-                        effectData.Add("filter", argument);
+                        if(!argument.IsNullOrWhiteSpace())
+                            effectData.Add("filter", argument);
                         break;
                     case EffectParameterType.Keyword:
                         Keyword keyword = GetKeyword(argument);
@@ -211,7 +212,8 @@ namespace SVESimulator.SveScript
                         effectData.Add("duration", argument ?? "WhileOnField");
                         break;
                     case EffectParameterType.SingleEffect:
-                        effectData.Add("effectName", argument);
+                        if(!argument.IsNullOrWhiteSpace())
+                            effectData.Add("effectName", argument);
                         break;
                     case EffectParameterType.Function:
                         effectData.Add("function", argument != null ? string.Join("\n", argument.Trim().Split("\n").Select(x => x.Trim())) : null);
