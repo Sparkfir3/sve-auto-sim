@@ -22,7 +22,12 @@ namespace SVESimulator
                 keywordId = keyword;
                 valueId = value;
 
-                keywordName = GameManager.Instance?.config?.keywords[keywordId]?.values[valueId]?.value;
+                if(Enum.IsDefined(typeof(SVEProperties.DamageModifier), keyword))
+                    keywordName = $"{(SVEProperties.DamageModifier)keyword} {value}";
+                else if(Enum.IsDefined(typeof(SVEProperties.Counters), keyword))
+                    keywordName = $"{CounterUtilities.FormatName(keyword)} {value}";
+                else
+                    keywordName = GameManager.Instance?.config?.keywords?[keywordId]?.values?[valueId]?.value ?? $"Undefined {keyword}-{value}";
             }
         }
 
@@ -35,6 +40,10 @@ namespace SVESimulator
         private string runtimeAttachedCards => card && card.RuntimeCard != null
             ? card.RuntimeCard.namedStats.TryGetValue(SVEProperties.CardStats.AttachedCardInstanceIDs, out Stat attachedStat) ? attachedStat.effectiveValue.ToString() : ""
             : "";
+        [ShowInInspector, ReadOnly]
+        private int damageTakenThisTurn => card && card.RuntimeCard != null
+            ? card.RuntimeCard.namedStats.TryGetValue(SVEProperties.CardStats.DamageTakenThisTurn, out Stat damageTakenStat) ? damageTakenStat.effectiveValue : 0
+            : -1;
         [ShowInInspector, TableList, ReadOnly]
         private List<SerializableRuntimeKeyword> keywords => card && card.RuntimeCard != null
             ? card.RuntimeCard.keywords?.Select(x => new SerializableRuntimeKeyword(x.keywordId, x.valueId))?.ToList()

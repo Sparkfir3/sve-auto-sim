@@ -167,9 +167,7 @@ namespace SVESimulator
             {
                 for(int i = 0; i < floatingAbilitiesPassives.Count; i++)
                 {
-                    // TODO - more efficient find (probably need a generic GetRuntimeCardFromInstanceId function at some point)
-                    RuntimeCard floatingAbilitySourceCard = localPlayer.GetPlayerInfo().namedZones.FirstOrDefault(x => x.Value.cards.Any(y => y.instanceId == floatingAbilitiesPassives[i].sourceCardInstanceId))
-                        .Value?.cards?.FirstOrDefault(x => x.instanceId == floatingAbilitiesPassives[i].sourceCardInstanceId);
+                    RuntimeCard floatingAbilitySourceCard = CardManager.Instance.GetRuntimeCardByInstanceId(floatingAbilitiesPassives[i].sourceCardInstanceId);
                     Ability abilityToTrigger = (floatingAbilitiesPassives[i].effect as GiveAbilityPassive)?.GetAbility(floatingAbilitiesPassives[i].sourceCardInstanceId);
                     TriggerPendingEffects(gameState, floatingAbilitySourceCard, resolvingPlayer, predicate, false,
                         triggeringCard: sourceCard, triggeringCardZone: sourceZoneName, abilityList: new List<Ability>() { abilityToTrigger });
@@ -562,8 +560,10 @@ namespace SVESimulator
             };
         }
 
-        public void RemovePassivesFromCard(RuntimeCard card, PlayerController player)
+        public void RemovePassivesFromCard(RuntimeCard card, PlayerController player = null)
         {
+            if(!player)
+                player = card.ownerPlayer == localPlayer.GetPlayerInfo() ? localPlayer : opponentPlayer;
             IEnumerable<RegisteredPassiveAbility> appliedPassives = registeredPassives.Where(x => x.affectedCards.Contains(card));
             foreach(RegisteredPassiveAbility passive in appliedPassives)
             {
@@ -702,8 +702,9 @@ namespace SVESimulator
 
         private List<Ability> GetCardTriggeredAbilities(Card libraryCard, RuntimeCard card)
         {
-            List<Ability> abilityList = libraryCard?.abilities?.FindAll(x => x is TriggeredAbility { trigger: SveTrigger s } && (!s.Costs?.Any(y => y is GivenAbilityAsCost) ?? true))
-                ?? new List<Ability>();
+            List<Ability> abilityList = card.HasKeyword(SVEProperties.PassiveAbilities.LostAllAbilities) ? new List<Ability>()
+                : libraryCard?.abilities?.FindAll(x => x is TriggeredAbility { trigger: SveTrigger s } && (!s.Costs?.Any(y => y is GivenAbilityAsCost) ?? true))
+                    ?? new List<Ability>();
             foreach(RegisteredPassiveAbility passive in registeredPassives)
             {
                 if(passive.target == SVEProperties.SVEEffectTarget.Leader ||

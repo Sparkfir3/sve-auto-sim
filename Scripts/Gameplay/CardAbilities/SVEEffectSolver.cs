@@ -272,9 +272,11 @@ namespace SVESimulator
                     player.namedStats[SVEProperties.PlayerStats.SuperEvolutionPoints].baseValue = 0;
             }
 
-            // Handle engage status & set face up
+            // Handle engage status, transfer damage taken info, set face up
             if(baseCard.namedStats.TryGetValue(SVEProperties.CardStats.Engaged, out Stat engagedStat) && engagedStat.effectiveValue > 0)
                 EngageCard(evolvedCard);
+            if(baseCard.namedStats.TryGetValue(SVEProperties.CardStats.DamageTakenThisTurn, out Stat damageTakenStat) && damageTakenStat.effectiveValue > 0)
+                evolvedCard.namedStats[SVEProperties.CardStats.DamageTakenThisTurn].AddModifier(new Modifier(damageTakenStat.effectiveValue, duration: 1));
             evolvedCard.namedStats[SVEProperties.CardStats.FaceUp].baseValue = 1;
 
             // Transfer keywords (transfer stats handled in PlayerEventControllerLocal)
@@ -360,7 +362,7 @@ namespace SVESimulator
                 }
             }
 
-            // Move cards after triggering effects so that LastWords can use properly use it's filter
+            // Move cards after triggering effects so that LastWords can use properly use its filter
             StandardSendRuntimeCardToZone(player, card, cardZone, SVEProperties.Zones.Cemetery);
             card.RemoveAllModifiersWithoutNotify();
         }
@@ -667,7 +669,7 @@ namespace SVESimulator
 
             // Attacker Drain
             if(attackingCard.HasKeyword(SVEProperties.Keywords.Drain))
-                AddLeaderDefense(attackingCard.ownerPlayer, damage, SVEProperties.StatModifierType.CombatDamage);
+                AddLeaderDefense(attackingCard.ownerPlayer, damage, SVEProperties.StatModifierType.StatChange);
 
             // Confirmation timing
             if(isPlayerEffectSolver && playerNetId.isLocalPlayer)
@@ -755,6 +757,8 @@ namespace SVESimulator
                 card.stats[statId].AddModifier(modifier);
             else
                 card.stats[statId].RemoveModifier(modifier);
+            if(modifierType.HasFlag(SVEProperties.StatModifierType.Damage) && card.namedStats.TryGetValue(SVEProperties.CardStats.DamageTakenThisTurn, out Stat damageTakenStat))
+                damageTakenStat.AddModifier(new Modifier(Mathf.Abs(modAmount), duration: 1));
             if(checkDefense)
                 isDestroyed = DestroyZeroDefenseFollower(card.ownerPlayer.netId, card);
 
@@ -801,9 +805,25 @@ namespace SVESimulator
         public void ApplyKeywordToCard(RuntimeCard card, int type, int value, bool adding)
         {
             if(adding)
+            {
+                // Handle giving "Lose All Abilities"
+                if(GameManager.Instance.config.keywords?[type]?.values?[value]?.value?.Equals(SVEProperties.PassiveAbilities.LostAllAbilities) ?? false)
+                {
+                    foreach(RuntimeKeyword keyword in card.keywords)
+                        card.RemoveKeyword(keyword.keywordId, keyword.valueId);
+                    if(isPlayerEffectSolver)
+                    {
+                        SVEEffectPool.Instance.UnregisterPassiveAbilities(card);
+                        SVEEffectPool.Instance.RemovePassivesFromCard(card);
+                    }
+                }
+
                 card.AddKeyword(type, value);
+            }
             else
+            {
                 card.RemoveKeyword(type, value);
+            }
         }
 
         #endregion
@@ -877,6 +897,19 @@ namespace SVESimulator
         {
             if(amount < 0 && modifierType.HasFlag(SVEProperties.StatModifierType.Damage))
             {
+                // note to self - damage is adding a negative value to the stat, so math needs to be inverted
+                RuntimeCard leaderCard = player.namedZones[SVEProperties.Zones.Leader].cards[0];
+                amount += leaderCard.GetDamageModifierAmount(SVEProperties.DamageModifier.DamageReduction);
+                if(modifierType == SVEProperties.StatModifierType.AbilityDamage)
+                    amount += leaderCard.GetDamageModifierAmount(SVEProperties.DamageModifier.DamageReductionAbilities);
+                amount += leaderCard.GetDamageModifierAmount(SVEProperties.DamageModifier.TakeReducedDamage);
+                amount -= leaderCard.GetDamageModifierAmount(SVEProperties.DamageModifier.TakeIncreasedDamage);
+                amount = Mathf.Min(amount, 0);
+
+                int damageCap = leaderCard.GetDamageModifierAmount(SVEProperties.DamageModifier.DamageCap, defaultValue: -1);
+                if(damageCap >= 0)
+                    amount = Mathf.Max(amount, -damageCap);
+
                 Stat stat = player.namedStats[SVEProperties.PlayerStats.MinusNextLeaderDamage];
                 while(stat.baseValue > 0)
                 {

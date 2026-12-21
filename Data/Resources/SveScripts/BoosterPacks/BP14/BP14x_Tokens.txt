@@ -126,11 +126,16 @@ type Spell;
 trait Faith / Supreme / Token;
 cost 1;
 
-text "NOT FULLY IMPLEMENTED
-      [quick]
+text "[quick]
       If your leader would take damage this turn, it takes that much minus 1 instead. Draw a card.";
 
 keyword Quick;
 ability Spell {
+    effect Sequence(MinusDamage, Draw);
+}
+ability Spell name MinusDamage {
+    effect GiveKeywordEndOfNextTurn(DamageReduction1) to Leader;
+}
+ability Spell name Draw {
     effect Draw(1);
 }

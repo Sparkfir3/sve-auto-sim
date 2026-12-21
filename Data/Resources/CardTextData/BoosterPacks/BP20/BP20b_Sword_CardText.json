@@ -128,12 +128,18 @@
     "id": "BP20-025EN",
     "name": "Fearful Fighter",
     "trait": "Officer",
-    "cardText": "NOT FULLY IMPLEMENTED\nIntimidate.\n[fanfare] Select up to 2 enemy followers on the field and deal 6 damage divided between them.\nDuring your turn, whenever an enemy follower that took damage this turn from this is put from the field into the cemetery, put the top card of your deck into your EX area.",
+    "cardText": "Intimidate.\n[fanfare] Select up to 2 enemy followers on the field and deal 6 damage divided between them.\nDuring your turn, whenever an enemy follower that took damage this turn from this is put from the field into the cemetery, put the top card of your deck into your EX area.",
     "effectText": [
       {
         "key": "Fanfare",
         "trigger": "[fanfare]",
         "body": "Select up to 2 enemy followers on the field and deal 6 damage divided between them."
+      },
+      {
+        "key": "OnOpponentCardFieldToCemetery",
+        "text": "During your turn, whenever an enemy follower that took damage this turn from this is put from the field into the cemetery, put the top card of your deck into your EX area.",
+        "trigger": "During your turn, whenever an enemy follower that took damage this turn from this is put from the field into the cemetery,",
+        "body": "Put the top card of your deck into your EX area."
       }
     ]
   },

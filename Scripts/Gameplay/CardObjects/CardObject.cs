@@ -33,6 +33,8 @@ namespace SVESimulator
         public bool IsOnFieldByAbility { get; set; }
         [SerializeField, ReadOnly]
         private HighlightMode currentHighlightMode = HighlightMode.None;
+        [field: ShowInInspector, ReadOnly]
+        public string CurrentTextureCardID { get; set; }
 
         [SerializeField, HorizontalGroup("Interactable"), LabelWidth(180)]
         private bool _interactable = true;
@@ -408,7 +410,6 @@ namespace SVESimulator
 
         private void ResetRuntimeCard(RuntimeCard card)
         {
-            LibraryCard = null;
             if(card == null)
                 return;
             if(isTrackingEngagedStatus)

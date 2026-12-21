@@ -162,12 +162,17 @@ trait Omen;
 rarity G;
 cost 1;
 
-text "NOT IMPLEMENTED
-      [act] [cost09], [engage], bury this: Search your deck for up to 10 differently named Omen followers with "Mjerrabaine," "Lishenna," "Rulenye," "Marwynn," "Galmieux," "Izudia," "Valnareik," "Octrice," "Raio," or "Gilnelise" in their names, summon any number of them, put any number of them into your EX area, then shuffle.";
+text "[act] [cost09], [engage], bury this: Search your deck for up to 10 differently named Omen followers with "Mjerrabaine," "Lishenna," "Rulenye," "Marwynn," "Galmieux," "Izudia," "Valnareik," "Octrice," "Raio," or "Gilnelise" in their names, summon any number of them, put any number of them into your EX area, then shuffle.";
 
 ability Act {
     cost (PP, 9), (EngageSelf), (SendToCemetery, Self);
-    effect Sequence();
+    effect Sequence(Search, Shuffle);
+}
+ability Spell name Search {
+    effect CheckTop(50, (FilterTargets, Ft(Omen)n^nE(Mjerrabaine|Lishenna|Rulenye|Marwynn|Galmieux|Izudia|Valnareik|Octrice|Raio|Gilnelise), 10), (Field, , 5), (ExArea, , 5));
+}
+ability Spell name Shuffle {
+    effect Shuffle();
 }
 
 // ------------------------------

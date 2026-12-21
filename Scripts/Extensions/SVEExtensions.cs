@@ -133,7 +133,8 @@ namespace SVESimulator
                         List<string> cardNames = new() { libraryCard.name.Replace("(Evolved)", "") };
                         if(SVEEffectPool.Instance.TryGetAdditionalCardNames(card, out List<string> additionalNames))
                             cardNames.AddRange(additionalNames);
-                        if(!cardNames.Any(x => x.Trim().Equals(value)) ^ inverse)
+                        string[] namesToMatch = value.Split('|').Select(name => name.Trim()).ToArray();
+                        if(!cardNames.Any(cardName => namesToMatch.Any(name => cardName.Trim().Equals(name))) ^ inverse)
                             return false;
                         break;
                     case CardFilterSetting.NameContains:
@@ -143,7 +144,8 @@ namespace SVESimulator
                         cardNames = new List<string> { libraryCard.name };
                         if(SVEEffectPool.Instance.TryGetAdditionalCardNames(card, out additionalNames))
                             cardNames.AddRange(additionalNames);
-                        if(!cardNames.Any(x => x.Contains(value)) ^ inverse)
+                        string[] namePartsToMatch = value.Split('|').Select(name => name.Trim()).ToArray();
+                        if(!cardNames.Any(cardName => namePartsToMatch.Any(cardName.Contains)) ^ inverse)
                             return false;
                         break;
                     case CardFilterSetting.NameXor:
@@ -280,11 +282,20 @@ namespace SVESimulator
             CardObject cardObject = CardManager.Instance.GetCardByInstanceId(card.instanceId);
             switch(args[0])
             {
+                case "damagetakenthisturn":
+                    int minDamage = 1;
+                    int maxDamage = int.MaxValue;
+                    if(args.Length > 1)
+                        SVEFormulaParser.ParseValueAsMinMax(args[1].Trim(), player, card, out minDamage, out maxDamage);
+                    if(!card.namedStats.TryGetValue(SVEProperties.CardStats.DamageTakenThisTurn, out Stat damageTakenStat))
+                        return false;
+                    int damageTaken = damageTakenStat.effectiveValue;
+                    return damageTaken >= minDamage && damageTaken <= maxDamage;
                 case "turnsonfield":
                     int minTurnsOnField = 0;
                     int maxTurnsOnField = 0;
                     if(args.Length > 1)
-                        SVEFormulaParser.ParseValueAsMinMax(args[1].Trim(), player, out minTurnsOnField, out maxTurnsOnField);
+                        SVEFormulaParser.ParseValueAsMinMax(args[1].Trim(), player, card, out minTurnsOnField, out maxTurnsOnField);
                     int actualTurnsOnField = cardObject ? cardObject.NumberOfTurnsOnBoard : -1;
                     return actualTurnsOnField >= minTurnsOnField && actualTurnsOnField <= maxTurnsOnField;
                 case "hasevolvedecktarget":

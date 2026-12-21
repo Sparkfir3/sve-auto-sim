@@ -266,6 +266,14 @@ namespace SVESimulator
         {
             base.OnEndTurn(msg);
             localPlayerZoneController.fieldZone.RemoveAllCardHighlights();
+            foreach(PlayerInfo player in gameState.players)
+            {
+                foreach(RuntimeCard card in player.namedZones[SVEProperties.Zones.Field].cards)
+                {
+                    if(card.namedStats.TryGetValue(SVEProperties.CardStats.DamageTakenThisTurn, out Stat damageTakenStat))
+                        damageTakenStat.RemoveAllModifiersWithoutNotify();
+                }
+            }
         }
 
         public override void OnEndGame(EndGameMessage msg)

@@ -162,10 +162,10 @@ namespace SVESimulator
                 GameUIManager.QuickTiming.SetSubtitle(isCombat ? "Combat" : "End Phase");
                 localPlayer.ZoneController.handZone.SetValidQuicksInteractable();
                 localPlayer.ZoneController.handZone.HighlightValidQuicks();
-                localPlayer.ZoneController.fieldZone.SetValidQuicksInteractable();
+                localPlayer.ZoneController.fieldZone.SetValidQuicksInteractable(checkActAbilities: true);
                 localPlayer.ZoneController.fieldZone.HighlightUninteractableCards();
-                localPlayer.ZoneController.exAreaZone.SetAllCardsInteractable(false);
-                localPlayer.ZoneController.exAreaZone.SetAllCardHighlights(CardObject.HighlightMode.InvalidTarget);
+                localPlayer.ZoneController.exAreaZone.SetValidQuicksInteractable(checkActAbilities: false);
+                localPlayer.ZoneController.exAreaZone.HighlightUninteractableCards();
                 localInputController.allowedInputs = PlayerInputController.InputTypes.QuickTiming;
 
                 // Run timer

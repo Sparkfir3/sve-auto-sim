@@ -218,7 +218,14 @@
     "id": "BP20-069EN",
     "name": "Snowstorm Dragonewt (Evolved)",
     "trait": "Dragonewt",
-    "cardText": "NOT IMPLEMENTED\nOn Evolve - Destroy each enemy follower on the field that has taken damage this turn."
+    "cardText": "On Evolve - Destroy each enemy follower on the field that has taken damage this turn.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve - ",
+        "body": "Destroy each enemy follower on the field that has taken damage this turn."
+      }
+    ]
   },
   {
     "id": "BP20-070EN",

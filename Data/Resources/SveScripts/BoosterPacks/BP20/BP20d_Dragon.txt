@@ -342,8 +342,11 @@ trait Dragonewt;
 rarity B;
 stats 5/5;
 
-text "NOT IMPLEMENTED
-      On Evolve - Destroy each enemy follower on the field that has taken damage this turn.";
+text "On Evolve - Destroy each enemy follower on the field that has taken damage this turn.";
+
+ability OnEvolve {
+    effect Destroy() to AllOpponentCards F#(damageTakenThisTurn);
+}
 
 // ------------------------------
 

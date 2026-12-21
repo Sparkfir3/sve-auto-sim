@@ -100,8 +100,12 @@
     "id": "BP15-PR14EN",
     "name": "Wings of Desire",
     "trait": "Omen / Demon / Token",
-    "cardText": "NOT FULLY IMPLEMENTED\nSelect a follower on your field. Give it \"Strike - Deal each enemy follower on the field damage equal to the number of times your leader has lost defense this turn\" and deal 1 damage to your leader.",
+    "cardText": "Select a follower on your field. Give it \"Strike - Deal each enemy follower on the field damage equal to the number of times your leader has lost defense this turn\" and deal 1 damage to your leader.",
     "effectText": [
+      {
+        "key": "GiveAbility",
+        "body": "Select a follower on your field. Give it \"Strike - Deal each enemy follower on the field damage equal to the number of times your leader has lost defense this turn\" and deal 1 damage to your leader."
+      },
       {
         "key": "Strike",
         "trigger": "Strike - ",

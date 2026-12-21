@@ -190,8 +190,7 @@ type Spell;
 trait Omen / Demon / Token;
 cost 1;
 
-text "NOT FULLY IMPLEMENTED
-      Select a follower on your field. Give it "Strike - Deal each enemy follower on the field damage equal to the number of times your leader has lost defense this turn" and deal 1 damage to your leader.";
+text "Select a follower on your field. Give it "Strike - Deal each enemy follower on the field damage equal to the number of times your leader has lost defense this turn" and deal 1 damage to your leader.";
 
 ability Spell {
     condition f(F);
@@ -201,7 +200,7 @@ ability Spell name GiveAbility {
     effect GiveAbility(Strike) to TargetPlayerCard F;
 }
 ability Strike {
-    effect DealDamage(1) to AllOpponentCards F;
+    effect DealDamage(#(timesLeaderLostDefenseThisTurn)) to AllOpponentCards F;
 }
 ability Spell name Damage {
     effect DealDamage(1) to Leader;

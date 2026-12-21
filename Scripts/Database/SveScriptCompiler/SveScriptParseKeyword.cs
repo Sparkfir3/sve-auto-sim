@@ -84,6 +84,7 @@ namespace SVESimulator.SveScript
             { "PlayerChooseAnyNumberOfOptions",     new Keyword(1, 14) },
             { "TriggerStartEndPhaseOnceMore",       new Keyword(1, 15) },
             { "DoesNotRefreshAtStartPhase",         new Keyword(1, 16) },
+            { "LostAllAbilities",                   new Keyword(1, 17) },
 
             // Plus Damage
             { "Plus1Damage",                new Keyword(2, 1) },

@@ -163,6 +163,7 @@ namespace SVESimulator
             public const string Engaged = "Engaged";
             public const string AttachedCardInstanceIDs = "Attached Instance IDs";
             public const string FaceUp = "Face Up";
+            public const string DamageTakenThisTurn = "Damage Taken This Turn";
 
             public const string ID = "ID";
             public const string ID_EN = "ID EN";
@@ -241,6 +242,7 @@ namespace SVESimulator
             public const string PlayerChooseAnyNumberOfOptions = "PlayerChooseAnyNumberOfOptions";
             public const string TriggerStartEndPhaseOnceMore = "TriggerStartEndPhaseOnceMore";
             public const string DoesNotRefreshAtStartPhase = "DoesNotRefreshAtStartPhase";
+            public const string LostAllAbilities = "LostAllAbilities";
 
             // Plus Damage
             public const string Plus1Damage = "Plus1Damage";

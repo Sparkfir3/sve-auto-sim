@@ -68,7 +68,15 @@
     "id": "BP17-T07EN",
     "name": "A Horrible Night",
     "trait": "Vampire / Token",
-    "cardText": "NOT FULLY IMPLEMENTED\nThis can't be played if you've played another A Horrible Night this turn.\n----------\nFor the rest of this turn, whenever your leader loses defense, deal 1 damage to each enemy leader and give your leader [defense]+1."
+    "cardText": "This can't be played if you've played another A Horrible Night this turn.\n----------\nFor the rest of this turn, whenever your leader loses defense, deal 1 damage to each enemy leader and give your leader [defense]+1.",
+    "effectText": [
+      {
+        "key": "OnLeaderLoseDefense",
+        "text": "Whenever your leader loses defense, deal 1 damage to each enemy leader and give your leader [defense]+1.",
+        "trigger": "Whenever your leader loses defense,",
+        "body": "Deal 1 damage to each enemy leader and give your leader [defense]+1."
+      }
+    ]
   },
   {
     "id": "BP17-T08EN",
