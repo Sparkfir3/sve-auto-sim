@@ -61,7 +61,7 @@ namespace SVESimulator
             if(existingCard)
                 return existingCard;
 
-            if(!TryGetFirstAvailableCard(out PooledCard newCard))
+            if(!TryGetFirstAvailableCard(out PooledCard newCard, runtimeCard.cardId))
             {
                 newCard = SpawnNewCard();
             }
@@ -79,7 +79,7 @@ namespace SVESimulator
 
         public CardObject RequestCard(Card card, bool setActive = true)
         {
-            if(!TryGetFirstAvailableCard(out PooledCard newCard))
+            if(!TryGetFirstAvailableCard(out PooledCard newCard, card.id))
             {
                 newCard = SpawnNewCard();
             }
@@ -180,6 +180,12 @@ namespace SVESimulator
             }
         }
 
+        private bool TryGetFirstAvailableCard(out PooledCard card, int cardId)
+        {
+            card = cardPool.FirstOrDefault(x => !x.active && x.card.LibraryCard != null && x.card.LibraryCard.id == cardId);
+            return card != null || TryGetFirstAvailableCard(out card);
+        }
+
         private bool TryGetFirstAvailableCard(out PooledCard card)
         {
             card = cardPool.FirstOrDefault(x => !x.active);
@@ -195,12 +201,12 @@ namespace SVESimulator
             };
             newCard.card.transform.rotation = Quaternion.Euler(defaultRotation);
             cardPool.Add(newCard);
+            newCard.card.SetCardBack(CardTextureManager.GetCardBackTexture());
             return newCard;
         }
 
         private void SetCardTexture(CardObject card, string id = null)
         {
-            card.SetCardBack(CardTextureManager.GetCardBackTexture());
             if(card.RuntimeCard == null && id.IsNullOrWhiteSpace())
             {
                 card.SetCardFront(CardTextureManager.GetCardBackTexture());
@@ -208,6 +214,9 @@ namespace SVESimulator
             }
 
             id ??= card.LibraryCard.GetEnglishSveID();
+            if(card.CurrentTextureCardID?.Equals(id) ?? false)
+                return;
+            card.CurrentTextureCardID = id;
             card.SetCardFront(CardTextureManager.GetCardTexture(id));
         }
 
