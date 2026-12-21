@@ -8,6 +8,7 @@ using CCGKit;
 using DG.Tweening;
 using Sparkfire.Utility;
 using SVESimulator.UI;
+using TMPro;
 using UnityEngine.UI;
 using MultipleChoiceEntryData = SVESimulator.UI.MultipleChoiceWindow.MultipleChoiceEntryData;
 
@@ -32,6 +33,8 @@ namespace SVESimulator
         private int minSelectCount;
         [TitleGroup("Runtime Data"), SerializeField]
         private int maxSelectCount;
+        [TitleGroup("Runtime Data"), SerializeField]
+        private bool showTopBottomDeckText;
 #if UNITY_EDITOR
         [TitleGroup("Runtime Data"), ShowInInspector, HideInEditorMode, ReadOnly, LabelText("Current Filters")]
         private SerializedDictionary<SVEFormulaParser.CardFilterSetting, string> debug_SerializedFilter = new();
@@ -53,6 +56,8 @@ namespace SVESimulator
         private float repositionTime = 0.5f;
         [field: TitleGroup("Settings"), SerializeField]
         public float AddRemoveCardDelay { get; private set; } = 0.02f;
+        [TitleGroup("Settings"), SerializeField]
+        private float slotTextHeightOffset = 1f; // used for Top/Bottom Deck text
 
         [TitleGroup("Object References"), SerializeField, AssetsOnly]
         private TargetableSlot slotPrefab;
@@ -74,6 +79,10 @@ namespace SVESimulator
         private CanvasGroup scrollViewTint;
         [BoxGroup("Scroll View"), SerializeField]
         private GameObject scrollViewRaycastBlocker;
+        [BoxGroup("Scroll View"), SerializeField]
+        private TextMeshProUGUI topDeckText;
+        [BoxGroup("Scroll View"), SerializeField]
+        private TextMeshProUGUI bottomDeckText;
 
         private Camera cam;
         private Dictionary<SVEFormulaParser.CardFilterSetting, string> currentFilter;
@@ -99,6 +108,7 @@ namespace SVESimulator
         public override void Initialize(RuntimeZone zone, PlayerCardZoneController controller)
         {
             base.Initialize(zone, controller);
+            SetTopBottomDeckTextActive(false);
             contentPositionDiff = scrollContent.transform.position - slotContainer.transform.position;
         }
 
@@ -147,6 +157,7 @@ namespace SVESimulator
             OnUpdateSelection = null;
             UpdateActionButtonOverride = null;
             actionButtonCount = 0;
+            SetTopBottomDeckTextActive(false);
             gameObject.SetActive(false);
         }
 
@@ -308,6 +319,17 @@ namespace SVESimulator
             if(disableCount == 0)
                 return;
             RepositionSlots(false);
+        }
+
+        public void SetTopBottomDeckTextActive(bool active)
+        {
+            if(!topDeckText || !bottomDeckText)
+                return;
+            showTopBottomDeckText = active;
+            topDeckText.gameObject.SetActive(active);
+            bottomDeckText.gameObject.SetActive(active);
+            if(active)
+                RepositionTopBottomDeckText();
         }
 
         #endregion
@@ -681,20 +703,25 @@ namespace SVESimulator
             float leftPosition = rowSize % 2 == 1
                 ? -slotSpacing.x * Math.Min(rowSize / 2, maxRowLength / 2)
                 : -slotSpacing.x * (Math.Min(rowSize / 2, maxRowLength / 2) - 0.5f);
+            topDeckText.gameObject.SetActive(false);
+            bottomDeckText.gameObject.SetActive(false);
 
             for(int i = 0; i < slotCount; i++)
             {
                 TargetableSlot slot = activeSlots[i].target;
                 CardObject card = activeSlots[i].card;
+                bool isLastSlot = i == slotCount - 1;
                 Vector3 targetPosition = new Vector3(leftPosition + (slotSpacing.x * (i % maxRowLength)), 0f, startHeight + (-slotSpacing.y * (int)(i / maxRowLength)));
                 if(instant)
                 {
                     if(card)
                     {
                         Vector3 positionDiff = targetPosition - slot.transform.localPosition;
-                        card.transform.localPosition += targetPosition;
+                        card.transform.localPosition += positionDiff;
                     }
                     slot.transform.localPosition = targetPosition;
+                    if(showTopBottomDeckText)
+                        RepositionTopBottomDeckText();
                 }
                 else
                 {
@@ -705,6 +732,8 @@ namespace SVESimulator
                     {
                         if(card && cardParent && card.transform.parent == slot.transform)
                             card.transform.parent = cardParent;
+                        if(isLastSlot && showTopBottomDeckText)
+                            RepositionTopBottomDeckText();
                     };
                 }
             }
@@ -818,6 +847,25 @@ namespace SVESimulator
             if(filterUpdated)
                 OnUpdateFilter();
             OnUpdateSelection?.Invoke();
+        }
+
+        private void RepositionTopBottomDeckText()
+        {
+            List<CardSlot> activeSlots = cardSlots.Where(x => x.Value.target.isActiveAndEnabled).Select(x => x.Value).ToList();
+            if(activeSlots.Count == 0)
+                return;
+            Transform firstSlot = activeSlots[0].transform;
+            Transform lastSlot = activeSlots[^1].transform;
+
+            topDeckText.gameObject.SetActive(true);
+            Vector3 topDeckPosition = topDeckText.rectTransform.parent.InverseTransformPoint(firstSlot.position);
+            topDeckText.transform.localPosition = topDeckPosition;
+            topDeckText.rectTransform.anchoredPosition = new Vector2(topDeckText.rectTransform.anchoredPosition.x, topDeckText.rectTransform.anchoredPosition.y + slotTextHeightOffset);
+
+            bottomDeckText.gameObject.SetActive(true);
+            Vector3 bottomDeckPosition = bottomDeckText.rectTransform.parent.InverseTransformPoint(lastSlot.position);
+            bottomDeckText.transform.localPosition = bottomDeckPosition;
+            bottomDeckText.rectTransform.anchoredPosition = new Vector2(bottomDeckText.rectTransform.anchoredPosition.x, bottomDeckText.rectTransform.anchoredPosition.y - slotTextHeightOffset);
         }
 
         #endregion

@@ -387,6 +387,7 @@ namespace SVESimulator
                             onComplete?.Invoke();
                         };
                     }
+                    selectionArea.SetTopBottomDeckTextActive(true);
                     return true;
                 case CheckCardAction.BottomDeckAnyOrder:
                     actionText = "Confirm Bottom Deck Order";
@@ -400,6 +401,7 @@ namespace SVESimulator
                     minSelect = 1; // don't allow selecting cards, only allow moving cards
                     maxSelect = 0;
                     selectionArea.SwitchMode(CardSelectionArea.SelectionMode.MoveSelectionArea);
+                    selectionArea.SetTopBottomDeckTextActive(true);
                     return true;
                 case CheckCardAction.BottomDeckShuffled:
                     actionText = "Shuffle and Send to Bottom Deck";
@@ -413,6 +415,7 @@ namespace SVESimulator
                     };
                     minSelect = 1; // don't allow selecting cards, only viewing
                     maxSelect = 0;
+                    selectionArea.SetTopBottomDeckTextActive(true);
                     return true;
 
                 // ------------------------------
