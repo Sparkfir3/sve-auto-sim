@@ -362,22 +362,30 @@ namespace SVESimulator
                 // Rearrange
                 case CheckCardAction.TopDeckAnyOrder:
                     actionText = "Confirm Top Deck Order";
-                    confirmAction = selectedCards =>
-                    {
-                        List<CardObject> cardsToMove = selectionArea.GetAllPrimaryCards().Where(selectedCards.Contains).Reverse().ToList();
-                        foreach(CardObject card in cardsToMove)
-                            player.LocalEvents.SendToTopDeck(card, SVEProperties.Zones.Deck);
-                        onComplete?.Invoke();
-                    };
                     if(minSelect == 0 && maxSelect == 0)
                     {
                         minSelect = 1; // don't allow selecting cards, only allow moving cards
                         maxSelect = 0;
                         selectionArea.SwitchMode(CardSelectionArea.SelectionMode.MoveSelectionArea);
+                        confirmAction = selectedCards =>
+                        {
+                            List<CardObject> cardsToMove = new(selectionArea.GetAllPrimaryCards());
+                            cardsToMove.Reverse();
+                            foreach(CardObject card in cardsToMove)
+                                player.LocalEvents.SendToTopDeck(card, SVEProperties.Zones.Deck);
+                            onComplete?.Invoke();
+                        };
                     }
                     else
                     {
                         selectionArea.SwitchMode(CardSelectionArea.SelectionMode.SelectCardsFromDeckAndMove);
+                        confirmAction = selectedCards =>
+                        {
+                            List<CardObject> cardsToMove = selectionArea.GetAllPrimaryCards().Where(selectedCards.Contains).Reverse().ToList();
+                            foreach(CardObject card in cardsToMove)
+                                player.LocalEvents.SendToTopDeck(card, SVEProperties.Zones.Deck);
+                            onComplete?.Invoke();
+                        };
                     }
                     return true;
                 case CheckCardAction.BottomDeckAnyOrder:

@@ -15,6 +15,8 @@ namespace SVESimulator
         [SerializeField]
         private List<GameObject> buttons;
         [SerializeField]
+        private List<GameObject> editorOnlyButtons;
+        [SerializeField]
         private Button toggleButton;
         [SerializeField]
         private RectTransform toggleGraphic;
@@ -38,6 +40,8 @@ namespace SVESimulator
             isExpanded = !isExpanded;
             foreach(GameObject button in buttons)
                 button.SetActive(isExpanded);
+            foreach(GameObject button in editorOnlyButtons)
+                button.SetActive(Application.isEditor && isExpanded);
 
             Vector3 graphicRotation = toggleGraphic.localEulerAngles;
             graphicRotation.z = isExpanded ? -90f : 90f;
@@ -232,6 +236,21 @@ namespace SVESimulator
                     yield return null;
                 }
             }
+        }
+
+        [Button]
+        public void RearrangeDeck()
+        {
+            CheckTopDeckEffect summonEffect = new()
+            {
+                amount = "16", // cap at 16 because any more than that enables scrolling which doesn't work with rearrange modes
+                checkAction1 = CheckTopDeckEffect.CheckCardAction.TopDeckAnyOrder,
+                checkAction2 = CheckTopDeckEffect.CheckCardAction.None,
+                checkAction3 = CheckTopDeckEffect.CheckCardAction.None,
+                text = $"[Debug Mode] Rearrange Deck"
+            };
+            SVEEffectPool.Instance.ResolveEffectImmediate(summonEffect, Player.ZoneController.deckZone.Runtime.cards[0], // dummy card to perform the effect
+                onComplete: () => SVEEffectPool.Instance.CmdExecuteConfirmationTiming());
         }
     }
 }
