@@ -1,3 +1,259 @@
+name Venomfang Medusa;
+id BP04-079;
+class Abyss;
+type Follower;
+trait Demon / Gorgon;
+rarity L;
+cost 3;
+stats 3/3;
+
+text "[act] [cost00]: Summon a Serpent token. This ability can be activated once per turn.
+      [quick] [act] [engage], put 2 cards named Serpent from your field into their owners' cemeteries: Select an enemy follower on the field and destroy it.";
+
+// ------------------------------
+
+name Howling Demon;
+id BP04-080;
+class Abyss;
+type Follower;
+trait Demon / Musical;
+rarity L;
+cost 5;
+stats 5/4;
+
+text "[evolve] [cost03]: Evolve this.
+      [fanfare] Select an enemy follower on the field and deal it 4 damage. If Sanguine is active for you, deal 8 damage instead.";
+
+// ------------------------------
+
+name Howling Demon (Evolved);
+id BP04-081;
+class Abyss;
+type Evolved Follower;
+trait Demon / Musical;
+rarity L;
+stats 7/6;
+
+text "Storm.
+      On Evolve - If Sanguine is active for you, give your leader [defense]+5.";
+
+// ------------------------------
+
+name Demonlord Eachtar;
+id BP04-082;
+class Abyss;
+type Follower;
+trait Departed;
+rarity G;
+cost 7;
+stats 5/6;
+
+text "[fanfare] Necrocharge (10): Select up to 2 Abysscraft followers that cost 2 play points or less in your cemetery and put them onto your field. Give each other follower on your field [attack]+1/[defense]+1. NC (20): Give [attack]+3/[defense]+3  instead.
+      While this card is on your field, each Abysscraft follower on your field has Rush.";
+
+// ------------------------------
+
+name Lelouch, Leader of the Black Knights;
+id BP04-083;
+class Abyss;
+type Follower;
+trait Departed;
+rarity G;
+cost 7;
+stats 5/6;
+
+text "(This card is treated as Demonlord Eachtar.)
+      [fanfare] Necrocharge (10): Select up to 2 Abysscraft followers that cost 2 play points or less in your cemetery and put them onto your field. Give each other follower on your field [attack]+1/[defense]+1. NC (20): Give [attack]+3/[defense]+3  instead.
+      While this card is on your field, each Abysscraft follower on your field has Rush.";
+
+// ------------------------------
+
+name Stheno;
+id BP04-084;
+class Abyss;
+type Follower;
+trait Demon / Gorgon;
+rarity G;
+cost 5;
+stats 3/4;
+
+text "[evolve] [cost01]: Evolve this.
+      [fanfare] Summon a Serpent token.
+      Whenever a Serpent is put onto your field, select an enemy follower on the field and deal it 2 damage.";
+
+// ------------------------------
+
+name Stheno (Evolved);
+id BP04-085;
+class Abyss;
+type Evolved Follower;
+trait Demon / Gorgon;
+rarity G;
+stats 4/5;
+
+text "On Evolve - Summon a Serpent token.
+      Whenever a Serpent is put onto your field, select an enemy follower on the field and deal it 2 damage.";
+
+// ------------------------------
+
+name Trial of the Gorgons;
+id BP04-086;
+class Abyss;
+type Spell;
+trait Demon / Gorgon;
+rarity G;
+cost 7;
+
+text "Search your deck for a Venomfang Medusa, Stheno, and Euryale and put them onto your field.";
+
+// ------------------------------
+
+name Fenrir;
+id BP04-087;
+class Abyss;
+type Follower;
+trait Demon;
+rarity S;
+cost 4;
+stats 3/5;
+
+text "[evolve] [cost01]: Evolve this.
+      During your turn, whenever this follower takes damage, select an enemy follower on the field and deal it 3 damage.";
+
+// ------------------------------
+
+name Fenrir (Evolved);
+id BP04-088;
+class Abyss;
+type Evolved Follower;
+trait Demon;
+rarity S;
+stats 4/6;
+
+text "During your turn, whenever this follower takes damage, select an enemy follower on the field and deal it 3 damage.";
+
+// ------------------------------
+
+name Euryale;
+id BP04-089;
+class Abyss;
+type Follower;
+trait Demon / Gorgon;
+rarity S;
+cost 2;
+stats 2/2;
+
+text "[fanfare] Put a Serpent token into your EX area.
+      While this card is on your field, each Venomfang Medusa and Stheno on your field has Aura.";
+
+// ------------------------------
+
+name Grave Desecration;
+id BP04-090;
+class Abyss;
+type Amulet;
+trait Departed;
+rarity S;
+cost 1;
+
+text "[fanfare] Put the top 2 cards of your deck into your cemetery.
+      [act] [cost02], [engage], bury this: Select a Departed follower in your cemetery and add it to your hand.";
+
+// ------------------------------
+
+name Emperor's Command;
+id BP04-091;
+class Abyss;
+type Amulet;
+trait Departed;
+rarity S;
+cost 1;
+
+text "(This card is treated as Grave Desecration.)
+      [fanfare] Put the top 2 cards of your deck into your cemetery.
+      [act] [cost02], [engage], bury this: Select a Departed follower in your cemetery and add it to your hand.";
+
+// ------------------------------
+
+name Demonic Drummer;
+id BP04-092;
+class Abyss;
+type Follower;
+trait Demon / Musical;
+rarity B;
+cost 1;
+stats 1/1;
+
+text "Ward.
+      [fanfare] [cost02]: Search your deck for a Demonic Drummer and put it onto your field.
+      [lastwords] Give your leader [defense]+1.";
+
+// ------------------------------
+
+name Castor;
+id BP04-093;
+class Abyss;
+type Follower;
+trait Departed / Celestial;
+rarity B;
+cost 3;
+stats 3/4;
+
+text "[lastwords] [cost02]: Put this follower onto its owner's field.";
+
+// ------------------------------
+
+name Frogbat;
+id BP04-094;
+class Abyss;
+type Follower;
+trait Demon / Beast;
+rarity B;
+cost 2;
+stats 2/2;
+
+text "[evolve] Banish 2 cards in your cemetery: Evolve this.";
+
+// ------------------------------
+
+name Frogbat (Evolved);
+id BP04-095;
+class Abyss;
+type Evolved Follower;
+trait Demon / Beast;
+rarity B;
+stats 3/3;
+
+text "At the start of your end phase, give this follower and your leader [defense]+1.";
+
+// ------------------------------
+
+name Scorpius;
+id BP04-096;
+class Abyss;
+type Follower;
+trait Demon / Celestial;
+rarity B;
+cost 2;
+stats 2/2;
+
+text "Bane.
+      Strike - Deal 1 damage to each leader.";
+
+// ------------------------------
+
+name Venomous Bite;
+id BP04-097;
+class Abyss;
+type Spell;
+trait Demon;
+rarity B;
+cost 1;
+
+text "Summon a Serpent token. If there is a Gorgon follower on your field, give the Serpent token Rush and Assail.";
+
+// ------------------------------
+
 name Lelouch Lamperouge;
 id BP04-LD07;
 class Abyss;

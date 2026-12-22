@@ -1,3 +1,301 @@
+name Sibyl of the Waterwyrm;
+id BP04-057;
+class Dragon;
+type Follower;
+trait Dragonheart;
+rarity L;
+cost 3;
+stats 3/4;
+
+text "[fanfare] If Overflow is active for you, give this follower [attack]+1/[defense]+1 and increase your maximum play points by 1.
+      At the start of your end phase, give your leader [defense]+1. If Overflow is active for you, give [defense]+2 instead.";
+
+// ------------------------------
+
+name Kallen, Crimson Yaksha;
+id BP04-058;
+class Dragon;
+type Follower;
+trait Dragonheart;
+rarity L;
+cost 3;
+stats 3/4;
+
+text "(This card is treated as Sibyl of the Waterwyrm.)
+      [fanfare] If Overflow is active for you, give this follower [attack]+1/[defense]+1 and increase your maximum play points by 1.
+      At the start of your end phase, give your leader [defense]+1. If Overflow is active for you, give [defense]+2 instead.";
+
+// ------------------------------
+
+name Python;
+id BP04-059;
+class Dragon;
+type Follower;
+trait Wyrmkin;
+rarity L;
+cost 6;
+stats 6/7;
+
+text "[evolve] [cost01]: Evolve this.
+      [fanfare] Select your deck for up to 10 cards and banish them.";
+
+// ------------------------------
+
+name Python (Evolved);
+id BP04-060;
+class Dragon;
+type Evolved Follower;
+trait Wyrmkin;
+rarity L;
+stats 8/9;
+
+text "On Evolve - Search your deck for up to 10 cards and banish them.";
+
+// ------------------------------
+
+name Lævateinn Dragon, Defense Form;
+id BP04-061;
+class Dragon;
+type Evolved Follower;
+trait Wyrmkin / Armed;
+rarity L;
+stats 5/7;
+
+text "Ward.
+      Reduce damage dealt to this follower by 1.
+      At the start of your end phase, give your leader [defense]+3.
+      This follower's name is also Lævateinn Dragon.";
+
+// ------------------------------
+
+name Lævateinn Dragon, Blast Form;
+id BP04-062;
+class Dragon;
+type Evolved Follower;
+trait Wyrmkin / Armed;
+rarity L;
+stats 6/6;
+
+text "Intimidate.
+      On Evolve - Deal X damage to each enemy follower on the field. X equals 2 times the number of Armed followers on your field.
+      This follower's name is also Lævateinn Dragon.";
+
+// ------------------------------
+
+name Prime Dragon Keeper;
+id BP04-063;
+class Dragon;
+type Follower;
+trait Dragonheart;
+rarity G;
+cost 3;
+stats 1/5;
+
+text "[fanfare] If Overflow is active for you, give this follower [attack]+1/[defense]+1 and Intimidate.
+      Whenever another Dragoncraft follower that costs 3 play points or less is put onto your field, select an enemy follower on the field. Deal 2 damage to it and 1 damage to its leader.";
+
+// ------------------------------
+
+name Star Phoenix;
+id BP04-064;
+class Dragon;
+type Follower;
+trait Phoenix / Celestial;
+rarity G;
+cost 3;
+stats 2/2;
+
+text "[evolve] [cost01]: Evolve this.
+      During your turn, when you play a Dragoncraft spell, [cost01]: Put this card from your cemetery onto your field.";
+
+// ------------------------------
+
+name Star Phoenix (Evolved);
+id BP04-065;
+class Dragon;
+type Evolved Follower;
+trait Phoenix / Celestial;
+rarity G;
+stats 4/4;
+
+text "Strike - Select an enemy follower on the field and deal it 2 damage.";
+
+// ------------------------------
+
+name Lightning Blast;
+id BP04-066;
+class Dragon;
+type Spell;
+trait Wyrmkin;
+rarity G;
+cost 5;
+
+text "[quick]
+      You may play this card for 5 more play points.
+      Select an enemy follower on the field and banish it. If you played this card for 5 more play points, instead of banishing that follower, banish each enemy follower on the field.";
+
+// ------------------------------
+
+name Guren Revolt;
+id BP04-067;
+class Dragon;
+type Spell;
+trait Wyrmkin;
+rarity G;
+cost 5;
+
+text "(This card is treated as Lightning Blast.)
+      [quick]
+      You may play this card for 5 more play points.
+      Select an enemy follower on the field and banish it. If you played this card for 5 more play points, instead of banishing that follower, banish each enemy follower on the field.";
+
+// ------------------------------
+
+name Venomous Pucewyrm;
+id BP04-068;
+class Dragon;
+type Follower;
+trait Wyrmkin;
+rarity S;
+cost 4;
+stats 6/7;
+
+text "[fanfare] Discard a card.
+      At the start of your main phase, discard a card.";
+
+// ------------------------------
+
+name Cetus;
+id BP04-069;
+class Dragon;
+type Follower;
+trait Marine / Celestial;
+rarity S;
+cost 5;
+stats 5/5;
+
+text "[evolve] [cost01]: Evolve this.";
+
+// ------------------------------
+
+name Cetus (Evolved);
+id BP04-070;
+class Dragon;
+type Evolved Follower;
+trait Marine / Celestial;
+rarity S;
+stats 6/6;
+
+text "On Evolve - Destroy each of the lowest-cost enemy followers on the field.";
+
+// ------------------------------
+
+name Dragonewt Fist;
+id BP04-071;
+class Dragon;
+type Spell;
+trait Dragonewt / Wyrmkin;
+rarity S;
+cost 2;
+
+text "When this card is discarded, you may put it into your EX area.
+      ----------
+      Select an enemy follower on the field and deal it 3 damage.";
+
+// ------------------------------
+
+name Divine Tiger;
+id BP04-072;
+class Dragon;
+type Spell;
+trait Dragonewt / Wyrmkin;
+rarity S;
+cost 2;
+
+text "(This card is treated as Dragonewt Fist.)
+      When this card is discarded, you may put it into your EX area.
+      ----------
+      Select an enemy follower on the field and deal it 3 damage.";
+
+// ------------------------------
+
+name Dragonrearer Matilda;
+id BP04-073;
+class Dragon;
+type Follower;
+trait Dragonheart;
+rarity B;
+cost 1;
+stats 1/2;
+
+text "[act] [cost01], [engage], bury this: Look at the top 3 cards of your deck. You may reveal a Dragoncraft follower that costs 3 play points or less from among them and add it to your hand. Put the remaining cards on the bottom of your deck in any order.";
+
+// ------------------------------
+
+name Aqua Nereid;
+id BP04-074;
+class Dragon;
+type Follower;
+trait Marine;
+rarity B;
+cost 2;
+stats 0/1;
+
+text "Ward.
+      [fanfare] Summon a Megalorca token. If Overflow is active for you, give it Storm.";
+
+// ------------------------------
+
+name Hippocampus;
+id BP04-075;
+class Dragon;
+type Follower;
+trait Marine;
+rarity B;
+cost 3;
+stats 1/5;
+
+text "[evolve] [cost04]: Evolve this.
+      Ward.";
+
+// ------------------------------
+
+name Hippocampus (Evolved);
+id BP04-076;
+class Dragon;
+type Evolved Follower;
+trait Marine;
+rarity B;
+stats 7/7;
+
+// ------------------------------
+
+name Scaled Berserker;
+id BP04-077;
+class Dragon;
+type Follower;
+trait Wyrmkin;
+rarity B;
+cost 6;
+stats 6/7;
+
+text "Rush.
+      Whenever this follower takes damage, give it [attack]+2/[defense]+2.";
+
+// ------------------------------
+
+name Dragon's Nest;
+id BP04-078;
+class Dragon;
+type Amulet;
+trait Wyrmkin;
+rarity B;
+cost 1;
+
+text "[act] [engage], bury this: Give your leader [defense]+2. If Overflow is active for you, draw a card.";
+
+// ------------------------------
+
 name Kallen Kozuki;
 id BP04-LD05;
 class Dragon;

@@ -1,3 +1,180 @@
+name Galmieux, Omen of Disdain;
+id BP05-052;
+class Dragon;
+type Follower;
+trait Omen / Wyrmkin;
+rarity L;
+cost 5;
+stats 5/5;
+
+text "[evolve] [cost02]: Evolve this.
+      During your turn, whenever this follower takes ability damage, change its Evolve cost to 0 for the rest of the turn.";
+
+// ------------------------------
+
+name Galmieux, Omen of Disdain (Evolved);
+id BP05-053;
+class Dragon;
+type Evolved Follower;
+trait Omen / Wyrmkin;
+rarity L;
+stats 6/6;
+
+text "On Evolve - Select an Omen card that costs 2 play points or less in your cemetery and play it for 0 play points.
+      During your turn, whenever this follower takes ability damage, select an enemy leader or enemy follower on the field and deal it 3 damage.";
+
+// ------------------------------
+
+name Electromagical Rhino;
+id BP05-054;
+class Dragon;
+type Follower;
+trait Gigant / Supreme;
+rarity L;
+cost 5;
+stats 0/7;
+
+text "Storm.
+      [fanfare] Give this follower [attack]+3. Put the top 4 cards of your deck into your cemetery. If an Electromagical Rhino was put into your cemetery by this ability, repeat this Fanfare.
+      [lastwords] Select any number of cards named Electromagical Rhino in your cemetery (including this one). Return them to your deck and shuffle it.";
+
+// ------------------------------
+
+name Apostle of Disdain;
+id BP05-055;
+class Dragon;
+type Follower;
+trait Omen / Wyrmkin;
+rarity G;
+cost 3;
+stats 2/4;
+
+text "[evolve] [cost01]: Evolve this.
+      During your turn, whenever this follower takes ability damage, give it [attack]+1 and Storm.";
+
+// ------------------------------
+
+name Apostle of Disdain (Evolved);
+id BP05-056;
+class Dragon;
+type Evolved Follower;
+trait Omen / Wyrmkin;
+rarity G;
+stats 3/5;
+
+text "On Evolve, discard a card: Look at the top 5 cards of your deck. From among them, you may reveal up to 2 Omen cards and add them to your hand. Put the remaining cards on the bottom of your deck in any order.
+      During your turn, whenever this follower takes ability damage, give it [attack]+1 and Storm.";
+
+// ------------------------------
+
+name God Bullet Golem;
+id BP05-057;
+class Dragon;
+type Follower;
+trait Gigant / Supreme;
+rarity G;
+cost 6;
+stats 7/7;
+
+text "This follower can't attack enemy leaders.
+      [act] [engage], put another follower from your field into its owner's cemetery: Select an enemy leader or enemy follower on the field and deal it X damage. X equals the attack of the follower you put into the cemetery.";
+
+// ------------------------------
+
+name Disdainful Rending;
+id BP05-058;
+class Dragon;
+type Spell;
+trait Omen / Wyrmkin;
+rarity G;
+cost 1;
+
+text "Select a follower on your field and an enemy follower on the field. Deal 1 damage to the first follower and 3 damage to the second.";
+
+// ------------------------------
+
+name Disciple of Disdain;
+id BP05-059;
+class Dragon;
+type Follower;
+trait Omen / Wyrmkin;
+rarity S;
+cost 1;
+stats 1/2;
+
+text "[act] [cost00]: Select a follower on your field and deal it 1 damage. This ability can be activated once per turn.";
+
+// ------------------------------
+
+name Cursed Stone;
+id BP05-060;
+class Dragon;
+type Follower;
+trait Gigant / Supreme;
+rarity S;
+cost 2;
+stats 2/2;
+
+text "[evolve] [cost01]: Evolve this.
+      Ward.";
+
+// ------------------------------
+
+name Cursed Stone (Evolved);
+id BP05-061;
+class Dragon;
+type Evolved Follower;
+trait Gigant / Supreme;
+rarity S;
+stats 3/3;
+
+text "Ward.
+      On Evolve - Select an enemy follower on the field. For the rest of this turn and during each opponent's next turn, it loses all abilities and can't attack enemies.";
+
+// ------------------------------
+
+name Amethyst Giant;
+id BP05-062;
+class Dragon;
+type Follower;
+trait Gigant / Supreme;
+rarity S;
+cost 9;
+stats 7/7;
+
+text "[fanfare] Discard a card: Give this follower Rush and Aura.
+      Strike - Refresh this follower. This ability can be performed once per turn.";
+
+// ------------------------------
+
+name Servant of Disdain;
+id BP05-063;
+class Dragon;
+type Follower;
+trait Omen / Wyrmkin;
+rarity B;
+cost 2;
+stats 2/3;
+
+text "[fanfare] If Overflow is active for you, select another follower on the field. Deal 1 damage to it and this follower.
+      During your turn, whenever this follower takes ability damage, draw a card.";
+
+// ------------------------------
+
+name Silver Automaton;
+id BP05-064;
+class Dragon;
+type Follower;
+trait Gigant / Supreme;
+rarity B;
+cost 4;
+stats 4/5;
+
+text "Ward.
+      [lastwords] Put 2 Puppet tokens into your EX area.";
+
+// ------------------------------
+
 name Airship Whale;
 id BP05-065;
 class Dragon;
@@ -26,6 +203,32 @@ text "On Evolve: Look at the top 5 cards of your deck. You may put a follower th
 ability OnEvolve {
     effect CheckTop(5, (Field, Fp(m(0,3)), 1), (BottomDeckAnyOrder));
 }
+
+// ------------------------------
+
+name Colossal Construct;
+id BP05-067;
+class Dragon;
+type Follower;
+trait Gigant / Supreme;
+rarity B;
+cost 7;
+stats 6/7;
+
+text "Ward.
+      [fanfare] Return 5 cards from your cemetery to your deck and shuffle it: Select an enemy follower on the field and deal it 5 damage.";
+
+// ------------------------------
+
+name Total Domination;
+id BP05-068;
+class Dragon;
+type Spell;
+trait Omen / Wyrmkin;
+rarity B;
+cost 2;
+
+text "Select a follower on your field. Deal 2 damage to it and each enemy follower on the field. Then, if there is a Galmieux, Omen of Disdain on your field, deal 2 more damage to each enemy follower on the field.";
 
 // ------------------------------
 

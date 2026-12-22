@@ -1,3 +1,226 @@
+name Marwynn, Omen of Repose;
+id BP05-086;
+class Haven;
+type Follower;
+trait Omen / Zealot;
+rarity L;
+cost 4;
+stats 4/4;
+
+text "[evolve] [cost04]: Evolve this.
+      [evolve] Skip your next turn: Evolve this.";
+
+// ------------------------------
+
+name Marwynn, Omen of Repose (Evolved);
+id BP05-087;
+class Haven;
+type Evolved Follower;
+trait Omen / Zealot;
+rarity L;
+stats 8/8;
+
+text "Ward. Aura.
+      On Evolve - Increase your maximum play points by 1. Give your leader [defense]+3. Draw a card.";
+
+// ------------------------------
+
+name Deus Ex Machina;
+id BP05-088;
+class Haven;
+type Follower;
+trait Luminary / Supreme;
+rarity L;
+cost 5;
+stats 4/6;
+
+text "At the start of your end phase, choose one of the following. (1) Discard your hand. Draw 4 cards. (2) Recover 4 play points.";
+
+// ------------------------------
+
+name Apostle of Repose;
+id BP05-089;
+class Haven;
+type Follower;
+trait Omen / Zealot;
+rarity G;
+cost 3;
+stats 2/4;
+
+text "[evolve] [cost02]: Evolve this.
+      At the start of each opponent's main phase, recover 1 play point.";
+
+// ------------------------------
+
+name Apostle of Repose (Evolved);
+id BP05-090;
+class Haven;
+type Evolved Follower;
+trait Omen / Zealot;
+rarity G;
+stats 3/5;
+
+text "On Evolve - Select a reserved enemy follower on the field and banish it.
+      At the start of each opponent's main phase, recover 2 play points.";
+
+// ------------------------------
+
+name Hakrabi;
+id BP05-091;
+class Haven;
+type Follower;
+trait Luminary / Zealot;
+rarity G;
+cost 3;
+stats 4/3;
+
+text "Ward.
+      [fanfare] Discard an amulet: Search your deck for an amulet that costs 1 play point, put it onto your field, then shuffle your deck.";
+
+// ------------------------------
+
+name Ancient Protector;
+id BP05-092;
+class Haven;
+type Amulet;
+trait Eidolon / Lightborne;
+rarity G;
+cost 3;
+
+text "While this card is on your field, you can't lose the game, and opponents can't win.
+      When your leader's defense becomes 0 or less, bury this and change your leader's defense to 1.";
+
+// ------------------------------
+
+name Disciple of Repose;
+id BP05-093;
+class Haven;
+type Follower;
+trait Omen / Zealot;
+rarity S;
+cost 2;
+stats 2/2;
+
+text "At the start of each opponent's main phase, select an enemy follower on the field and deal it 1 damage.";
+
+// ------------------------------
+
+name Unidentified Subject;
+id BP05-094;
+class Haven;
+type Follower;
+trait Zealot;
+rarity S;
+cost 5;
+stats 3/7;
+
+text "[evolve] [cost02]: Evolve this.
+      Whenever you draw a card outside of your start phase, give this follower [attack]+1/[defense]+1.";
+
+// ------------------------------
+
+name Unidentified Subject (Evolved);
+id BP05-095;
+class Haven;
+type Evolved Follower;
+trait Zealot;
+rarity S;
+stats 3/7;
+
+text "On Evolve - Draw 2 cards.
+      Whenever you draw a card outside of your start phase, give this follower [attack]+1/[defense]+1.";
+
+// ------------------------------
+
+name Silver Cog Spinner;
+id BP05-096;
+class Haven;
+type Follower;
+trait Luminary / Lightborne;
+rarity S;
+cost 4;
+stats 5/4;
+
+text "[fanfare] If there are at least 5 cards in your hand, recover 2 play points. If there are 5 or less cards, draw a card.";
+
+// ------------------------------
+
+name Servant of Repose;
+id BP05-097;
+class Haven;
+type Follower;
+trait Omen / Zealot;
+rarity B;
+cost 2;
+stats 2/3;
+
+text "At the start of each opponent's main phase, give your leader [defense]+1.";
+
+// ------------------------------
+
+name Demon's Epitaph;
+id BP05-098;
+class Haven;
+type Follower;
+trait Eidolon / Supreme;
+rarity B;
+cost 2;
+stats 2/3;
+
+text "[evolve] Discard a card: Evolve this.";
+
+// ------------------------------
+
+name Demon's Epitaph (Evolved);
+id BP05-099;
+class Haven;
+type Evolved Follower;
+trait Eidolon / Supreme;
+rarity B;
+stats 3/4;
+
+text "Bane.
+      [lastwords] Deal 2 damage to each enemy leader.";
+
+// ------------------------------
+
+name The Saviors;
+id BP05-100;
+class Haven;
+type Spell;
+trait Omen / Zealot;
+rarity B;
+cost 1;
+
+text "Choose one of the following. (1) Search your deck for a Marwynn, Omen of Repose, reveal it, add it to your hand, then shuffle your deck. (2) Select an enemy follower with 2 defense or less on the field and banish it.";
+
+// ------------------------------
+
+name Realm of Repose;
+id BP05-101;
+class Haven;
+type Amulet;
+trait Omen / Zealot;
+rarity B;
+cost 1;
+
+text "[quick] [act] [engage], bury this: For the rest of this turn, if your leader would take more than 4 damage, it takes 4 instead.";
+
+// ------------------------------
+
+name Ancient Amplifier;
+id BP05-102;
+class Haven;
+type Amulet;
+trait Eidolon / Supreme;
+rarity B;
+cost 3;
+
+text "[fanfare] Summon a Mystic Artifact token.
+      [act] [cost01], [engage], bury this: Select a token follower on your field and give it [attack]+2/[defense]+1.";
+
+// ------------------------------
+
 name Zoe, Golden Princess;
 id BP05-LD06;
 class Haven;

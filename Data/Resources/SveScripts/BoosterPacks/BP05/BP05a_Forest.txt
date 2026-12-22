@@ -1,3 +1,226 @@
+name Izudia, Omen of Unkilling;
+id BP05-001;
+class Forest;
+type Follower;
+trait Omen / Hunter;
+rarity L;
+cost 5;
+stats 4/4;
+
+text "[evolve] [cost01]: Evolve this.
+      [fanfare] If there are at least 3 Hunter cards in your cemetery, select an enemy follower on the field. Change it into an amulet and give it "Activate [cost02]: bury this." (It keeps all existing abilities, including Evolve and Serve.)";
+
+// ------------------------------
+
+name Izudia, Omen of Unkilling (Evolved);
+id BP05-002;
+class Forest;
+type Evolved Follower;
+trait Omen / Hunter;
+rarity L;
+stats 5/5;
+
+text "[act] [engage]: Deal 6 damage to each enemy leader with at least 10 defense.";
+
+// ------------------------------
+
+name Spinaria, Keeper of Enigmas;
+id BP05-003;
+class Forest;
+type Follower;
+trait Supreme;
+rarity L;
+cost 5;
+stats 3/5;
+
+text "Ward.
+      [fanfare] Look at the top 4 cards of your deck. From among them, you may reveal up to 1 Forestcraft follower and up to 1 Forestcraft spell and add them to your hand. Put the remaining cards on the bottom of your deck in any order. Combo (3): Recover 3 play points.";
+
+// ------------------------------
+
+name Apostle of Unkilling;
+id BP05-004;
+class Forest;
+type Follower;
+trait Omen / Hunter;
+rarity G;
+cost 3;
+stats 3/3;
+
+text "[evolve] [cost01]: Evolve this.";
+
+// ------------------------------
+
+name Apostle of Unkilling (Evolved);
+id BP05-005;
+class Forest;
+type Evolved Follower;
+trait Omen / Hunter;
+rarity G;
+stats 4/4;
+
+text "On Evolve - Search your deck for a Hunter follower that costs 2 play points or less, put it onto your field, then shuffle your deck.";
+
+// ------------------------------
+
+name Morton the Manipulator;
+id BP05-006;
+class Forest;
+type Follower;
+trait Supreme;
+rarity G;
+cost 3;
+stats 3/3;
+
+text "At the start of your end phase, an opponent chooses one of the following. (1) They can't draw a card during their next start phase. (2) They can't increase their maximum play points by 1 during their next start phase. (3) They can't play followers during their next main phase.";
+
+// ------------------------------
+
+name Fairy Torrent;
+id BP05-007;
+class Forest;
+type Spell;
+trait Pixie;
+rarity G;
+cost 1;
+
+text "[quick]
+      Select up to 2 Pixie followers on your field and put them into their owners' EX areas. If at least 1 Pixie follower was put into an EX area by this ability, give your leader [defense]+2.";
+
+// ------------------------------
+
+name Disciple of Unkilling;
+id BP05-008;
+class Forest;
+type Follower;
+trait Omen / Hunter;
+rarity S;
+cost 2;
+stats 1/3;
+
+text "[fanfare] Look at the top card of your deck. If it’s a Hunter card, you may reveal it and add it to your hand.";
+
+// ------------------------------
+
+name Noah, Vengeful Puppeteer;
+id BP05-009;
+class Forest;
+type Follower;
+trait Puppetry;
+rarity S;
+cost 5;
+stats 3/6;
+
+text "[evolve] [cost02]: Evolve this.
+      [fanfare] Put 2 Puppet tokens into your EX area.
+      Whenever a Puppet is put onto your field, give it [attack]+1 and Storm.";
+
+// ------------------------------
+
+name Noah, Vengeful Puppeteer (Evolved);
+id BP05-010;
+class Forest;
+type Evolved Follower;
+trait Puppetry;
+rarity S;
+stats 4/7;
+
+text "While this card is on your field, any Puppet you play costs 1 less.
+      Whenever a Puppet is put onto your field, give it [attack]+1 and Storm.";
+
+// ------------------------------
+
+name Mark of the Unkilling;
+id BP05-011;
+class Forest;
+type Spell;
+trait Omen / Hunter;
+rarity S;
+cost 2;
+
+text "Select an enemy follower on the field and deal it X damage. X equals its defense minus 1. If there are at least 3 Hunter cards in your cemetery, draw a card.";
+
+// ------------------------------
+
+name Servant of Unkilling;
+id BP05-012;
+class Forest;
+type Follower;
+trait Omen / Hunter;
+rarity B;
+cost 1;
+stats 2/2;
+
+text "[fanfare] If there at least 3 Hunter cards in your cemetery, give your leader [defense]+2.";
+
+// ------------------------------
+
+name Mechanical Bowman;
+id BP05-013;
+class Forest;
+type Follower;
+trait Hunter / Supreme;
+rarity B;
+cost 4;
+stats 4/4;
+
+text "[fanfare] Banish a card in your EX area: Select an enemy follower on the field and deal it 5 damage.";
+
+// ------------------------------
+
+name Flower Doll;
+id BP05-014;
+class Forest;
+type Follower;
+trait Puppetry / Verdant;
+rarity B;
+cost 2;
+stats 2/2;
+
+text "[evolve] [cost01]: Evolve this.
+      [fanfare] Put a Puppet token into your EX area.";
+
+// ------------------------------
+
+name Flower Doll (Evolved);
+id BP05-015;
+class Forest;
+type Evolved Follower;
+trait Puppetry / Verdant;
+rarity B;
+stats 3/3;
+
+text "[lastwords] Select up to 1 Puppetry follower in your cemetery (including this one) and add it to your hand.";
+
+// ------------------------------
+
+name Automaton Soldier;
+id BP05-016;
+class Forest;
+type Follower;
+trait Puppetry / Insect;
+rarity B;
+cost 3;
+stats 3/4;
+
+text "Ward.
+      [fanfare] Put 2 Puppet tokens into your EX area.";
+
+// ------------------------------
+
+name Mark of the Six;
+id BP05-017;
+class Forest;
+type Spell;
+trait Omen / Hunter;
+rarity B;
+cost 1;
+
+text "[quick]
+      The next time your leader would take damage this turn, it doesn't take damage.";
+
+// ------------------------------
+
 name Liza, Greenwood Queen;
 id BP05-LD01;
 class Forest;

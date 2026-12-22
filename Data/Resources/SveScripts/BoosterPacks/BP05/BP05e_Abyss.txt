@@ -1,3 +1,228 @@
+name Valnareik, Omen of Lust;
+id BP05-069;
+class Abyss;
+type Follower;
+trait Omen / Demon;
+rarity L;
+cost 2;
+stats 2/2;
+
+text "While Sanguine is active for you, this follower has Storm.
+      Strike - Deal X damage to each enemy leader. X equals the number of times your leader has lost defense this turn. If your leader's defense is 7, give this follower [attack]+2/[defense]+2.";
+
+// ------------------------------
+
+name Rulenye, Omen of Silence;
+id BP05-070;
+class Abyss;
+type Follower;
+trait Omen / Necromancer;
+rarity L;
+cost 3;
+stats 3/3;
+
+text "[evolve] [cost01]: Evolve this.
+      [fanfare] Necrocharge (10): Select an enemy follower that costs 3 play points or less on the field and destroy it.
+      While this card is on your field, any spell an opponent plays costs 1 more.";
+
+// ------------------------------
+
+name Rulenye, Omen of Silence (Evolved);
+id BP05-071;
+class Abyss;
+type Evolved Follower;
+trait Omen / Necromancer;
+rarity L;
+stats 4/4;
+
+text "On Evolve - Each opponent discards a random card.
+      While this card is on your field, any spell an opponent plays costs 1 more.";
+
+// ------------------------------
+
+name Apostle of Lust;
+id BP05-072;
+class Abyss;
+type Follower;
+trait Omen / Demon;
+rarity G;
+cost 4;
+stats 4/4;
+
+text "[act] [engage], give your leader [defense]-1: Select a follower that costs 2 play points or less in your cemetery and put it onto your field.
+      Whenever another Demon follower is put onto your field, give your leader [defense]+1.";
+
+// ------------------------------
+
+name Apostle of Silence;
+id BP05-073;
+class Abyss;
+type Follower;
+trait Omen / Necromancer;
+rarity G;
+cost 4;
+stats 4/4;
+
+text "[evolve] [cost01]: Evolve this.
+      At the start of your end phase, select an enemy leader. If there are 3 cards or less in its controller's hand, deal it 3 damage.";
+
+// ------------------------------
+
+name Apostle of Silence (Evolved);
+id BP05-074;
+class Abyss;
+type Evolved Follower;
+trait Omen / Necromancer;
+rarity G;
+stats 5/5;
+
+text "On Evolve - Select an enemy follower on the field and deal it 3 damage. If there are 3 cards or less in its controller's hand, destroy it instead.
+      At the start of your end phase, select an enemy leader. If there are 3 cards or less in its controller's hand, deal it 3 damage.";
+
+// ------------------------------
+
+name Disciple of Lust;
+id BP05-075;
+class Abyss;
+type Follower;
+trait Omen / Demon;
+rarity G;
+cost 1;
+stats 1/1;
+
+text "[fanfare] Deal 1 damage to each leader.
+      Strike - Deal 1 damage to each leader.";
+
+// ------------------------------
+
+name Masked Puppet;
+id BP05-076;
+class Abyss;
+type Follower;
+trait Demon / Puppetry;
+rarity S;
+cost 3;
+stats 2/3;
+
+text "[evolve] [cost01]: Evolve this.
+      [fanfare] Put a Puppet token into your EX area.
+      During your turn, whenever a follower is put from your field into the cemetery, give this follower [attack]+1.";
+
+// ------------------------------
+
+name Masked Puppet (Evolved);
+id BP05-077;
+class Abyss;
+type Evolved Follower;
+trait Demon / Puppetry;
+rarity S;
+stats 3/4;
+
+text "On Evolve - Summon 2 Puppet tokens.
+      During your turn, whenever a follower is put from your field into the cemetery, give this follower[attack]+1.";
+
+// ------------------------------
+
+name Wings of Lust;
+id BP05-078;
+class Abyss;
+type Spell;
+trait Omen / Demon;
+rarity S;
+cost 1;
+
+text "Choose up to 2 of the following. (1) Select a follower on your field. Give it Rush and deal 1 damage to your leader. (2) Select an enemy follower on the field. Deal 2 damage to it and 1 damage to your leader. (3) Deal 1 damage to your leader. Draw a card. Discard a card.";
+
+// ------------------------------
+
+name Silent Purge;
+id BP05-079;
+class Abyss;
+type Spell;
+trait Omen / Necromancer;
+rarity S;
+cost 4;
+
+text "Select an enemy follower on the field and destroy it. Its controller discards a random card.";
+
+// ------------------------------
+
+name Servant of Lust;
+id BP05-080;
+class Abyss;
+type Follower;
+trait Omen / Demon;
+rarity B;
+cost 2;
+stats 3/1;
+
+text "[evolve] [cost01]: Evolve this.
+      [fanfare] Deal 1 damage to your leader.";
+
+// ------------------------------
+
+name Servant of Lust (Evolved);
+id BP05-081;
+class Abyss;
+type Evolved Follower;
+trait Omen / Demon;
+rarity B;
+stats 4/2;
+
+text "On Evolve, give your leader [defense]-1: Select an enemy follower on the field and deal it X damage. X equals the number of times your leader has lost defense this turn.";
+
+// ------------------------------
+
+name Servant of Silence;
+id BP05-082;
+class Abyss;
+type Follower;
+trait Omen / Necromancer;
+rarity B;
+cost 2;
+stats 2/3;
+
+text "Whenever an opponent discards a card, deal 2 damage to their leader and put the top 2 cards of your deck into your cemetery.";
+
+// ------------------------------
+
+name Hamelin;
+id BP05-083;
+class Abyss;
+type Follower;
+trait Demon / Supreme;
+rarity B;
+cost 2;
+stats 3/2;
+
+text "[fanfare] Select a token card in your EX area. Put a token of the same name into your EX area.";
+
+// ------------------------------
+
+name Embracing Wings;
+id BP05-084;
+class Abyss;
+type Spell;
+trait Omen / Demon;
+rarity B;
+cost 3;
+
+text "Select an enemy follower on the field. Destroy it, deal 2 damage to your leader, and select up to 1 Valnareik, Omen of Lust in your cemetery and add it to your hand.";
+
+// ------------------------------
+
+name Thundering Roar;
+id BP05-085;
+class Abyss;
+type Spell;
+trait Omen / Necromancer;
+rarity B;
+cost 2;
+
+text "Choose one of the following. Necrocharge (10): Choose up to 2 instead. (1) Each opponent discards a random card. (2) Select an enemy follower on the field and deal it 3 damage.";
+
+// ------------------------------
+
 name Cerberus, Festive Hound;
 id BP05-LD05;
 class Abyss;

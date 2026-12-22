@@ -1,0 +1,199 @@
+name Mjerrabaine, Omen of One;
+id BP05-103;
+class Neutral;
+type Follower;
+trait Omen;
+rarity L;
+cost 5;
+stats 5/5;
+
+text "[evolve] [cost01]: Evolve this.
+      Rush.
+      At the start of your end phase, if there are 2 cards or less in your hand, deal 3 damage to each enemy leader. If there are 0 cards in your hand, deal 3 damage to each enemy follower on the field.";
+
+// ------------------------------
+
+name Mjerrabaine, Omen of One (Evolved);
+id BP05-104;
+class Neutral;
+type Evolved Follower;
+trait Omen;
+rarity L;
+stats 6/6;
+
+text "At the start of your end phase, refresh this card and, if there are 2 cards or less in your hand, deal 5 damage to each enemy leader. If there are 0 cards in your hand, deal 5 damage to each enemy follower on the field.";
+
+// ------------------------------
+
+name Gilnelise, Omen of Craving;
+id BP05-105;
+class Neutral;
+type Follower;
+trait Omen;
+rarity L;
+cost 4;
+stats 3/5;
+
+text "Drain.
+      [fanfare] [cost03]: Search your deck for an Apostle of Craving and Craving's Splendor, put them into your EX area, then shuffle your deck.
+      [fanfare] If each player has 10 maximum play points, draw 3 cards.
+      Whenever you play a Neutral card, deal 1 damage to each enemy leader.";
+
+// ------------------------------
+
+name Apostle of Craving;
+id BP05-106;
+class Neutral;
+type Follower;
+trait Omen;
+rarity G;
+cost 3;
+stats 2/2;
+
+text "If there is a Gilnelise, Omen of Craving on your field, this card costs 3 less to play from the EX area.
+      [evolve] [cost01]: Evolve this.
+      [fanfare] Select another follower on your field and give it Rush.";
+
+// ------------------------------
+
+name Apostle of Craving (Evolved);
+id BP05-107;
+class Neutral;
+type Evolved Follower;
+trait Omen;
+rarity G;
+stats 3/3;
+
+text "On Evolve - Select another follower on the field. Deal it 3 damage and give it [attack]+3.";
+
+// ------------------------------
+
+name Lyrial, Archer Throne;
+id BP05-108;
+class Neutral;
+type Follower;
+trait Angel;
+rarity G;
+cost 3;
+stats 2/5;
+
+text "[quick] [act] [engage]: Deal 2 damage to each enemy leader.
+      While this card is on your field, your leader doesn't take ability damage.";
+
+// ------------------------------
+
+name Feena, Dynamite Daredevil;
+id BP05-109;
+class Neutral;
+type Follower;
+trait Mercenary;
+rarity G;
+cost 2;
+stats 3/2;
+
+text "[fanfare] Choose one of the following. (1) Look at the top 5 cards of your deck. You may reveal a follower that costs 1 play point from among them and add it to your hand. Put the remaining cards on the bottom of your deck in any order. (2) Select an enemy follower that costs 1 play point on the field and destroy it.";
+
+// ------------------------------
+
+name Rosa, Mech Wing Maiden;
+id BP05-110;
+class Neutral;
+type Follower;
+trait Angel / Supreme;
+rarity S;
+cost 2;
+stats 1/3;
+
+text "[evolve] [cost01]: Evolve this.
+      Ward.";
+
+// ------------------------------
+
+name Rosa, Mech Wing Maiden (Evolved);
+id BP05-111;
+class Neutral;
+type Evolved Follower;
+trait Angel / Supreme;
+rarity S;
+stats 2/4;
+
+text "Ward.
+      On Evolve - Draw a card.";
+
+// ------------------------------
+
+name Enlightenment;
+id BP05-112;
+class Neutral;
+type Spell;
+trait Omen;
+rarity S;
+cost 1;
+
+text "Select a follower on your field and give it [attack]+1/[defense]+1. If it's a Mjerrabaine, Omen of One, give [attack]+3/[defense]+3 and Assail instead, and for the rest of this turn, it has "This follower doesn't take damage."";
+
+// ------------------------------
+
+name Craving's Splendor;
+id BP05-113;
+class Neutral;
+type Spell;
+trait Omen;
+rarity S;
+cost 3;
+
+text "[quick]
+      If there is a Gilnelise, Omen of Craving on your field, this card costs 3 less to play from the EX area.
+      Select an enemy follower on the field. Deal it 4 damage and give your leader [defense]+1.";
+
+// ------------------------------
+
+name Cat Cannoneer;
+id BP05-114;
+class Neutral;
+type Follower;
+trait Mercenary / Supreme;
+rarity B;
+cost 3;
+stats 3/3;
+
+text "[evolve] [cost01]: Evolve this.";
+
+// ------------------------------
+
+name Cat Cannoneer (Evolved);
+id BP05-115;
+class Neutral;
+type Evolved Follower;
+trait Mercenary / Supreme;
+rarity B;
+stats 4/4;
+
+text "On Evolve - Summon an Ancient Artifact token.";
+
+// ------------------------------
+
+name Steel Demolitionist;
+id BP05-116;
+class Neutral;
+type Follower;
+trait Mercenary / Supreme;
+rarity B;
+cost 2;
+stats 2/3;
+
+text "[fanfare] Banish a card in your EX area: Select an enemy leader or enemy follower on the field and deal it 2 damage.";
+
+// ------------------------------
+
+name Gliesaray;
+id BP05-117;
+class Neutral;
+type Spell;
+trait Omen;
+rarity B;
+cost 1;
+
+text "Select an enemy follower on the field and deal it 2 damage. If there is a Gilnelise, Omen of Craving on your field, banish the selected follower instead.";
+
+// ------------------------------

@@ -1,0 +1,195 @@
+name Zodiac Demon;
+id BP04-116;
+class Neutral;
+type Follower;
+trait Deity / Celestial;
+rarity L;
+cost 6;
+stats 6/6;
+
+text "[act] [engage], discard a follower: Select an enemy follower on the field. Deal X damage to it and Y damage to its leader. X equals the discarded follower's cost. Y equals half the discarded follower's cost (rounded up).";
+
+// ------------------------------
+
+name Israfil;
+id BP04-117;
+class Neutral;
+type Follower;
+trait Angel / Deity;
+rarity L;
+cost 8;
+stats 8/8;
+
+text "[evolve] [cost01]: Evolve this.
+      [fanfare] Give your leader [defense]+4.
+      Strike - Deal 3 damage to each enemy follower on the field.";
+
+// ------------------------------
+
+name Israfil (Evolved);
+id BP04-118;
+class Neutral;
+type Evolved Follower;
+trait Angel / Deity;
+rarity L;
+stats 10/10;
+
+text "Strike - Deal 5 damage to each enemy follower on the field.";
+
+// ------------------------------
+
+name Grimnir, War Cyclone;
+id BP04-119;
+class Neutral;
+type Follower;
+trait Lightborne;
+rarity G;
+cost 3;
+stats 3/4;
+
+text "[evolve] [cost02]: Evolve this.
+      Ward.";
+
+// ------------------------------
+
+name Grimnir, War Cyclone (Evolved);
+id BP04-120;
+class Neutral;
+type Evolved Follower;
+trait Lightborne;
+rarity G;
+stats 5/6;
+
+text "Ward.
+      On Evolve - [cost04]: Deal 4 damage to each enemy leader and enemy follower on the field.";
+
+// ------------------------------
+
+name Arriet, Soothing Harpist;
+id BP04-121;
+class Neutral;
+type Follower;
+trait Musical;
+rarity G;
+cost 5;
+stats 4/5;
+
+text "[fanfare] Select an engaged follower on your field. Give it [attack]+2/[defense]+2 and refresh it. For the rest of this turn, it can't attack enemies.";
+
+// ------------------------------
+
+name Staircase to Paradise;
+id BP04-122;
+class Neutral;
+type Amulet;
+trait Angel;
+rarity G;
+cost 1;
+
+text "Whenever a follower is put from your field into a cemetery, put a soul counter on this card.
+      [act] [engage], bury this: Look at the top 5 cards of your deck. You may reveal up to 2 followers from among them and add them to your hand. Put the remaining cards on the bottom of your deck in any order. This ability can be activated if this card has at least 6 soul counters.";
+
+// ------------------------------
+
+name Purehearted Singer;
+id BP04-123;
+class Neutral;
+type Follower;
+trait Musical;
+rarity S;
+cost 3;
+stats 1/2;
+
+text "[fanfare] / [lastwords] Draw a card.";
+
+// ------------------------------
+
+name Goblin Princess;
+id BP04-124;
+class Neutral;
+type Follower;
+trait Goblinoid / Princess;
+rarity S;
+cost 3;
+stats 2/1;
+
+text "[evolve] [cost01]: Evolve this.
+      [fanfare] Search your deck for a Neutral follower that costs 1 play point and put it onto your field.";
+
+// ------------------------------
+
+name Goblin Princess (Evolved);
+id BP04-125;
+class Neutral;
+type Evolved Follower;
+trait Goblinoid / Princess;
+rarity S;
+stats 3/2;
+
+text "On Evolve - Put a Goblin King token into your EX area.";
+
+// ------------------------------
+
+name Mystic Ring;
+id BP04-126;
+class Neutral;
+type Spell;
+trait Lightborne;
+rarity B;
+cost 1;
+
+text "[quick]
+      Put a card from your hand on the bottom of your deck. Draw a card.";
+
+// ------------------------------
+
+name Owlcat;
+id BP04-127;
+class Neutral;
+type Follower;
+trait Beast;
+rarity B;
+cost 2;
+stats 2/2;
+
+text "[evolve] [cost01]: Evolve this.";
+
+// ------------------------------
+
+name Owlcat (Evolved);
+id BP04-128;
+class Neutral;
+type Evolved Follower;
+trait Beast;
+rarity B;
+stats 3/3;
+
+text "On Evolve - Select an enemy follower with 1 attack or less or 1 defense on the field and banish it.";
+
+// ------------------------------
+
+name Mr. Full Moon;
+id BP04-129;
+class Neutral;
+type Follower;
+trait Lightborne / Celestial;
+rarity B;
+cost 5;
+stats 3/3;
+
+text "[fanfare] / [lastwords] Select an enemy follower on the field and give it [attack]-3/[defense]-3.";
+
+// ------------------------------
+
+name Night's Way;
+id BP04-130;
+class Neutral;
+type Amulet;
+trait Lightborne / Celestial;
+rarity B;
+cost 3;
+
+text "[act] [engage]: If there are no cards in your EX area, put the top card of your deck into your EX area.";
+
+// ------------------------------
+

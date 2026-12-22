@@ -1,3 +1,225 @@
+name Raio, Omen of Truth;
+id BP05-035;
+class Rune;
+type Follower;
+trait Omen / Mage;
+rarity L;
+cost 7;
+stats 7/7;
+
+text "[evolve] [cost02]: Evolve this.
+      [fanfare] Discard a Mage card: Select an enemy follower on the field and deal it 9 damage.";
+
+// ------------------------------
+
+name Raio, Omen of Truth (Evolved);
+id BP05-036;
+class Rune;
+type Evolved Follower;
+trait Omen / Mage;
+rarity L;
+stats 9/9;
+
+text "On Evolve - Look at the top 9 cards of your deck. You may put up to 3 cards that cost 3 play points or less from among them into your EX area. They cost 3 less to play this turn. Put the remaining cards on the bottom of your deck in any order.";
+
+// ------------------------------
+
+name Lishenna, Omen of Destruction;
+id BP05-037;
+class Rune;
+type Follower;
+trait Omen / Idolatry;
+rarity L;
+cost 4;
+stats 2/4;
+
+text "[fanfare] Put a Destruction in White and a Destruction in Black token to your EX area.";
+
+// ------------------------------
+
+name Apostle of Truth;
+id BP05-038;
+class Rune;
+type Follower;
+trait Omen / Mage;
+rarity G;
+cost 3;
+stats 3/3;
+
+text "[evolve] [cost01]: Evolve this.
+      [fanfare] If there are at least 3 Mage followers on your field, give this follower [attack]+2/[defense]+2 and Ward.";
+
+// ------------------------------
+
+name Apostle of Truth (Evolved);
+id BP05-039;
+class Rune;
+type Evolved Follower;
+trait Omen / Mage;
+rarity G;
+stats 4/4;
+
+text "On Evolve - Select an enemy follower on the field and deal it X damage. X equals 2 times the number of Mage followers on your field.";
+
+// ------------------------------
+
+name Safira, Synthetic Beast;
+id BP05-040;
+class Rune;
+type Follower;
+trait Arcanaform / Forbidden;
+rarity G;
+cost 4;
+stats 2/6;
+
+text "Rush.
+      [fanfare] Give this follower [attack]+X. X equals the number of Runecraft followers in your cemetery.
+      [act] [cost05]: Give this follower Storm.";
+
+// ------------------------------
+
+name Destructive Refrain;
+id BP05-041;
+class Rune;
+type Spell;
+trait Omen / Idolatry;
+rarity G;
+cost 1;
+
+text "Choose one of the following. (1) Search your deck for a Lishenna, Omen of Destruction, reveal it, add it to your hand, then shuffle your deck. (2) [cost02]: Deal X damage to each enemy follower on the field. X equals the number of Idolatry cards on your field.";
+
+// ------------------------------
+
+name Iron Staff Mechanic;
+id BP05-042;
+class Rune;
+type Follower;
+trait Mage / Supreme;
+rarity S;
+cost 5;
+stats 4/4;
+
+text "[evolve] [cost01]: Evolve this.
+      [fanfare] Search your deck for a card that costs 1 play point, put it into your EX area, then shuffle your deck. It costs 1 less to play this turn.";
+
+// ------------------------------
+
+name Iron Staff Mechanic (Evolved);
+id BP05-043;
+class Rune;
+type Evolved Follower;
+trait Mage / Supreme;
+rarity S;
+stats 5/5;
+
+text "On Evolve - Search your deck for a card that costs 1 play point, put it into your EX area, then shuffle your deck. It costs 1 less to play this turn.";
+
+// ------------------------------
+
+name Truth's Adjudication;
+id BP05-044;
+class Rune;
+type Spell;
+trait Omen / Mage;
+rarity S;
+cost 3;
+
+text "Choose one of the following. If there are at least 2 Mage followers on your field, choose up to 2 instead. (1) Draw 2 cards. (2) Deal 3 damage to each enemy leader. (3) Select an enemy follower on the field and deal it 3 damage.";
+
+// ------------------------------
+
+name Monochromatic Destruction;
+id BP05-045;
+class Rune;
+type Spell;
+trait Omen / Idolatry;
+rarity S;
+cost 2;
+
+text "[quick]
+      Select an enemy follower on the field. Deal it 2 damage and, if there are at least 2 Idolatry cards on your field, deal 2 damage to its leader and give your leader [defense]+2.";
+
+// ------------------------------
+
+name Disciple of Truth;
+id BP05-046;
+class Rune;
+type Follower;
+trait Omen / Mage;
+rarity B;
+cost 2;
+stats 2/2;
+
+text "Whenever you play a Mage card, give your leader [defense]+1.";
+
+// ------------------------------
+
+name Disciple of Destruction;
+id BP05-047;
+class Rune;
+type Follower;
+trait Omen / Idolatry;
+rarity B;
+cost 3;
+stats 3/4;
+
+text "Ward.
+      [fanfare] If there are at least 3 Idolatry cards on your field, draw 2 cards.";
+
+// ------------------------------
+
+name Servant of Destruction;
+id BP05-048;
+class Rune;
+type Follower;
+trait Omen / Idolatry;
+rarity B;
+cost 2;
+stats 2/2;
+
+text "[evolve] [cost02]: Evolve this.
+      [fanfare] If there are at least 3 Idolatry cards on your field, change this card's Evolve cost to 0 for the rest of this turn.";
+
+// ------------------------------
+
+name Servant of Destruction (Evolved);
+id BP05-049;
+class Rune;
+type Evolved Follower;
+trait Omen / Idolatry;
+rarity B;
+stats 4/4;
+
+text "On Evolve - Select an enemy follower on the field. Deal 2 damage to it and its leader.";
+
+// ------------------------------
+
+name Honest Cohort;
+id BP05-050;
+class Rune;
+type Spell;
+trait Omen / Mage;
+rarity B;
+cost 2;
+
+text "[quick]
+      Select an enemy follower on the field and deal it 3 damage. If there is a Raio, Omen of Truth on your field, deal 6 damage to the selected follower and 3 damage to its leader instead.";
+
+// ------------------------------
+
+name Metaproduction;
+id BP05-051;
+class Rune;
+type Spell;
+trait Mage / Supreme;
+rarity B;
+cost 1;
+
+text "[quick]
+      Look at the top 2 cards of your deck. You may reveal a spell from among them and add it to your hand. Put the remaining cards on the bottom of your deck in any order.";
+
+// ------------------------------
+
 name Anne & Grea, Bonds Everlasting;
 id BP05-LD03;
 class Rune;

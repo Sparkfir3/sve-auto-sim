@@ -1,3 +1,229 @@
+name Octrice, Omen of Usurpation;
+id BP05-018;
+class Sword;
+type Follower;
+trait Omen / Thief;
+rarity L;
+cost 2;
+stats 2/2;
+
+text "[evolve] [cost02]: Evolve this.
+      [evolve] [cost00]: Evolve this. This ability can be activated if there are at least 10 cards in opponents' cemeteries.
+      [fanfare] Each opponent puts the top 2 cards of their deck into their cemetery.
+      [act] [cost08]: Select a card in an opponent's cemetery and play it for 0 play points.";
+
+// ------------------------------
+
+name Octrice, Omen of Usurpation (Evolved);
+id BP05-019;
+class Sword;
+type Evolved Follower;
+trait Omen / Thief;
+rarity L;
+stats 4/4;
+
+text "On Evolve - Select a card in an opponent's cemetery and put it into your EX area.
+      [act] [cost08]: Select a card in an opponent's cemetery and play it for 0 play points.
+      If there are at least 10 cards in opponents' cemeteries, any card you play from the EX area costs 2 less.";
+
+// ------------------------------
+
+name Magna Legacy;
+id BP05-020;
+class Sword;
+type Follower;
+trait Supreme / Magna;
+rarity L;
+cost 8;
+stats 8/8;
+
+text "[fanfare] Banish the top half of your deck (round up). Deal 4 damage to each enemy leader and enemy follower on the field. If at least 15 cards were banished by this ability, deal 8 damage instead.";
+
+// ------------------------------
+
+name Apostle of Usurpation;
+id BP05-021;
+class Sword;
+type Follower;
+trait Omen / Thief;
+rarity G;
+cost 4;
+stats 3/4;
+
+text "[evolve] [cost01]: Evolve this.
+      [fanfare] Each opponent puts the top 2 cards of their deck into their cemetery. Then, if there are at least 10 cards in opponents' cemeteries, draw a card.";
+
+// ------------------------------
+
+name Apostle of Usurpation (Evolved);
+id BP05-022;
+class Sword;
+type Evolved Follower;
+trait Omen / Thief;
+rarity G;
+stats 4/5;
+
+text "On Evolve - Select an enemy follower on the field and deal it 4 damage.";
+
+// ------------------------------
+
+name Empyreal Swordsman;
+id BP05-023;
+class Sword;
+type Follower;
+trait Commander;
+rarity G;
+cost 5;
+stats 5/4;
+
+text "At the start of your end phase, select an enemy follower on the field. Deal 4 damage to it and 2 damage to its leader.";
+
+// ------------------------------
+
+name Confront Adversity;
+id BP05-024;
+class Sword;
+type Spell;
+trait Officer;
+rarity G;
+cost 2;
+
+text "Summon a Shield Guardian and Knight token. If there is an enemy follower that costs at least 6 play points on the field, give the summoned tokens [attack]+3/[defense]+3 and recover 2 play points.";
+
+// ------------------------------
+
+name Disciple of Usurpation;
+id BP05-025;
+class Sword;
+type Follower;
+trait Omen / Thief;
+rarity S;
+cost 3;
+stats 3/2;
+
+text "Storm.
+      Strike - Each opponent puts the top card of their deck into their cemetery. Then, if there are at least 10 cards in opponents' cemeteries, give this follower [attack]+2.";
+
+// ------------------------------
+
+name Fervent Machine Soldier;
+id BP05-026;
+class Sword;
+type Follower;
+trait Officer / Supreme;
+rarity S;
+cost 3;
+stats 3/4;
+
+text "[fanfare] Discard a Commander card: Search your deck for a Commander card, reveal it, add it to your hand, then shuffle your deck.";
+
+// ------------------------------
+
+name Geno, Machine Artisan;
+id BP05-027;
+class Sword;
+type Follower;
+trait Commander / Supreme;
+rarity S;
+cost 2;
+stats 2/2;
+
+text "[evolve] [cost01]: Evolve this.
+      Whenever you play an amulet, select a follower on your field and give it [defense]+1.";
+
+// ------------------------------
+
+name Geno, Machine Artisan (Evolved);
+id BP05-028;
+class Sword;
+type Evolved Follower;
+trait Commander / Supreme;
+rarity S;
+stats 3/3;
+
+text "On Evolve - Search your deck for an amulet, reveal it, add it to your hand, then shuffle your deck.
+      Whenever you play an amulet, select a follower on your field and give it [defense]+1.";
+
+// ------------------------------
+
+name Servant of Usurpation;
+id BP05-029;
+class Sword;
+type Follower;
+trait Omen / Thief;
+rarity B;
+cost 1;
+stats 1/2;
+
+text "[fanfare] Each opponent puts the top card of their deck into their cemetery.
+      During your turn, whenever a card is put from an opponent's deck into the cemetery, give this follower [attack]+1.";
+
+// ------------------------------
+
+name Captain Meteo;
+id BP05-030;
+class Sword;
+type Follower;
+trait Commander;
+rarity B;
+cost 8;
+stats 7/7;
+
+text "[evolve] [cost01]: Evolve this.
+      [fanfare] Select an enemy leader and deal it 4 damage.";
+
+// ------------------------------
+
+name Captain Meteo (Evolved);
+id BP05-031;
+class Sword;
+type Evolved Follower;
+trait Commander;
+rarity B;
+stats 8/8;
+
+text "On Evolve - Select an enemy follower on the field and destroy it.";
+
+// ------------------------------
+
+name Gravikinetic Warrior;
+id BP05-032;
+class Sword;
+type Follower;
+trait Officer / Supreme;
+rarity B;
+cost 4;
+stats 4/4;
+
+text "[fanfare] Select a token follower on your field and give it [attack]+2/[defense]+2.";
+
+// ------------------------------
+
+name Usurping Spineblade;
+id BP05-033;
+class Sword;
+type Spell;
+trait Omen / Thief;
+rarity B;
+cost 2;
+
+text "[quick]
+      Select an enemy follower on the field. Deal it 3 damage, and each opponent puts the top card of their deck into their cemetery. Then, if there are at least 10 cards in opponents' cemeteries, deal 2 more damage to the selected follower.";
+
+// ------------------------------
+
+name Avaritia;
+id BP05-034;
+class Sword;
+type Spell;
+trait Omen / Thief;
+rarity B;
+cost 1;
+
+text "Look at the top 4 cards of your deck. You may reveal a Thief card from among them and add it to your hand. Put the remaining cards on the bottom of your deck in any order. If you revealed an Octrice, Omen of Usurpation, return this card to your hand.";
+
+// ------------------------------
+
 name Albert, Tempestuous Doom;
 id BP05-LD02;
 class Sword;

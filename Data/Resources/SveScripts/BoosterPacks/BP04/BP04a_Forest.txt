@@ -1,3 +1,253 @@
+name Cassiopeia;
+id BP04-001;
+class Forest;
+type Follower;
+trait Fae-Touched / Celestial;
+rarity L;
+cost 5;
+stats 4/5;
+
+text "[fanfare] Select any number of enemy followers on the field and deal X damage divided between them. X equals the total number of cards in your hand and EX area.";
+
+// ------------------------------
+
+name C.C., Woodland Witch;
+id BP04-002;
+class Forest;
+type Follower;
+trait Fae-Touched / Celestial;
+rarity L;
+cost 5;
+stats 4/5;
+
+text "(This card is treated as Cassiopeia.)
+      [fanfare] Select any number of enemy followers on the field and deal X damage divided between them. X equals the total number of cards in your hand and EX area.";
+
+// ------------------------------
+
+name Deepwood Anomaly;
+id BP04-003;
+class Forest;
+type Follower;
+trait Verdant;
+rarity L;
+cost 7;
+stats 8/8;
+
+text "[evolve] [cost01]: Evolve this.
+      When this follower deals attack damage to an enemy leader, you win the game.";
+
+// ------------------------------
+
+name Deepwood Anomaly (Evolved);
+id BP04-004;
+class Forest;
+type Evolved Follower;
+trait Verdant;
+rarity L;
+stats 10/10;
+
+text "On Evolve - Select an enemy follower on the field and put it on the bottom of its owner's deck.
+      When this follower deals attack damage to an enemy leader, you win the game.";
+
+// ------------------------------
+
+name King Elephant;
+id BP04-005;
+class Forest;
+type Follower;
+trait Hunter / Beast;
+rarity G;
+cost 6;
+stats 1/1;
+
+text "[evolve] [cost04]: Evolve this.
+      Storm.
+      [fanfare] Select any number of cards on your field. Return them to their owners' hands and give this follower [attack]+X/[defense]+X. X equals the number of cards in your hand.";
+
+// ------------------------------
+
+name King Elephant (Evolved);
+id BP04-006;
+class Forest;
+type Evolved Follower;
+trait Hunter / Beast;
+rarity G;
+stats 1/1;
+
+text "Storm.
+      On Evolve - Give this follower [attack]+X/[defense]+X. X equals the number of cards in your hand.
+      This follower ignores Ward.";
+
+// ------------------------------
+
+name Fashionista Nelcha;
+id BP04-007;
+class Forest;
+type Follower;
+trait Elf;
+rarity G;
+cost 2;
+stats 2/3;
+
+text "[act] [engage]: Combo (3): Choose one of the following. (1) Select another follower on your field and give it [attack]+2/[defense]+2. (2) Select an enemy follower on the field and give it [attack]-2/[defense]-2.";
+
+// ------------------------------
+
+name Spring-Green Protection;
+id BP04-008;
+class Forest;
+type Amulet;
+trait Elf;
+rarity G;
+cost 1;
+
+text "[act] [cost01], [engage], bury this: Select a Forestcraft follower on your field and give it [defense]+1. Combo (3): Give it [attack]+1 more.
+      When this card leaves the field, put a Fairy Wisp token into your EX area.";
+
+// ------------------------------
+
+name Inviolable Verdancy;
+id BP04-009;
+class Forest;
+type Amulet;
+trait Elf;
+rarity G;
+cost 1;
+
+text "(This card is treated as Spring-Green Protection.)
+      [act] [cost01], [engage], bury this: Select a Forestcraft follower on your field and give it [defense]+1. Combo (3): Give it [attack]+1 more.
+      When this card leaves the field, put a Fairy Wisp token into your EX area.";
+
+// ------------------------------
+
+name Sukuna, Brave and Small;
+id BP04-010;
+class Forest;
+type Follower;
+trait Hunter;
+rarity S;
+cost 1;
+stats 1/1;
+
+text "[evolve] [cost01]: Evolve this.";
+
+// ------------------------------
+
+name Sukuna, Brave and Small (Evolved);
+id BP04-011;
+class Forest;
+type Evolved Follower;
+trait Hunter;
+rarity S;
+stats 2/2;
+
+text "Storm.
+      On Evolve - Combo (3): Give this follower [attack]+1/[defense]+1. Combo (5): Give [attack]+3/[defense]+3 instead.";
+
+// ------------------------------
+
+name Dolorblade Demon;
+id BP04-012;
+class Forest;
+type Follower;
+trait Hunter;
+rarity S;
+cost 4;
+stats 4/4;
+
+text "[fanfare] / [lastwords] Deal 1 damage to each enemy leader and enemy follower on the field.";
+
+// ------------------------------
+
+name Elf Song;
+id BP04-013;
+class Forest;
+type Spell;
+trait Pixie;
+rarity S;
+cost 2;
+
+text "Summon a Fairy token. Combo (3): Give each Forestcraft follower on your field [attack]+1/[defense]+1.";
+
+// ------------------------------
+
+name Starry Elf;
+id BP04-014;
+class Forest;
+type Follower;
+trait Elf / Celestial;
+rarity B;
+cost 3;
+stats 3/3;
+
+text "[fanfare] Search your deck for an amulet, reveal it, and add it to your hand.";
+
+// ------------------------------
+
+name Fita the Gentle Elf;
+id BP04-015;
+class Forest;
+type Follower;
+trait Elf;
+rarity B;
+cost 2;
+stats 2/1;
+
+text "[evolve] [cost01]: Evolve this.";
+
+// ------------------------------
+
+name Fita the Gentle Elf (Evolved);
+id BP04-016;
+class Forest;
+type Evolved Follower;
+trait Elf;
+rarity B;
+stats 3/2;
+
+text "On Evolve - Give your leader [defense]+1. Draw a card.";
+
+// ------------------------------
+
+name Dryad;
+id BP04-017;
+class Forest;
+type Follower;
+trait Fae-Touched / Verdant;
+rarity B;
+cost 2;
+stats 2/3;
+
+text "Strike - Select an enemy follower on the field and give it [attack]-1.";
+
+// ------------------------------
+
+name Beetle Warrior;
+id BP04-018;
+class Forest;
+type Follower;
+trait Hunter / Insect;
+rarity B;
+cost 3;
+stats 3/4;
+
+text "[fanfare] Combo (3): Give this follower [attack]+1/[defense]+1 and Storm.";
+
+// ------------------------------
+
+name Ivy Spellbomb;
+id BP04-019;
+class Forest;
+type Spell;
+trait Elf;
+rarity B;
+cost 3;
+
+text "Select an enemy follower on the field and deal it 5 damage. Combo (3): Deal 3 damage to its leader.";
+
+// ------------------------------
+
 name C.C.;
 id BP04-LD01;
 class Forest;

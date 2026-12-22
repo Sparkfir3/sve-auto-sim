@@ -1,3 +1,244 @@
+name Mars, Silent Flame General;
+id BP04-020;
+class Sword;
+type Follower;
+trait Commander / Celestial;
+rarity L;
+cost 3;
+stats 3/2;
+
+text "[evolve] [cost00]: Evolve this.
+      Whenever an Officer follower is put onto your field, give it [attack]+1.";
+
+// ------------------------------
+
+name Mars, Silent Flame General (Evolved);
+id BP04-021;
+class Sword;
+type Evolved Follower;
+trait Commander / Celestial;
+rarity L;
+stats 4/3;
+
+text "On Evolve - XPP: Search your deck for an Officer follower that costs X play points or less and put it onto your field. X equals a number of your choice.
+      Whenever an Officer follower is put onto your field, give it [attack]+1.";
+
+// ------------------------------
+
+name Gawain of the Round Table;
+id BP04-022;
+class Sword;
+type Follower;
+trait Officer / Arthurian;
+rarity L;
+cost 5;
+stats 5/5;
+
+text "Rush.
+      [fanfare] Reveal 2 Commander or Arthurian cards in your hand: Recover 2 play points.
+      While this card is on your field, the 1st Commander card you play each turn costs 1 less.";
+
+// ------------------------------
+
+name Barbarossa;
+id BP04-023;
+class Sword;
+type Follower;
+trait Commander;
+rarity G;
+cost 5;
+stats 6/5;
+
+text "If there are at least 3 enemy cards on the field, this card costs 2 less to play.
+      [evolve] [cost01]: Evolve this.
+      Assail.";
+
+// ------------------------------
+
+name Barbarossa (Evolved);
+id BP04-024;
+class Sword;
+type Evolved Follower;
+trait Commander;
+rarity G;
+stats 7/6;
+
+text "Assail.
+      [lastwords] Put this card into its owner's EX area.";
+
+// ------------------------------
+
+name Perseus;
+id BP04-025;
+class Sword;
+type Follower;
+trait Commander / Celestial;
+rarity G;
+cost 1;
+stats 2/2;
+
+text "[fanfare] If there at least 4 followers on your field (including this one), give this follower [attack]+1/[defense]+1.";
+
+// ------------------------------
+
+name Cyclone Blade;
+id BP04-026;
+class Sword;
+type Spell;
+trait Commander;
+rarity G;
+cost 3;
+
+text "Select a Commander follower on your field and deal X damage to each enemy follower on the field. X equals the selected follower's attack";
+
+// ------------------------------
+
+name Chivalrous Charge;
+id BP04-027;
+class Sword;
+type Spell;
+trait Commander;
+rarity G;
+cost 3;
+
+text "(This card is treated as Cyclone Blade.)
+      Select a Commander follower on your field and deal X damage to each enemy follower on the field. X equals the selected follower's attack";
+
+// ------------------------------
+
+name Shrouded Assassin;
+id BP04-028;
+class Sword;
+type Follower;
+trait Assassin;
+rarity S;
+cost 2;
+stats 1/2;
+
+text "[evolve] [cost02]: Evolve this.
+      Bane.";
+
+// ------------------------------
+
+name Shrouded Assassin (Evolved);
+id BP04-029;
+class Sword;
+type Evolved Follower;
+trait Assassin;
+rarity S;
+stats 3/4;
+
+text "Assail. Bane.";
+
+// ------------------------------
+
+name Lord General Romeo;
+id BP04-030;
+class Sword;
+type Follower;
+trait Commander / Prince;
+rarity S;
+cost 3;
+stats 3/4;
+
+text "If there is a Princess Juliet on your field, this card costs 2 less to play.
+      Ward.
+      At the start of your end phase, if there is a Princess Juliet on your field, give your leader [defense]+2.";
+
+// ------------------------------
+
+name Round Table Assembly;
+id BP04-031;
+class Sword;
+type Spell;
+trait Commander / Arthurian;
+rarity S;
+cost 1;
+
+text "Choose one of the following. (1) Search your deck for an Arthurian follower, reveal it, and add it to your hand. (2) Select an Arthurian follower on your field and give it [attack]+1/[defense]+2.";
+
+// ------------------------------
+
+name Princess Juliet;
+id BP04-032;
+class Sword;
+type Follower;
+trait Commander / Princess;
+rarity B;
+cost 3;
+stats 3/2;
+
+text "If there is a Lord General Romeo on your field, this card costs 2 less to play.
+      Storm.
+      At the start of your end phase, if there is a Lord General Romeo on your field, select an enemy follower on the field and deal it 2 damage.";
+
+// ------------------------------
+
+name Flail Knight;
+id BP04-033;
+class Sword;
+type Follower;
+trait Officer;
+rarity B;
+cost 2;
+stats 2/3;
+
+text "Strike - Select an enemy follower on the field. Deal 1 damage to it and its leader.";
+
+// ------------------------------
+
+name Pollux;
+id BP04-034;
+class Sword;
+type Follower;
+trait Officer / Celestial;
+rarity B;
+cost 4;
+stats 5/5;
+
+text "[fanfare] If there is a non-Swordcraft follower on your field, give this follower [attack]+1/[defense]+1 and Rush.";
+
+// ------------------------------
+
+name Tristan of the Round Table;
+id BP04-035;
+class Sword;
+type Follower;
+trait Officer / Arthurian;
+rarity B;
+cost 2;
+stats 2/2;
+
+text "[evolve] [cost01]: Evolve this.
+      Ward.";
+
+// ------------------------------
+
+name Tristan of the Round Table (Evolved);
+id BP04-036;
+class Sword;
+type Evolved Follower;
+trait Officer / Arthurian;
+rarity B;
+stats 3/3;
+
+text "Ward.
+      On Evolve - Select an Arthurian card in your cemetery and add it to your hand.";
+
+// ------------------------------
+
+name Armor of the Stars;
+id BP04-037;
+class Sword;
+type Spell;
+trait Celestial;
+rarity S;
+cost 2;
+
+text "Select a follower on your field. Give it [attack]+1/[defense]+2 and Aura.";
+
+// ------------------------------
+
 name Suzaku Kururugi;
 id BP04-LD02;
 class Sword;

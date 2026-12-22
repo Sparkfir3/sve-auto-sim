@@ -1,3 +1,239 @@
+name Aether of the White Wing;
+id BP04-098;
+class Haven;
+type Follower;
+trait Faith / Luminary / Lightborne;
+rarity L;
+cost 7;
+stats 3/5;
+
+text "Ward.
+      [fanfare] Search your deck for a Havencraft follower with a different name from this card that costs less than your maximum play points and put it onto your field.";
+
+// ------------------------------
+
+name Dark Jeanne;
+id BP04-099;
+class Haven;
+type Follower;
+trait Zealot;
+rarity L;
+cost 6;
+stats 5/5;
+
+text "[evolve] [cost01]: Evolve this.
+      [fanfare] Deal 2 damage to each other follower on the field. Give each other follower on your field [attack]+2.";
+
+// ------------------------------
+
+name Dark Jeanne (Evolved);
+id BP04-100;
+class Haven;
+type Evolved Follower;
+trait Zealot;
+rarity L;
+stats 6/6;
+
+text "On Evolve - If your leader's [defense] is at least 5, select an enemy follower on the field. Deal 4 damage to it and each leader.";
+
+// ------------------------------
+
+name Zoe, Princess of Goldenia;
+id BP04-101;
+class Haven;
+type Follower;
+trait Faith / Princess;
+rarity G;
+cost 4;
+stats 3/3;
+
+text "[evolve] [cost01]: Evolve this.
+      [fanfare] Deal 2 damage to your leader. Put the top 2 cards of your deck into your cemetery. Draw a card.";
+
+// ------------------------------
+
+name Zoe, Princess of Goldenia (Evolved);
+id BP04-102;
+class Haven;
+type Evolved Follower;
+trait Faith / Princess;
+rarity G;
+stats 4/4;
+
+text "On Evolve - Select an enemy follower on the field and banish it.";
+
+// ------------------------------
+
+name Andromeda;
+id BP04-103;
+class Haven;
+type Follower;
+trait Celestial / Princess;
+rarity G;
+cost 1;
+stats 2/2;
+
+text "[fanfare] For the rest of this turn, your leader and each follower currently on your field (including this one) have "This doesn't take ability damage."";
+
+// ------------------------------
+
+name Globe of the Starways;
+id BP04-104;
+class Haven;
+type Amulet;
+trait Faith / Celestial;
+rarity G;
+cost 2;
+
+text "[fanfare] Search your deck for an amulet, reveal it, and add it to your hand.
+      [quick] [act] [cost02], [engage], bury this: Give your leader [defense]+1. Draw a card.";
+
+// ------------------------------
+
+name Dark Charisma;
+id BP04-105;
+class Haven;
+type Amulet;
+trait Faith / Celestial;
+rarity G;
+cost 2;
+
+text "(This card is treated as Globe of the Starways.)
+      [fanfare] Search your deck for an amulet, reveal it, and add it to your hand.
+      [quick] [act] [cost02], [engage], bury this: Give your leader [defense]+1. Draw a card.";
+
+// ------------------------------
+
+name Star Priestess;
+id BP04-106;
+class Haven;
+type Follower;
+trait Faith / Celestial;
+rarity S;
+cost 6;
+stats 3/3;
+
+text "[evolve] Banish an amulet on your field: Evolve this.
+      [fanfare] Engage 2 amulets on your field: Select an enemy follower on the field. Deal it 3 damage and give your leader [defense]+3.";
+
+// ------------------------------
+
+name Star Priestess (Evolved);
+id BP04-107;
+class Haven;
+type Evolved Follower;
+trait Faith / Celestial;
+rarity S;
+stats 4/4;
+
+text "On Evolve - Select an amulet in your cemetery and put it onto your field.";
+
+// ------------------------------
+
+name Calydonian Boar;
+id BP04-108;
+class Haven;
+type Follower;
+trait Faith / Beast;
+rarity S;
+cost 5;
+stats 5/5;
+
+text "Rush.
+      Once per turn, when an amulet you control leaves the field, give this follower [attack]+2/[defense]+2 and Assail.";
+
+// ------------------------------
+
+name Star Torrent;
+id BP04-109;
+class Haven;
+type Spell;
+trait Faith / Celestial;
+rarity S;
+cost 4;
+
+text "[quick]
+      Deal 3 damage to each engaged enemy follower on the field. If there is an amulet on your field, give your leader [defense]+2.";
+
+// ------------------------------
+
+name Starchaser Sprite;
+id BP04-110;
+class Haven;
+type Follower;
+trait Faith / Celestial;
+rarity B;
+cost 3;
+stats 3/4;
+
+text "[fanfare] Engage 2 amulets on your field: Draw 2 cards. Discard a card.";
+
+// ------------------------------
+
+name Sister of Punishment;
+id BP04-111;
+class Haven;
+type Follower;
+trait Zealot;
+rarity B;
+cost 2;
+stats 2/3;
+
+text "Once per turn, when an amulet you control leaves the field, select an enemy follower on the field and deal it 2 damage.";
+
+// ------------------------------
+
+name Mist Shaman;
+id BP04-112;
+class Haven;
+type Follower;
+trait Faith;
+rarity B;
+cost 2;
+stats 2/2;
+
+text "[evolve] [cost01]: Evolve this.";
+
+// ------------------------------
+
+name Mist Shaman (Evolved);
+id BP04-113;
+class Haven;
+type Evolved Follower;
+trait Faith;
+rarity B;
+stats 3/3;
+
+text "On Evolve - Select another follower on your field and give it Aura.";
+
+// ------------------------------
+
+name Octobishop;
+id BP04-114;
+class Haven;
+type Follower;
+trait Faith / Beast;
+rarity B;
+cost 4;
+stats 4/4;
+
+text "Ward.
+      At the start of your end phase, give this follower [defense]+2.";
+
+// ------------------------------
+
+name Candelabra of Prayers;
+id BP04-115;
+class Haven;
+type Amulet;
+trait Faith;
+rarity B;
+cost 1;
+
+text "Once per turn, when another amulet is put onto your field, give your leader [defense]+1.";
+
+// ------------------------------
+
 name Charles zi Britannia;
 id BP04-LD09;
 class Haven;
