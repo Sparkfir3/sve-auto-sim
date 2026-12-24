@@ -39,6 +39,8 @@ namespace SVESimulator.UI
         private ViewingZoneWindow viewingZoneWindow;
         [SerializeField]
         private MouseTooltip mouseTooltip;
+        [SerializeField]
+        private GameObject selectionAreaTips;
 
         [Title("App State"), SerializeField]
         private DisconnectScreen disconnectScreen;
@@ -73,6 +75,7 @@ namespace SVESimulator.UI
         // Other Game Info
         public static ViewingZoneWindow ViewingZone => Instance.viewingZoneWindow;
         public static MouseTooltip MouseTooltip => Instance.mouseTooltip;
+        public static GameObject SelectionAreaTips => Instance.selectionAreaTips;
 
         // App State
         public static PauseMenuController PauseMenu => Instance.pauseMenu;
@@ -119,6 +122,7 @@ namespace SVESimulator.UI
             // Other Game Info
             viewingZoneWindow.gameObject.SetActive(false);
             mouseTooltip.Disable();
+            selectionAreaTips.SetActive(false);
 
             // App State
             disconnectScreen.gameObject.SetActive(false);

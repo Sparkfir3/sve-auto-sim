@@ -1,6 +1,7 @@
 using UnityEngine;
 using Sirenix.OdinInspector;
 using System.Collections;
+using SVESimulator.UI;
 
 namespace SVESimulator
 {
@@ -15,6 +16,8 @@ namespace SVESimulator
                 ZoneController.selectionArea.SwitchMode(ZoneController.selectionArea.CurrentMode); // reset stuff like allowed inputs
                 return;
             }
+
+            GameUIManager.SelectionAreaTips.SetActive(false);
             if(SVEQuickTimingController.Instance.IsActive)
             {
                 Player.InputController.allowedInputs = Player.isActivePlayer ? PlayerInputController.InputTypes.None : PlayerInputController.InputTypes.QuickTiming;

@@ -35,6 +35,8 @@ namespace SVESimulator
         private int maxSelectCount;
         [TitleGroup("Runtime Data"), SerializeField]
         private bool showTopBottomDeckText;
+        [TitleGroup("Runtime Data"), ShowInInspector, HideInEditorMode]
+        private bool isHidden;
 #if UNITY_EDITOR
         [TitleGroup("Runtime Data"), ShowInInspector, HideInEditorMode, ReadOnly, LabelText("Current Filters")]
         private SerializedDictionary<SVEFormulaParser.CardFilterSetting, string> debug_SerializedFilter = new();
@@ -126,6 +128,7 @@ namespace SVESimulator
             scrollRect.onValueChanged.AddListener(ScrollSelectionArea);
             raycastHitPos = Vector3.zero;
             SetScrollViewTintActive(false);
+            GameUIManager.SelectionAreaTips.SetActive(true);
 
             int i;
             for(i = 0; i < minSlotCount; i++)
@@ -159,10 +162,12 @@ namespace SVESimulator
             actionButtonCount = 0;
             SetTopBottomDeckTextActive(false);
             gameObject.SetActive(false);
+            SetHidden(false);
         }
 
         protected virtual void OnDisableZone()
         {
+            GameUIManager.SelectionAreaTips.SetActive(false);
             Player.InputController.allowedInputs = Player.isActivePlayer ? PlayerInputController.InputTypes.All : PlayerInputController.InputTypes.None;
             zoneController.handZone.SetAllCardsInteractable(Player.isActivePlayer);
             zoneController.exAreaZone.SetAllCardsInteractable(Player.isActivePlayer);
@@ -562,6 +567,11 @@ namespace SVESimulator
 
         private void Update()
         {
+            if(Input.GetKeyDown(KeyCode.Space))
+                SetHidden(true);
+            else if(Input.GetKeyUp(KeyCode.Space))
+                SetHidden(false);
+
             if(!IsModeSelectCards(currentMode))
                 return;
 
@@ -868,6 +878,14 @@ namespace SVESimulator
             Vector3 bottomDeckPosition = bottomDeckText.rectTransform.parent.InverseTransformPoint(lastSlot.position);
             bottomDeckText.transform.localPosition = bottomDeckPosition;
             bottomDeckText.rectTransform.anchoredPosition = new Vector2(bottomDeckText.rectTransform.anchoredPosition.x, bottomDeckText.rectTransform.anchoredPosition.y - slotTextHeightOffset);
+        }
+
+        private void SetHidden(bool hidden)
+        {
+            if(isHidden == hidden)
+                return;
+            isHidden = hidden;
+            transform.position += Vector3.up * (isHidden ? -10f : 10f);
         }
 
         #endregion
