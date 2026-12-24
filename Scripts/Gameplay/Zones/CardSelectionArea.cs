@@ -703,8 +703,10 @@ namespace SVESimulator
             float leftPosition = rowSize % 2 == 1
                 ? -slotSpacing.x * Math.Min(rowSize / 2, maxRowLength / 2)
                 : -slotSpacing.x * (Math.Min(rowSize / 2, maxRowLength / 2) - 0.5f);
-            topDeckText.gameObject.SetActive(false);
-            bottomDeckText.gameObject.SetActive(false);
+            if(topDeckText)
+                topDeckText.gameObject.SetActive(false);
+            if(bottomDeckText)
+                bottomDeckText.gameObject.SetActive(false);
 
             for(int i = 0; i < slotCount; i++)
             {
