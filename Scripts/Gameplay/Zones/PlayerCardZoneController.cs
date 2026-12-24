@@ -290,7 +290,7 @@ namespace SVESimulator
             };
 
             MoveCardZone(card, card.CurrentZone, resolutionZone);
-            MoveCardTransform(card, resolutionZone.GetTopStackPosition(), SVEProperties.CardFaceUpRotation, moveType: moveType);
+            MoveCardTransform(card, resolutionZone.GetTopStackPosition(applyOffset: true), SVEProperties.CardFaceUpRotation, moveType: moveType);
             RearrangeHand();
         }
 
@@ -411,12 +411,20 @@ namespace SVESimulator
         public void EvolveCard(CardObject baseCard, CardObject evolvedCard, int slotNumber)
         {
             baseCard.AttachToCard(evolvedCard);
-
             bool engaged = baseCard.RuntimeCard.namedStats[SVEProperties.CardStats.Engaged].effectiveValue > 0;
+            Quaternion targetRotation = SVEProperties.CardFaceUpRotation * (engaged ? SVEProperties.CardEngagedRotation : Quaternion.identity);
+
             evolvedCard.transform.SetPositionAndRotation(evolveDeckZone.GetTopStackPosition(), SVEProperties.CardFaceUpRotation);
             MoveCardZone(evolvedCard, evolveDeckZone, fieldZone);
-            MoveCardTransform(evolvedCard, fieldZone.GetSlotPosition(slotNumber) + (Vector3.up * 0.1f), SVEProperties.CardFaceUpRotation * (engaged ? SVEProperties.CardEngagedRotation : Quaternion.identity),
+            MoveCardTransform(evolvedCard, fieldZone.GetSlotPosition(slotNumber), targetRotation,
                 moveType: CardMovementType.FlipFromDeck);
+            var attachedCardsList = evolvedCard.GetAttachedCards();
+            for(int i = 0; i < attachedCardsList.Count; i++)
+            {
+                MoveCardTransform(attachedCardsList[i], fieldZone.GetSlotPosition(slotNumber, i + 1), targetRotation,
+                    moveType: CardMovementType.Standard);
+            }
+
             fieldZone.MoveCardToSlot(evolvedCard, slotNumber,
                 newInteractionType: IsLocalPlayer ? TargetableSlot.InteractionType.None : TargetableSlot.InteractionType.AttackCard);
             evolvedCard.SetStatOverlayActive(true);
@@ -424,11 +432,13 @@ namespace SVESimulator
 
         public void ServeCard(CardObject card, CardObject carrotCard)
         {
-            int slotNumber = fieldZone.GetSlotNumber(card);
             carrotCard.AttachToCard(card);
+            int slotNumber = fieldZone.GetSlotNumber(card);
+            int attachedCardCount = card.GetAttachedCards().Count;
+
             carrotCard.transform.SetPositionAndRotation(evolveDeckZone.GetTopStackPosition(), SVEProperties.CardFaceUpRotation);
             MoveCardZone(carrotCard, evolveDeckZone, fieldZone);
-            MoveCardTransform(carrotCard, fieldZone.GetSlotPosition(slotNumber) - (Vector3.up * 0.1f), SVEProperties.CardFaceUpRotation, moveType: CardMovementType.FlipFromDeck);
+            MoveCardTransform(carrotCard, fieldZone.GetSlotPosition(slotNumber, attachedCardCount), SVEProperties.CardFaceUpRotation, moveType: CardMovementType.FlipFromDeck);
         }
 
         public void AddAndPlaceToken(CardObject token, CardPositionedZone zone, int slotNumber)
