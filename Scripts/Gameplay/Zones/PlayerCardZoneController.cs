@@ -414,7 +414,7 @@ namespace SVESimulator
             bool engaged = baseCard.RuntimeCard.namedStats[SVEProperties.CardStats.Engaged].effectiveValue > 0;
             Quaternion targetRotation = SVEProperties.CardFaceUpRotation * (engaged ? SVEProperties.CardEngagedRotation : Quaternion.identity);
 
-            evolvedCard.transform.SetPositionAndRotation(evolveDeckZone.GetTopStackPosition(), SVEProperties.CardFaceUpRotation);
+            evolvedCard.transform.SetPositionAndRotation(evolveDeckZone.GetTopStackPosition(), SVEProperties.CardFaceDownRotation);
             MoveCardZone(evolvedCard, evolveDeckZone, fieldZone);
             MoveCardTransform(evolvedCard, fieldZone.GetSlotPosition(slotNumber), targetRotation,
                 moveType: CardMovementType.FlipFromDeck);
@@ -436,7 +436,7 @@ namespace SVESimulator
             int slotNumber = fieldZone.GetSlotNumber(card);
             int attachedCardCount = card.GetAttachedCards().Count;
 
-            carrotCard.transform.SetPositionAndRotation(evolveDeckZone.GetTopStackPosition(), SVEProperties.CardFaceUpRotation);
+            carrotCard.transform.SetPositionAndRotation(evolveDeckZone.GetTopStackPosition(), SVEProperties.CardFaceDownRotation);
             MoveCardZone(carrotCard, evolveDeckZone, fieldZone);
             MoveCardTransform(carrotCard, fieldZone.GetSlotPosition(slotNumber, attachedCardCount), SVEProperties.CardFaceUpRotation, moveType: CardMovementType.FlipFromDeck);
         }
