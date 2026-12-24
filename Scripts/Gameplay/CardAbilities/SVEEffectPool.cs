@@ -314,6 +314,9 @@ namespace SVESimulator
 
             IEnumerator ResolveOverTime()
             {
+                yield return new WaitUntil(() => !CardManager.Animator.IsAnimating);
+                yield return new WaitForSecondsRealtime(0.1f);
+
                 // Skip prompt if all effects fail condition
                 if(pendingEffects.All(x =>
                    {
@@ -357,7 +360,7 @@ namespace SVESimulator
 
                 // Complete
                 exit:
-                yield return null;
+                yield return new WaitForSecondsRealtime(0.1f);
                 pendingEffects.Clear();
                 CmdSetConfirmationTimingState(isTurnPlayer ? ConfirmationTimingState.FinishedTurnPlayer : ConfirmationTimingState.FinishedNonTurnPlayer);
             }

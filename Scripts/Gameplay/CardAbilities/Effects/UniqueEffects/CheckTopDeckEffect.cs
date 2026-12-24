@@ -200,7 +200,7 @@ namespace SVESimulator
             }
 
             selectionArea.Disable();
-            yield return new WaitForSeconds(1f);
+            yield return new WaitForSeconds(0.5f);
             player.InputController.allowedInputs = player.isActivePlayer ? PlayerInputController.InputTypes.All : PlayerInputController.InputTypes.None;
             player.ZoneController.handZone.SetAllCardsInteractable(player.isActivePlayer);
             OnCompleteInternal(player);
