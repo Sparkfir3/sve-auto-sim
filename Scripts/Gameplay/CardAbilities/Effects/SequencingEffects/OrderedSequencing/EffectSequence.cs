@@ -47,6 +47,13 @@ namespace SVESimulator
                 if(effectName.IsNullOrWhiteSpace())
                     continue;
 
+                // Wait for animations
+                if(CardManager.Animator.IsAnimating)
+                {
+                    yield return new WaitUntil(() => !CardManager.Animator.IsAnimating);
+                    yield return new WaitForSecondsRealtime(0.05f);
+                }
+
                 // Fetch ability
                 Ability baseAbility = sveAbilities.FirstOrDefault(x => x.name.Trim().Equals(effectName.Trim()));
                 if(baseAbility == null)
@@ -82,6 +89,7 @@ namespace SVESimulator
                 yield return new WaitUntil(() => effectDone);
                 yield return new WaitForEndOfFrame();
             }
+            yield return new WaitUntil(() => !CardManager.Animator.IsAnimating);
             onComplete?.Invoke();
         }
 
