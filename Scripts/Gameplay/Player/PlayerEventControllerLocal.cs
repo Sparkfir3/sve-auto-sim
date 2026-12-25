@@ -150,6 +150,15 @@ namespace SVESimulator
             NetworkClient.Send(msg);
         }
 
+        public void WinGame()
+        {
+            EndGameMessage endGameMessage = new()
+            {
+                winnerPlayerIndex = playerInfo.netId
+            };
+            NetworkServer.SendToAll(endGameMessage);
+        }
+
         #endregion
 
         // ------------------------------

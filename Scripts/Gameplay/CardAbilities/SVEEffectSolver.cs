@@ -674,6 +674,8 @@ namespace SVESimulator
             // Confirmation timing
             if(isPlayerEffectSolver && playerNetId.isLocalPlayer)
             {
+                if(attackingCard.ownerPlayer.netId == playerNetId && damage > 0)
+                    SVEEffectPool.Instance.TriggerPendingEffects<SveOnDealDamageToLeaderTrigger>(gameState, attackingCard, attackingCard.ownerPlayer, _ => true, executeConfirmationTiming: false);
                 SVEEffectPool.Instance.CmdExecuteConfirmationTiming();
             }
         }

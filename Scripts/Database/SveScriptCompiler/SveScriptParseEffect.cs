@@ -559,6 +559,7 @@ namespace SVESimulator.SveScript
             { "MinusNextLeaderDamageThisTurn", new EffectParams("MinusNextLeaderDamageThisTurnEffect",  false, false, EffectParameterType.Amount) },
             { "RevealTop", new EffectParams("RevealTopDeckEffect",                                      false, false, EffectParameterType.CheckCardActions) },
             { "RollDice", new EffectParams("RollDiceEffect",                                            false, false, EffectParameterType.Amount) },
+            { "WinGame", new EffectParams("WinGameEffect",                                              false, false) },
 
             // ------------------------------
 

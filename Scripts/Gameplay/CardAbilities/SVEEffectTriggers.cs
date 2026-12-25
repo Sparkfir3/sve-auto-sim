@@ -125,6 +125,7 @@ namespace SVESimulator
     public class SveOnOtherCardAttackTrigger : SveTriggerWithFilter { }
 
     public class SveOnDealCombatDamageTrigger : SveTrigger { }
+    public class SveOnDealDamageToLeaderTrigger : SveTrigger { }
 
     public class SveOnTakeDamageTrigger : SveTrigger { }
     public class SveOnTakeCombatDamageTrigger : SveTrigger { }
