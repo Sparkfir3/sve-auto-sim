@@ -9,6 +9,10 @@ stats 4/5;
 
 text "[fanfare] Select any number of enemy followers on the field and deal X damage divided between them. X equals the total number of cards in your hand and EX area.";
 
+ability Fanfare {
+    effect DealDamageDivided(H+x()) to Fm(0,5);
+}
+
 // ------------------------------
 
 name C.C., Woodland Witch;
@@ -22,6 +26,10 @@ stats 4/5;
 
 text "(This card is treated as Cassiopeia.)
       [fanfare] Select any number of enemy followers on the field and deal X damage divided between them. X equals the total number of cards in your hand and EX area.";
+
+ability Fanfare {
+    effect DealDamageDivided(H+x()) to Fm(0,5);
+}
 
 // ------------------------------
 
@@ -37,6 +45,11 @@ stats 8/8;
 text "[evolve] [cost01]: Evolve this.
       When this follower deals attack damage to an enemy leader, you win the game.";
 
+evolve 1;
+ability OnDealDamageToLeader {
+    effect WinGame();
+}
+
 // ------------------------------
 
 name Deepwood Anomaly (Evolved);
@@ -49,6 +62,13 @@ stats 10/10;
 
 text "On Evolve: Select an enemy follower on the field and put it on the bottom of its owner's deck.
       When this follower deals attack damage to an enemy leader, you win the game.";
+
+ability OnEvolve {
+    effect BottomDeck() to TargetOpponentCard F;
+}
+ability OnDealDamageToLeader {
+    effect WinGame();
+}
 
 // ------------------------------
 
@@ -65,6 +85,18 @@ text "[evolve] [cost04]: Evolve this.
       Storm.
       [fanfare] Select any number of cards on your field. Return them to their owners' hands and give this follower [attack]+X/[defense]+X. X equals the number of cards in your hand.";
 
+evolve 4;
+keyword Storm;
+ability Fanfare {
+    effect Sequence(Return, Buff);
+}
+ability Spell name Return {
+    effect ReturnToHand() to TargetPlayerCard m(0,5);
+}
+ability Spell name Buff {
+    effect GiveStat(AtkDef, H) to Self;
+}
+
 // ------------------------------
 
 name King Elephant (Evolved);
@@ -79,6 +111,11 @@ text "Storm.
       On Evolve: Give this follower [attack]+X/[defense]+X. X equals the number of cards in your hand.
       This follower ignores Ward.";
 
+keywords Storm, IgnoreWard;
+ability OnEvolve {
+    effect GiveStat(AtkDef, H) to Self;
+}
+
 // ------------------------------
 
 name Fashionista Nelcha;
@@ -92,6 +129,20 @@ stats 2/3;
 
 text "[act] [engage]: Combo (3): Choose one of the following. (1) Select another follower on your field and give it [attack]+2/[defense]+2. (2) Select an enemy follower on the field and give it [attack]-2/[defense]-2.";
 
+ability Act {
+    cost (EngageSelf);
+    condition c(3) & [f(FX)|p(#F)];
+    effect ChooseFromList(Buff, Debuff);
+}
+ability Spell name Buff {
+    condition f(FX);
+    effect GiveStat(AtkDef, 2) to TargetPlayerCard FX;
+}
+ability Spell name Debuff {
+    condition p(#F);
+    effect GiveStat(AtkDef, -2) to TargetOpponentCard F;
+}
+
 // ------------------------------
 
 name Spring-Green Protection;
@@ -104,6 +155,21 @@ cost 1;
 
 text "[act] [cost01], [engage], bury this: Select a Forestcraft follower on your field and give it [defense]+1. Combo (3): Give it [attack]+1 more.
       When this card leaves the field, put a Fairy Wisp token into your EX area.";
+
+ability Act {
+    cost (PP, 1), (EngageSelf), (SendToCemetery, Self);
+    effect TargetForSequence(Defense, Combo) to TargetPlayerCard Fc(Forest);
+}
+ability Spell name Defense {
+    effect GiveStat(Def, 1) to AllPlayerCards;
+}
+ability Spell name Combo {
+    condition c(3);
+    effect GiveStat(Atk, 1) to AllPlayerCards;
+}
+ability OnLeaveField {
+    effect SummonToken("Fairy Wisp", ExArea, 1);
+}
 
 // ------------------------------
 
@@ -119,6 +185,21 @@ text "(This card is treated as Spring-Green Protection.)
       [act] [cost01], [engage], bury this: Select a Forestcraft follower on your field and give it [defense]+1. Combo (3): Give it [attack]+1 more.
       When this card leaves the field, put a Fairy Wisp token into your EX area.";
 
+ability Act {
+    cost (PP, 1), (EngageSelf), (SendToCemetery, Self);
+    effect TargetForSequence(Defense, Combo) to TargetPlayerCard Fc(Forest);
+}
+ability Spell name Defense {
+    effect GiveStat(Def, 1) to AllPlayerCards;
+}
+ability Spell name Combo {
+    condition c(3);
+    effect GiveStat(Atk, 1) to AllPlayerCards;
+}
+ability OnLeaveField {
+    effect SummonToken("Fairy Wisp", ExArea, 1);
+}
+
 // ------------------------------
 
 name Sukuna, Brave and Small;
@@ -131,6 +212,8 @@ cost 1;
 stats 1/1;
 
 text "[evolve] [cost01]: Evolve this.";
+
+evolve 1;
 
 // ------------------------------
 
@@ -145,6 +228,12 @@ stats 2/2;
 text "Storm.
       On Evolve: Combo (3): Give this follower [attack]+1/[defense]+1. Combo (5): Give [attack]+3/[defense]+3 instead.";
 
+keyword Storm;
+ability OnEvolve {
+    condition c(3);
+    effect GiveStat(AtkDef, 1c(5)3) to Self;
+}
+
 // ------------------------------
 
 name Dolorblade Demon;
@@ -158,6 +247,19 @@ stats 4/4;
 
 text "[fanfare] / [lastwords] Deal 1 damage to each enemy leader and enemy follower on the field.";
 
+ability Fanfare {
+    effect Sequence(Followers, Leader);
+}
+ability LastWords {
+    effect Sequence(Followers, Leader);
+}
+ability Spell name Followers {
+    effect DealDamage(1) to AllOpponentCards F;
+}
+ability Spell name Leader {
+    effect DealDamage(1) to OpponentLeader;
+}
+
 // ------------------------------
 
 name Elf Song;
@@ -169,6 +271,17 @@ rarity S;
 cost 2;
 
 text "Summon a Fairy token. Combo (3): Give each Forestcraft follower on your field [attack]+1/[defense]+1.";
+
+ability Spell {
+    effect Sequence(Fairy, Buff);
+}
+ability Spell name Fairy {
+    effect SummonToken(Fairy, Field, 1);
+}
+ability Spell name Buff {
+    condition c(3);
+    effect GiveStat(AtkDef, 1) to AllPlayerCards Fc(Forest);
+}
 
 // ------------------------------
 
@@ -183,6 +296,10 @@ stats 3/3;
 
 text "[fanfare] Search your deck for an amulet, reveal it, and add it to your hand.";
 
+ability Fanfare {
+    effect Search(1, A, Hand);
+}
+
 // ------------------------------
 
 name Fita the Gentle Elf;
@@ -196,6 +313,8 @@ stats 2/1;
 
 text "[evolve] [cost01]: Evolve this.";
 
+evolve 1;
+
 // ------------------------------
 
 name Fita the Gentle Elf (Evolved);
@@ -207,6 +326,16 @@ rarity B;
 stats 3/2;
 
 text "On Evolve: Give your leader [defense]+1. Draw a card.";
+
+ability OnEvolve {
+    effect Sequence(Defense, Draw);
+}
+ability Spell name Defense {
+    effect GiveStat(Def, 1) to Leader;
+}
+ability Spell name Draw {
+    effect Draw(1);
+}
 
 // ------------------------------
 
@@ -221,6 +350,10 @@ stats 2/3;
 
 text "Strike: Select an enemy follower on the field and give it [attack]-1.";
 
+ability Strike {
+    effect GiveStat(Atk, -1) to TargetOpponentCard F;
+}
+
 // ------------------------------
 
 name Beetle Warrior;
@@ -234,6 +367,17 @@ stats 3/4;
 
 text "[fanfare] Combo (3): Give this follower [attack]+1/[defense]+1 and Storm.";
 
+ability Fanfare {
+    condition c(3);
+    effect Sequence(Buff, Storm);
+}
+ability Spell name Buff {
+    effect GiveStat(AtkDef, 1) to Self;
+}
+ability Spell name Storm {
+    effect GiveKeyword(Storm) to Self;
+}
+
 // ------------------------------
 
 name Ivy Spellbomb;
@@ -245,6 +389,18 @@ rarity B;
 cost 3;
 
 text "Select an enemy follower on the field and deal it 5 damage. Combo (3): Deal 3 damage to its leader.";
+
+ability Spell {
+    condition p(#F);
+    effect Sequence(Damage, LeaderDamage);
+}
+ability Spell name Damage {
+    effect DealDamage(5) to TargetOpponentCard F;
+}
+ability Spell name LeaderDamage {
+    condition c(3);
+    effect DealDamage(3) to OpponentLeader;
+}
 
 // ------------------------------
 

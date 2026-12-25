@@ -9,6 +9,24 @@ stats 6/6;
 
 text "[act] [engage], discard a follower: Select an enemy follower on the field. Deal X damage to it and Y damage to its leader. X equals the discarded follower's cost. Y equals half the discarded follower's cost (rounded up).";
 
+ability Act {
+    cost (EngageSelf);
+    condition p(#F) & H(F);
+    effect Complex(
+        let x = payCost(Follower).firstMovedCard.getValue(P)
+        let y = [x/2] + [x%2]
+        performCostless Follower { amount = x }
+        perform Leader { amount = y }
+    );
+}
+ability Spell name Follower {
+    cost (Discard, 1, F), (IgnorePrompt);
+    effect DealDamage(_) to TargetOpponentCard F;
+}
+ability Spell name Leader {
+    effect DealDamage(_) to OpponentLeader;
+}
+
 // ------------------------------
 
 name Israfil;
@@ -24,6 +42,14 @@ text "[evolve] [cost01]: Evolve this.
       [fanfare] Give your leader [defense]+4.
       Strike: Deal 3 damage to each enemy follower on the field.";
 
+evolve 1;
+ability Fanfare {
+    effect GiveStat(Def, 4) to Leader;
+}
+ability Strike {
+    effect DealDamage(3) to AllOpponentCards F;
+}
+
 // ------------------------------
 
 name Israfil (Evolved);
@@ -35,6 +61,10 @@ rarity L;
 stats 10/10;
 
 text "Strike: Deal 5 damage to each enemy follower on the field.";
+
+ability Strike {
+    effect DealDamage(5) to AllOpponentCards F;
+}
 
 // ------------------------------
 
@@ -50,6 +80,9 @@ stats 3/4;
 text "[evolve] [cost02]: Evolve this.
       Ward.";
 
+evolve 2;
+keyword Ward;
+
 // ------------------------------
 
 name Grimnir, War Cyclone (Evolved);
@@ -62,6 +95,12 @@ stats 5/6;
 
 text "Ward.
       On Evolve: [cost04]: Deal 4 damage to each enemy leader and enemy follower on the field.";
+
+keyword Ward;
+ability OnEvolve {
+    cost (PP, 4);
+    effect DealDamage(4) to AllOpponentCardsAndLeader F;
+}
 
 // ------------------------------
 
@@ -76,6 +115,19 @@ stats 4/5;
 
 text "[fanfare] Select an engaged follower on your field. Give it [attack]+2/[defense]+2 and refresh it. For the rest of this turn, it can't attack enemies.";
 
+ability Fanfare {
+    effect TargetForSequence(Buff, Refresh, Lock) to TargetPlayerCard FN;
+}
+ability Spell name Buff {
+    effect GiveStat(AtkDef, 2) to AllPlayerCards;
+}
+ability Spell name Refresh {
+    effect Refresh() to AllPlayerCards;
+}
+ability Spell name Lock {
+    effect GiveKeywordEndOfTurn(CannotAttack) to AllPlayerCards;
+}
+
 // ------------------------------
 
 name Staircase to Paradise;
@@ -89,6 +141,16 @@ cost 1;
 text "Whenever a follower is put from your field into a cemetery, put a soul counter on this card.
       [act] [engage], bury this: Look at the top 5 cards of your deck. You may reveal up to 2 followers from among them and add them to your hand. Put the remaining cards on the bottom of your deck in any order. This ability can be activated if this card has at least 6 soul counters.";
 
+ability OnOtherFieldToCemetery {
+    filter F;
+    effect GiveCounter(Soul, 1) to Self;
+}
+ability Act {
+    condition r(Soul)>5;
+    cost (EngageSelf), (SendToCemetery, Self);
+    effect CheckTop(5, (Hand, F, 2), (BottomDeckAnyOrder));
+}
+
 // ------------------------------
 
 name Purehearted Singer;
@@ -101,6 +163,13 @@ cost 3;
 stats 1/2;
 
 text "[fanfare] / [lastwords] Draw a card.";
+
+ability Fanfare {
+    effect Draw(1);
+}
+ability LastWords {
+    effect Draw(1);
+}
 
 // ------------------------------
 
@@ -116,6 +185,11 @@ stats 2/1;
 text "[evolve] [cost01]: Evolve this.
       [fanfare] Search your deck for a Neutral follower that costs 1 play point and put it onto your field.";
 
+evolve 1;
+ability Fanfare {
+    effect Search(1, Fc(Neutral)p(1), Field);
+}
+
 // ------------------------------
 
 name Goblin Princess (Evolved);
@@ -127,6 +201,10 @@ rarity S;
 stats 3/2;
 
 text "On Evolve: Put a Goblin King token into your EX area.";
+
+ability OnEvolve {
+    effect SummonToken("Goblin King", ExArea, 1);
+}
 
 // ------------------------------
 
@@ -141,6 +219,17 @@ cost 1;
 text "[quick]
       Put a card from your hand on the bottom of your deck. Draw a card.";
 
+keyword Quick;
+ability Spell {
+    effect Sequence(Bottom, Draw);
+}
+ability Spell name Bottom {
+    effect DiscardToBottomDeck(1);
+}
+ability Spell name Draw {
+    effect Draw(1);
+}
+
 // ------------------------------
 
 name Owlcat;
@@ -154,6 +243,8 @@ stats 2/2;
 
 text "[evolve] [cost01]: Evolve this.";
 
+evolve 1;
+
 // ------------------------------
 
 name Owlcat (Evolved);
@@ -165,6 +256,10 @@ rarity B;
 stats 3/3;
 
 text "On Evolve: Select an enemy follower with 1 attack or less or 1 defense on the field and banish it.";
+
+ability OnEvolve {
+    effect Banish() to TargetOpponentCard Fa(m(0,1))|(Fd(1));
+}
 
 // ------------------------------
 
@@ -179,6 +274,13 @@ stats 3/3;
 
 text "[fanfare] / [lastwords] Select an enemy follower on the field and give it [attack]-3/[defense]-3.";
 
+ability Fanfare {
+    effect GiveStat(AtkDef, -3) to TargetOpponentCard F;
+}
+ability LastWords {
+    effect GiveStat(AtkDef, -3) to TargetOpponentCard F;
+}
+
 // ------------------------------
 
 name Night's Way;
@@ -191,5 +293,8 @@ cost 3;
 
 text "[act] [engage]: If there are no cards in your EX area, put the top card of your deck into your EX area.";
 
-// ------------------------------
-
+ability Act {
+    cost (EngageSelf);
+    condition x()=0;
+    effect TopDeckToEx(1);
+}

@@ -10,6 +10,20 @@ stats 3/4;
 text "[fanfare] If Overflow is active for you, give this follower [attack]+1/[defense]+1 and increase your maximum play points by 1.
       At the start of your end phase, give your leader [defense]+1. If Overflow is active for you, give [defense]+2 instead.";
 
+ability Fanfare {
+    condition o;
+    effect Sequence(Buff, MaxPP);
+}
+ability Spell name Buff {
+    effect GiveStat(AtkDef, 1) to Self;
+}
+ability Spell name MaxPP {
+    effect GiveStat(MaxPP, 1) to Leader;
+}
+ability StartEndPhase {
+    effect GiveStat(Def, 1o2) to Leader;
+}
+
 // ------------------------------
 
 name Kallen, Crimson Yaksha;
@@ -25,6 +39,20 @@ text "(This card is treated as Sibyl of the Waterwyrm.)
       [fanfare] If Overflow is active for you, give this follower [attack]+1/[defense]+1 and increase your maximum play points by 1.
       At the start of your end phase, give your leader [defense]+1. If Overflow is active for you, give [defense]+2 instead.";
 
+ability Fanfare {
+    condition o;
+    effect Sequence(Buff, MaxPP);
+}
+ability Spell name Buff {
+    effect GiveStat(AtkDef, 1) to Self;
+}
+ability Spell name MaxPP {
+    effect GiveStat(MaxPP, 1) to Leader;
+}
+ability StartEndPhase {
+    effect GiveStat(Def, 1o2) to Leader;
+}
+
 // ------------------------------
 
 name Python;
@@ -39,6 +67,11 @@ stats 6/7;
 text "[evolve] [cost01]: Evolve this.
       [fanfare] Select your deck for up to 10 cards and banish them.";
 
+evolve 1;
+ability Fanfare {
+    effect Search(10, , Banish);
+}
+
 // ------------------------------
 
 name Python (Evolved);
@@ -51,9 +84,14 @@ stats 8/9;
 
 text "On Evolve: Search your deck for up to 10 cards and banish them.";
 
+ability Fanfare {
+    effect Search(10, , Banish);
+}
+
 // ------------------------------
 
-name Lævateinn Dragon, Defense Form;
+name Laevateinn Dragon, Defense Form;
+name-alt Laevateinn Dragon;
 id BP04-061;
 class Dragon;
 type Evolved Follower;
@@ -64,11 +102,18 @@ stats 5/7;
 text "Ward.
       Reduce damage dealt to this follower by 1.
       At the start of your end phase, give your leader [defense]+3.
-      This follower's name is also Lævateinn Dragon.";
+      This follower's name is also Laevateinn Dragon.";
+
+keyword Ward;
+keywords DamageReduction1;
+ability StartEndPhase {
+    effect GiveStat(Def, 3) to Leader;
+}
 
 // ------------------------------
 
-name Lævateinn Dragon, Blast Form;
+name Laevateinn Dragon, Blast Form;
+name-alt Laevateinn Dragon;
 id BP04-062;
 class Dragon;
 type Evolved Follower;
@@ -78,7 +123,12 @@ stats 6/6;
 
 text "Intimidate.
       On Evolve: Deal X damage to each enemy follower on the field. X equals 2 times the number of Armed followers on your field.
-      This follower's name is also Lævateinn Dragon.";
+      This follower's name is also Laevateinn Dragon.";
+
+keyword Intimidate;
+ability OnEvolve {
+    effect DealDamage(f(t(Armed))*2) to AllOpponentCards F;
+}
 
 // ------------------------------
 
@@ -94,6 +144,27 @@ stats 1/5;
 text "[fanfare] If Overflow is active for you, give this follower [attack]+1/[defense]+1 and Intimidate.
       Whenever another Dragoncraft follower that costs 3 play points or less is put onto your field, select an enemy follower on the field. Deal 2 damage to it and 1 damage to its leader.";
 
+ability Fanfare {
+    condition o;
+    effect Sequence(Buff, Intimidate);
+}
+ability Spell name Buff {
+    effect GiveStat(AtkDef, 1) to Self;
+}
+ability Spell name Intimidate {
+    effect GiveKeyword(Intimidate) to Self;
+}
+ability OnOtherEnterField {
+    filter Fc(Dragon)Fp(m(0,3));
+    effect TargetForSequence(Damage, LeaderDamage) to TargetOpponentCard F;
+}
+ability Spell name Damage {
+    effect DealDamage(2) to AllOpponentCards;
+}
+ability Spell name LeaderDamage {
+    effect DealDamage(1) to OpponentLeader;
+}
+
 // ------------------------------
 
 name Star Phoenix;
@@ -108,6 +179,15 @@ stats 2/2;
 text "[evolve] [cost01]: Evolve this.
       During your turn, when you play a Dragoncraft spell, [cost01]: Put this card from your cemetery onto your field.";
 
+evolve 1;
+// TODO - trigger from cemetery
+ability OnPlaySpell {
+    filter c(Dragon);
+    condition <<t;
+    cost (PP, 1);
+    effect CemeteryToField(1, n(Star Phoenix));
+}
+
 // ------------------------------
 
 name Star Phoenix (Evolved);
@@ -119,6 +199,10 @@ rarity G;
 stats 4/4;
 
 text "Strike: Select an enemy follower on the field and deal it 2 damage.";
+
+ability Strike {
+    effect DealDamage(2) to TargetOpponentCard F;
+}
 
 // ------------------------------
 
@@ -133,6 +217,24 @@ cost 5;
 text "[quick]
       You may play this card for 5 more play points.
       Select an enemy follower on the field and banish it. If you played this card for 5 more play points, instead of banishing that follower, banish each enemy follower on the field.";
+
+keyword Quick;
+ability Spell {
+    effect Complex(
+        let x = mayPayCost(AddtlCost).playPoints
+        performIf x>0 then All else Target
+    );
+}
+ability Spell name Target {
+    effect Banish() to TargetOpponentCard F;
+}
+ability Spell name All {
+    effect Banish() to AllOpponentCards F;
+}
+ability Spell name AddtlCost {
+    cost (PP, 5), (IgnorePrompt);
+    effect Sequence();
+}
 
 // ------------------------------
 
@@ -149,6 +251,24 @@ text "(This card is treated as Lightning Blast.)
       You may play this card for 5 more play points.
       Select an enemy follower on the field and banish it. If you played this card for 5 more play points, instead of banishing that follower, banish each enemy follower on the field.";
 
+keyword Quick;
+ability Spell {
+    effect Complex(
+        let x = mayPayCost(AddtlCost).playPoints
+        performIf x>0 then All else Target
+    );
+}
+ability Spell name Target {
+    effect Banish() to TargetOpponentCard F;
+}
+ability Spell name All {
+    effect Banish() to AllOpponentCards F;
+}
+ability Spell name AddtlCost {
+    cost (PP, 5), (IgnorePrompt);
+    effect Sequence();
+}
+
 // ------------------------------
 
 name Venomous Pucewyrm;
@@ -163,6 +283,13 @@ stats 6/7;
 text "[fanfare] Discard a card.
       At the start of your main phase, discard a card.";
 
+ability Fanfare {
+    cost (Discard, 1);
+}
+ability StartMainPhase {
+    cost (Discard, 1);
+}
+
 // ------------------------------
 
 name Cetus;
@@ -176,6 +303,8 @@ stats 5/5;
 
 text "[evolve] [cost01]: Evolve this.";
 
+evolve 1;
+
 // ------------------------------
 
 name Cetus (Evolved);
@@ -187,6 +316,16 @@ rarity S;
 stats 6/6;
 
 text "On Evolve: Destroy each of the lowest-cost enemy followers on the field.";
+
+ability OnEvolve {
+    effect Complex(
+        let x = getAllOpponentCards(F).minValue(P)
+        perform Destroy { addFilter = p(x) }
+    );
+}
+ability Spell name Destroy {
+    effect Destroy() to AllOpponentCards F;
+}
 
 // ------------------------------
 
@@ -201,6 +340,15 @@ cost 2;
 text "When this card is discarded, you may put it into your EX area.
       ----------
       Select an enemy follower on the field and deal it 3 damage.";
+
+ability Spell {
+    condition p(#F);
+    effect DealDamage(3) to TargetOpponentCard F;
+}
+ability OnDiscarded {
+    cost (Optional);
+    effect SendToExArea() to TriggerCard;
+}
 
 // ------------------------------
 
@@ -217,6 +365,15 @@ text "(This card is treated as Dragonewt Fist.)
       ----------
       Select an enemy follower on the field and deal it 3 damage.";
 
+ability Spell {
+    condition p(#F);
+    effect DealDamage(3) to TargetOpponentCard F;
+}
+ability OnDiscarded {
+    cost (Optional);
+    effect SendToExArea() to TriggerCard;
+}
+
 // ------------------------------
 
 name Dragonrearer Matilda;
@@ -229,6 +386,11 @@ cost 1;
 stats 1/2;
 
 text "[act] [cost01], [engage], bury this: Look at the top 3 cards of your deck. You may reveal a Dragoncraft follower that costs 3 play points or less from among them and add it to your hand. Put the remaining cards on the bottom of your deck in any order.";
+
+ability Act {
+    cost (PP, 1), (EngageSelf), (SendToCemetery, Self);
+    effect CheckTop(3, (Hand, Fc(Dragon)p(m(0,3)), 1), (BottomDeckAnyOrder));
+}
 
 // ------------------------------
 
@@ -244,6 +406,15 @@ stats 0/1;
 text "Ward.
       [fanfare] Summon a Megalorca token. If Overflow is active for you, give it Storm.";
 
+keyword Ward;
+ability Fanfare {
+    effect SummonTokenAndTarget(Megalorca, Field, 1, Storm);
+}
+ability Spell name Storm {
+    condition o;
+    effect GiveKeyword(Storm) to AllPlayerCards;
+}
+
 // ------------------------------
 
 name Hippocampus;
@@ -257,6 +428,9 @@ stats 1/5;
 
 text "[evolve] [cost04]: Evolve this.
       Ward.";
+
+evolve 4;
+keyword Ward;
 
 // ------------------------------
 
@@ -282,6 +456,11 @@ stats 6/7;
 text "Rush.
       Whenever this follower takes damage, give it [attack]+2/[defense]+2.";
 
+keyword Rush;
+ability OnTakeDamage {
+    effect GiveStat(AtkDef, 2) to Self;
+}
+
 // ------------------------------
 
 name Dragon's Nest;
@@ -293,6 +472,18 @@ rarity B;
 cost 1;
 
 text "[act] [engage], bury this: Give your leader [defense]+2. If Overflow is active for you, draw a card.";
+
+ability Act {
+    cost (EngageSelf), (SendToCemetery, Self);
+    effect Sequence(Defense, Draw);
+}
+ability Spell name Defense {
+    effect GiveStat(Def, 2) to Leader;
+}
+ability Spell name Draw {
+    condition o;
+    effect Draw(1);
+}
 
 // ------------------------------
 

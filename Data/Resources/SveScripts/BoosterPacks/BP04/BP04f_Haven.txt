@@ -10,6 +10,11 @@ stats 3/5;
 text "Ward.
       [fanfare] Search your deck for a Havencraft follower with a different name from this card that costs less than your maximum play points and put it onto your field.";
 
+keyword Ward;
+ability Fanfare {
+    effect Search(1, Fc(Haven)!n(Aether of the White Wing)p(m(0,#(maxPlayPoints)-1)), Field);
+}
+
 // ------------------------------
 
 name Dark Jeanne;
@@ -24,6 +29,17 @@ stats 5/5;
 text "[evolve] [cost01]: Evolve this.
       [fanfare] Deal 2 damage to each other follower on the field. Give each other follower on your field [attack]+2.";
 
+evolve 1;
+ability Fanfare {
+    effect Sequence(Damage, Buff);
+}
+ability Spell name Damage {
+    effect DealDamage(2) to AllCards FX;
+}
+ability Spell name Buff {
+    effect GiveStat(Atk, 2) to AllPlayerCards FX;
+}
+
 // ------------------------------
 
 name Dark Jeanne (Evolved);
@@ -35,6 +51,17 @@ rarity L;
 stats 6/6;
 
 text "On Evolve: If your leader's [defense] is at least 5, select an enemy follower on the field. Deal 4 damage to it and each leader.";
+
+ability OnEvolve {
+    condition L>4;
+    effect TargetForSequence(Damage, Leaders) to TargetOpponentCard F;
+}
+ability Spell name Damage {
+    effect DealDamage(4) to AllOpponentCards;
+}
+ability Spell name Leaders {
+    effect DealDamage(4) to AllLeaders;
+}
 
 // ------------------------------
 
@@ -50,6 +77,20 @@ stats 3/3;
 text "[evolve] [cost01]: Evolve this.
       [fanfare] Deal 2 damage to your leader. Put the top 2 cards of your deck into your cemetery. Draw a card.";
 
+evolve 1;
+ability Fanfare {
+    effect Sequence(Damage, Mill, Draw);
+}
+ability Spell name Damage {
+    effect DealDamage(2) to Leader;
+}
+ability Spell name Mill {
+    effect Mill(2);
+}
+ability Spell name Draw {
+    effect Draw(1);
+}
+
 // ------------------------------
 
 name Zoe, Princess of Goldenia (Evolved);
@@ -61,6 +102,10 @@ rarity G;
 stats 4/4;
 
 text "On Evolve: Select an enemy follower on the field and banish it.";
+
+ability OnEvolve {
+    effect Banish() to TargetOpponentCard F;
+}
 
 // ------------------------------
 
@@ -75,6 +120,10 @@ stats 2/2;
 
 text "[fanfare] For the rest of this turn, your leader and each follower currently on your field (including this one) have "This doesn't take ability damage."";
 
+ability Fanfare {
+    effect GiveKeywordEndOfTurn(DoesNotTakeAbilityDamage) to AllPlayerCardsAndLeader F;
+}
+
 // ------------------------------
 
 name Globe of the Starways;
@@ -87,6 +136,20 @@ cost 2;
 
 text "[fanfare] Search your deck for an amulet, reveal it, and add it to your hand.
       [quick] [act] [cost02], [engage], bury this: Give your leader [defense]+1. Draw a card.";
+
+ability Fanfare {
+    effect Search(1, A, Hand);
+}
+ability Act {
+    cost (Quick), (PP, 2), (EngageSelf), (SendToCemetery, Self);
+    effect Sequence(Defense, Draw);
+}
+ability Spell name Defense {
+    effect GiveStat(Def, 1) to Leader;
+}
+ability Spell name Draw {
+    effect Draw(1);
+}
 
 // ------------------------------
 
@@ -102,6 +165,20 @@ text "(This card is treated as Globe of the Starways.)
       [fanfare] Search your deck for an amulet, reveal it, and add it to your hand.
       [quick] [act] [cost02], [engage], bury this: Give your leader [defense]+1. Draw a card.";
 
+ability Fanfare {
+    effect Search(1, A, Hand);
+}
+ability Act {
+    cost (Quick), (PP, 2), (EngageSelf), (SendToCemetery, Self);
+    effect Sequence(Defense, Draw);
+}
+ability Spell name Defense {
+    effect GiveStat(Def, 1) to Leader;
+}
+ability Spell name Draw {
+    effect Draw(1);
+}
+
 // ------------------------------
 
 name Star Priestess;
@@ -116,6 +193,22 @@ stats 3/3;
 text "[evolve] Banish an amulet on your field: Evolve this.
       [fanfare] Engage 2 amulets on your field: Select an enemy follower on the field. Deal it 3 damage and give your leader [defense]+3.";
 
+ability Act name Evolve {
+    cost (Banish, TargetPlayerCard, A);
+    effect Evolve();
+}
+ability Fanfare {
+    cost (Engage, TargetPlayerCard, Am(2,2));
+    condition p(#F);
+    effect TargetForSequence(Damage, Defense) to TargetOpponentCard F;
+}
+ability Spell name Damage {
+    effect DealDamage(3) to AllOpponentCards;
+}
+ability Spell name Defense {
+    effect GiveStat(Def, 3) to Leader;
+}
+
 // ------------------------------
 
 name Star Priestess (Evolved);
@@ -127,6 +220,10 @@ rarity S;
 stats 4/4;
 
 text "On Evolve: Select an amulet in your cemetery and put it onto your field.";
+
+ability OnEvolve {
+    effect CemeteryToField(1, A);
+}
 
 // ------------------------------
 
@@ -142,6 +239,19 @@ stats 5/5;
 text "Rush.
       Once per turn, when an amulet you control leaves the field, give this follower [attack]+2/[defense]+2 and Assail.";
 
+keyword Rush;
+ability OnOtherLeaveField {
+    filter A;
+    cost (OncePerTurn);
+    effect Sequence(Buff, Assail);
+}
+ability Spell name Buff {
+    effect GiveStat(AtkDef, 2) to Self;
+}
+ability Spell name Assail {
+    effect GiveKeyword(Assail) to Self;
+}
+
 // ------------------------------
 
 name Star Torrent;
@@ -154,6 +264,18 @@ cost 4;
 
 text "[quick]
       Deal 3 damage to each engaged enemy follower on the field. If there is an amulet on your field, give your leader [defense]+2.";
+
+keyword Quick;
+ability Spell {
+    effect Sequence(Damage, Defense);
+}
+ability Spell name Damage {
+    effect DealDamage(3) to AllOpponentCards FN;
+}
+ability Spell name Defense {
+    condition f(A)>0;
+    effect GiveStat(Def, 2) to Leader;
+}
 
 // ------------------------------
 
@@ -168,6 +290,17 @@ stats 3/4;
 
 text "[fanfare] Engage 2 amulets on your field: Draw 2 cards. Discard a card.";
 
+ability Fanfare {
+    cost (Engage, TargetPlayerCard, Am(2,2));
+    effect Sequence(Draw, Discard);
+}
+ability Spell name Draw {
+    effect Draw(2);
+}
+ability Spell name Discard {
+    effect Discard(1);
+}
+
 // ------------------------------
 
 name Sister of Punishment;
@@ -180,6 +313,12 @@ cost 2;
 stats 2/3;
 
 text "Once per turn, when an amulet you control leaves the field, select an enemy follower on the field and deal it 2 damage.";
+
+ability OnOtherLeaveField {
+    filter A;
+    cost (OncePerTurn);
+    effect DealDamage(2) to TargetOpponentCard F;
+}
 
 // ------------------------------
 
@@ -194,6 +333,8 @@ stats 2/2;
 
 text "[evolve] [cost01]: Evolve this.";
 
+evolve 1;
+
 // ------------------------------
 
 name Mist Shaman (Evolved);
@@ -205,6 +346,10 @@ rarity B;
 stats 3/3;
 
 text "On Evolve: Select another follower on your field and give it Aura.";
+
+ability OnEvolve {
+    effect GiveKeyword(Aura) to TargetPlayerCard FX;
+}
 
 // ------------------------------
 
@@ -220,6 +365,11 @@ stats 4/4;
 text "Ward.
       At the start of your end phase, give this follower [defense]+2.";
 
+keyword Ward;
+ability StartEndPhase {
+    effect GiveStat(Def, 2) to Self;
+}
+
 // ------------------------------
 
 name Candelabra of Prayers;
@@ -231,6 +381,12 @@ rarity B;
 cost 1;
 
 text "Once per turn, when another amulet is put onto your field, give your leader [defense]+1.";
+
+ability OnOtherEnterField {
+    filter A;
+    cost (OncePerTurn);
+    effect GiveStat(Def, 1) to Leader;
+}
 
 // ------------------------------
 

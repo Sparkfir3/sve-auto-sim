@@ -10,6 +10,14 @@ stats 4/4;
 text "[evolve] [cost02]: Evolve this.
       [fanfare] You may put a follower from your hand onto your field. Its Fanfare abilities can't be performed. For the rest of this turn, it can't attack enemies.";
 
+evolve 2;
+ability Fanfare {
+    effect HandToFieldNoFanfareAndTarget(m(0,1), F, CannotAttack);
+}
+ability Spell name CannotAttack {
+    effect GiveKeywordEndOfTurn(CannotAttack) to AllPlayerCards F;
+}
+
 // ------------------------------
 
 name Wordwielder Ginger (Evolved);
@@ -21,6 +29,13 @@ rarity L;
 stats 6/6;
 
 text "On Evolve: You may put any number of followers from your hand onto your field. Their Fanfare abilities can't be performed. For the rest of this turn, they can't attack enemies.";
+
+ability OnEvolve {
+    effect HandToFieldNoFanfareAndTarget(m(0,1), F, CannotAttack);
+}
+ability Spell name CannotAttack {
+    effect GiveKeywordEndOfTurn(CannotAttack) to AllPlayerCards F;
+}
 
 // ------------------------------
 
@@ -34,6 +49,10 @@ cost 7;
 stats 7/7;
 
 text "[fanfare] Spellchain (10): Deal 5 damage to each enemy leader and enemy follower on the field. SC (20): Deal 10 damage instead. SC (30): Deal 30 damage instead.";
+
+ability Fanfare {
+    effect DealDamage(0s(10)[5s(20)[10s(30)30]]) to AllOpponentCardsAndLeader F;
+}
 
 // ------------------------------
 
@@ -49,6 +68,13 @@ stats 3/3;
 text "[fanfare] Look at the top 4 cards of your deck. Add one of them to your hand, put one into your cemetery, put one on top of your deck, and put one on the bottom of your deck.
       Strike: Look at the top card of your deck. You may put it into your cemetery.";
 
+ability Fanfare {
+    effect CheckTop(4, (Hand, 1), (Cemetery, 1), (TopDeck, 1), (BottomDeck, 1));
+}
+ability Strike {
+    effect CheckTop(1, (Cemetery, m(0,1)));
+}
+
 // ------------------------------
 
 name Europa;
@@ -63,6 +89,18 @@ stats 1/3;
 text "[evolve] [cost02]: Evolve this.
       [fanfare] Select a faceup Europa in your evolve deck. Turn it facedown and give this follower [attack]+1/[defense]+1.";
 
+evolve 2;
+ability Fanfare {
+    condition #(evolveDeckFaceUp,n(Europa));
+    effect Sequence(Flip, Buff);
+}
+ability Spell name Flip {
+    effect FlipEvolveDeckFaceDown(n(Europa), 1);
+}
+ability Spell name Buff {
+    effect GiveStat(AtkDef, 1) to Self;
+}
+
 // ------------------------------
 
 name Europa (Evolved);
@@ -74,6 +112,8 @@ rarity G;
 stats 3/5;
 
 text "Storm. Bane. Ward.";
+
+keywords Storm, Bane, Ward;
 
 // ------------------------------
 
@@ -87,6 +127,18 @@ cost 2;
 
 text "[quick]
       Look at the top 5 cards of your deck. You may reveal a Runecraft follower from among them and add it to your hand. Put the remaining cards on the bottom of your deck in any order. Spellchain (10): Recover 1 play point.";
+
+keyword Quick;
+ability Spell {
+    effect Sequence(Check, PP);
+}
+ability Spell name Check {
+    effect CheckTop(5, (Hand, Fc(Rune), 1), (BottomDeckAnyOrder));
+}
+ability Spell name PP {
+    condition s(10);
+    effect GiveStat(PP, 1) to Leader;
+}
 
 // ------------------------------
 
@@ -102,6 +154,18 @@ text "(This card is treated as Chain of Calling.)
       [quick]
       Look at the top 5 cards of your deck. You may reveal a Runecraft follower from among them and add it to your hand. Put the remaining cards on the bottom of your deck in any order. Spellchain (10): Recover 1 play point.";
 
+keyword Quick;
+ability Spell {
+    effect Sequence(Check, PP);
+}
+ability Spell name Check {
+    effect CheckTop(5, (Hand, Fc(Rune), 1), (BottomDeckAnyOrder));
+}
+ability Spell name PP {
+    condition s(10);
+    effect GiveStat(PP, 1) to Leader;
+}
+
 // ------------------------------
 
 name Freshman Lou;
@@ -114,6 +178,10 @@ cost 2;
 stats 1/2;
 
 text "[fanfare] Search your deck for a spell that costs 1 play point, reveal it, and add it to your hand.";
+
+ability Fanfare {
+    effect Search(1, Sp(1), Hand);
+}
 
 // ------------------------------
 
@@ -129,6 +197,12 @@ stats 2/2;
 text "[evolve] [cost02]: Evolve this.
       [lastwords], Earth Rite: Put this follower onto its owner's field.";
 
+evolve 2;
+ability LastWords {
+    cost (EarthRite);
+    effect CemeteryToField() to TriggerCard;
+}
+
 // ------------------------------
 
 name Magic Illusionist (Evolved);
@@ -140,6 +214,11 @@ rarity S;
 stats 4/4;
 
 text "[lastwords], Earth Rite: Put this follower onto its owner's field.";
+
+ability LastWords {
+    cost (EarthRite);
+    effect CemeteryToField() to TriggerCard;
+}
 
 // ------------------------------
 
@@ -153,6 +232,23 @@ cost 3;
 
 text "Give your leader [defense]+3. Draw a card. Earth Rite: Draw 2 instead.";
 
+ability Spell {
+    effect Sequence(Defense, DrawChoice);
+}
+ability Spell name Defense {
+    effect GiveStat(Def, 3) to Leader;
+}
+ability Spell name DrawChoice {
+    effect ChooseFromList(Draw, EarthRite);
+}
+ability Spell name Draw {
+    effect Draw(1);
+}
+ability Spell name EarthRite {
+    cost (EarthRite);
+    effect Draw(2);
+}
+
 // ------------------------------
 
 name Show of Loyalty;
@@ -165,6 +261,23 @@ cost 3;
 
 text "(This card is treated as Concentration.)
       Give your leader [defense]+3. Draw a card. Earth Rite: Draw 2 instead.";
+
+ability Spell {
+    effect Sequence(Defense, DrawChoice);
+}
+ability Spell name Defense {
+    effect GiveStat(Def, 3) to Leader;
+}
+ability Spell name DrawChoice {
+    effect ChooseFromList(Draw, EarthRite);
+}
+ability Spell name Draw {
+    effect Draw(1);
+}
+ability Spell name EarthRite {
+    cost (EarthRite);
+    effect Draw(2);
+}
 
 // ------------------------------
 
@@ -180,6 +293,12 @@ stats 2/2;
 text "[evolve] [cost01]: Evolve this.
       [fanfare] If there is a spell in the cemetery, give your leader [defense]+2.";
 
+evolve 1;
+ability Fanfare {
+    condition y(S)>0;
+    effect GiveStat(Def, 2) to Leader;
+}
+
 // ------------------------------
 
 name Dazzling Healer (Evolved);
@@ -191,6 +310,11 @@ rarity B;
 stats 3/3;
 
 text "On Evolve: Spellchain (5) - Give your leader [defense]+2.";
+
+ability OnEvolve {
+    condition s(5);
+    effect GiveStat(Def, 2) to Leader;
+}
 
 // ------------------------------
 
@@ -206,6 +330,12 @@ stats 3/3;
 text "Intimidate.
       [fanfare] Earth Rite: Give this follower [attack]+2/[defense]+1.";
 
+keyword Intimidate;
+ability Fanfare {
+    cost (EarthRite);
+    effect GiveStat(AtkDef, 2, 1) to Self;
+}
+
 // ------------------------------
 
 name Astrologist of the Mist;
@@ -219,6 +349,12 @@ stats 5/5;
 
 text "Ward.
       [fanfare] Earth Rite: Give each follower on your field [attack]+1/[defense]+1.";
+
+keyword Ward;
+ability Fanfare {
+    cost (EarthRite);
+    effect GiveStat(AtkDef, 1) to AllPlayerCards F;
+}
 
 // ------------------------------
 
@@ -234,6 +370,16 @@ stats 1/1;
 text "Rush.
       [fanfare] / [lastwords] Discard a spell: Draw a card.";
 
+keyword Rush;
+ability Fanfare {
+    cost (Discard, 1, S);
+    effect Draw(1);
+}
+ability LastWords {
+    cost (Discard, 1, S);
+    effect Draw(1);
+}
+
 // ------------------------------
 
 name Starseer's Telescope;
@@ -246,6 +392,11 @@ cost 0;
 
 text "Stack.
       [fanfare] Look at the top card of your deck.";
+
+keyword Stack;
+ability Fanfare {
+    effect CheckTop(1, (TopDeckSameOrder));
+}
 
 // ------------------------------
 

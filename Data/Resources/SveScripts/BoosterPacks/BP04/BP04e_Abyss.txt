@@ -10,6 +10,16 @@ stats 3/3;
 text "[act] [cost00]: Summon a Serpent token. This ability can be activated once per turn.
       [quick] [act] [engage], put 2 cards named Serpent from your field into their owners' cemeteries: Select an enemy follower on the field and destroy it.";
 
+ability Act name Summon {
+    cost (PP, 0), (OncePerTurn);
+    effect SummonToken(Serpent, Field, 1);
+}
+ability Act name Destroy {
+    cost (Quick), (EngageSelf), (SendToCemetery, TargetPlayerCard, n(Serpent)m(2,2));
+    condition p(#F);
+    effect Destroy() to TargetOpponentCard F;
+}
+
 // ------------------------------
 
 name Howling Demon;
@@ -24,6 +34,11 @@ stats 5/4;
 text "[evolve] [cost03]: Evolve this.
       [fanfare] Select an enemy follower on the field and deal it 4 damage. If Sanguine is active for you, deal 8 damage instead.";
 
+evolve 3;
+ability Fanfare {
+    effect DealDamage(4g8) to TargetOpponentCard F;
+}
+
 // ------------------------------
 
 name Howling Demon (Evolved);
@@ -37,6 +52,12 @@ stats 7/6;
 text "Storm.
       On Evolve: If Sanguine is active for you, give your leader [defense]+5.";
 
+keyword Storm;
+ability OnEvolve {
+    condition g;
+    effect GiveStat(Def, 5) to Leader;
+}
+
 // ------------------------------
 
 name Demonlord Eachtar;
@@ -48,8 +69,22 @@ rarity G;
 cost 7;
 stats 5/6;
 
-text "[fanfare] Necrocharge (10): Select up to 2 Abysscraft followers that cost 2 play points or less in your cemetery and put them onto your field. Give each other follower on your field [attack]+1/[defense]+1. NC (20): Give [attack]+3/[defense]+3  instead.
+text "[fanfare] Necrocharge (10): Select up to 2 Abysscraft followers that cost 2 play points or less in your cemetery and put them onto your field. Give each other follower on your field [attack]+1/[defense]+1. NC (20): Give [attack]+3/[defense]+3 instead.
       While this card is on your field, each Abysscraft follower on your field has Rush.";
+
+ability Fanfare {
+    condition n(10);
+    effect Sequence(Summon, Buff);
+}
+ability Spell name Summon {
+    effect CemeteryToField(m(0,2), Fc(Abyss)p(m(0,2)));
+}
+ability Spell name Buff {
+    effect GiveStat(AtkDef, 1n(20)3) to AllPlayerCards Fc(Abyss)X;
+}
+ability Passive {
+    effect GiveKeyword(Rush, WhileOnField) to AllPlayerCards Fc(Abyss);
+}
 
 // ------------------------------
 
@@ -66,6 +101,20 @@ text "(This card is treated as Demonlord Eachtar.)
       [fanfare] Necrocharge (10): Select up to 2 Abysscraft followers that cost 2 play points or less in your cemetery and put them onto your field. Give each other follower on your field [attack]+1/[defense]+1. NC (20): Give [attack]+3/[defense]+3  instead.
       While this card is on your field, each Abysscraft follower on your field has Rush.";
 
+ability Fanfare {
+    condition n(10);
+    effect Sequence(Summon, Buff);
+}
+ability Spell name Summon {
+    effect CemeteryToField(m(0,2), Fc(Abyss)p(m(0,2)));
+}
+ability Spell name Buff {
+    effect GiveStat(AtkDef, 1n(20)3) to AllPlayerCards Fc(Abyss)X;
+}
+ability Passive {
+    effect GiveKeyword(Rush, WhileOnField) to AllPlayerCards Fc(Abyss);
+}
+
 // ------------------------------
 
 name Stheno;
@@ -81,6 +130,15 @@ text "[evolve] [cost01]: Evolve this.
       [fanfare] Summon a Serpent token.
       Whenever a Serpent is put onto your field, select an enemy follower on the field and deal it 2 damage.";
 
+evolve 1;
+ability Fanfare {
+    effect SummonToken(Serpent, Field, 1);
+}
+ability OnOtherEnterField {
+    filter n(Serpent);
+    effect DealDamage(2) to TargetOpponentCard F;
+}
+
 // ------------------------------
 
 name Stheno (Evolved);
@@ -94,6 +152,14 @@ stats 4/5;
 text "On Evolve: Summon a Serpent token.
       Whenever a Serpent is put onto your field, select an enemy follower on the field and deal it 2 damage.";
 
+ability OnEvolve {
+    effect SummonToken(Serpent, Field, 1);
+}
+ability OnOtherEnterField {
+    filter n(Serpent);
+    effect DealDamage(2) to TargetOpponentCard F;
+}
+
 // ------------------------------
 
 name Trial of the Gorgons;
@@ -105,6 +171,10 @@ rarity G;
 cost 7;
 
 text "Search your deck for a Venomfang Medusa, Stheno, and Euryale and put them onto your field.";
+
+ability Spell {
+    effect SearchMultiFilter(Field, 1, n(Venomfang Medusa), 1, n(Stheno), 1, n(Euryale));
+}
 
 // ------------------------------
 
@@ -120,6 +190,12 @@ stats 3/5;
 text "[evolve] [cost01]: Evolve this.
       During your turn, whenever this follower takes damage, select an enemy follower on the field and deal it 3 damage.";
 
+evolve 1;
+ability OnTakeDamage {
+    condition <<t;
+    effect DealDamage(3) to TargetOpponentCard F;
+}
+
 // ------------------------------
 
 name Fenrir (Evolved);
@@ -131,6 +207,11 @@ rarity S;
 stats 4/6;
 
 text "During your turn, whenever this follower takes damage, select an enemy follower on the field and deal it 3 damage.";
+
+ability OnTakeDamage {
+    condition <<t;
+    effect DealDamage(3) to TargetOpponentCard F;
+}
 
 // ------------------------------
 
@@ -146,6 +227,13 @@ stats 2/2;
 text "[fanfare] Put a Serpent token into your EX area.
       While this card is on your field, each Venomfang Medusa and Stheno on your field has Aura.";
 
+ability Fanfare {
+    effect SummonToken(Serpent, ExArea, 1);
+}
+ability Passive {
+    effect GiveKeyword(Aura, WhileOnField) to AllPlayerCards n(Venomfang Medusa,Stheno);
+}
+
 // ------------------------------
 
 name Grave Desecration;
@@ -158,6 +246,15 @@ cost 1;
 
 text "[fanfare] Put the top 2 cards of your deck into your cemetery.
       [act] [cost02], [engage], bury this: Select a Departed follower in your cemetery and add it to your hand.";
+
+ability Fanfare {
+    effect Mill(2);
+}
+ability Act {
+    cost (PP, 2), (EngageSelf), (SendToCemetery, Self);
+    condition y(Ft(Departed));
+    effect Salvage(1, Ft(Departed));
+}
 
 // ------------------------------
 
@@ -172,6 +269,15 @@ cost 1;
 text "(This card is treated as Grave Desecration.)
       [fanfare] Put the top 2 cards of your deck into your cemetery.
       [act] [cost02], [engage], bury this: Select a Departed follower in your cemetery and add it to your hand.";
+
+ability Fanfare {
+    effect Mill(2);
+}
+ability Act {
+    cost (PP, 2), (EngageSelf), (SendToCemetery, Self);
+    condition y(Ft(Departed));
+    effect Salvage(1, Ft(Departed));
+}
 
 // ------------------------------
 
@@ -188,6 +294,15 @@ text "Ward.
       [fanfare] [cost02]: Search your deck for a Demonic Drummer and put it onto your field.
       [lastwords] Give your leader [defense]+1.";
 
+keyword Ward;
+ability Fanfare {
+    cost (PP, 2);
+    effect Search(1, n(Demonic Drummer), Field);
+}
+ability LastWords {
+    effect GiveStat(Def, 1) to Leader;
+}
+
 // ------------------------------
 
 name Castor;
@@ -200,6 +315,11 @@ cost 3;
 stats 3/4;
 
 text "[lastwords] [cost02]: Put this follower onto its owner's field.";
+
+ability LastWords {
+    cost (PP, 2);
+    effect CemeteryToField() to TriggerCard;
+}
 
 // ------------------------------
 
@@ -214,6 +334,11 @@ stats 2/2;
 
 text "[evolve] Banish 2 cards in your cemetery: Evolve this.";
 
+ability Act name Evolve {
+    cost (BanishFromCemetery, 2);
+    effect Evolve() to Self;
+}
+
 // ------------------------------
 
 name Frogbat (Evolved);
@@ -225,6 +350,16 @@ rarity B;
 stats 3/3;
 
 text "At the start of your end phase, give this follower and your leader [defense]+1.";
+
+ability StartEndPhase {
+    effect Sequence(Follower, Leader);
+}
+ability Spell name Follower {
+    effect GiveStat(Def, 1) to Self;
+}
+ability Spell name Leader {
+    effect GiveStat(Def, 1) to Leader;
+}
 
 // ------------------------------
 
@@ -240,6 +375,11 @@ stats 2/2;
 text "Bane.
       Strike: Deal 1 damage to each leader.";
 
+keyword Bane;
+ability Strike {
+    effect DealDamage(1) to AllLeaders;
+}
+
 // ------------------------------
 
 name Venomous Bite;
@@ -251,6 +391,18 @@ rarity B;
 cost 1;
 
 text "Summon a Serpent token. If there is a Gorgon follower on your field, give the Serpent token Rush and Assail.";
+
+ability Spell {
+    effect SummonTokenAndTarget(Serpent, Field, 1, Rush, Assail);
+}
+ability Spell name Rush {
+    condition f(Ft(Gorgon));
+    effect GiveKeyword(Rush) to AllPlayerCards;
+}
+ability Spell name Assail {
+    condition f(Ft(Gorgon));
+    effect GiveKeyword(Assail) to AllPlayerCards;
+}
 
 // ------------------------------
 
