@@ -8,7 +8,7 @@ namespace SVESimulator
 {
     public class SearchDeckEffect : ChooseFromCardStackEffect
     {
-        public enum SearchDeckAction { None, Hand, Cemetery, Field, ExArea }
+        public enum SearchDeckAction { None, Hand, Cemetery, Field, ExArea, Banish }
 
         [StringField("Action", width = 100), Order(10)]
         public SearchDeckAction searchDeckAction;
@@ -61,6 +61,10 @@ namespace SVESimulator
                     case SearchDeckAction.ExArea:
                         card.Interactable = player.isActivePlayer;
                         player.LocalEvents.SendToExArea(card, SVEProperties.Zones.Deck);
+                        break;
+                    case SearchDeckAction.Banish:
+                        card.Interactable = false;
+                        player.LocalEvents.BanishCard(card, SVEProperties.Zones.Deck);
                         break;
                     default:
                         Debug.LogError($"Search deck action {searchDeckAction} is not implemented.");
