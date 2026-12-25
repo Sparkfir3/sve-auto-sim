@@ -20,6 +20,7 @@ namespace SVESimulator
             Hand,
             Cemetery,
             Field,
+            TopDeck,
             BottomDeck,
             TopOrBottomDeck,
             ExArea,
@@ -95,10 +96,20 @@ namespace SVESimulator
         [StringField("A3 Params", width = 100), Order(33)]
         public string checkParams3;
 
+        [EnumField("Action 4", width = 200), Order(41)]
+        public CheckCardAction checkAction4;
+        [StringField("A4 Filter", width = 100), Order(42)]
+        public string checkFilter4;
+        [StringField("A4 Amount", width = 100), Order(42)]
+        public string checkAmount4;
+        [StringField("A4 Params", width = 100), Order(43)]
+        public string checkParams4;
+
         private CheckActionParameters action1 => new CheckActionParameters(checkAction1, checkFilter1, checkAmount1, checkParams1);
         private CheckActionParameters action2 => new CheckActionParameters(checkAction2, checkFilter2, checkAmount2, checkParams2);
         private CheckActionParameters action3 => new CheckActionParameters(checkAction3, checkFilter3, checkAmount3, checkParams3);
-        private List<CheckActionParameters> allActions => new() { action1, action2, action3 };
+        private CheckActionParameters action4 => new CheckActionParameters(checkAction4, checkFilter4, checkAmount4, checkParams4);
+        private List<CheckActionParameters> allActions => new() { action1, action2, action3, action4 };
 
         protected virtual bool ShowTargetingToOpponent => true;
 
@@ -296,6 +307,7 @@ namespace SVESimulator
                         onComplete?.Invoke();
                     };
                     return true;
+                case CheckCardAction.TopDeck:
                 case CheckCardAction.TopOrBottomDeck:
                     actionText = "Send to Top Deck";
                     confirmAction = selectedCards =>

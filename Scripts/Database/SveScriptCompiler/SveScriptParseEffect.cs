@@ -303,33 +303,25 @@ namespace SVESimulator.SveScript
 
         private static void ParseCheckTopArgsArray(in string[] argsArray, ref JObject effectData)
         {
-            if(argsArray.Length > 4)
-                throw new ArgumentException($"Invalid argument array: received ({string.Join(",", argsArray)}) with {argsArray.Length} parameters, but no more than 4 (1+3) are supported for CheckTop effect");
+            if(argsArray.Length > 5)
+                throw new ArgumentException($"Invalid argument array: received ({string.Join(",", argsArray)}) with {argsArray.Length} parameters, but no more than 5 (1+4) are supported for CheckTop effect");
 
             // Amount is a generic parameter, but we don't generically parse it since we have to uniquely handle the rest anyways
             effectData.Add("amount", argsArray[0]);
-            for(int i = 1; i <= 3; i++)
+            for(int i = 1; i <= 4; i++)
             {
-                string action, filter, amount, parameters;
                 if(i >= argsArray.Length)
-                {
-                    action = "None";
-                    filter = null;
-                    amount = null;
-                    parameters = null;
-                }
-                else
-                {
-                    string arg = argsArray[i].Trim();
-                    if(arg[0] == '(' && arg[^1] == ')')
-                        arg = arg[1..^1];
-                    string[] subArgsArray = SplitArgsArray(arg);
-                    action = subArgsArray[0];
-                    filter = subArgsArray.Length >= 3 ? subArgsArray[1] : null;
-                    amount = subArgsArray.Length >= 3 ? subArgsArray[2]
-                        : (subArgsArray.Length == 2 ? subArgsArray[1] : null);
-                    parameters = subArgsArray.Length >= 4 ? subArgsArray[3] : null;
-                }
+                    return;
+
+                string arg = argsArray[i].Trim();
+                if(arg[0] == '(' && arg[^1] == ')')
+                    arg = arg[1..^1];
+                string[] subArgsArray = SplitArgsArray(arg);
+                string action = subArgsArray[0];
+                string filter = subArgsArray.Length >= 3 ? subArgsArray[1] : null;
+                string amount = subArgsArray.Length >= 3 ? subArgsArray[2]
+                    : (subArgsArray.Length == 2 ? subArgsArray[1] : null);
+                string parameters = subArgsArray.Length >= 4 ? subArgsArray[3] : null;
 
                 effectData.Add($"checkAction{i}", action);
                 if(!filter.IsNullOrWhiteSpace())
