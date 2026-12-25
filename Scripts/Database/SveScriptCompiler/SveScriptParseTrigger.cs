@@ -75,6 +75,8 @@ namespace SVESimulator.SveScript
             { "FollowerStrike", new EffectTriggerInfo("SVESimulator.SveOnAttackFollowerTrigger", TriggerParameterType.Filter) },
             { "LeaderStrike", new EffectTriggerInfo("SVESimulator.SveOnAttackLeaderTrigger") },
             { "OnDealCombatDamage", new EffectTriggerInfo("SVESimulator.SveOnDealCombatDamageTrigger") },
+            { "OnTakeDamage", new EffectTriggerInfo("SVESimulator.SveOnTakeDamageTrigger") },
+            { "OnTakeCombatDamage", new EffectTriggerInfo("SVESimulator.SveOnTakeCombatDamageTrigger") },
             { "OnTakeAbilityDamage", new EffectTriggerInfo("SVESimulator.SveOnTakeAbilityDamageTrigger") },
             { "OnOtherAttack", new EffectTriggerInfo("SVESimulator.SveOnOtherCardAttackTrigger", TriggerParameterType.Filter) },
 

@@ -764,8 +764,14 @@ namespace SVESimulator
 
             if(isPlayerEffectSolver && card.ownerPlayer.netId.isLocalPlayer && addingNewModifier && !modifierType.HasFlag(SVEProperties.StatModifierType.OnEvolveCarryOver))
             {
-                if(modifierType == SVEProperties.StatModifierType.AbilityDamage)
-                    SVEEffectPool.Instance.TriggerPendingEffects<SveOnTakeAbilityDamageTrigger>(gameState, card, card.ownerPlayer, _ => true, executeConfirmationTiming: false);
+                if(modifierType.HasFlag(SVEProperties.StatModifierType.Damage))
+                {
+                    SVEEffectPool.Instance.TriggerPendingEffects<SveOnTakeDamageTrigger>(gameState, card, card.ownerPlayer, _ => true, executeConfirmationTiming: false);
+                    if(modifierType.HasFlag(SVEProperties.StatModifierType.CombatDamage))
+                        SVEEffectPool.Instance.TriggerPendingEffects<SveOnTakeCombatDamageTrigger>(gameState, card, card.ownerPlayer, _ => true, executeConfirmationTiming: false);
+                    else if(modifierType.HasFlag(SVEProperties.StatModifierType.AbilityDamage))
+                        SVEEffectPool.Instance.TriggerPendingEffects<SveOnTakeAbilityDamageTrigger>(gameState, card, card.ownerPlayer, _ => true, executeConfirmationTiming: false);
+                }
 
                 // Attack
                 if(statId == 0)
