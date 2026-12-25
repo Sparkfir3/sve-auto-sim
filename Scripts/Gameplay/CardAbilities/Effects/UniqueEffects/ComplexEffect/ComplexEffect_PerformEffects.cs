@@ -200,6 +200,30 @@ namespace SVESimulator
             return card;
         }
 
+        private async Task<CE_Object> GetTargetCards(string filter, SVEProperties.SVEEffectTarget target)
+        {
+            bool waiting = true;
+            TargetCardForCostEffect getTargetsEffect = new()
+            {
+                text = text,
+                target = target,
+                filter = filter
+            };
+
+            CE_CardList cardList = null;
+            getTargetsEffect.GetTargets(player, sourceInstanceId, SVEProperties.Zones.Field, targets =>
+            {
+                cardList = new CE_CardList(targets.Select(x => x.RuntimeCard).ToList());
+                waiting = false;
+            });
+            while(waiting && !BreakCondition)
+                await Task.Yield();
+            ComplexLog(LogMode.Value, $"[Target Cards] Instance IDs ({(cardList != null ? string.Join(", ", cardList.cardList.Select(x => x.instanceId)) : "null")}) " +
+                $"with filter {filter}");
+            await Task.Delay(200);
+            return cardList;
+        }
+
         private async Task<CE_Object> RevealTopDeck()
         {
             bool waiting = true;

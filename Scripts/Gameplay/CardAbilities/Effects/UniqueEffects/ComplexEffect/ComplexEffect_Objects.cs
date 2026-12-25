@@ -26,6 +26,11 @@ namespace SVESimulator
                 this.value = value;
             }
 
+            public CE_Value(int value)
+            {
+                this.value = value.ToString();
+            }
+
             public override Task<CE_Object> GetValue(PlayerController player, string token, string[] parameters) => Task.FromResult<CE_Object>(this);
         }
 
@@ -80,6 +85,16 @@ namespace SVESimulator
                             return Task.FromResult<CE_Object>(new CE_Value(cardList.Count.ToString()));
                         var filter = SVEFormulaParser.ParseCardFilterFormula(parameters[0]);
                         return Task.FromResult<CE_Object>(new CE_Value(cardList.CountMatchingFilter(filter).ToString()));
+                    case "minValue":
+                        if(parameters.Length == 0)
+                            return Task.FromResult<CE_Object>(new CE_Value(0));
+                        int min = cardList.Min(x => SVEFormulaParser.ParseValue(parameters[0], player, x));
+                        return Task.FromResult<CE_Object>(new CE_Value(min));
+                    case "maxValue":
+                        if(parameters.Length == 0)
+                            return Task.FromResult<CE_Object>(new CE_Value(0));
+                        int max = cardList.Max(x => SVEFormulaParser.ParseValue(parameters[0], player, x));
+                        return Task.FromResult<CE_Object>(new CE_Value(max));
                     default:
                         return Task.FromResult<CE_Object>(null);
                 }

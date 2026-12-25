@@ -163,6 +163,8 @@ namespace SVESimulator
                 "mayPayCost" =>                 await PayEffectCost(args, false),
                 "getTargetPlayerCard" =>        await GetTargetCard(args, SVEProperties.SVEEffectTarget.TargetPlayerCard),
                 "getTargetOpponentCard" =>      await GetTargetCard(args, SVEProperties.SVEEffectTarget.TargetOpponentCard),
+                "getAllPlayerCards" =>          await GetTargetCards(args, SVEProperties.SVEEffectTarget.AllPlayerCards),
+                "getAllOpponentCards" =>        await GetTargetCards(args, SVEProperties.SVEEffectTarget.AllOpponentCards),
                 "getCardFromVar" =>             variables.GetValueOrDefault(args, null) as CE_Card,
                 "parseValue" =>                 new CE_Value(SVEFormulaParser.ParseValue(args, player, sourceInstanceId, sourceZone).ToString()),
                 _ => null
