@@ -423,6 +423,8 @@ namespace SVESimulator
                     return player ? GetMiscPlayerStatFromCardList(player.AdditionalStats.CardsLeftFieldThisTurn, filter) : 0;
                 case "returnedToHandFromField":
                     return player ? GetMiscPlayerStatFromCardList(player.AdditionalStats.CardsReturnedToHandFromField, filter) : 0;
+                case "cardsPlayed":
+                    return player ? GetMiscPlayerStatFromCardList(player.AdditionalStats.CardsPlayedThisTurn, filter) : 0;
                 case "spellsPlayed":
                     return player ? GetMiscPlayerStatFromCardList(player.AdditionalStats.SpellsPlayedThisTurn, filter) : 0;
                 case "dieRolled":
