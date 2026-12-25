@@ -25,6 +25,8 @@ namespace SVESimulator
         [NonSerialized]
         private string triggerZone, sourceZone;
 
+        protected override string DebugName => nameof(HandToFieldAndTargetEffect);
+
         // ------------------------------
 
         public override void Resolve(PlayerController player, int triggeringCardInstanceId, string triggeringCardZone, int sourceCardInstanceId, string sourceCardZone, Action onComplete = null)

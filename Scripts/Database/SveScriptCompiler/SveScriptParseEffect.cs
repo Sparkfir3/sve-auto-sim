@@ -466,6 +466,8 @@ namespace SVESimulator.SveScript
             { "HandToExAreaAndTarget", new EffectParams("HandToExAreaAndTargetEffect",                  false, false, EffectParameterType.Amount, EffectParameterType.Filter, EffectParameterType.ListOfEffects) },
             { "HandToField", new EffectParams("HandToFieldEffect",                                      false, false, EffectParameterType.Amount, EffectParameterType.FilterOptional) },
             { "HandToFieldAndTarget", new EffectParams("HandToFieldAndTargetEffect",                    false, false, EffectParameterType.Amount, EffectParameterType.Filter, EffectParameterType.ListOfEffects) },
+            { "HandToFieldNoFanfare", new EffectParams("HandToFieldNoFanfareEffect",                    false, false, EffectParameterType.Amount, EffectParameterType.FilterOptional) },
+            { "HandToFieldNoFanfareAndTarget", new EffectParams("HandToFieldNoFanfareAndTargetEffect",  false, false, EffectParameterType.Amount, EffectParameterType.Filter, EffectParameterType.ListOfEffects) },
 
             // Movement - Cemetery to Zone
             { "CemeteryToDeckAndShuffle", new EffectParams("CemeteryToDeckAndShuffleEffect",            true,  false, EffectParameterType.Amount, EffectParameterType.FilterOptional) },

@@ -8,6 +8,8 @@ namespace SVESimulator
     public class HandToFieldEffect : ChooseFromHandEffect
     {
         protected override string ActionText => "Put onto Field";
+        protected virtual string DebugName => nameof(HandToFieldEffect);
+        protected virtual bool TriggerFanfare => true;
 
         protected override void GetMinMax(PlayerController player, out int min, out int max)
         {
@@ -20,9 +22,9 @@ namespace SVESimulator
         {
             foreach(CardObject target in selectedCards)
             {
-                if(!player.LocalEvents.PlayCardToField(target, SVEProperties.Zones.Hand, payCost: false))
+                if(!player.LocalEvents.PlayCardToField(target, SVEProperties.Zones.Hand, payCost: false, triggerFanfare: TriggerFanfare))
                 {
-                    Debug.LogError($"HandToFieldEffect Effect - Failed to play target card with instance ID {target.RuntimeCard.instanceId}");
+                    Debug.LogError($"{DebugName} Effect - Failed to play target card with instance ID {target.RuntimeCard.instanceId}");
                     continue;
                 }
                 target.Interactable = player.isActivePlayer;
