@@ -31,6 +31,7 @@ namespace SVESimulator
             ExAreaAndTarget,
 
             // Send to zone w/ multi filter
+            HandMultiFilter,
             FieldMultiFilter,
             ExAreaMultiFilter,
 
@@ -264,6 +265,7 @@ namespace SVESimulator
                 // Send to zone
                 case CheckCardAction.Hand:
                 case CheckCardAction.HandOrExArea:
+                case CheckCardAction.HandMultiFilter:
                     actionText = "Add to Hand";
                     confirmAction = selectedCards =>
                     {

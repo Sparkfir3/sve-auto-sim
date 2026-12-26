@@ -405,7 +405,7 @@ namespace SVESimulator
 
         public static bool IsMultiFilter(this CheckTopDeckEffect.CheckCardAction action)
         {
-            return action is CheckTopDeckEffect.CheckCardAction.FieldMultiFilter or CheckTopDeckEffect.CheckCardAction.ExAreaMultiFilter;
+            return action is CheckTopDeckEffect.CheckCardAction.HandMultiFilter or CheckTopDeckEffect.CheckCardAction.FieldMultiFilter or CheckTopDeckEffect.CheckCardAction.ExAreaMultiFilter;
         }
 
         public static bool IsQuickAbility(this ActivatedAbility ability)
