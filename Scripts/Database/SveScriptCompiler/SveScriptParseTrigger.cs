@@ -52,8 +52,14 @@ namespace SVESimulator.SveScript
             // Card Movement - Other
             { "OnDiscarded", new EffectTriggerInfo("SVESimulator.SveOnDiscardedTrigger") },
             { "OnDiscardedByAbility", new EffectTriggerInfo("SVESimulator.SveOnDiscardedByAbilityTrigger", TriggerParameterType.Filter) },
+            { "OnDraw", new EffectTriggerInfo("SVESimulator.SveOnDrawTrigger") },
+            { "OnDrawOutsideStartPhase", new EffectTriggerInfo("SVESimulator.SveOnDrawOutsideStartPhaseTrigger") },
             { "OnOtherEnterExArea", new EffectTriggerInfo("SVESimulator.SveOnOtherEnterExAreaTrigger", TriggerParameterType.Filter) },
             { "OnOtherEnterBanished", new EffectTriggerInfo("SVESimulator.SveOnOtherEnterBanishedTrigger", TriggerParameterType.Filter) },
+
+            // Card Movement - Other (Opponent)
+            { "OnOpponentDiscard", new EffectTriggerInfo("SVESimulator.SveOnOpponentDiscardTrigger") },
+            { "OnOpponentMill", new EffectTriggerInfo("SVESimulator.SveOnOpponentMillTrigger") },
 
             // Card/Player Actions
             { "OnEvolve", new EffectTriggerInfo("SVESimulator.SveOnEvolveTrigger") },

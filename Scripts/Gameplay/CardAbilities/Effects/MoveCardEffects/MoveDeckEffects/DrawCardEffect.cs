@@ -40,7 +40,7 @@ namespace SVESimulator
             int drawCount = SVEFormulaParser.ParseValue(amount, player);
             if(selfDraw)
                 for(int i = 0; i < drawCount; i++)
-                    player.LocalEvents.DrawCard();
+                    player.LocalEvents.DrawCard(isStandardDraw: true);
             if(oppDraw)
                 player.LocalEvents.TellOpponentDrawCard(drawCount);
             onComplete?.Invoke();

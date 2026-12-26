@@ -53,7 +53,7 @@ namespace SVESimulator
         [TitleGroup("Buttons"), Button]
         public void DrawCard()
         {
-            Player.LocalEvents.DrawCard();
+            Player.LocalEvents.DrawCard(isStandardDraw: true);
         }
 
         [Button]

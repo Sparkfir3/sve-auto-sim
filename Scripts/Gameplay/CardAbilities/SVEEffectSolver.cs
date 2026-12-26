@@ -122,7 +122,7 @@ namespace SVESimulator
 
         #region Card Movement
 
-        public void DrawCard(NetworkIdentity playerNetId, RuntimeCard card)
+        public void DrawCard(NetworkIdentity playerNetId, RuntimeCard card, bool isStandardDraw = false)
         {
             PlayerInfo player = GetPlayerInfo(playerNetId);
             //Debug.Log($"Effect solver - drawing for player {playerNetId.netId}");
@@ -135,6 +135,13 @@ namespace SVESimulator
                     deck.RemoveCard(card);
                     hand.AddCard(card);
                 }
+            }
+
+            if(isPlayerEffectSolver && playerNetId.isLocalPlayer && isStandardDraw)
+            {
+                SVEEffectPool.Instance.TriggerPendingEffects<SveOnDrawTrigger>(gameState, card, player, _ => true, false);
+                if(gameState.currentPhase != SVEProperties.GamePhase.Start)
+                    SVEEffectPool.Instance.TriggerPendingEffects<SveOnDrawOutsideStartPhaseTrigger>(gameState, card, player, _ => true, false);
             }
         }
 
@@ -316,6 +323,7 @@ namespace SVESimulator
 
             if(isPlayerEffectSolver)
             {
+                PlayerInfo localPlayer = gameState.players.Find(x => x.netId.isLocalPlayer);
                 switch(cardZone)
                 {
                     // Player field
@@ -331,7 +339,6 @@ namespace SVESimulator
                     // Opponent field
                     case SVEProperties.Zones.Field:
                     {
-                        PlayerInfo localPlayer = gameState.players.Find(x => x.netId.isLocalPlayer);
                         SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnOpponentCardLeaveFieldTrigger>(gameState, card, localPlayer.namedZones[SVEProperties.Zones.Field], localPlayer,
                             x => x.MatchesFilter(card), false);
                         SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnOpponentCardFieldToCemeteryTrigger>(gameState, card, localPlayer.namedZones[SVEProperties.Zones.Field], localPlayer,
@@ -358,6 +365,16 @@ namespace SVESimulator
                                 Debug.LogException(e);
                             }
                         }
+                        break;
+                    // Opponent Hand
+                    case SVEProperties.Zones.Hand when !player.netId.isLocalPlayer:
+                        SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnOpponentDiscardTrigger>(gameState, card, SVEProperties.Zones.Hand, localPlayer.namedZones[SVEProperties.Zones.Field],
+                            localPlayer, x => x.MatchesFilter(card), false);
+                        break;
+                    // Opponent Deck
+                    case SVEProperties.Zones.Deck when !player.netId.isLocalPlayer:
+                        SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnOpponentMillTrigger>(gameState, card, SVEProperties.Zones.Hand, localPlayer.namedZones[SVEProperties.Zones.Field],
+                            localPlayer, x => x.MatchesFilter(card), false);
                         break;
                 }
             }

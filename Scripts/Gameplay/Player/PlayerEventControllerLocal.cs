@@ -331,7 +331,8 @@ namespace SVESimulator
 
         #region Card Movement
 
-        public void DrawCard(CardObject cardObject = null, bool reveal = false)
+        // isStandardDraw is needed because DrawCard was lazily semi-repurposed into a general "deck to hand" function
+        public void DrawCard(CardObject cardObject = null, bool reveal = false, bool isStandardDraw = false)
         {
             if(!cardObject && localZoneController.deckZone.Runtime.cards.Count == 0)
             {
@@ -353,7 +354,7 @@ namespace SVESimulator
                 localZoneController.AddCardToHand(cardObject);
             else
                 localZoneController.RevealCard(cardObject, onComplete: () => localZoneController.AddCardToHand(cardObject, () => cardObject.Interactable = playerController.isActivePlayer));
-            sveEffectSolver.DrawCard(netIdentity, runtimeCard);
+            sveEffectSolver.DrawCard(netIdentity, runtimeCard, isStandardDraw);
 
             LocalDrawCardMessage msg = new()
             {

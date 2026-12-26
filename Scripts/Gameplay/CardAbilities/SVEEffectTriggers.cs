@@ -85,9 +85,20 @@ namespace SVESimulator
 
     public class SveOnDiscardedTrigger : SveTrigger { }
     public class SveOnDiscardedByAbilityTrigger : SveTriggerWithFilter { }
+    public class SveOnDrawTrigger : SveTriggerWithFilter { }
+    public class SveOnDrawOutsideStartPhaseTrigger : SveTriggerWithFilter { }
 
     public class SveOnOtherEnterBanishedTrigger : SveTriggerWithFilter { }
     public class SveOnOtherEnterExAreaTrigger : SveTriggerWithFilter { }
+
+    #endregion
+
+    // -----
+
+    #region Card Movement - Other (Opponent)
+
+    public class SveOnOpponentDiscardTrigger : SveTriggerWithFilter { }
+    public class SveOnOpponentMillTrigger : SveTriggerWithFilter { }
 
     #endregion
 

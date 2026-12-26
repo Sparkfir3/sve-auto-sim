@@ -33,7 +33,7 @@ namespace SVESimulator
                 yield return new WaitForSeconds(0.75f);
 
                 for(int i = 0; i < drawCount; i++)
-                    player.LocalEvents.DrawCard();
+                    player.LocalEvents.DrawCard(isStandardDraw: true);
                 yield return null;
                 onComplete?.Invoke();
             }

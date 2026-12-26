@@ -334,7 +334,7 @@ namespace SVESimulator
             if(!player)
                 return;
             for(int i = 0; i < msg.count; i++)
-                player.LocalEvents.DrawCard();
+                player.LocalEvents.DrawCard(isStandardDraw: true);
         }
 
         #endregion

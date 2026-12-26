@@ -237,7 +237,7 @@ namespace SVESimulator
                 localPlayerZoneController.exAreaZone.SetAllCardsInteractable(true);
                 localPlayerZoneController.handZone.SetAllCardsInteractable(true);
                 if(CurrentTurnNumber > 1 || !playerInfo.isGoingFirst)
-                    LocalEvents.DrawCard();
+                    LocalEvents.DrawCard(isStandardDraw: true);
             }
             else
             {
@@ -378,7 +378,7 @@ namespace SVESimulator
                 yield return new WaitForSeconds(delayBeforeDrawing);
                 for(int i = 0; i < SVEProperties.StartingHandSize; i++)
                 {
-                    LocalEvents.DrawCard();
+                    LocalEvents.DrawCard(isStandardDraw: true);
                     yield return new WaitForSeconds(delayBetweenCards);
                 }
             }
