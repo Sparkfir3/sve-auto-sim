@@ -307,19 +307,31 @@ namespace SVESimulator
                     value = player ? player.Combo : 0;
                     break;
                 case 'H': // Cards in hand
-                    if(endIndex < formula.Length && formula[endIndex] == '(')
+                    if(endIndex < formula.Length && formula[endIndex] == '(') // filter
                     {
                         Dictionary<CardFilterSetting, string> filterH = ParseCardFilterFormula(formula[endIndex..].TextInsideParentheses(out _, out indexDelta), card);
                         endIndex += indexDelta + 1; // Move past close parentheses
                         value = player ? player.ZoneController.handZone.Runtime.cards.Count(x => filterH.MatchesCard(x)) : 0;
                     }
-                    else
+                    else if(endIndex < formula.Length && formula[endIndex] == '^') // opponent
+                    {
+                        value = player ? player.OppZoneController.handZone.Runtime.numCards : 0;
+                    }
+                    else // player (no filter)
                     {
                         value = player ? player.ZoneController.handZone.Runtime.numCards : 0;
                     }
                     break;
                 case 'L': // Leader defense
-                    value = player ? player.GetPlayerInfo().namedStats[SVEProperties.PlayerStats.Defense].effectiveValue : 0;
+                    if(endIndex < formula.Length && formula[endIndex] == '^') // opponent
+                    {
+                        value = player ? player.GetOpponentInfo().namedStats[SVEProperties.PlayerStats.Defense].effectiveValue : 0;
+                        endIndex++;
+                    }
+                    else // player
+                    {
+                        value = player ? player.GetPlayerInfo().namedStats[SVEProperties.PlayerStats.Defense].effectiveValue : 0;
+                    }
                     break;
 
                 // Card stats
@@ -452,6 +464,14 @@ namespace SVESimulator
                     return player ? player.AdditionalStats.StacksRemovedByEarthRiteThisTurn : 0;
                 case "turnNumber":
                     return player ? player.CurrentTurnNumber : 0;
+
+                // Opponent Player Info - Stats
+                case "oppMaxPlayPoints":
+                    return player ? player.GetOpponentInfo().namedStats[SVEProperties.PlayerStats.MaxPlayPoints].effectiveValue : 0;
+                case "oppPlayPoints":
+                case "oppCurrentPlayPoints":
+                    return player ? player.GetOpponentInfo().namedStats[SVEProperties.PlayerStats.PlayPoints].effectiveValue : 0;
+
 
                 // Player Zone
                 case "evolveDeckFaceUp":
