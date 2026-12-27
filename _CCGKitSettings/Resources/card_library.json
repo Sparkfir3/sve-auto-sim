@@ -64743,7 +64743,7 @@
             "$type": "CCGKit.StringProperty"
           },
           {
-            "value": "[evolve] [cost01]: Evolve this.\n[fanfare] If there are at least 3 Hunter cards in your cemetery, select an enemy follower on the field. Change it into an amulet and give it \"Activate [cost02]: bury this.\" (It keeps all existing abilities, including Evolve and Serve.)",
+            "value": "[evolve] [cost01]: Evolve this.\nNOT IMPLEMENTED\n[fanfare] If there are at least 3 Hunter cards in your cemetery, select an enemy follower on the field. Change it into an amulet and give it \"Activate [cost02]: bury this.\" (It keeps all existing abilities, including Evolve and Serve.)",
             "name": "Text",
             "$type": "CCGKit.StringProperty"
           },
@@ -64782,10 +64782,10 @@
             "modifiers": []
           },
           {
-            "baseValue": -1,
+            "baseValue": 1,
             "statId": 3,
             "name": "Evolve Cost",
-            "originalValue": -1,
+            "originalValue": 1,
             "minValue": 0,
             "maxValue": 99,
             "modifiers": []
@@ -64818,7 +64818,12 @@
             "modifiers": []
           }
         ],
-        "keywords": [],
+        "keywords": [
+          {
+            "keywordId": 0,
+            "valueId": 9
+          }
+        ],
         "abilities": [],
         "id": 100051001
       },
@@ -64905,7 +64910,28 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "zoneId": 0,
+            "costs": [
+              {
+                "$type": "SVESimulator.EngageSelfCost"
+              },
+              {
+                "condition": "L^=10",
+                "$type": "SVESimulator.ConditionAsCost"
+              }
+            ],
+            "name": "Act",
+            "type": "Activated",
+            "effect": {
+              "target": "OpponentLeader",
+              "amount": "6",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.ActivatedAbility"
+          }
+        ],
         "id": 100051002
       },
       {
@@ -64999,8 +65025,58 @@
             "modifiers": []
           }
         ],
-        "keywords": [],
-        "abilities": [],
+        "keywords": [
+          {
+            "keywordId": 0,
+            "valueId": 0
+          }
+        ],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveOnCardEnterFieldTrigger"
+            },
+            "name": "Fanfare",
+            "type": "Triggered",
+            "effect": {
+              "effectName1": "Check",
+              "effectName2": "Combo",
+              "$type": "SVESimulator.EffectSequence"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Check",
+            "type": "Triggered",
+            "effect": {
+              "amount": "4",
+              "checkAction1": "HandMultiFilter",
+              "checkFilter1": "Fc(Forest)",
+              "checkAmount1": "Sc(Forest)",
+              "checkAction2": "BottomDeckAnyOrder",
+              "$type": "SVESimulator.CheckTopDeckEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "condition": "c(3)",
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Combo",
+            "type": "Triggered",
+            "effect": {
+              "target": "Leader",
+              "targetStats": "PlayPoint",
+              "amount": "3",
+              "$type": "SVESimulator.GiveStatBoostEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051003
       },
       {
@@ -65058,10 +65134,10 @@
             "modifiers": []
           },
           {
-            "baseValue": -1,
+            "baseValue": 1,
             "statId": 3,
             "name": "Evolve Cost",
-            "originalValue": -1,
+            "originalValue": 1,
             "minValue": 0,
             "maxValue": 99,
             "modifiers": []
@@ -65094,7 +65170,12 @@
             "modifiers": []
           }
         ],
-        "keywords": [],
+        "keywords": [
+          {
+            "keywordId": 0,
+            "valueId": 9
+          }
+        ],
         "abilities": [],
         "id": 100051004
       },
@@ -65181,7 +65262,22 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveOnEvolveTrigger"
+            },
+            "name": "OnEvolve",
+            "type": "Triggered",
+            "effect": {
+              "amount": "1",
+              "filter": "Ft(Hunter)p(m(0,2))",
+              "searchDeckAction": "Field",
+              "$type": "SVESimulator.SearchDeckEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051005
       },
       {
@@ -65200,7 +65296,7 @@
             "$type": "CCGKit.StringProperty"
           },
           {
-            "value": "At the start of your end phase, an opponent chooses one of the following. (1) They can't draw a card during their next start phase. (2) They can't increase their maximum play points by 1 during their next start phase. (3) They can't play followers during their next main phase.",
+            "value": "NOT IMPLEMENTED\nAt the start of your end phase, an opponent chooses one of the following. (1) They can't draw a card during their next start phase. (2) They can't increase their maximum play points by 1 during their next start phase. (3) They can't play followers during their next main phase.",
             "name": "Text",
             "$type": "CCGKit.StringProperty"
           },
@@ -65316,8 +65412,55 @@
             "modifiers": []
           }
         ],
-        "keywords": [],
-        "abilities": [],
+        "keywords": [
+          {
+            "keywordId": 0,
+            "valueId": 8
+          }
+        ],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Spell",
+            "type": "Triggered",
+            "effect": {
+              "target": "TargetPlayerCard",
+              "filter": "Ft(Pixie)m(0,2)",
+              "effectName1": "SendToEx",
+              "effectName2": "Defense",
+              "$type": "SVESimulator.TargetForEffectSequence"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "SendToEx",
+            "type": "Triggered",
+            "effect": {
+              "target": "AllPlayerCards",
+              "$type": "SVESimulator.SendToExAreaEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Defense",
+            "type": "Triggered",
+            "effect": {
+              "target": "Leader",
+              "targetStats": "Defense",
+              "amount": "2",
+              "$type": "SVESimulator.GiveStatBoostEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051007
       },
       {
@@ -65412,7 +65555,23 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveOnCardEnterFieldTrigger"
+            },
+            "name": "Fanfare",
+            "type": "Triggered",
+            "effect": {
+              "amount": "1",
+              "checkAction1": "Hand",
+              "checkFilter1": "Ft(Hunter)",
+              "checkAmount1": "1",
+              "$type": "SVESimulator.CheckTopDeckEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051008
       },
       {
@@ -65470,10 +65629,10 @@
             "modifiers": []
           },
           {
-            "baseValue": -1,
+            "baseValue": 2,
             "statId": 3,
             "name": "Evolve Cost",
-            "originalValue": -1,
+            "originalValue": 2,
             "minValue": 0,
             "maxValue": 99,
             "modifiers": []
@@ -65506,8 +65665,70 @@
             "modifiers": []
           }
         ],
-        "keywords": [],
-        "abilities": [],
+        "keywords": [
+          {
+            "keywordId": 0,
+            "valueId": 9
+          }
+        ],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveOnCardEnterFieldTrigger"
+            },
+            "name": "Fanfare",
+            "type": "Triggered",
+            "effect": {
+              "tokenName": "Puppet",
+              "createTokenOption": "ExArea",
+              "amount": "2",
+              "$type": "SVESimulator.SummonTokenEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "filter": "n(Puppet)",
+              "$type": "SVESimulator.SveOnOtherCardEnterFieldTrigger"
+            },
+            "name": "OnOtherEnterField",
+            "type": "Triggered",
+            "effect": {
+              "effectName1": "Buff",
+              "effectName2": "Storm",
+              "$type": "SVESimulator.EffectSequence"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Buff",
+            "type": "Triggered",
+            "effect": {
+              "target": "TriggerCard",
+              "targetStats": "Attack",
+              "amount": "1",
+              "$type": "SVESimulator.GiveStatBoostEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Storm",
+            "type": "Triggered",
+            "effect": {
+              "target": "TriggerCard",
+              "keywordType": 0,
+              "keywordValue": 1,
+              "$type": "SVESimulator.GiveKeywordEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051009
       },
       {
@@ -65593,7 +65814,65 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "target": "AllPlayerCards",
+              "filter": "n(Puppet)",
+              "$type": "SVESimulator.PassiveAbilityOnField"
+            },
+            "name": "Passive",
+            "type": "Triggered",
+            "effect": {
+              "amount": "1",
+              "duration": "WhileOnField",
+              "$type": "SVESimulator.MinusCostOtherPassive"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "filter": "n(Puppet)",
+              "$type": "SVESimulator.SveOnOtherCardEnterFieldTrigger"
+            },
+            "name": "OnOtherEnterField",
+            "type": "Triggered",
+            "effect": {
+              "effectName1": "Buff",
+              "effectName2": "Storm",
+              "$type": "SVESimulator.EffectSequence"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Buff",
+            "type": "Triggered",
+            "effect": {
+              "target": "TriggerCard",
+              "targetStats": "Attack",
+              "amount": "1",
+              "$type": "SVESimulator.GiveStatBoostEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Storm",
+            "type": "Triggered",
+            "effect": {
+              "target": "TriggerCard",
+              "keywordType": 0,
+              "keywordValue": 1,
+              "$type": "SVESimulator.GiveKeywordEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051010
       },
       {
@@ -65634,7 +65913,64 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "condition": "p(#F)",
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Spell",
+            "type": "Triggered",
+            "effect": {
+              "effectName1": "Target",
+              "effectName2": "Draw",
+              "$type": "SVESimulator.EffectSequence"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Target",
+            "type": "Triggered",
+            "effect": {
+              "target": "TargetOpponentCard",
+              "filter": "F",
+              "amount": "D-1",
+              "effectName1": "Damage",
+              "$type": "SVESimulator.TargetForEffectSequenceWithTargetAmount"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Damage",
+            "type": "Triggered",
+            "effect": {
+              "target": "AllOpponentCards",
+              "amount": "_",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "condition": "y(t(Hunter))>2",
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Draw",
+            "type": "Triggered",
+            "effect": {
+              "target": "Self",
+              "amount": "1",
+              "$type": "SVESimulator.DrawCardEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051011
       },
       {
@@ -65729,7 +66065,23 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "condition": "y(t(Hunter))>2",
+              "$type": "SVESimulator.SveOnCardEnterFieldTrigger"
+            },
+            "name": "Fanfare",
+            "type": "Triggered",
+            "effect": {
+              "target": "Leader",
+              "targetStats": "Defense",
+              "amount": "2",
+              "$type": "SVESimulator.GiveStatBoostEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051012
       },
       {
@@ -65824,7 +66176,24 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "cost": "[\r\n  {\r\n    \"target\": \"TargetPlayerCardEx\",\r\n    \"filter\": \"\",\r\n    \"$type\": \"SVESimulator.BanishCost\"\r\n  }\r\n]",
+              "condition": "p(#F)",
+              "$type": "SVESimulator.SveOnCardEnterFieldTrigger"
+            },
+            "name": "Fanfare",
+            "type": "Triggered",
+            "effect": {
+              "target": "TargetOpponentCard",
+              "filter": "F",
+              "amount": "5",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051013
       },
       {
@@ -65882,10 +66251,10 @@
             "modifiers": []
           },
           {
-            "baseValue": -1,
+            "baseValue": 1,
             "statId": 3,
             "name": "Evolve Cost",
-            "originalValue": -1,
+            "originalValue": 1,
             "minValue": 0,
             "maxValue": 99,
             "modifiers": []
@@ -65918,8 +66287,28 @@
             "modifiers": []
           }
         ],
-        "keywords": [],
-        "abilities": [],
+        "keywords": [
+          {
+            "keywordId": 0,
+            "valueId": 9
+          }
+        ],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveOnCardEnterFieldTrigger"
+            },
+            "name": "Fanfare",
+            "type": "Triggered",
+            "effect": {
+              "tokenName": "Puppet",
+              "createTokenOption": "ExArea",
+              "amount": "1",
+              "$type": "SVESimulator.SummonTokenEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051014
       },
       {
@@ -66005,7 +66394,21 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveLastWordsTrigger"
+            },
+            "name": "LastWords",
+            "type": "Triggered",
+            "effect": {
+              "amount": "m(0,1)",
+              "filter": "Ft(Puppetry)",
+              "$type": "SVESimulator.SalvageCardEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051015
       },
       {
@@ -66099,8 +66502,28 @@
             "modifiers": []
           }
         ],
-        "keywords": [],
-        "abilities": [],
+        "keywords": [
+          {
+            "keywordId": 0,
+            "valueId": 0
+          }
+        ],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveOnCardEnterFieldTrigger"
+            },
+            "name": "Fanfare",
+            "type": "Triggered",
+            "effect": {
+              "tokenName": "Puppet",
+              "createTokenOption": "ExArea",
+              "amount": "2",
+              "$type": "SVESimulator.SummonTokenEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051016
       },
       {
@@ -66140,8 +66563,26 @@
             "modifiers": []
           }
         ],
-        "keywords": [],
-        "abilities": [],
+        "keywords": [
+          {
+            "keywordId": 0,
+            "valueId": 8
+          }
+        ],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Spell",
+            "type": "Triggered",
+            "effect": {
+              "amount": "99",
+              "$type": "SVESimulator.MinusNextLeaderDamageThisTurnEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051017
       },
       {
@@ -66160,7 +66601,7 @@
             "$type": "CCGKit.StringProperty"
           },
           {
-            "value": "[evolve] [cost02]: Evolve this.\n[evolve] [cost00]: Evolve this. This ability can be activated if there are at least 10 cards in opponents' cemeteries.\n[fanfare] Each opponent puts the top 2 cards of their deck into their cemetery.\n[act] [cost08]: Select a card in an opponent's cemetery and play it for 0 play points.",
+            "value": "[evolve] [cost02]: Evolve this.\n[evolve] [cost00]: Evolve this. This ability can be activated if there are at least 10 cards in opponents' cemeteries.\n[fanfare] Each opponent puts the top 2 cards of their deck into their cemetery.\nNOT IMPLEMENTED\n[act] [cost08]: Select a card in an opponent's cemetery and play it for 0 play points.",
             "name": "Text",
             "$type": "CCGKit.StringProperty"
           },
@@ -66199,10 +66640,10 @@
             "modifiers": []
           },
           {
-            "baseValue": -1,
+            "baseValue": 2,
             "statId": 3,
             "name": "Evolve Cost",
-            "originalValue": -1,
+            "originalValue": 2,
             "minValue": 0,
             "maxValue": 99,
             "modifiers": []
@@ -66235,8 +66676,46 @@
             "modifiers": []
           }
         ],
-        "keywords": [],
-        "abilities": [],
+        "keywords": [
+          {
+            "keywordId": 0,
+            "valueId": 9
+          }
+        ],
+        "abilities": [
+          {
+            "zoneId": 0,
+            "costs": [
+              {
+                "amount": "0",
+                "$type": "SVESimulator.PlayPointCost"
+              },
+              {
+                "condition": "z()>9",
+                "$type": "SVESimulator.ConditionAsCost"
+              }
+            ],
+            "name": "EvolveAct",
+            "type": "Activated",
+            "effect": {
+              "target": "Self",
+              "$type": "SVESimulator.EvolveEffect"
+            },
+            "$type": "CCGKit.ActivatedAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveOnCardEnterFieldTrigger"
+            },
+            "name": "Fanfare",
+            "type": "Triggered",
+            "effect": {
+              "amount": "2",
+              "$type": "SVESimulator.MillDeckEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051018
       },
       {
@@ -66255,7 +66734,7 @@
             "$type": "CCGKit.StringProperty"
           },
           {
-            "value": "On Evolve: Select a card in an opponent's cemetery and put it into your EX area.\n[act] [cost08]: Select a card in an opponent's cemetery and play it for 0 play points.\nIf there are at least 10 cards in opponents' cemeteries, any card you play from the EX area costs 2 less.",
+            "value": "NOT IMPLEMENTED On Evolve: Select a card in an opponent's cemetery and put it into your EX area.\nNOT IMPLEMENTED [act] [cost08]: Select a card in an opponent's cemetery and play it for 0 play points.\nIf there are at least 10 cards in opponents' cemeteries, any card you play from the EX area costs 2 less.",
             "name": "Text",
             "$type": "CCGKit.StringProperty"
           },
@@ -66322,7 +66801,24 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "condition": "z()>9",
+              "target": "AllPlayerCards",
+              "filter": null,
+              "$type": "SVESimulator.PassiveAbilityOnField"
+            },
+            "name": "Passive",
+            "type": "Triggered",
+            "effect": {
+              "amount": "2",
+              "duration": "WhileOnField",
+              "$type": "SVESimulator.MinusCostOtherExPassive"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051019
       },
       {
@@ -66417,7 +66913,46 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveOnCardEnterFieldTrigger"
+            },
+            "name": "Fanfare",
+            "type": "Triggered",
+            "effect": {
+              "function": "let count = parseValue(#(cardsInDeck))\nlet x = [count/2] + [count%2]\nperform Banish { amount = x }\nperform Damage { amount = 4?(x>14)8 }",
+              "$type": "SVESimulator.ComplexEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Banish",
+            "type": "Triggered",
+            "effect": {
+              "amount": "_",
+              "$type": "SVESimulator.BanishTopDeckEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Damage",
+            "type": "Triggered",
+            "effect": {
+              "target": "AllOpponentCardsAndLeader",
+              "filter": "F",
+              "amount": "_",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051020
       },
       {
@@ -66475,10 +67010,10 @@
             "modifiers": []
           },
           {
-            "baseValue": -1,
+            "baseValue": 1,
             "statId": 3,
             "name": "Evolve Cost",
-            "originalValue": -1,
+            "originalValue": 1,
             "minValue": 0,
             "maxValue": 99,
             "modifiers": []
@@ -66511,8 +67046,53 @@
             "modifiers": []
           }
         ],
-        "keywords": [],
-        "abilities": [],
+        "keywords": [
+          {
+            "keywordId": 0,
+            "valueId": 9
+          }
+        ],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveOnCardEnterFieldTrigger"
+            },
+            "name": "Fanfare",
+            "type": "Triggered",
+            "effect": {
+              "effectName1": "Mill",
+              "effectName2": "Draw",
+              "$type": "SVESimulator.EffectSequence"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Mill",
+            "type": "Triggered",
+            "effect": {
+              "amount": "2",
+              "$type": "SVESimulator.MillDeckEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "condition": "z()>9",
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Draw",
+            "type": "Triggered",
+            "effect": {
+              "target": "Self",
+              "amount": "1",
+              "$type": "SVESimulator.DrawCardEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051021
       },
       {
@@ -66598,7 +67178,22 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveOnEvolveTrigger"
+            },
+            "name": "OnEvolve",
+            "type": "Triggered",
+            "effect": {
+              "target": "TargetOpponentCard",
+              "filter": "F",
+              "amount": "4",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051022
       },
       {
@@ -66693,7 +67288,49 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveStartEndPhaseTrigger"
+            },
+            "name": "StartEndPhase",
+            "type": "Triggered",
+            "effect": {
+              "target": "TargetOpponentCard",
+              "filter": "F",
+              "effectName1": "Damage",
+              "effectName2": "LeaderDamage",
+              "$type": "SVESimulator.TargetForEffectSequence"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Damage",
+            "type": "Triggered",
+            "effect": {
+              "target": "AllOpponentCards",
+              "amount": "4",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "LeaderDamage",
+            "type": "Triggered",
+            "effect": {
+              "target": "OpponentLeader",
+              "amount": "2",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051023
       },
       {
@@ -66734,7 +67371,82 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Spell",
+            "type": "Triggered",
+            "effect": {
+              "effectName1": "Shield",
+              "effectName2": "Knight",
+              "effectName3": "PP",
+              "$type": "SVESimulator.EffectSequence"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Shield",
+            "type": "Triggered",
+            "effect": {
+              "tokenName": "Shield Guardian",
+              "createTokenOption": "Field",
+              "amount": "1",
+              "effectName1": "AtkDef",
+              "$type": "SVESimulator.SummonTokenAndTargetEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Knight",
+            "type": "Triggered",
+            "effect": {
+              "tokenName": "Knight",
+              "createTokenOption": "Field",
+              "amount": "1",
+              "effectName1": "AtkDef",
+              "$type": "SVESimulator.SummonTokenAndTargetEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "condition": "p(Fp(m(6,99)))",
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "AtkDef",
+            "type": "Triggered",
+            "effect": {
+              "target": "AllPlayerCards",
+              "targetStats": "AttackDefense",
+              "amount": "3",
+              "$type": "SVESimulator.GiveStatBoostEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "condition": "p(Fp(m(6,99)))",
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "PP",
+            "type": "Triggered",
+            "effect": {
+              "target": "Leader",
+              "targetStats": "PlayPoint",
+              "amount": "2",
+              "$type": "SVESimulator.GiveStatBoostEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051024
       },
       {
@@ -66828,8 +67540,54 @@
             "modifiers": []
           }
         ],
-        "keywords": [],
-        "abilities": [],
+        "keywords": [
+          {
+            "keywordId": 0,
+            "valueId": 1
+          }
+        ],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveOnAttackTrigger"
+            },
+            "name": "Strike",
+            "type": "Triggered",
+            "effect": {
+              "effectName1": "Mill",
+              "effectName2": "Atk",
+              "$type": "SVESimulator.EffectSequence"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Mill",
+            "type": "Triggered",
+            "effect": {
+              "amount": "1",
+              "$type": "SVESimulator.MillDeckEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "condition": "z()>9",
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Atk",
+            "type": "Triggered",
+            "effect": {
+              "target": "Self",
+              "targetStats": "Attack",
+              "amount": "2",
+              "$type": "SVESimulator.GiveStatBoostEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051025
       },
       {
@@ -66924,7 +67682,23 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "cost": "[\r\n  {\r\n    \"amount\": \"1\",\r\n    \"filter\": \"t(Commander)\",\r\n    \"$type\": \"SVESimulator.DiscardCardCost\"\r\n  }\r\n]",
+              "$type": "SVESimulator.SveOnCardEnterFieldTrigger"
+            },
+            "name": "Fanfare",
+            "type": "Triggered",
+            "effect": {
+              "amount": "1",
+              "filter": "t(Commander)",
+              "searchDeckAction": "Hand",
+              "$type": "SVESimulator.SearchDeckEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051026
       },
       {
@@ -66982,10 +67756,10 @@
             "modifiers": []
           },
           {
-            "baseValue": -1,
+            "baseValue": 1,
             "statId": 3,
             "name": "Evolve Cost",
-            "originalValue": -1,
+            "originalValue": 1,
             "minValue": 0,
             "maxValue": 99,
             "modifiers": []
@@ -67018,8 +67792,30 @@
             "modifiers": []
           }
         ],
-        "keywords": [],
-        "abilities": [],
+        "keywords": [
+          {
+            "keywordId": 0,
+            "valueId": 9
+          }
+        ],
+        "abilities": [
+          {
+            "trigger": {
+              "filter": "A",
+              "$type": "SVESimulator.SveOnPlayCardTrigger"
+            },
+            "name": "OnPlayCard",
+            "type": "Triggered",
+            "effect": {
+              "target": "TargetPlayerCard",
+              "filter": "F",
+              "targetStats": "Defense",
+              "amount": "1",
+              "$type": "SVESimulator.GiveStatBoostEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051027
       },
       {
@@ -67105,7 +67901,38 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveOnEvolveTrigger"
+            },
+            "name": "OnEvolve",
+            "type": "Triggered",
+            "effect": {
+              "amount": "1",
+              "filter": "A",
+              "searchDeckAction": "Hand",
+              "$type": "SVESimulator.SearchDeckEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "filter": "A",
+              "$type": "SVESimulator.SveOnPlayCardTrigger"
+            },
+            "name": "OnPlayCard",
+            "type": "Triggered",
+            "effect": {
+              "target": "TargetPlayerCard",
+              "filter": "F",
+              "targetStats": "Defense",
+              "amount": "1",
+              "$type": "SVESimulator.GiveStatBoostEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051028
       },
       {
@@ -67200,7 +68027,34 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveOnCardEnterFieldTrigger"
+            },
+            "name": "Fanfare",
+            "type": "Triggered",
+            "effect": {
+              "amount": "1",
+              "$type": "SVESimulator.MillDeckEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveOnOpponentMillTrigger"
+            },
+            "name": "OnOpponentMill",
+            "type": "Triggered",
+            "effect": {
+              "target": "Self",
+              "targetStats": "Attack",
+              "amount": "1",
+              "$type": "SVESimulator.GiveStatBoostEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051029
       },
       {
@@ -67258,10 +68112,10 @@
             "modifiers": []
           },
           {
-            "baseValue": -1,
+            "baseValue": 1,
             "statId": 3,
             "name": "Evolve Cost",
-            "originalValue": -1,
+            "originalValue": 1,
             "minValue": 0,
             "maxValue": 99,
             "modifiers": []
@@ -67294,8 +68148,27 @@
             "modifiers": []
           }
         ],
-        "keywords": [],
-        "abilities": [],
+        "keywords": [
+          {
+            "keywordId": 0,
+            "valueId": 9
+          }
+        ],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveOnCardEnterFieldTrigger"
+            },
+            "name": "Fanfare",
+            "type": "Triggered",
+            "effect": {
+              "target": "OpponentLeader",
+              "amount": "4",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051030
       },
       {
@@ -67381,7 +68254,21 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveOnEvolveTrigger"
+            },
+            "name": "OnEvolve",
+            "type": "Triggered",
+            "effect": {
+              "target": "TargetOpponentCard",
+              "filter": "F",
+              "$type": "SVESimulator.DestroyCardEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051031
       },
       {
@@ -67476,7 +68363,23 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveOnCardEnterFieldTrigger"
+            },
+            "name": "Fanfare",
+            "type": "Triggered",
+            "effect": {
+              "target": "TargetPlayerCard",
+              "filter": "FK",
+              "targetStats": "AttackDefense",
+              "amount": "2",
+              "$type": "SVESimulator.GiveStatBoostEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051032
       },
       {
@@ -67516,8 +68419,70 @@
             "modifiers": []
           }
         ],
-        "keywords": [],
-        "abilities": [],
+        "keywords": [
+          {
+            "keywordId": 0,
+            "valueId": 8
+          }
+        ],
+        "abilities": [
+          {
+            "trigger": {
+              "condition": "p(#F)",
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Spell",
+            "type": "Triggered",
+            "effect": {
+              "target": "TargetOpponentCard",
+              "filter": "F",
+              "effectName1": "DamageA",
+              "effectName2": "Mill",
+              "effectName3": "DamageB",
+              "$type": "SVESimulator.TargetForEffectSequence"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "DamageA",
+            "type": "Triggered",
+            "effect": {
+              "target": "AllOpponentCards",
+              "amount": "3",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Mill",
+            "type": "Triggered",
+            "effect": {
+              "amount": "1",
+              "$type": "SVESimulator.MillDeckEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "condition": "z()>9",
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "DamageB",
+            "type": "Triggered",
+            "effect": {
+              "target": "AllOpponentCards",
+              "amount": "2",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051033
       },
       {
@@ -67558,7 +68523,48 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Spell",
+            "type": "Triggered",
+            "effect": {
+              "function": "let x1 = parseValue(H(n(Octrice, Omen of Usurpation)))\nperform CheckTop { }\nlet x2 = parseValue(H(n(Octrice, Omen of Usurpation)))\nperformIf x2>x1 then Return",
+              "$type": "SVESimulator.ComplexEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "CheckTop",
+            "type": "Triggered",
+            "effect": {
+              "amount": "4",
+              "checkAction1": "Hand",
+              "checkFilter1": "t(Thief)",
+              "checkAmount1": "1",
+              "checkAction2": "BottomDeckAnyOrder",
+              "$type": "SVESimulator.CheckTopDeckEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Return",
+            "type": "Triggered",
+            "effect": {
+              "target": "Self",
+              "$type": "SVESimulator.ReturnToHandEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051034
       },
       {
@@ -67616,10 +68622,10 @@
             "modifiers": []
           },
           {
-            "baseValue": -1,
+            "baseValue": 2,
             "statId": 3,
             "name": "Evolve Cost",
-            "originalValue": -1,
+            "originalValue": 2,
             "minValue": 0,
             "maxValue": 99,
             "modifiers": []
@@ -67652,8 +68658,29 @@
             "modifiers": []
           }
         ],
-        "keywords": [],
-        "abilities": [],
+        "keywords": [
+          {
+            "keywordId": 0,
+            "valueId": 9
+          }
+        ],
+        "abilities": [
+          {
+            "trigger": {
+              "cost": "[\r\n  {\r\n    \"amount\": \"1\",\r\n    \"filter\": \"t(Mage)\",\r\n    \"$type\": \"SVESimulator.DiscardCardCost\"\r\n  }\r\n]",
+              "$type": "SVESimulator.SveOnCardEnterFieldTrigger"
+            },
+            "name": "Fanfare",
+            "type": "Triggered",
+            "effect": {
+              "target": "TargetOpponentCard",
+              "filter": "F",
+              "amount": "9",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051035
       },
       {
@@ -67739,7 +68766,39 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveOnEvolveTrigger"
+            },
+            "name": "OnEvolve",
+            "type": "Triggered",
+            "effect": {
+              "amount": "9",
+              "checkAction1": "ExAreaAndTarget",
+              "checkFilter1": "Fp(m(0,3))",
+              "checkAmount1": "m(0,3)",
+              "checkParams1": "Cost",
+              "checkAction2": "BottomDeckAnyOrder",
+              "$type": "SVESimulator.CheckTopDeckEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Cost",
+            "type": "Triggered",
+            "effect": {
+              "target": "AllPlayerCardsEx",
+              "targetStats": "Cost",
+              "amount": "-3",
+              "$type": "SVESimulator.GiveStatEndOfTurnEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051036
       },
       {
@@ -67834,7 +68893,50 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveOnCardEnterFieldTrigger"
+            },
+            "name": "Fanfare",
+            "type": "Triggered",
+            "effect": {
+              "amount": "2",
+              "effectName1": "White",
+              "effectName2": "Black",
+              "$type": "SVESimulator.ChooseAmountFromList"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "White",
+            "type": "Triggered",
+            "effect": {
+              "tokenName": "Destruction in White",
+              "createTokenOption": "ExArea",
+              "amount": "1",
+              "$type": "SVESimulator.SummonTokenEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Black",
+            "type": "Triggered",
+            "effect": {
+              "tokenName": "Destruction in Black",
+              "createTokenOption": "ExArea",
+              "amount": "1",
+              "$type": "SVESimulator.SummonTokenEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051037
       },
       {
@@ -67892,10 +68994,10 @@
             "modifiers": []
           },
           {
-            "baseValue": -1,
+            "baseValue": 1,
             "statId": 3,
             "name": "Evolve Cost",
-            "originalValue": -1,
+            "originalValue": 1,
             "minValue": 0,
             "maxValue": 99,
             "modifiers": []
@@ -67928,8 +69030,56 @@
             "modifiers": []
           }
         ],
-        "keywords": [],
-        "abilities": [],
+        "keywords": [
+          {
+            "keywordId": 0,
+            "valueId": 9
+          }
+        ],
+        "abilities": [
+          {
+            "trigger": {
+              "condition": "f(Ft(Mage))>2",
+              "$type": "SVESimulator.SveOnCardEnterFieldTrigger"
+            },
+            "name": "Fanfare",
+            "type": "Triggered",
+            "effect": {
+              "effectName1": "Buff",
+              "effectName2": "Ward",
+              "$type": "SVESimulator.EffectSequence"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Buff",
+            "type": "Triggered",
+            "effect": {
+              "target": "Self",
+              "targetStats": "AttackDefense",
+              "amount": "2",
+              "$type": "SVESimulator.GiveStatBoostEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Ward",
+            "type": "Triggered",
+            "effect": {
+              "target": "Self",
+              "keywordType": 0,
+              "keywordValue": 0,
+              "$type": "SVESimulator.GiveKeywordEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051038
       },
       {
@@ -68015,7 +69165,22 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveOnEvolveTrigger"
+            },
+            "name": "OnEvolve",
+            "type": "Triggered",
+            "effect": {
+              "target": "TargetOpponentCard",
+              "filter": "F",
+              "amount": "f(Ft(Mage))*2",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051039
       },
       {
@@ -68109,8 +69274,50 @@
             "modifiers": []
           }
         ],
-        "keywords": [],
-        "abilities": [],
+        "keywords": [
+          {
+            "keywordId": 0,
+            "valueId": 2
+          }
+        ],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveOnCardEnterFieldTrigger"
+            },
+            "name": "Fanfare",
+            "type": "Triggered",
+            "effect": {
+              "target": "Self",
+              "targetStats": "Attack",
+              "amount": "y(Fc(Rune))",
+              "$type": "SVESimulator.GiveStatBoostEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "zoneId": 0,
+            "costs": [
+              {
+                "amount": "5",
+                "$type": "SVESimulator.PlayPointCost"
+              },
+              {
+                "condition": "~(!k(Storm))",
+                "$type": "SVESimulator.ConditionAsCost"
+              }
+            ],
+            "name": "Act",
+            "type": "Activated",
+            "effect": {
+              "target": "Self",
+              "keywordType": 0,
+              "keywordValue": 1,
+              "$type": "SVESimulator.GiveKeywordEffect"
+            },
+            "$type": "CCGKit.ActivatedAbility"
+          }
+        ],
         "id": 100051040
       },
       {
@@ -68151,7 +69358,50 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Spell",
+            "type": "Triggered",
+            "effect": {
+              "effectName1": "Search",
+              "effectName2": "Damage",
+              "$type": "SVESimulator.ChooseEffectFromList"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Search",
+            "type": "Triggered",
+            "effect": {
+              "amount": "1",
+              "filter": "n(Lishenna, Omen of Destruction)",
+              "searchDeckAction": "Hand",
+              "$type": "SVESimulator.SearchDeckEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "cost": "[\r\n  {\r\n    \"amount\": \"2\",\r\n    \"$type\": \"SVESimulator.PlayPointCost\"\r\n  }\r\n]",
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Damage",
+            "type": "Triggered",
+            "effect": {
+              "target": "AllOpponentCards",
+              "filter": "F",
+              "amount": "f(t(Idolatry))",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051041
       },
       {
@@ -68209,10 +69459,10 @@
             "modifiers": []
           },
           {
-            "baseValue": -1,
+            "baseValue": 1,
             "statId": 3,
             "name": "Evolve Cost",
-            "originalValue": -1,
+            "originalValue": 1,
             "minValue": 0,
             "maxValue": 99,
             "modifiers": []
@@ -68245,8 +69495,43 @@
             "modifiers": []
           }
         ],
-        "keywords": [],
-        "abilities": [],
+        "keywords": [
+          {
+            "keywordId": 0,
+            "valueId": 9
+          }
+        ],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveOnCardEnterFieldTrigger"
+            },
+            "name": "Fanfare",
+            "type": "Triggered",
+            "effect": {
+              "amount": "1",
+              "filter": "p(1)",
+              "searchDeckAction": "ExArea",
+              "effectName1": "Cost",
+              "$type": "SVESimulator.SearchDeckAndTargetEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Cost",
+            "type": "Triggered",
+            "effect": {
+              "target": "AllPlayerCardsEx",
+              "targetStats": "Cost",
+              "amount": "-1",
+              "$type": "SVESimulator.GiveStatEndOfTurnEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051042
       },
       {
@@ -68332,7 +69617,37 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveOnEvolveTrigger"
+            },
+            "name": "OnEvolve",
+            "type": "Triggered",
+            "effect": {
+              "amount": "1",
+              "filter": "p(1)",
+              "searchDeckAction": "ExArea",
+              "effectName1": "Cost",
+              "$type": "SVESimulator.SearchDeckAndTargetEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Cost",
+            "type": "Triggered",
+            "effect": {
+              "target": "AllPlayerCardsEx",
+              "targetStats": "Cost",
+              "amount": "-1",
+              "$type": "SVESimulator.GiveStatEndOfTurnEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051043
       },
       {
@@ -68373,7 +69688,64 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Spell",
+            "type": "Triggered",
+            "effect": {
+              "amount": "m(1,1?(f(Ft(Mage))>1)2)",
+              "effectName1": "Draw",
+              "effectName2": "LeaderDamage",
+              "effectName3": "FollowerDamage",
+              "$type": "SVESimulator.ChooseAmountFromList"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Draw",
+            "type": "Triggered",
+            "effect": {
+              "target": "Self",
+              "amount": "2",
+              "$type": "SVESimulator.DrawCardEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "LeaderDamage",
+            "type": "Triggered",
+            "effect": {
+              "target": "OpponentLeader",
+              "amount": "3",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "condition": "p(#F)",
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "FollowerDamage",
+            "type": "Triggered",
+            "effect": {
+              "target": "TargetOpponentCard",
+              "filter": "F",
+              "amount": "3",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051044
       },
       {
@@ -68413,8 +69785,73 @@
             "modifiers": []
           }
         ],
-        "keywords": [],
-        "abilities": [],
+        "keywords": [
+          {
+            "keywordId": 0,
+            "valueId": 8
+          }
+        ],
+        "abilities": [
+          {
+            "trigger": {
+              "condition": "p(#F)",
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Spell",
+            "type": "Triggered",
+            "effect": {
+              "target": "TargetOpponentCard",
+              "filter": "F",
+              "effectName1": "Damage",
+              "effectName2": "LeaderDamage",
+              "effectName3": "Defense",
+              "$type": "SVESimulator.TargetForEffectSequence"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Damage",
+            "type": "Triggered",
+            "effect": {
+              "target": "AllOpponentCards",
+              "amount": "2",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "condition": "f(t(Idolatry))>1",
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "LeaderDamage",
+            "type": "Triggered",
+            "effect": {
+              "target": "OpponentLeader",
+              "amount": "2",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "condition": "f(t(Idolatry))>1",
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Defense",
+            "type": "Triggered",
+            "effect": {
+              "target": "Leader",
+              "targetStats": "Defense",
+              "amount": "2",
+              "$type": "SVESimulator.GiveStatBoostEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051045
       },
       {
@@ -68509,7 +69946,23 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "filter": "t(Mage)",
+              "$type": "SVESimulator.SveOnPlayCardTrigger"
+            },
+            "name": "OnPlayCard",
+            "type": "Triggered",
+            "effect": {
+              "target": "Leader",
+              "targetStats": "Defense",
+              "amount": "1",
+              "$type": "SVESimulator.GiveStatBoostEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051046
       },
       {
@@ -68603,8 +70056,28 @@
             "modifiers": []
           }
         ],
-        "keywords": [],
-        "abilities": [],
+        "keywords": [
+          {
+            "keywordId": 0,
+            "valueId": 0
+          }
+        ],
+        "abilities": [
+          {
+            "trigger": {
+              "condition": "f(t(Idolatry))>2",
+              "$type": "SVESimulator.SveOnCardEnterFieldTrigger"
+            },
+            "name": "Fanfare",
+            "type": "Triggered",
+            "effect": {
+              "target": "Self",
+              "amount": "2",
+              "$type": "SVESimulator.DrawCardEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051047
       },
       {
@@ -68662,10 +70135,10 @@
             "modifiers": []
           },
           {
-            "baseValue": -1,
+            "baseValue": 2,
             "statId": 3,
             "name": "Evolve Cost",
-            "originalValue": -1,
+            "originalValue": 2,
             "minValue": 0,
             "maxValue": 99,
             "modifiers": []
@@ -68698,8 +70171,29 @@
             "modifiers": []
           }
         ],
-        "keywords": [],
-        "abilities": [],
+        "keywords": [
+          {
+            "keywordId": 0,
+            "valueId": 9
+          }
+        ],
+        "abilities": [
+          {
+            "trigger": {
+              "condition": "f(t(Idolatry))>2",
+              "$type": "SVESimulator.SveOnCardEnterFieldTrigger"
+            },
+            "name": "Fanfare",
+            "type": "Triggered",
+            "effect": {
+              "target": "Self",
+              "targetStats": "EvolveCost",
+              "amount": "0",
+              "$type": "SVESimulator.SetStatEndOfTurnEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051048
       },
       {
@@ -68785,7 +70279,49 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveOnEvolveTrigger"
+            },
+            "name": "OnEvolve",
+            "type": "Triggered",
+            "effect": {
+              "target": "TargetOpponentCard",
+              "filter": "F",
+              "effectName1": "Damage",
+              "effectName2": "LeaderDamage",
+              "$type": "SVESimulator.TargetForEffectSequence"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Damage",
+            "type": "Triggered",
+            "effect": {
+              "target": "AllOpponentCards",
+              "amount": "2",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "LeaderDamage",
+            "type": "Triggered",
+            "effect": {
+              "target": "OpponentLeader",
+              "amount": "2",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051049
       },
       {
@@ -68825,8 +70361,56 @@
             "modifiers": []
           }
         ],
-        "keywords": [],
-        "abilities": [],
+        "keywords": [
+          {
+            "keywordId": 0,
+            "valueId": 8
+          }
+        ],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Spell",
+            "type": "Triggered",
+            "effect": {
+              "target": "TargetOpponentCard",
+              "filter": "F",
+              "effectName1": "Damage",
+              "effectName2": "LeaderDamage",
+              "$type": "SVESimulator.TargetForEffectSequence"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Damage",
+            "type": "Triggered",
+            "effect": {
+              "target": "AllOpponentCards",
+              "amount": "3?(f(n(Raio, Omen of Truth)))6",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "condition": "f(n(Raio, Omen of Truth))",
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "LeaderDamage",
+            "type": "Triggered",
+            "effect": {
+              "target": "OpponentLeader",
+              "amount": "3",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051050
       },
       {
@@ -68866,8 +70450,30 @@
             "modifiers": []
           }
         ],
-        "keywords": [],
-        "abilities": [],
+        "keywords": [
+          {
+            "keywordId": 0,
+            "valueId": 8
+          }
+        ],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Spell",
+            "type": "Triggered",
+            "effect": {
+              "amount": "2",
+              "checkAction1": "Hand",
+              "checkFilter1": "S",
+              "checkAmount1": "1",
+              "checkAction2": "BottomDeckAnyOrder",
+              "$type": "SVESimulator.CheckTopDeckEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051051
       },
       {
@@ -68925,10 +70531,10 @@
             "modifiers": []
           },
           {
-            "baseValue": -1,
+            "baseValue": 2,
             "statId": 3,
             "name": "Evolve Cost",
-            "originalValue": -1,
+            "originalValue": 2,
             "minValue": 0,
             "maxValue": 99,
             "modifiers": []
@@ -68961,8 +70567,29 @@
             "modifiers": []
           }
         ],
-        "keywords": [],
-        "abilities": [],
+        "keywords": [
+          {
+            "keywordId": 0,
+            "valueId": 9
+          }
+        ],
+        "abilities": [
+          {
+            "trigger": {
+              "condition": "<<t",
+              "$type": "SVESimulator.SveOnTakeAbilityDamageTrigger"
+            },
+            "name": "OnTakeAbilityDamage",
+            "type": "Triggered",
+            "effect": {
+              "target": "Self",
+              "targetStats": "EvolveCost",
+              "amount": "0",
+              "$type": "SVESimulator.SetStatEndOfTurnEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051052
       },
       {
@@ -69048,7 +70675,36 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveOnEvolveTrigger"
+            },
+            "name": "OnEvolve",
+            "type": "Triggered",
+            "effect": {
+              "filter": "t(Omen)p(m(0,2))",
+              "amount2": "0",
+              "$type": "SVESimulator.PlayCardFromCemeterySetCostEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "condition": "<<t",
+              "$type": "SVESimulator.SveOnTakeAbilityDamageTrigger"
+            },
+            "name": "OnTakeAbilityDamage",
+            "type": "Triggered",
+            "effect": {
+              "target": "TargetOpponentCardOrLeader",
+              "filter": "F",
+              "amount": "3",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051053
       },
       {
@@ -69142,8 +70798,67 @@
             "modifiers": []
           }
         ],
-        "keywords": [],
-        "abilities": [],
+        "keywords": [
+          {
+            "keywordId": 0,
+            "valueId": 1
+          }
+        ],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveOnCardEnterFieldTrigger"
+            },
+            "name": "Fanfare",
+            "type": "Triggered",
+            "effect": {
+              "effectName1": "Buff",
+              "effectName2": "Mill",
+              "$type": "SVESimulator.EffectSequence"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Buff",
+            "type": "Triggered",
+            "effect": {
+              "target": "Self",
+              "targetStats": "Attack",
+              "amount": "3",
+              "$type": "SVESimulator.GiveStatBoostEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Mill",
+            "type": "Triggered",
+            "effect": {
+              "function": "let x = mill(4).filterCount(n(Electromagical Rhino))\nperformIf x then Fanfare",
+              "$type": "SVESimulator.ComplexEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveLastWordsTrigger"
+            },
+            "name": "LastWords",
+            "type": "Triggered",
+            "effect": {
+              "target": "Self",
+              "amount": "m(0,99)",
+              "filter": "n(Electromagical Rhino)",
+              "$type": "SVESimulator.CemeteryToDeckAndShuffleEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051054
       },
       {
@@ -69201,10 +70916,10 @@
             "modifiers": []
           },
           {
-            "baseValue": -1,
+            "baseValue": 1,
             "statId": 3,
             "name": "Evolve Cost",
-            "originalValue": -1,
+            "originalValue": 1,
             "minValue": 0,
             "maxValue": 99,
             "modifiers": []
@@ -69237,8 +70952,56 @@
             "modifiers": []
           }
         ],
-        "keywords": [],
-        "abilities": [],
+        "keywords": [
+          {
+            "keywordId": 0,
+            "valueId": 9
+          }
+        ],
+        "abilities": [
+          {
+            "trigger": {
+              "condition": "<<t",
+              "$type": "SVESimulator.SveOnTakeAbilityDamageTrigger"
+            },
+            "name": "OnTakeAbilityDamage",
+            "type": "Triggered",
+            "effect": {
+              "effectName1": "Buff",
+              "effectName2": "Storm",
+              "$type": "SVESimulator.EffectSequence"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Buff",
+            "type": "Triggered",
+            "effect": {
+              "target": "Self",
+              "targetStats": "Attack",
+              "amount": "1",
+              "$type": "SVESimulator.GiveStatBoostEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Storm",
+            "type": "Triggered",
+            "effect": {
+              "target": "Self",
+              "keywordType": 0,
+              "keywordValue": 1,
+              "$type": "SVESimulator.GiveKeywordEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051055
       },
       {
@@ -69324,7 +71087,67 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "cost": "[\r\n  {\r\n    \"amount\": \"1\",\r\n    \"filter\": \"\",\r\n    \"$type\": \"SVESimulator.DiscardCardCost\"\r\n  }\r\n]",
+              "$type": "SVESimulator.SveOnEvolveTrigger"
+            },
+            "name": "OnEvolve",
+            "type": "Triggered",
+            "effect": {
+              "amount": "5",
+              "checkAction1": "Hand",
+              "checkFilter1": "t(Omen)",
+              "checkAmount1": "m(0,2)",
+              "checkAction2": "BottomDeckAnyOrder",
+              "$type": "SVESimulator.CheckTopDeckEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "condition": "<<t",
+              "$type": "SVESimulator.SveOnTakeAbilityDamageTrigger"
+            },
+            "name": "OnTakeAbilityDamage",
+            "type": "Triggered",
+            "effect": {
+              "effectName1": "Buff",
+              "effectName2": "Storm",
+              "$type": "SVESimulator.EffectSequence"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Buff",
+            "type": "Triggered",
+            "effect": {
+              "target": "Self",
+              "targetStats": "Attack",
+              "amount": "1",
+              "$type": "SVESimulator.GiveStatBoostEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Storm",
+            "type": "Triggered",
+            "effect": {
+              "target": "Self",
+              "keywordType": 0,
+              "keywordValue": 1,
+              "$type": "SVESimulator.GiveKeywordEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051056
       },
       {
@@ -69418,8 +71241,45 @@
             "modifiers": []
           }
         ],
-        "keywords": [],
-        "abilities": [],
+        "keywords": [
+          {
+            "keywordId": 1,
+            "valueId": 6
+          }
+        ],
+        "abilities": [
+          {
+            "zoneId": 0,
+            "costs": [
+              {
+                "condition": "f(FX)",
+                "$type": "SVESimulator.ConditionAsCost"
+              }
+            ],
+            "name": "Act",
+            "type": "Activated",
+            "effect": {
+              "function": "let x = payCost(Damage).firstMovedCard.getValue(A)\nperformCostless Damage { amount = x }",
+              "$type": "SVESimulator.ComplexEffect"
+            },
+            "$type": "CCGKit.ActivatedAbility"
+          },
+          {
+            "trigger": {
+              "cost": "[\r\n  {\r\n    \"target\": \"TargetPlayerCard\",\r\n    \"filter\": \"FX\",\r\n    \"$type\": \"SVESimulator.SendToCemeteryCost\"\r\n  },\r\n  {\r\n    \"$type\": \"SVESimulator.IgnorePromptAsCost\"\r\n  }\r\n]",
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Damage",
+            "type": "Triggered",
+            "effect": {
+              "target": "TargetOpponentCardOrLeader",
+              "filter": "F",
+              "amount": "_",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051057
       },
       {
@@ -69460,7 +71320,49 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Spell",
+            "type": "Triggered",
+            "effect": {
+              "target": "MultiTargetMode",
+              "filter": "(1, TargetPlayerCard, F), (1, TargetOpponentCard, F)",
+              "effectName1": "Damage1",
+              "effectName2": "Damage3",
+              "$type": "SVESimulator.OrderedTargetForEffectSequence"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Damage1",
+            "type": "Triggered",
+            "effect": {
+              "target": "AllCards",
+              "amount": "1",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Damage3",
+            "type": "Triggered",
+            "effect": {
+              "target": "AllCards",
+              "amount": "3",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051058
       },
       {
@@ -69555,7 +71457,29 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "zoneId": 0,
+            "costs": [
+              {
+                "amount": "0",
+                "$type": "SVESimulator.PlayPointCost"
+              },
+              {
+                "$type": "SVESimulator.OncePerTurnCost"
+              }
+            ],
+            "name": "Act",
+            "type": "Activated",
+            "effect": {
+              "target": "TargetPlayerCard",
+              "filter": "F",
+              "amount": "1",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.ActivatedAbility"
+          }
+        ],
         "id": 100051059
       },
       {
@@ -69613,10 +71537,10 @@
             "modifiers": []
           },
           {
-            "baseValue": -1,
+            "baseValue": 1,
             "statId": 3,
             "name": "Evolve Cost",
-            "originalValue": -1,
+            "originalValue": 1,
             "minValue": 0,
             "maxValue": 99,
             "modifiers": []
@@ -69649,7 +71573,16 @@
             "modifiers": []
           }
         ],
-        "keywords": [],
+        "keywords": [
+          {
+            "keywordId": 0,
+            "valueId": 9
+          },
+          {
+            "keywordId": 0,
+            "valueId": 0
+          }
+        ],
         "abilities": [],
         "id": 100051060
       },
@@ -69735,8 +71668,57 @@
             "modifiers": []
           }
         ],
-        "keywords": [],
-        "abilities": [],
+        "keywords": [
+          {
+            "keywordId": 0,
+            "valueId": 0
+          }
+        ],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveOnEvolveTrigger"
+            },
+            "name": "OnEvolve",
+            "type": "Triggered",
+            "effect": {
+              "target": "TargetOpponentCard",
+              "filter": "F",
+              "effectName1": "LoseAbilities",
+              "effectName2": "CantAttack",
+              "$type": "SVESimulator.TargetForEffectSequence"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "LoseAbilities",
+            "type": "Triggered",
+            "effect": {
+              "target": "AllOpponentCards",
+              "keywordType": 1,
+              "keywordValue": 17,
+              "$type": "SVESimulator.GiveKeywordEndOfNextTurnEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "CantAttack",
+            "type": "Triggered",
+            "effect": {
+              "target": "AllOpponentCards",
+              "keywordType": 1,
+              "keywordValue": 5,
+              "$type": "SVESimulator.GiveKeywordEndOfNextTurnEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051061
       },
       {
@@ -69831,7 +71813,64 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "cost": "[\r\n  {\r\n    \"amount\": \"1\",\r\n    \"filter\": \"\",\r\n    \"$type\": \"SVESimulator.DiscardCardCost\"\r\n  }\r\n]",
+              "$type": "SVESimulator.SveOnCardEnterFieldTrigger"
+            },
+            "name": "Fanfare",
+            "type": "Triggered",
+            "effect": {
+              "target": "Self",
+              "effectName1": "Rush",
+              "effectName2": "Aura",
+              "$type": "SVESimulator.TargetForEffectSequence"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Rush",
+            "type": "Triggered",
+            "effect": {
+              "target": "AllPlayerCards",
+              "keywordType": 0,
+              "keywordValue": 2,
+              "$type": "SVESimulator.GiveKeywordEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Aura",
+            "type": "Triggered",
+            "effect": {
+              "target": "AllPlayerCards",
+              "keywordType": 0,
+              "keywordValue": 7,
+              "$type": "SVESimulator.GiveKeywordEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "cost": "[\r\n  {\r\n    \"$type\": \"SVESimulator.OncePerTurnCost\"\r\n  }\r\n]",
+              "$type": "SVESimulator.SveOnAttackTrigger"
+            },
+            "name": "Strike",
+            "type": "Triggered",
+            "effect": {
+              "target": "Self",
+              "$type": "SVESimulator.ReserveCardEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051062
       },
       {
@@ -69926,7 +71965,64 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "condition": "o",
+              "$type": "SVESimulator.SveOnCardEnterFieldTrigger"
+            },
+            "name": "Fanfare",
+            "type": "Triggered",
+            "effect": {
+              "target": "TargetCard",
+              "filter": "FX",
+              "effectName1": "Damage",
+              "effectName2": "SelfDamage",
+              "$type": "SVESimulator.TargetForEffectSequence"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Damage",
+            "type": "Triggered",
+            "effect": {
+              "target": "AllCards",
+              "amount": "1",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "SelfDamage",
+            "type": "Triggered",
+            "effect": {
+              "target": "Self",
+              "amount": "1",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "condition": "<<t",
+              "$type": "SVESimulator.SveOnTakeAbilityDamageTrigger"
+            },
+            "name": "OnTakeAbilityDamage",
+            "type": "Triggered",
+            "effect": {
+              "target": "Self",
+              "amount": "1",
+              "$type": "SVESimulator.DrawCardEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051063
       },
       {
@@ -70020,8 +72116,28 @@
             "modifiers": []
           }
         ],
-        "keywords": [],
-        "abilities": [],
+        "keywords": [
+          {
+            "keywordId": 0,
+            "valueId": 0
+          }
+        ],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveLastWordsTrigger"
+            },
+            "name": "LastWords",
+            "type": "Triggered",
+            "effect": {
+              "tokenName": "Puppet",
+              "createTokenOption": "ExArea",
+              "amount": "2",
+              "$type": "SVESimulator.SummonTokenEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051064
       },
       {
@@ -70318,8 +72434,30 @@
             "modifiers": []
           }
         ],
-        "keywords": [],
-        "abilities": [],
+        "keywords": [
+          {
+            "keywordId": 0,
+            "valueId": 0
+          }
+        ],
+        "abilities": [
+          {
+            "trigger": {
+              "condition": "p(#F)",
+              "cost": "[\r\n  {\r\n    \"amount\": \"5\",\r\n    \"filter\": \"\",\r\n    \"$type\": \"SVESimulator.CemeteryToDeckAndShuffleCost\"\r\n  }\r\n]",
+              "$type": "SVESimulator.SveOnCardEnterFieldTrigger"
+            },
+            "name": "Fanfare",
+            "type": "Triggered",
+            "effect": {
+              "target": "TargetOpponentCard",
+              "filter": "F",
+              "amount": "5",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051067
       },
       {
@@ -70360,7 +72498,66 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "condition": "f(F)",
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Spell",
+            "type": "Triggered",
+            "effect": {
+              "effectName1": "SelfDamage",
+              "effectName2": "EnemyDamage",
+              "effectName3": "ExtraDamage",
+              "$type": "SVESimulator.EffectSequence"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "SelfDamage",
+            "type": "Triggered",
+            "effect": {
+              "target": "TargetPlayerCard",
+              "filter": "F",
+              "amount": "2",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "EnemyDamage",
+            "type": "Triggered",
+            "effect": {
+              "target": "AllOpponentCards",
+              "filter": "F",
+              "amount": "2",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "condition": "f(n(Galmieux, Omen of Disdain))",
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "ExtraDamage",
+            "type": "Triggered",
+            "effect": {
+              "target": "AllOpponentCards",
+              "filter": "F",
+              "amount": "2",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051068
       },
       {
@@ -70455,7 +72652,66 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "condition": "g",
+              "target": "Self",
+              "filter": null,
+              "$type": "SVESimulator.PassiveAbilityOnField"
+            },
+            "name": "Passive",
+            "type": "Triggered",
+            "effect": {
+              "keywordType": 0,
+              "keywordValue": 1,
+              "duration": "WhileOnField",
+              "$type": "SVESimulator.GiveKeywordPassive"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveOnAttackTrigger"
+            },
+            "name": "Strike",
+            "type": "Triggered",
+            "effect": {
+              "effectName1": "Damage",
+              "effectName2": "Buff",
+              "$type": "SVESimulator.EffectSequence"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Damage",
+            "type": "Triggered",
+            "effect": {
+              "target": "OpponentLeader",
+              "amount": "#(timesLeaderLostDefenseThisTurn)",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "condition": "L=7",
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Buff",
+            "type": "Triggered",
+            "effect": {
+              "target": "Self",
+              "targetStats": "AttackDefense",
+              "amount": "2",
+              "$type": "SVESimulator.GiveStatBoostEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051069
       },
       {
@@ -70474,7 +72730,7 @@
             "$type": "CCGKit.StringProperty"
           },
           {
-            "value": "[evolve] [cost01]: Evolve this.\n[fanfare] Necrocharge (10): Select an enemy follower that costs 3 play points or less on the field and destroy it.\nWhile this card is on your field, any spell an opponent plays costs 1 more.",
+            "value": "[evolve] [cost01]: Evolve this.\n[fanfare] Necrocharge (10): Select an enemy follower that costs 3 play points or less on the field and destroy it.\n(NOT IMPLEMENTED) While this card is on your field, any spell an opponent plays costs 1 more.",
             "name": "Text",
             "$type": "CCGKit.StringProperty"
           },
@@ -70513,10 +72769,10 @@
             "modifiers": []
           },
           {
-            "baseValue": -1,
+            "baseValue": 1,
             "statId": 3,
             "name": "Evolve Cost",
-            "originalValue": -1,
+            "originalValue": 1,
             "minValue": 0,
             "maxValue": 99,
             "modifiers": []
@@ -70549,8 +72805,28 @@
             "modifiers": []
           }
         ],
-        "keywords": [],
-        "abilities": [],
+        "keywords": [
+          {
+            "keywordId": 0,
+            "valueId": 9
+          }
+        ],
+        "abilities": [
+          {
+            "trigger": {
+              "condition": "n(10)",
+              "$type": "SVESimulator.SveOnCardEnterFieldTrigger"
+            },
+            "name": "Fanfare",
+            "type": "Triggered",
+            "effect": {
+              "target": "TargetOpponentCard",
+              "filter": "Fp(m(0,3))",
+              "$type": "SVESimulator.DestroyCardEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051070
       },
       {
@@ -70569,7 +72845,7 @@
             "$type": "CCGKit.StringProperty"
           },
           {
-            "value": "On Evolve: Each opponent discards a random card.\nWhile this card is on your field, any spell an opponent plays costs 1 more.",
+            "value": "On Evolve: Each opponent discards a random card.\n(NOT IMPLEMENTED) While this card is on your field, any spell an opponent plays costs 1 more.",
             "name": "Text",
             "$type": "CCGKit.StringProperty"
           },
@@ -70636,7 +72912,21 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveOnEvolveTrigger"
+            },
+            "name": "OnEvolve",
+            "type": "Triggered",
+            "effect": {
+              "target": "Opponent",
+              "amount": "1",
+              "$type": "SVESimulator.DiscardRandomCardEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051071
       },
       {
@@ -70731,7 +73021,48 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "zoneId": 0,
+            "costs": [
+              {
+                "$type": "SVESimulator.EngageSelfCost"
+              },
+              {
+                "amount": "1",
+                "$type": "SVESimulator.LeaderDefenseCost"
+              },
+              {
+                "condition": "y(Fp(m(0,2)))",
+                "$type": "SVESimulator.ConditionAsCost"
+              }
+            ],
+            "name": "Act",
+            "type": "Activated",
+            "effect": {
+              "target": "Self",
+              "amount": "1",
+              "filter": "Fp(m(0,2))",
+              "$type": "SVESimulator.CemeteryToFieldEffect"
+            },
+            "$type": "CCGKit.ActivatedAbility"
+          },
+          {
+            "trigger": {
+              "filter": "Ft(Demon)",
+              "$type": "SVESimulator.SveOnOtherCardEnterFieldTrigger"
+            },
+            "name": "OnOtherEnterField",
+            "type": "Triggered",
+            "effect": {
+              "target": "Leader",
+              "targetStats": "Defense",
+              "amount": "1",
+              "$type": "SVESimulator.GiveStatBoostEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051072
       },
       {
@@ -70789,10 +73120,10 @@
             "modifiers": []
           },
           {
-            "baseValue": -1,
+            "baseValue": 1,
             "statId": 3,
             "name": "Evolve Cost",
-            "originalValue": -1,
+            "originalValue": 1,
             "minValue": 0,
             "maxValue": 99,
             "modifiers": []
@@ -70825,8 +73156,28 @@
             "modifiers": []
           }
         ],
-        "keywords": [],
-        "abilities": [],
+        "keywords": [
+          {
+            "keywordId": 0,
+            "valueId": 9
+          }
+        ],
+        "abilities": [
+          {
+            "trigger": {
+              "condition": "H^<4",
+              "$type": "SVESimulator.SveStartEndPhaseTrigger"
+            },
+            "name": "StartEndPhase",
+            "type": "Triggered",
+            "effect": {
+              "target": "OpponentLeader",
+              "amount": "3",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051073
       },
       {
@@ -70912,7 +73263,64 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveOnEvolveTrigger"
+            },
+            "name": "OnEvolve",
+            "type": "Triggered",
+            "effect": {
+              "target": "TargetOpponentCard",
+              "filter": "F",
+              "effectName1": "Damage",
+              "effectName2": "Destroy",
+              "$type": "SVESimulator.TargetForEffectSequence"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "condition": "H^>3",
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Damage",
+            "type": "Triggered",
+            "effect": {
+              "target": "AllOpponentCards",
+              "amount": "3",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "condition": "H^<4",
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Destroy",
+            "type": "Triggered",
+            "effect": {
+              "target": "AllOpponentCards",
+              "$type": "SVESimulator.DestroyCardEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "condition": "H^<4",
+              "$type": "SVESimulator.SveStartEndPhaseTrigger"
+            },
+            "name": "StartEndPhase",
+            "type": "Triggered",
+            "effect": {
+              "target": "OpponentLeader",
+              "amount": "3",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051074
       },
       {
@@ -71007,7 +73415,34 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveOnCardEnterFieldTrigger"
+            },
+            "name": "Fanfare",
+            "type": "Triggered",
+            "effect": {
+              "target": "AllLeaders",
+              "amount": "1",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveOnAttackTrigger"
+            },
+            "name": "Strike",
+            "type": "Triggered",
+            "effect": {
+              "target": "AllLeaders",
+              "amount": "1",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051075
       },
       {
@@ -71065,10 +73500,10 @@
             "modifiers": []
           },
           {
-            "baseValue": -1,
+            "baseValue": 1,
             "statId": 3,
             "name": "Evolve Cost",
-            "originalValue": -1,
+            "originalValue": 1,
             "minValue": 0,
             "maxValue": 99,
             "modifiers": []
@@ -71101,8 +73536,44 @@
             "modifiers": []
           }
         ],
-        "keywords": [],
-        "abilities": [],
+        "keywords": [
+          {
+            "keywordId": 0,
+            "valueId": 9
+          }
+        ],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveOnCardEnterFieldTrigger"
+            },
+            "name": "Fanfare",
+            "type": "Triggered",
+            "effect": {
+              "tokenName": "Puppet",
+              "createTokenOption": "ExArea",
+              "amount": "1",
+              "$type": "SVESimulator.SummonTokenEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "filter": "F",
+              "condition": "<<t",
+              "$type": "SVESimulator.SveOnOtherCardFieldToCemetery"
+            },
+            "name": "OnOtherFieldToCemetery",
+            "type": "Triggered",
+            "effect": {
+              "target": "Self",
+              "targetStats": "Attack",
+              "amount": "1",
+              "$type": "SVESimulator.GiveStatBoostEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051076
       },
       {
@@ -71188,7 +73659,38 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveOnEvolveTrigger"
+            },
+            "name": "OnEvolve",
+            "type": "Triggered",
+            "effect": {
+              "tokenName": "Puppet",
+              "createTokenOption": "Field",
+              "amount": "2",
+              "$type": "SVESimulator.SummonTokenEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "filter": "F",
+              "condition": "<<t",
+              "$type": "SVESimulator.SveOnOtherCardFieldToCemetery"
+            },
+            "name": "OnOtherFieldToCemetery",
+            "type": "Triggered",
+            "effect": {
+              "target": "Self",
+              "targetStats": "Attack",
+              "amount": "1",
+              "$type": "SVESimulator.GiveStatBoostEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051077
       },
       {
@@ -71229,7 +73731,132 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Spell",
+            "type": "Triggered",
+            "effect": {
+              "amount": "m(1,2)",
+              "effectName1": "Rush",
+              "effectName2": "EnemyDamage",
+              "effectName3": "DrawDiscard",
+              "$type": "SVESimulator.ChooseAmountFromList"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "condition": "f(F)",
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Rush",
+            "type": "Triggered",
+            "effect": {
+              "effectName1": "GiveRush",
+              "effectName2": "LeaderDamage",
+              "$type": "SVESimulator.EffectSequence"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "GiveRush",
+            "type": "Triggered",
+            "effect": {
+              "target": "TargetPlayerCard",
+              "filter": "F",
+              "keywordType": 0,
+              "keywordValue": 2,
+              "$type": "SVESimulator.GiveKeywordEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "LeaderDamage",
+            "type": "Triggered",
+            "effect": {
+              "target": "Leader",
+              "amount": "1",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "condition": "p(#F)",
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "EnemyDamage",
+            "type": "Triggered",
+            "effect": {
+              "effectName1": "Damage",
+              "effectName2": "LeaderDamage",
+              "$type": "SVESimulator.EffectSequence"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Damage",
+            "type": "Triggered",
+            "effect": {
+              "target": "TargetOpponentCard",
+              "filter": "F",
+              "amount": "2",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "DrawDiscard",
+            "type": "Triggered",
+            "effect": {
+              "effectName1": "LeaderDamage",
+              "effectName2": "Draw",
+              "effectName3": "Discard",
+              "$type": "SVESimulator.EffectSequence"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Draw",
+            "type": "Triggered",
+            "effect": {
+              "target": "Self",
+              "amount": "1",
+              "$type": "SVESimulator.DrawCardEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Discard",
+            "type": "Triggered",
+            "effect": {
+              "amount": "1",
+              "$type": "SVESimulator.DiscardEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051078
       },
       {
@@ -71270,7 +73897,48 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "condition": "p(#F)",
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Spell",
+            "type": "Triggered",
+            "effect": {
+              "effectName1": "Destroy",
+              "effectName2": "Discard",
+              "$type": "SVESimulator.EffectSequence"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Destroy",
+            "type": "Triggered",
+            "effect": {
+              "target": "TargetOpponentCard",
+              "filter": "F",
+              "$type": "SVESimulator.DestroyCardEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Discard",
+            "type": "Triggered",
+            "effect": {
+              "target": "Opponent",
+              "amount": "1",
+              "$type": "SVESimulator.DiscardRandomCardEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051079
       },
       {
@@ -71328,10 +73996,10 @@
             "modifiers": []
           },
           {
-            "baseValue": -1,
+            "baseValue": 1,
             "statId": 3,
             "name": "Evolve Cost",
-            "originalValue": -1,
+            "originalValue": 1,
             "minValue": 0,
             "maxValue": 99,
             "modifiers": []
@@ -71364,8 +74032,27 @@
             "modifiers": []
           }
         ],
-        "keywords": [],
-        "abilities": [],
+        "keywords": [
+          {
+            "keywordId": 0,
+            "valueId": 9
+          }
+        ],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveOnCardEnterFieldTrigger"
+            },
+            "name": "Fanfare",
+            "type": "Triggered",
+            "effect": {
+              "target": "Leader",
+              "amount": "1",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051080
       },
       {
@@ -71451,7 +74138,24 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "cost": "[\r\n  {\r\n    \"amount\": \"1\",\r\n    \"$type\": \"SVESimulator.LeaderDefenseCost\"\r\n  }\r\n]",
+              "condition": "p(#F)",
+              "$type": "SVESimulator.SveOnEvolveTrigger"
+            },
+            "name": "OnEvolve",
+            "type": "Triggered",
+            "effect": {
+              "target": "TargetOpponentCard",
+              "filter": "F",
+              "amount": "#(timesLeaderLostDefenseThisTurn)",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051081
       },
       {
@@ -71546,7 +74250,46 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveOnOpponentDiscardTrigger"
+            },
+            "name": "OnOpponentDiscard",
+            "type": "Triggered",
+            "effect": {
+              "effectName1": "Damage",
+              "effectName2": "Mill",
+              "$type": "SVESimulator.EffectSequence"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Damage",
+            "type": "Triggered",
+            "effect": {
+              "target": "OpponentLeader",
+              "amount": "2",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Mill",
+            "type": "Triggered",
+            "effect": {
+              "amount": "2",
+              "$type": "SVESimulator.MillDeckEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051082
       },
       {
@@ -71641,7 +74384,23 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveOnCardEnterFieldTrigger"
+            },
+            "name": "Fanfare",
+            "type": "Triggered",
+            "effect": {
+              "target": "TargetPlayerCardEx",
+              "filter": "K",
+              "createTokenOption": "ExArea",
+              "amount": "1",
+              "$type": "SVESimulator.CopyTokenEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051083
       },
       {
@@ -71682,7 +74441,62 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "condition": "p(#F)",
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Spell",
+            "type": "Triggered",
+            "effect": {
+              "effectName1": "Destroy",
+              "effectName2": "SelfDamage",
+              "effectName3": "Salvage",
+              "$type": "SVESimulator.EffectSequence"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Destroy",
+            "type": "Triggered",
+            "effect": {
+              "target": "TargetOpponentCard",
+              "filter": "F",
+              "$type": "SVESimulator.DestroyCardEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "SelfDamage",
+            "type": "Triggered",
+            "effect": {
+              "target": "Leader",
+              "amount": "2",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Salvage",
+            "type": "Triggered",
+            "effect": {
+              "amount": "m(0,1)",
+              "filter": "n(Valnareik, Omen of Lust)",
+              "$type": "SVESimulator.SalvageCardEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051084
       },
       {
@@ -71723,7 +74537,50 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Spell",
+            "type": "Triggered",
+            "effect": {
+              "amount": "m(1,1n(10)2)",
+              "effectName1": "Discard",
+              "effectName2": "Damage",
+              "$type": "SVESimulator.ChooseAmountFromList"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Discard",
+            "type": "Triggered",
+            "effect": {
+              "target": "Opponent",
+              "amount": "1",
+              "$type": "SVESimulator.DiscardRandomCardEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "condition": "p(#F)",
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Damage",
+            "type": "Triggered",
+            "effect": {
+              "target": "TargetOpponentCard",
+              "filter": "F",
+              "amount": "3",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051085
       },
       {
@@ -71781,10 +74638,10 @@
             "modifiers": []
           },
           {
-            "baseValue": -1,
+            "baseValue": 4,
             "statId": 3,
             "name": "Evolve Cost",
-            "originalValue": -1,
+            "originalValue": 4,
             "minValue": 0,
             "maxValue": 99,
             "modifiers": []
@@ -71817,8 +74674,62 @@
             "modifiers": []
           }
         ],
-        "keywords": [],
-        "abilities": [],
+        "keywords": [
+          {
+            "keywordId": 0,
+            "valueId": 9
+          }
+        ],
+        "abilities": [
+          {
+            "zoneId": 0,
+            "costs": null,
+            "name": "EvolveAct",
+            "type": "Activated",
+            "effect": {
+              "effectName1": "OpponentPerform",
+              "effectName2": "Evolve",
+              "$type": "SVESimulator.EffectSequence"
+            },
+            "$type": "CCGKit.ActivatedAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "OpponentPerform",
+            "type": "Triggered",
+            "effect": {
+              "target": "Self",
+              "effectName": "ExtraTurn",
+              "$type": "SVESimulator.OpponentPerformEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "ExtraTurn",
+            "type": "Triggered",
+            "effect": {
+              "$type": "SVESimulator.ExtraTurnEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Evolve",
+            "type": "Triggered",
+            "effect": {
+              "target": "Self",
+              "$type": "SVESimulator.EvolveEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051086
       },
       {
@@ -71903,8 +74814,73 @@
             "modifiers": []
           }
         ],
-        "keywords": [],
-        "abilities": [],
+        "keywords": [
+          {
+            "keywordId": 0,
+            "valueId": 0
+          },
+          {
+            "keywordId": 0,
+            "valueId": 7
+          }
+        ],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveOnEvolveTrigger"
+            },
+            "name": "OnEvolve",
+            "type": "Triggered",
+            "effect": {
+              "effectName1": "MaxPP",
+              "effectName2": "Defense",
+              "effectName3": "Draw",
+              "$type": "SVESimulator.EffectSequence"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "MaxPP",
+            "type": "Triggered",
+            "effect": {
+              "target": "Leader",
+              "targetStats": "MaxPlayPoint",
+              "amount": "1",
+              "$type": "SVESimulator.GiveStatBoostEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Defense",
+            "type": "Triggered",
+            "effect": {
+              "target": "Leader",
+              "targetStats": "Defense",
+              "amount": "3",
+              "$type": "SVESimulator.GiveStatBoostEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Draw",
+            "type": "Triggered",
+            "effect": {
+              "target": "Self",
+              "amount": "1",
+              "$type": "SVESimulator.DrawCardEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051087
       },
       {
@@ -71999,7 +74975,73 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveStartEndPhaseTrigger"
+            },
+            "name": "StartEndPhase",
+            "type": "Triggered",
+            "effect": {
+              "effectName1": "RefillHand",
+              "effectName2": "RecoverPP",
+              "$type": "SVESimulator.ChooseEffectFromList"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "RefillHand",
+            "type": "Triggered",
+            "effect": {
+              "effectName1": "DiscardHand",
+              "effectName2": "Draw",
+              "$type": "SVESimulator.EffectSequence"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "DiscardHand",
+            "type": "Triggered",
+            "effect": {
+              "target": "Self",
+              "$type": "SVESimulator.DiscardHandEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Draw",
+            "type": "Triggered",
+            "effect": {
+              "target": "Self",
+              "amount": "4",
+              "$type": "SVESimulator.DrawCardEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "RecoverPP",
+            "type": "Triggered",
+            "effect": {
+              "target": "Leader",
+              "targetStats": "PlayPoint",
+              "amount": "4",
+              "$type": "SVESimulator.GiveStatBoostEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051088
       },
       {
@@ -72057,10 +75099,10 @@
             "modifiers": []
           },
           {
-            "baseValue": -1,
+            "baseValue": 2,
             "statId": 3,
             "name": "Evolve Cost",
-            "originalValue": -1,
+            "originalValue": 2,
             "minValue": 0,
             "maxValue": 99,
             "modifiers": []
@@ -72093,8 +75135,28 @@
             "modifiers": []
           }
         ],
-        "keywords": [],
-        "abilities": [],
+        "keywords": [
+          {
+            "keywordId": 0,
+            "valueId": 9
+          }
+        ],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveStartOpponentMainPhaseTrigger"
+            },
+            "name": "StartOpponentMainPhase",
+            "type": "Triggered",
+            "effect": {
+              "target": "Leader",
+              "targetStats": "PlayPoint",
+              "amount": "1",
+              "$type": "SVESimulator.GiveStatBoostEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051089
       },
       {
@@ -72180,7 +75242,35 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveOnEvolveTrigger"
+            },
+            "name": "OnEvolve",
+            "type": "Triggered",
+            "effect": {
+              "target": "TargetOpponentCard",
+              "filter": "FR",
+              "$type": "SVESimulator.BanishCardEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveStartOpponentMainPhaseTrigger"
+            },
+            "name": "StartOpponentMainPhase",
+            "type": "Triggered",
+            "effect": {
+              "target": "Leader",
+              "targetStats": "PlayPoint",
+              "amount": "2",
+              "$type": "SVESimulator.GiveStatBoostEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051090
       },
       {
@@ -72274,8 +75364,29 @@
             "modifiers": []
           }
         ],
-        "keywords": [],
-        "abilities": [],
+        "keywords": [
+          {
+            "keywordId": 0,
+            "valueId": 0
+          }
+        ],
+        "abilities": [
+          {
+            "trigger": {
+              "cost": "[\r\n  {\r\n    \"amount\": \"1\",\r\n    \"filter\": \"A\",\r\n    \"$type\": \"SVESimulator.DiscardCardCost\"\r\n  }\r\n]",
+              "$type": "SVESimulator.SveOnCardEnterFieldTrigger"
+            },
+            "name": "Fanfare",
+            "type": "Triggered",
+            "effect": {
+              "amount": "1",
+              "filter": "Ap(1)",
+              "searchDeckAction": "Field",
+              "$type": "SVESimulator.SearchDeckEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051091
       },
       {
@@ -72294,7 +75405,7 @@
             "$type": "CCGKit.StringProperty"
           },
           {
-            "value": "While this card is on your field, you can't lose the game, and opponents can't win.\nWhen your leader's defense becomes 0 or less, bury this and change your leader's defense to 1.",
+            "value": "NOT IMPLEMENTED\nWhile this card is on your field, you can't lose the game, and opponents can't win.\nWhen your leader's defense becomes 0 or less, bury this and change your leader's defense to 1.",
             "name": "Text",
             "$type": "CCGKit.StringProperty"
           },
@@ -72420,7 +75531,22 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveStartOpponentMainPhaseTrigger"
+            },
+            "name": "StartOpponentMainPhase",
+            "type": "Triggered",
+            "effect": {
+              "target": "TargetOpponentCard",
+              "filter": "F",
+              "amount": "1",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051093
       },
       {
@@ -72478,10 +75604,10 @@
             "modifiers": []
           },
           {
-            "baseValue": -1,
+            "baseValue": 2,
             "statId": 3,
             "name": "Evolve Cost",
-            "originalValue": -1,
+            "originalValue": 2,
             "minValue": 0,
             "maxValue": 99,
             "modifiers": []
@@ -72514,8 +75640,28 @@
             "modifiers": []
           }
         ],
-        "keywords": [],
-        "abilities": [],
+        "keywords": [
+          {
+            "keywordId": 0,
+            "valueId": 9
+          }
+        ],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveOnDrawOutsideStartPhaseTrigger"
+            },
+            "name": "OnDrawOutsideStartPhase",
+            "type": "Triggered",
+            "effect": {
+              "target": "Self",
+              "targetStats": "AttackDefense",
+              "amount": "1",
+              "$type": "SVESimulator.GiveStatBoostEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051094
       },
       {
@@ -72601,7 +75747,35 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveOnEvolveTrigger"
+            },
+            "name": "OnEvolve",
+            "type": "Triggered",
+            "effect": {
+              "target": "Self",
+              "amount": "2",
+              "$type": "SVESimulator.DrawCardEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveOnDrawOutsideStartPhaseTrigger"
+            },
+            "name": "OnDrawOutsideStartPhase",
+            "type": "Triggered",
+            "effect": {
+              "target": "Self",
+              "targetStats": "AttackDefense",
+              "amount": "1",
+              "$type": "SVESimulator.GiveStatBoostEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051095
       },
       {
@@ -72696,7 +75870,50 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveOnCardEnterFieldTrigger"
+            },
+            "name": "Fanfare",
+            "type": "Triggered",
+            "effect": {
+              "effectName1": "RecoverPP",
+              "effectName2": "Draw",
+              "$type": "SVESimulator.EffectSequence"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "condition": "H>4",
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "RecoverPP",
+            "type": "Triggered",
+            "effect": {
+              "target": "Leader",
+              "targetStats": "PlayPoint",
+              "amount": "2",
+              "$type": "SVESimulator.GiveStatBoostEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "condition": "H<6",
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Draw",
+            "type": "Triggered",
+            "effect": {
+              "target": "Self",
+              "amount": "1",
+              "$type": "SVESimulator.DrawCardEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051096
       },
       {
@@ -72791,7 +76008,22 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveStartOpponentMainPhaseTrigger"
+            },
+            "name": "StartOpponentMainPhase",
+            "type": "Triggered",
+            "effect": {
+              "target": "Leader",
+              "targetStats": "Defense",
+              "amount": "1",
+              "$type": "SVESimulator.GiveStatBoostEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051097
       },
       {
@@ -72885,8 +76117,31 @@
             "modifiers": []
           }
         ],
-        "keywords": [],
-        "abilities": [],
+        "keywords": [
+          {
+            "keywordId": 0,
+            "valueId": 9
+          }
+        ],
+        "abilities": [
+          {
+            "zoneId": 0,
+            "costs": [
+              {
+                "amount": "1",
+                "filter": "",
+                "$type": "SVESimulator.DiscardCardCost"
+              }
+            ],
+            "name": "Evolve",
+            "type": "Activated",
+            "effect": {
+              "target": "Self",
+              "$type": "SVESimulator.EvolveEffect"
+            },
+            "$type": "CCGKit.ActivatedAbility"
+          }
+        ],
         "id": 100051098
       },
       {
@@ -72971,8 +76226,27 @@
             "modifiers": []
           }
         ],
-        "keywords": [],
-        "abilities": [],
+        "keywords": [
+          {
+            "keywordId": 0,
+            "valueId": 6
+          }
+        ],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveLastWordsTrigger"
+            },
+            "name": "LastWords",
+            "type": "Triggered",
+            "effect": {
+              "target": "OpponentLeader",
+              "amount": "2",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051099
       },
       {
@@ -73013,7 +76287,45 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Spell",
+            "type": "Triggered",
+            "effect": {
+              "effectName1": "Search",
+              "effectName2": "Banish",
+              "$type": "SVESimulator.ChooseEffectFromList"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Search",
+            "type": "Triggered",
+            "effect": {
+              "amount": "1",
+              "filter": "n(Marwynn, Omen of Repose)",
+              "searchDeckAction": "Hand",
+              "$type": "SVESimulator.SearchDeckEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "condition": "p(#Fd(m(0,2)))\n    effect Banish() to TargetOpponentCard Fd(m(0,2))",
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Banish",
+            "type": "Triggered",
+            "effect": null,
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051100
       },
       {
@@ -73063,7 +76375,33 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "zoneId": 0,
+            "costs": [
+              {
+                "$type": "SVESimulator.QuickEffectAsCost"
+              },
+              {
+                "$type": "SVESimulator.EngageSelfCost"
+              },
+              {
+                "target": "Self",
+                "filter": "",
+                "$type": "SVESimulator.SendToCemeteryCost"
+              }
+            ],
+            "name": "Act",
+            "type": "Activated",
+            "effect": {
+              "target": "Leader",
+              "keywordType": 5,
+              "keywordValue": 4,
+              "$type": "SVESimulator.GiveKeywordEndOfTurnEffect"
+            },
+            "$type": "CCGKit.ActivatedAbility"
+          }
+        ],
         "id": 100051101
       },
       {
@@ -73113,7 +76451,54 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveOnCardEnterFieldTrigger"
+            },
+            "name": "Fanfare",
+            "type": "Triggered",
+            "effect": {
+              "tokenName": "Mystic Artifact",
+              "createTokenOption": "Field",
+              "amount": "1",
+              "$type": "SVESimulator.SummonTokenEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "zoneId": 0,
+            "costs": [
+              {
+                "amount": "1",
+                "$type": "SVESimulator.PlayPointCost"
+              },
+              {
+                "$type": "SVESimulator.EngageSelfCost"
+              },
+              {
+                "target": "Self",
+                "filter": "",
+                "$type": "SVESimulator.SendToCemeteryCost"
+              },
+              {
+                "condition": "f(FK)",
+                "$type": "SVESimulator.ConditionAsCost"
+              }
+            ],
+            "name": "Act",
+            "type": "Activated",
+            "effect": {
+              "target": "TargetPlayerCard",
+              "filter": "FK",
+              "targetStats": "AttackDefense",
+              "amount": "2",
+              "amount2": "1",
+              "$type": "SVESimulator.GiveStatBoostEffect"
+            },
+            "$type": "CCGKit.ActivatedAbility"
+          }
+        ],
         "id": 100051102
       },
       {
@@ -73171,10 +76556,10 @@
             "modifiers": []
           },
           {
-            "baseValue": -1,
+            "baseValue": 1,
             "statId": 3,
             "name": "Evolve Cost",
-            "originalValue": -1,
+            "originalValue": 1,
             "minValue": 0,
             "maxValue": 99,
             "modifiers": []
@@ -73207,8 +76592,60 @@
             "modifiers": []
           }
         ],
-        "keywords": [],
-        "abilities": [],
+        "keywords": [
+          {
+            "keywordId": 0,
+            "valueId": 9
+          },
+          {
+            "keywordId": 0,
+            "valueId": 2
+          }
+        ],
+        "abilities": [
+          {
+            "trigger": {
+              "condition": "H<3",
+              "$type": "SVESimulator.SveStartEndPhaseTrigger"
+            },
+            "name": "StartEndPhase",
+            "type": "Triggered",
+            "effect": {
+              "effectName1": "LeaderDamage",
+              "effectName2": "FollowerDamage",
+              "$type": "SVESimulator.EffectSequence"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "LeaderDamage",
+            "type": "Triggered",
+            "effect": {
+              "target": "OpponentLeader",
+              "amount": "3",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "condition": "H=0",
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "FollowerDamage",
+            "type": "Triggered",
+            "effect": {
+              "target": "AllOpponentCards",
+              "filter": "F",
+              "amount": "3",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051103
       },
       {
@@ -73294,7 +76731,63 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveStartEndPhaseTrigger"
+            },
+            "name": "StartEndPhase",
+            "type": "Triggered",
+            "effect": {
+              "effectName1": "Refresh",
+              "effectName2": "LeaderDamage",
+              "effectName3": "FollowerDamage",
+              "$type": "SVESimulator.EffectSequence"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Refresh",
+            "type": "Triggered",
+            "effect": {
+              "target": "Self",
+              "$type": "SVESimulator.ReserveCardEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "condition": "H<3",
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "LeaderDamage",
+            "type": "Triggered",
+            "effect": {
+              "target": "OpponentLeader",
+              "amount": "5",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "condition": "H=0",
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "FollowerDamage",
+            "type": "Triggered",
+            "effect": {
+              "target": "AllOpponentCards",
+              "filter": "F",
+              "amount": "5",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051104
       },
       {
@@ -73388,8 +76881,59 @@
             "modifiers": []
           }
         ],
-        "keywords": [],
-        "abilities": [],
+        "keywords": [
+          {
+            "keywordId": 0,
+            "valueId": 5
+          }
+        ],
+        "abilities": [
+          {
+            "trigger": {
+              "cost": "[\r\n  {\r\n    \"amount\": \"3\",\r\n    \"$type\": \"SVESimulator.PlayPointCost\"\r\n  }\r\n]",
+              "$type": "SVESimulator.SveOnCardEnterFieldTrigger"
+            },
+            "name": "Search",
+            "type": "Triggered",
+            "effect": {
+              "searchDeckAction": "ExArea",
+              "amount": "1",
+              "filter": "n(Apostle of Craving)",
+              "amount2": "1",
+              "filter2": "n(Craving's Splendor)",
+              "$type": "SVESimulator.SearchMultiFilterEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "condition": "[#(maxPlayPoints)=10] & [#(oppMaxPlayPoints)=10]",
+              "$type": "SVESimulator.SveOnCardEnterFieldTrigger"
+            },
+            "name": "Draw",
+            "type": "Triggered",
+            "effect": {
+              "target": "Self",
+              "amount": "3",
+              "$type": "SVESimulator.DrawCardEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "filter": "c(Neutral)",
+              "$type": "SVESimulator.SveOnPlayCardTrigger"
+            },
+            "name": "OnPlayCard",
+            "type": "Triggered",
+            "effect": {
+              "target": "OpponentLeader",
+              "amount": "1",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051105
       },
       {
@@ -73447,10 +76991,10 @@
             "modifiers": []
           },
           {
-            "baseValue": -1,
+            "baseValue": 1,
             "statId": 3,
             "name": "Evolve Cost",
-            "originalValue": -1,
+            "originalValue": 1,
             "minValue": 0,
             "maxValue": 99,
             "modifiers": []
@@ -73483,8 +77027,42 @@
             "modifiers": []
           }
         ],
-        "keywords": [],
-        "abilities": [],
+        "keywords": [
+          {
+            "keywordId": 0,
+            "valueId": 9
+          }
+        ],
+        "abilities": [
+          {
+            "trigger": {
+              "condition": "f(n(Gilnelise, Omen of Craving))",
+              "$type": "SVESimulator.ModifiedCostTrigger"
+            },
+            "name": "ModifiedCost",
+            "type": "Triggered",
+            "effect": {
+              "amount": "3",
+              "$type": "SVESimulator.ReducedCostFromExEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveOnCardEnterFieldTrigger"
+            },
+            "name": "Fanfare",
+            "type": "Triggered",
+            "effect": {
+              "target": "TargetPlayerCard",
+              "filter": "FX",
+              "keywordType": 0,
+              "keywordValue": 2,
+              "$type": "SVESimulator.GiveKeywordEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051106
       },
       {
@@ -73570,7 +77148,50 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveOnEvolveTrigger"
+            },
+            "name": "OnEvolve",
+            "type": "Triggered",
+            "effect": {
+              "target": "TargetCard",
+              "filter": "FX",
+              "effectName1": "Damage",
+              "effectName2": "Buff",
+              "$type": "SVESimulator.TargetForEffectSequence"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Damage",
+            "type": "Triggered",
+            "effect": {
+              "target": "AllCards",
+              "amount": "3",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Buff",
+            "type": "Triggered",
+            "effect": {
+              "target": "AllCards",
+              "targetStats": "Attack",
+              "amount": "3",
+              "$type": "SVESimulator.GiveStatBoostEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051107
       },
       {
@@ -73589,7 +77210,7 @@
             "$type": "CCGKit.StringProperty"
           },
           {
-            "value": "[quick] [act] [engage]: Deal 2 damage to each enemy leader.\nWhile this card is on your field, your leader doesn't take ability damage.",
+            "value": "[quick] [act] [engage]: Deal 2 damage to each enemy leader.\n(NOT IMPLEMENTED) While this card is on your field, your leader doesn't take ability damage.",
             "name": "Text",
             "$type": "CCGKit.StringProperty"
           },
@@ -73665,7 +77286,27 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "zoneId": 0,
+            "costs": [
+              {
+                "$type": "SVESimulator.QuickEffectAsCost"
+              },
+              {
+                "$type": "SVESimulator.EngageSelfCost"
+              }
+            ],
+            "name": "Act",
+            "type": "Activated",
+            "effect": {
+              "target": "OpponentLeader",
+              "amount": "2",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.ActivatedAbility"
+          }
+        ],
         "id": 100051108
       },
       {
@@ -73760,7 +77401,51 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveOnCardEnterFieldTrigger"
+            },
+            "name": "Fanfare",
+            "type": "Triggered",
+            "effect": {
+              "effectName1": "Search",
+              "effectName2": "Destroy",
+              "$type": "SVESimulator.ChooseEffectFromList"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Search",
+            "type": "Triggered",
+            "effect": {
+              "amount": "5",
+              "checkAction1": "Hand",
+              "checkFilter1": "Fp(1)",
+              "checkAmount1": "1",
+              "checkAction2": "BottomDeckAnyOrder",
+              "$type": "SVESimulator.CheckTopDeckEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "condition": "p(#Fp(1))",
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Destroy",
+            "type": "Triggered",
+            "effect": {
+              "target": "TargetOpponentCard",
+              "filter": "Fp(1)",
+              "$type": "SVESimulator.DestroyCardEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051109
       },
       {
@@ -73818,10 +77503,10 @@
             "modifiers": []
           },
           {
-            "baseValue": -1,
+            "baseValue": 1,
             "statId": 3,
             "name": "Evolve Cost",
-            "originalValue": -1,
+            "originalValue": 1,
             "minValue": 0,
             "maxValue": 99,
             "modifiers": []
@@ -73854,7 +77539,16 @@
             "modifiers": []
           }
         ],
-        "keywords": [],
+        "keywords": [
+          {
+            "keywordId": 0,
+            "valueId": 9
+          },
+          {
+            "keywordId": 0,
+            "valueId": 0
+          }
+        ],
         "abilities": [],
         "id": 100051110
       },
@@ -73940,8 +77634,27 @@
             "modifiers": []
           }
         ],
-        "keywords": [],
-        "abilities": [],
+        "keywords": [
+          {
+            "keywordId": 0,
+            "valueId": 0
+          }
+        ],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveOnEvolveTrigger"
+            },
+            "name": "OnEvolve",
+            "type": "Triggered",
+            "effect": {
+              "target": "Self",
+              "amount": "1",
+              "$type": "SVESimulator.DrawCardEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051111
       },
       {
@@ -73982,7 +77695,62 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Spell",
+            "type": "Triggered",
+            "effect": {
+              "function": "let x = getTargetPlayerCard(F).getValue(~(n(Mjerrabaine, Omen of One)))\nperformIf x then AtkDef { amount = 3, trigger = x } else AtkDef { amount = 1, trigger = x }\nperformIf x then Assail { trigger = x }\nperformIf x then AntiDamage { trigger = x }",
+              "$type": "SVESimulator.ComplexEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "AtkDef",
+            "type": "Triggered",
+            "effect": {
+              "target": "TriggerCard",
+              "targetStats": "AttackDefense",
+              "amount": "_",
+              "$type": "SVESimulator.GiveStatBoostEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Assail",
+            "type": "Triggered",
+            "effect": {
+              "target": "TriggerCard",
+              "keywordType": 0,
+              "keywordValue": 3,
+              "$type": "SVESimulator.GiveKeywordEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "AntiDamage",
+            "type": "Triggered",
+            "effect": {
+              "target": "TriggerCard",
+              "keywordType": 8,
+              "keywordValue": 1,
+              "$type": "SVESimulator.GiveKeywordEndOfTurnEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051112
       },
       {
@@ -74022,8 +77790,69 @@
             "modifiers": []
           }
         ],
-        "keywords": [],
-        "abilities": [],
+        "keywords": [
+          {
+            "keywordId": 0,
+            "valueId": 8
+          }
+        ],
+        "abilities": [
+          {
+            "trigger": {
+              "condition": "f(n(Gilnelise, Omen of Craving))",
+              "$type": "SVESimulator.ModifiedCostTrigger"
+            },
+            "name": "ModifiedCost",
+            "type": "Triggered",
+            "effect": {
+              "amount": "3",
+              "$type": "SVESimulator.ReducedCostFromExEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "condition": "p(#F)",
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Spell",
+            "type": "Triggered",
+            "effect": {
+              "effectName1": "Damage",
+              "effectName2": "Defense",
+              "$type": "SVESimulator.EffectSequence"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Damage",
+            "type": "Triggered",
+            "effect": {
+              "target": "TargetOpponentCard",
+              "filter": "F",
+              "amount": "4",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Defense",
+            "type": "Triggered",
+            "effect": {
+              "target": "Leader",
+              "targetStats": "Defense",
+              "amount": "1",
+              "$type": "SVESimulator.GiveStatBoostEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051113
       },
       {
@@ -74081,10 +77910,10 @@
             "modifiers": []
           },
           {
-            "baseValue": -1,
+            "baseValue": 1,
             "statId": 3,
             "name": "Evolve Cost",
-            "originalValue": -1,
+            "originalValue": 1,
             "minValue": 0,
             "maxValue": 99,
             "modifiers": []
@@ -74117,7 +77946,12 @@
             "modifiers": []
           }
         ],
-        "keywords": [],
+        "keywords": [
+          {
+            "keywordId": 0,
+            "valueId": 9
+          }
+        ],
         "abilities": [],
         "id": 100051114
       },
@@ -74204,7 +78038,22 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SveOnEvolveTrigger"
+            },
+            "name": "OnEvolve",
+            "type": "Triggered",
+            "effect": {
+              "tokenName": "Ancient Artifact",
+              "createTokenOption": "Field",
+              "amount": "1",
+              "$type": "SVESimulator.SummonTokenEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051115
       },
       {
@@ -74299,7 +78148,23 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "cost": "[\r\n  {\r\n    \"target\": \"TargetPlayerCardEx\",\r\n    \"filter\": \"\",\r\n    \"$type\": \"SVESimulator.BanishCost\"\r\n  }\r\n]",
+              "$type": "SVESimulator.SveOnCardEnterFieldTrigger"
+            },
+            "name": "Fanfare",
+            "type": "Triggered",
+            "effect": {
+              "target": "TargetOpponentCardOrLeader",
+              "filter": "F",
+              "amount": "2",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051116
       },
       {
@@ -74340,7 +78205,50 @@
           }
         ],
         "keywords": [],
-        "abilities": [],
+        "abilities": [
+          {
+            "trigger": {
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Spell",
+            "type": "Triggered",
+            "effect": {
+              "target": "TargetOpponentCard",
+              "filter": "F",
+              "effectName1": "Damage",
+              "effectName2": "Banish",
+              "$type": "SVESimulator.TargetForEffectSequence"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "condition": "f(n(Gilnelise, Omen of Craving))=0",
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Damage",
+            "type": "Triggered",
+            "effect": {
+              "target": "AllOpponentCards",
+              "amount": "2",
+              "$type": "SVESimulator.DealDamageEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          },
+          {
+            "trigger": {
+              "condition": "f(n(Gilnelise, Omen of Craving))",
+              "$type": "SVESimulator.SpellAbility"
+            },
+            "name": "Banish",
+            "type": "Triggered",
+            "effect": {
+              "target": "AllOpponentCards",
+              "$type": "SVESimulator.BanishCardEffect"
+            },
+            "$type": "CCGKit.TriggeredAbility"
+          }
+        ],
         "id": 100051117
       },
       {

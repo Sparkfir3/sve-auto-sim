@@ -10,6 +10,12 @@ stats 7/7;
 text "[evolve] [cost02]: Evolve this.
       [fanfare] Discard a Mage card: Select an enemy follower on the field and deal it 9 damage.";
 
+evolve 2;
+ability Fanfare {
+    cost (Discard, 1, t(Mage));
+    effect DealDamage(9) to TargetOpponentCard F;
+}
+
 // ------------------------------
 
 name Raio, Omen of Truth (Evolved);
@@ -21,6 +27,13 @@ rarity L;
 stats 9/9;
 
 text "On Evolve: Look at the top 9 cards of your deck. You may put up to 3 cards that cost 3 play points or less from among them into your EX area. They cost 3 less to play this turn. Put the remaining cards on the bottom of your deck in any order.";
+
+ability OnEvolve {
+    effect CheckTop(9, (ExAreaAndTarget, Fp(m(0,3)), m(0,3), Cost), (BottomDeckAnyOrder));
+}
+ability Spell name Cost {
+    effect GiveStatEndOfTurn(Cost, -3) to AllPlayerCardsEx;
+}
 
 // ------------------------------
 
@@ -34,6 +47,16 @@ cost 4;
 stats 2/4;
 
 text "[fanfare] Put a Destruction in White and a Destruction in Black token to your EX area.";
+
+ability Fanfare {
+    effect ChooseAmountFromList(2, White, Black);
+}
+ability Spell name White {
+    effect SummonToken(Destruction in White, ExArea, 1);
+}
+ability Spell name Black {
+    effect SummonToken(Destruction in Black, ExArea, 1);
+}
 
 // ------------------------------
 
@@ -49,6 +72,18 @@ stats 3/3;
 text "[evolve] [cost01]: Evolve this.
       [fanfare] If there are at least 3 Mage followers on your field, give this follower [attack]+2/[defense]+2 and Ward.";
 
+evolve 1;
+ability Fanfare {
+    condition f(Ft(Mage))>2;
+    effect Sequence(Buff, Ward);
+}
+ability Spell name Buff {
+    effect GiveStat(AtkDef, 2) to Self;
+}
+ability Spell name Ward {
+    effect GiveKeyword(Ward) to Self;
+}
+
 // ------------------------------
 
 name Apostle of Truth (Evolved);
@@ -60,6 +95,10 @@ rarity G;
 stats 4/4;
 
 text "On Evolve: Select an enemy follower on the field and deal it X damage. X equals 2 times the number of Mage followers on your field.";
+
+ability OnEvolve {
+    effect DealDamage(f(Ft(Mage))*2) to TargetOpponentCard F;
+}
 
 // ------------------------------
 
@@ -76,6 +115,16 @@ text "Rush.
       [fanfare] Give this follower [attack]+X. X equals the number of Runecraft followers in your cemetery.
       [act] [cost05]: Give this follower Storm.";
 
+keyword Rush;
+ability Fanfare {
+    effect GiveStat(Atk, y(Fc(Rune))) to Self;
+}
+ability Act {
+    cost (PP, 5);
+    condition ~(!k(Storm));
+    effect GiveKeyword(Storm) to Self;
+}
+
 // ------------------------------
 
 name Destructive Refrain;
@@ -87,6 +136,17 @@ rarity G;
 cost 1;
 
 text "Choose one of the following. (1) Search your deck for a Lishenna, Omen of Destruction, reveal it, add it to your hand, then shuffle your deck. (2) [cost02]: Deal X damage to each enemy follower on the field. X equals the number of Idolatry cards on your field.";
+
+ability Spell {
+    effect ChooseFromList(Search, Damage);
+}
+ability Spell name Search {
+    effect Search(1, n(Lishenna, Omen of Destruction), Hand);
+}
+ability Spell name Damage {
+    cost (PP, 2);
+    effect DealDamage(f(t(Idolatry))) to AllOpponentCards F;
+}
 
 // ------------------------------
 
@@ -102,6 +162,14 @@ stats 4/4;
 text "[evolve] [cost01]: Evolve this.
       [fanfare] Search your deck for a card that costs 1 play point, put it into your EX area, then shuffle your deck. It costs 1 less to play this turn.";
 
+evolve 1;
+ability Fanfare {
+    effect SearchAndTarget(1, p(1), ExArea, Cost);
+}
+ability Spell name Cost {
+    effect GiveStatEndOfTurn(Cost, -1) to AllPlayerCardsEx;
+}
+
 // ------------------------------
 
 name Iron Staff Mechanic (Evolved);
@@ -114,6 +182,13 @@ stats 5/5;
 
 text "On Evolve: Search your deck for a card that costs 1 play point, put it into your EX area, then shuffle your deck. It costs 1 less to play this turn.";
 
+ability OnEvolve {
+    effect SearchAndTarget(1, p(1), ExArea, Cost);
+}
+ability Spell name Cost {
+    effect GiveStatEndOfTurn(Cost, -1) to AllPlayerCardsEx;
+}
+
 // ------------------------------
 
 name Truth's Adjudication;
@@ -125,6 +200,20 @@ rarity S;
 cost 3;
 
 text "Choose one of the following. If there are at least 2 Mage followers on your field, choose up to 2 instead. (1) Draw 2 cards. (2) Deal 3 damage to each enemy leader. (3) Select an enemy follower on the field and deal it 3 damage.";
+
+ability Spell {
+    effect ChooseAmountFromList(m(1,1?(f(Ft(Mage))>1)2), Draw, LeaderDamage, FollowerDamage);
+}
+ability Spell name Draw {
+    effect Draw(2);
+}
+ability Spell name LeaderDamage {
+    effect DealDamage(3) to OpponentLeader;
+}
+ability Spell name FollowerDamage {
+    condition p(#F);
+    effect DealDamage(3) to TargetOpponentCard F;
+}
 
 // ------------------------------
 
@@ -139,6 +228,23 @@ cost 2;
 text "[quick]
       Select an enemy follower on the field. Deal it 2 damage and, if there are at least 2 Idolatry cards on your field, deal 2 damage to its leader and give your leader [defense]+2.";
 
+keyword Quick;
+ability Spell {
+    condition p(#F);
+    effect TargetForSequence(Damage, LeaderDamage, Defense) to TargetOpponentCard F;
+}
+ability Spell name Damage {
+    effect DealDamage(2) to AllOpponentCards;
+}
+ability Spell name LeaderDamage {
+    condition f(t(Idolatry))>1;
+    effect DealDamage(2) to OpponentLeader;
+}
+ability Spell name Defense {
+    condition f(t(Idolatry))>1;
+    effect GiveStat(Def, 2) to Leader;
+}
+
 // ------------------------------
 
 name Disciple of Truth;
@@ -151,6 +257,11 @@ cost 2;
 stats 2/2;
 
 text "Whenever you play a Mage card, give your leader [defense]+1.";
+
+ability OnPlayCard {
+    filter t(Mage);
+    effect GiveStat(Def, 1) to Leader;
+}
 
 // ------------------------------
 
@@ -166,6 +277,12 @@ stats 3/4;
 text "Ward.
       [fanfare] If there are at least 3 Idolatry cards on your field, draw 2 cards.";
 
+keyword Ward;
+ability Fanfare {
+    condition f(t(Idolatry))>2;
+    effect Draw(2);
+}
+
 // ------------------------------
 
 name Servant of Destruction;
@@ -180,6 +297,12 @@ stats 2/2;
 text "[evolve] [cost02]: Evolve this.
       [fanfare] If there are at least 3 Idolatry cards on your field, change this card's Evolve cost to 0 for the rest of this turn.";
 
+evolve 2;
+ability Fanfare {
+    condition f(t(Idolatry))>2;
+    effect SetStatEndOfTurn(EvolveCost, 0) to Self;
+}
+
 // ------------------------------
 
 name Servant of Destruction (Evolved);
@@ -191,6 +314,16 @@ rarity B;
 stats 4/4;
 
 text "On Evolve: Select an enemy follower on the field. Deal 2 damage to it and its leader.";
+
+ability OnEvolve {
+    effect TargetForSequence(Damage, LeaderDamage) to TargetOpponentCard F;
+}
+ability Spell name Damage {
+    effect DealDamage(2) to AllOpponentCards;
+}
+ability Spell name LeaderDamage {
+    effect DealDamage(2) to OpponentLeader;
+}
 
 // ------------------------------
 
@@ -205,6 +338,18 @@ cost 2;
 text "[quick]
       Select an enemy follower on the field and deal it 3 damage. If there is a Raio, Omen of Truth on your field, deal 6 damage to the selected follower and 3 damage to its leader instead.";
 
+keyword Quick;
+ability Spell {
+    effect TargetForSequence(Damage, LeaderDamage) to TargetOpponentCard F;
+}
+ability Spell name Damage {
+    effect DealDamage(3?(f(n(Raio, Omen of Truth)))6) to AllOpponentCards;
+}
+ability Spell name LeaderDamage {
+    condition f(n(Raio, Omen of Truth));
+    effect DealDamage(3) to OpponentLeader;
+}
+
 // ------------------------------
 
 name Metaproduction;
@@ -217,6 +362,11 @@ cost 1;
 
 text "[quick]
       Look at the top 2 cards of your deck. You may reveal a spell from among them and add it to your hand. Put the remaining cards on the bottom of your deck in any order.";
+
+keyword Quick;
+ability Spell {
+    effect CheckTop(2, (Hand, S, 1), (BottomDeckAnyOrder));
+}
 
 // ------------------------------
 

@@ -10,6 +10,12 @@ stats 5/5;
 text "[evolve] [cost02]: Evolve this.
       During your turn, whenever this follower takes ability damage, change its Evolve cost to 0 for the rest of the turn.";
 
+evolve 2;
+ability OnTakeAbilityDamage {
+    condition <<t;
+    effect SetStatEndOfTurn(EvolveCost, 0) to Self;
+}
+
 // ------------------------------
 
 name Galmieux, Omen of Disdain (Evolved);
@@ -22,6 +28,14 @@ stats 6/6;
 
 text "On Evolve: Select an Omen card that costs 2 play points or less in your cemetery and play it for 0 play points.
       During your turn, whenever this follower takes ability damage, select an enemy leader or enemy follower on the field and deal it 3 damage.";
+
+ability OnEvolve {
+    effect PlayCardFromCemeterySetCost(t(Omen)p(m(0,2)), 0);
+}
+ability OnTakeAbilityDamage {
+    condition <<t;
+    effect DealDamage(3) to TargetOpponentCardOrLeader F;
+}
 
 // ------------------------------
 
@@ -38,6 +52,23 @@ text "Storm.
       [fanfare] Give this follower [attack]+3. Put the top 4 cards of your deck into your cemetery. If an Electromagical Rhino was put into your cemetery by this ability, repeat this Fanfare.
       [lastwords] Select any number of cards named Electromagical Rhino in your cemetery (including this one). Return them to your deck and shuffle it.";
 
+keyword Storm;
+ability Fanfare {
+    effect Sequence(Buff, Mill);
+}
+ability Spell name Buff {
+    effect GiveStat(Atk, 3) to Self;
+}
+ability Spell name Mill {
+    effect Complex(
+        let x = mill(4).filterCount(n(Electromagical Rhino))
+        performIf x then Fanfare
+    );
+}
+ability LastWords {
+    effect CemeteryToDeckAndShuffle(m(0,99), n(Electromagical Rhino));
+}
+
 // ------------------------------
 
 name Apostle of Disdain;
@@ -52,6 +83,18 @@ stats 2/4;
 text "[evolve] [cost01]: Evolve this.
       During your turn, whenever this follower takes ability damage, give it [attack]+1 and Storm.";
 
+evolve 1;
+ability OnTakeAbilityDamage {
+    condition <<t;
+    effect Sequence(Buff, Storm);
+}
+ability Spell name Buff {
+    effect GiveStat(Atk, 1) to Self;
+}
+ability Spell name Storm {
+    effect GiveKeyword(Storm) to Self;
+}
+
 // ------------------------------
 
 name Apostle of Disdain (Evolved);
@@ -64,6 +107,21 @@ stats 3/5;
 
 text "On Evolve, discard a card: Look at the top 5 cards of your deck. From among them, you may reveal up to 2 Omen cards and add them to your hand. Put the remaining cards on the bottom of your deck in any order.
       During your turn, whenever this follower takes ability damage, give it [attack]+1 and Storm.";
+
+ability OnEvolve {
+    cost (Discard, 1);
+    effect CheckTop(5, (Hand, t(Omen), m(0,2)), (BottomDeckAnyOrder));
+}
+ability OnTakeAbilityDamage {
+    condition <<t;
+    effect Sequence(Buff, Storm);
+}
+ability Spell name Buff {
+    effect GiveStat(Atk, 1) to Self;
+}
+ability Spell name Storm {
+    effect GiveKeyword(Storm) to Self;
+}
 
 // ------------------------------
 
@@ -79,6 +137,19 @@ stats 7/7;
 text "This follower can't attack enemy leaders.
       [act] [engage], put another follower from your field into its owner's cemetery: Select an enemy leader or enemy follower on the field and deal it X damage. X equals the attack of the follower you put into the cemetery.";
 
+keyword CannotAttackLeaders;
+ability Act {
+    condition f(FX);
+    effect Complex(
+        let x = payCost(Damage).firstMovedCard.getValue(A)
+        performCostless Damage { amount = x }
+    );
+}
+ability Spell name Damage {
+    cost (SendToCemetery, TargetPlayerCard, FX), (IgnorePrompt);
+    effect DealDamage(_) to TargetOpponentCardOrLeader F;
+}
+
 // ------------------------------
 
 name Disdainful Rending;
@@ -90,6 +161,16 @@ rarity G;
 cost 1;
 
 text "Select a follower on your field and an enemy follower on the field. Deal 1 damage to the first follower and 3 damage to the second.";
+
+ability Spell {
+    effect OrderedTargetForSequence(Damage1, Damage3) to MultiTargetMode (1, TargetPlayerCard, F), (1, TargetOpponentCard, F);
+}
+ability Spell name Damage1 {
+    effect DealDamage(1) to AllCards;
+}
+ability Spell name Damage3 {
+    effect DealDamage(3) to AllCards;
+}
 
 // ------------------------------
 
@@ -103,6 +184,11 @@ cost 1;
 stats 1/2;
 
 text "[act] [cost00]: Select a follower on your field and deal it 1 damage. This ability can be activated once per turn.";
+
+ability Act {
+    cost (PP, 0), (OncePerTurn);
+    effect DealDamage(1) to TargetPlayerCard F;
+}
 
 // ------------------------------
 
@@ -118,6 +204,9 @@ stats 2/2;
 text "[evolve] [cost01]: Evolve this.
       Ward.";
 
+evolve 1;
+keyword Ward;
+
 // ------------------------------
 
 name Cursed Stone (Evolved);
@@ -130,6 +219,17 @@ stats 3/3;
 
 text "Ward.
       On Evolve: Select an enemy follower on the field. For the rest of this turn and during each opponent's next turn, it loses all abilities and can't attack enemies.";
+
+keyword Ward;
+ability OnEvolve {
+    effect TargetForSequence(LoseAbilities, CantAttack) to TargetOpponentCard F;
+}
+ability Spell name LoseAbilities {
+    effect GiveKeywordEndOfNextTurn(LostAllAbilities) to AllOpponentCards;
+}
+ability Spell name CantAttack {
+    effect GiveKeywordEndOfNextTurn(CannotAttack) to AllOpponentCards;
+}
 
 // ------------------------------
 
@@ -145,6 +245,21 @@ stats 7/7;
 text "[fanfare] Discard a card: Give this follower Rush and Aura.
       Strike: Refresh this follower. This ability can be performed once per turn.";
 
+ability Fanfare {
+    cost (Discard, 1);
+    effect TargetForSequence(Rush, Aura) to Self;
+}
+ability Spell name Rush {
+    effect GiveKeyword(Rush) to AllPlayerCards;
+}
+ability Spell name Aura {
+    effect GiveKeyword(Aura) to AllPlayerCards;
+}
+ability Strike {
+    cost (OncePerTurn);
+    effect Refresh() to Self;
+}
+
 // ------------------------------
 
 name Servant of Disdain;
@@ -159,6 +274,21 @@ stats 2/3;
 text "[fanfare] If Overflow is active for you, select another follower on the field. Deal 1 damage to it and this follower.
       During your turn, whenever this follower takes ability damage, draw a card.";
 
+ability Fanfare {
+    condition o;
+    effect TargetForSequence(Damage, SelfDamage) to TargetCard FX;
+}
+ability Spell name Damage {
+    effect DealDamage(1) to AllCards;
+}
+ability Spell name SelfDamage {
+    effect DealDamage(1) to Self;
+}
+ability OnTakeAbilityDamage {
+    condition <<t;
+    effect Draw(1);
+}
+
 // ------------------------------
 
 name Silver Automaton;
@@ -172,6 +302,11 @@ stats 4/5;
 
 text "Ward.
       [lastwords] Put 2 Puppet tokens into your EX area.";
+
+keyword Ward;
+ability LastWords {
+    effect SummonToken(Puppet, ExArea, 2);
+}
 
 // ------------------------------
 
@@ -218,6 +353,13 @@ stats 6/7;
 text "Ward.
       [fanfare] Return 5 cards from your cemetery to your deck and shuffle it: Select an enemy follower on the field and deal it 5 damage.";
 
+keyword Ward;
+ability Fanfare {
+    condition p(#F);
+    cost (CemeteryToDeckAndShuffle, 5);
+    effect DealDamage(5) to TargetOpponentCard F;
+}
+
 // ------------------------------
 
 name Total Domination;
@@ -229,6 +371,21 @@ rarity B;
 cost 2;
 
 text "Select a follower on your field. Deal 2 damage to it and each enemy follower on the field. Then, if there is a Galmieux, Omen of Disdain on your field, deal 2 more damage to each enemy follower on the field.";
+
+ability Spell {
+    condition f(F);
+    effect Sequence(SelfDamage, EnemyDamage, ExtraDamage);
+}
+ability Spell name SelfDamage {
+    effect DealDamage(2) to TargetPlayerCard F;
+}
+ability Spell name EnemyDamage {
+    effect DealDamage(2) to AllOpponentCards F;
+}
+ability Spell name ExtraDamage {
+    condition f(n(Galmieux, Omen of Disdain));
+    effect DealDamage(2) to AllOpponentCards F;
+}
 
 // ------------------------------
 

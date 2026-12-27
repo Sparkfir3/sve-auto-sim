@@ -10,6 +10,21 @@ stats 2/2;
 text "While Sanguine is active for you, this follower has Storm.
       Strike: Deal X damage to each enemy leader. X equals the number of times your leader has lost defense this turn. If your leader's defense is 7, give this follower [attack]+2/[defense]+2.";
 
+ability Passive {
+    condition g;
+    effect GiveKeyword(Storm, WhileOnField) to Self;
+}
+ability Strike {
+    effect Sequence(Damage, Buff);
+}
+ability Spell name Damage {
+    effect DealDamage(#(timesLeaderLostDefenseThisTurn)) to OpponentLeader;
+}
+ability Spell name Buff {
+    condition L=7;
+    effect GiveStat(AtkDef, 2) to Self;
+}
+
 // ------------------------------
 
 name Rulenye, Omen of Silence;
@@ -23,7 +38,13 @@ stats 3/3;
 
 text "[evolve] [cost01]: Evolve this.
       [fanfare] Necrocharge (10): Select an enemy follower that costs 3 play points or less on the field and destroy it.
-      While this card is on your field, any spell an opponent plays costs 1 more.";
+      (NOT IMPLEMENTED) While this card is on your field, any spell an opponent plays costs 1 more.";
+
+evolve 1;
+ability Fanfare {
+    condition n(10);
+    effect Destroy() to TargetOpponentCard Fp(m(0,3));
+}
 
 // ------------------------------
 
@@ -36,7 +57,11 @@ rarity L;
 stats 4/4;
 
 text "On Evolve: Each opponent discards a random card.
-      While this card is on your field, any spell an opponent plays costs 1 more.";
+      (NOT IMPLEMENTED) While this card is on your field, any spell an opponent plays costs 1 more.";
+
+ability OnEvolve {
+    effect DiscardRandomCard(1) to Opponent;
+}
 
 // ------------------------------
 
@@ -52,6 +77,16 @@ stats 4/4;
 text "[act] [engage], give your leader [defense]-1: Select a follower that costs 2 play points or less in your cemetery and put it onto your field.
       Whenever another Demon follower is put onto your field, give your leader [defense]+1.";
 
+ability Act {
+    cost (EngageSelf), (LeaderDefense, 1);
+    condition y(Fp(m(0,2)));
+    effect CemeteryToField(1, Fp(m(0,2)));
+}
+ability OnOtherEnterField {
+    filter Ft(Demon);
+    effect GiveStat(Def, 1) to Leader;
+}
+
 // ------------------------------
 
 name Apostle of Silence;
@@ -66,6 +101,12 @@ stats 4/4;
 text "[evolve] [cost01]: Evolve this.
       At the start of your end phase, select an enemy leader. If there are 3 cards or less in its controller's hand, deal it 3 damage.";
 
+evolve 1;
+ability StartEndPhase {
+    condition H^<4;
+    effect DealDamage(3) to OpponentLeader;
+}
+
 // ------------------------------
 
 name Apostle of Silence (Evolved);
@@ -78,6 +119,22 @@ stats 5/5;
 
 text "On Evolve: Select an enemy follower on the field and deal it 3 damage. If there are 3 cards or less in its controller's hand, destroy it instead.
       At the start of your end phase, select an enemy leader. If there are 3 cards or less in its controller's hand, deal it 3 damage.";
+
+ability OnEvolve {
+    effect TargetForSequence(Damage, Destroy) to TargetOpponentCard F;
+}
+ability Spell name Damage {
+    condition H^>3;
+    effect DealDamage(3) to AllOpponentCards;
+}
+ability Spell name Destroy {
+    condition H^<4;
+    effect Destroy() to AllOpponentCards;
+}
+ability StartEndPhase {
+    condition H^<4;
+    effect DealDamage(3) to OpponentLeader;
+}
 
 // ------------------------------
 
@@ -92,6 +149,13 @@ stats 1/1;
 
 text "[fanfare] Deal 1 damage to each leader.
       Strike: Deal 1 damage to each leader.";
+
+ability Fanfare {
+    effect DealDamage(1) to AllLeaders;
+}
+ability Strike {
+    effect DealDamage(1) to AllLeaders;
+}
 
 // ------------------------------
 
@@ -108,6 +172,16 @@ text "[evolve] [cost01]: Evolve this.
       [fanfare] Put a Puppet token into your EX area.
       During your turn, whenever a follower is put from your field into the cemetery, give this follower [attack]+1.";
 
+evolve 1;
+ability Fanfare {
+    effect SummonToken(Puppet, ExArea, 1);
+}
+ability OnOtherFieldToCemetery {
+    filter F;
+    condition <<t;
+    effect GiveStat(Atk, 1) to Self;
+}
+
 // ------------------------------
 
 name Masked Puppet (Evolved);
@@ -121,6 +195,15 @@ stats 3/4;
 text "On Evolve: Summon 2 Puppet tokens.
       During your turn, whenever a follower is put from your field into the cemetery, give this follower[attack]+1.";
 
+ability OnEvolve {
+    effect SummonToken(Puppet, Field, 2);
+}
+ability OnOtherFieldToCemetery {
+    filter F;
+    condition <<t;
+    effect GiveStat(Atk, 1) to Self;
+}
+
 // ------------------------------
 
 name Wings of Lust;
@@ -133,6 +216,36 @@ cost 1;
 
 text "Choose up to 2 of the following. (1) Select a follower on your field. Give it Rush and deal 1 damage to your leader. (2) Select an enemy follower on the field. Deal 2 damage to it and 1 damage to your leader. (3) Deal 1 damage to your leader. Draw a card. Discard a card.";
 
+ability Spell {
+    effect ChooseAmountFromList(m(1,2), Rush, EnemyDamage, DrawDiscard);
+}
+ability Spell name Rush {
+    condition f(F);
+    effect Sequence(GiveRush, LeaderDamage);
+}
+ability Spell name GiveRush {
+    effect GiveKeyword(Rush) to TargetPlayerCard F;
+}
+ability Spell name LeaderDamage {
+    effect DealDamage(1) to Leader;
+}
+ability Spell name EnemyDamage {
+    condition p(#F);
+    effect Sequence(Damage, LeaderDamage);
+}
+ability Spell name Damage {
+    effect DealDamage(2) to TargetOpponentCard F;
+}
+ability Spell name DrawDiscard {
+    effect Sequence(LeaderDamage, Draw, Discard);
+}
+ability Spell name Draw {
+    effect Draw(1);
+}
+ability Spell name Discard {
+    effect Discard(1);
+}
+
 // ------------------------------
 
 name Silent Purge;
@@ -144,6 +257,17 @@ rarity S;
 cost 4;
 
 text "Select an enemy follower on the field and destroy it. Its controller discards a random card.";
+
+ability Spell {
+    condition p(#F);
+    effect Sequence(Destroy, Discard);
+}
+ability Spell name Destroy {
+    effect Destroy() to TargetOpponentCard F;
+}
+ability Spell name Discard {
+    effect DiscardRandomCard(1) to Opponent;
+}
 
 // ------------------------------
 
@@ -159,6 +283,11 @@ stats 3/1;
 text "[evolve] [cost01]: Evolve this.
       [fanfare] Deal 1 damage to your leader.";
 
+evolve 1;
+ability Fanfare {
+    effect DealDamage(1) to Leader;
+}
+
 // ------------------------------
 
 name Servant of Lust (Evolved);
@@ -170,6 +299,12 @@ rarity B;
 stats 4/2;
 
 text "On Evolve, give your leader [defense]-1: Select an enemy follower on the field and deal it X damage. X equals the number of times your leader has lost defense this turn.";
+
+ability OnEvolve {
+    cost (LeaderDefense, 1);
+    condition p(#F);
+    effect DealDamage(#(timesLeaderLostDefenseThisTurn)) to TargetOpponentCard F;
+}
 
 // ------------------------------
 
@@ -184,6 +319,16 @@ stats 2/3;
 
 text "Whenever an opponent discards a card, deal 2 damage to their leader and put the top 2 cards of your deck into your cemetery.";
 
+ability OnOpponentDiscard {
+    effect Sequence(Damage, Mill);
+}
+ability Spell name Damage {
+    effect DealDamage(2) to OpponentLeader;
+}
+ability Spell name Mill {
+    effect Mill(2);
+}
+
 // ------------------------------
 
 name Hamelin;
@@ -197,6 +342,10 @@ stats 3/2;
 
 text "[fanfare] Select a token card in your EX area. Put a token of the same name into your EX area.";
 
+ability Fanfare {
+    effect CopyToken(ExArea, 1) to TargetPlayerCardEx K;
+}
+
 // ------------------------------
 
 name Embracing Wings;
@@ -209,6 +358,20 @@ cost 3;
 
 text "Select an enemy follower on the field. Destroy it, deal 2 damage to your leader, and select up to 1 Valnareik, Omen of Lust in your cemetery and add it to your hand.";
 
+ability Spell {
+    condition p(#F);
+    effect Sequence(Destroy, SelfDamage, Salvage);
+}
+ability Spell name Destroy {
+    effect Destroy() to TargetOpponentCard F;
+}
+ability Spell name SelfDamage {
+    effect DealDamage(2) to Leader;
+}
+ability Spell name Salvage {
+    effect Salvage(m(0,1), n(Valnareik, Omen of Lust));
+}
+
 // ------------------------------
 
 name Thundering Roar;
@@ -220,6 +383,17 @@ rarity B;
 cost 2;
 
 text "Choose one of the following. Necrocharge (10): Choose up to 2 instead. (1) Each opponent discards a random card. (2) Select an enemy follower on the field and deal it 3 damage.";
+
+ability Spell {
+    effect ChooseAmountFromList(m(1,1n(10)2), Discard, Damage);
+}
+ability Spell name Discard {
+    effect DiscardRandomCard(1) to Opponent;
+}
+ability Spell name Damage {
+    condition p(#F);
+    effect DealDamage(3) to TargetOpponentCard F;
+}
 
 // ------------------------------
 

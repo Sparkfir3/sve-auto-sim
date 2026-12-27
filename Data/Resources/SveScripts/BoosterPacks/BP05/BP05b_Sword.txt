@@ -10,7 +10,18 @@ stats 2/2;
 text "[evolve] [cost02]: Evolve this.
       [evolve] [cost00]: Evolve this. This ability can be activated if there are at least 10 cards in opponents' cemeteries.
       [fanfare] Each opponent puts the top 2 cards of their deck into their cemetery.
+      NOT IMPLEMENTED
       [act] [cost08]: Select a card in an opponent's cemetery and play it for 0 play points.";
+
+evolve 2;
+ability Act name EvolveAct {
+    cost (PP, 0);
+    condition z()>9;
+    effect Evolve() to Self;
+}
+ability Fanfare {
+    effect Mill(2) to Opponent;
+}
 
 // ------------------------------
 
@@ -22,9 +33,14 @@ trait Omen / Thief;
 rarity L;
 stats 4/4;
 
-text "On Evolve: Select a card in an opponent's cemetery and put it into your EX area.
-      [act] [cost08]: Select a card in an opponent's cemetery and play it for 0 play points.
+text "NOT IMPLEMENTED On Evolve: Select a card in an opponent's cemetery and put it into your EX area.
+      NOT IMPLEMENTED [act] [cost08]: Select a card in an opponent's cemetery and play it for 0 play points.
       If there are at least 10 cards in opponents' cemeteries, any card you play from the EX area costs 2 less.";
+
+ability Passive {
+    condition z()>9;
+    effect MinusCostOtherEx(2, WhileOnField) to AllPlayerCards;
+}
 
 // ------------------------------
 
@@ -38,6 +54,21 @@ cost 8;
 stats 8/8;
 
 text "[fanfare] Banish the top half of your deck (round up). Deal 4 damage to each enemy leader and enemy follower on the field. If at least 15 cards were banished by this ability, deal 8 damage instead.";
+
+ability Fanfare {
+    effect Complex(
+        let count = parseValue(#(cardsInDeck))
+        let x = [count/2] + [count%2]
+        perform Banish { amount = x }
+        perform Damage { amount = 4?(x>14)8 }
+    );
+}
+ability Spell name Banish {
+    effect BanishTopDeck(_);
+}
+ability Spell name Damage {
+    effect DealDamage(_) to AllOpponentCardsAndLeader F;
+}
 
 // ------------------------------
 
@@ -53,6 +84,18 @@ stats 3/4;
 text "[evolve] [cost01]: Evolve this.
       [fanfare] Each opponent puts the top 2 cards of their deck into their cemetery. Then, if there are at least 10 cards in opponents' cemeteries, draw a card.";
 
+evolve 1;
+ability Fanfare {
+    effect Sequence(Mill, Draw);
+}
+ability Spell name Mill {
+    effect Mill(2) to Opponent;
+}
+ability Spell name Draw {
+    condition z()>9;
+    effect Draw(1);
+}
+
 // ------------------------------
 
 name Apostle of Usurpation (Evolved);
@@ -64,6 +107,10 @@ rarity G;
 stats 4/5;
 
 text "On Evolve: Select an enemy follower on the field and deal it 4 damage.";
+
+ability OnEvolve {
+    effect DealDamage(4) to TargetOpponentCard F;
+}
 
 // ------------------------------
 
@@ -78,6 +125,16 @@ stats 5/4;
 
 text "At the start of your end phase, select an enemy follower on the field. Deal 4 damage to it and 2 damage to its leader.";
 
+ability StartEndPhase {
+    effect TargetForSequence(Damage, LeaderDamage) to TargetOpponentCard F;
+}
+ability Spell name Damage {
+    effect DealDamage(4) to AllOpponentCards;
+}
+ability Spell name LeaderDamage {
+    effect DealDamage(2) to OpponentLeader;
+}
+
 // ------------------------------
 
 name Confront Adversity;
@@ -89,6 +146,24 @@ rarity G;
 cost 2;
 
 text "Summon a Shield Guardian and Knight token. If there is an enemy follower that costs at least 6 play points on the field, give the summoned tokens [attack]+3/[defense]+3 and recover 2 play points.";
+
+ability Spell {
+    effect Sequence(Shield, Knight, PP);
+}
+ability Spell name Shield {
+    effect SummonTokenAndTarget(Shield Guardian, Field, 1, AtkDef);
+}
+ability Spell name Knight {
+    effect SummonTokenAndTarget(Knight, Field, 1, AtkDef);
+}
+ability Spell name AtkDef {
+    condition p(Fp(m(6,99)));
+    effect GiveStat(AtkDef, 3) to AllPlayerCards;
+}
+ability Spell name PP {
+    condition p(Fp(m(6,99)));
+    effect GiveStat(PP, 2) to Leader;
+}
 
 // ------------------------------
 
@@ -104,6 +179,18 @@ stats 3/2;
 text "Storm.
       Strike: Each opponent puts the top card of their deck into their cemetery. Then, if there are at least 10 cards in opponents' cemeteries, give this follower [attack]+2.";
 
+keyword Storm;
+ability Strike {
+    effect Sequence(Mill, Atk);
+}
+ability Spell name Mill {
+    effect Mill(1) to Opponent;
+}
+ability Spell name Atk {
+    condition z()>9;
+    effect GiveStat(Atk, 2) to Self;
+}
+
 // ------------------------------
 
 name Fervent Machine Soldier;
@@ -116,6 +203,11 @@ cost 3;
 stats 3/4;
 
 text "[fanfare] Discard a Commander card: Search your deck for a Commander card, reveal it, add it to your hand, then shuffle your deck.";
+
+ability Fanfare {
+    cost (Discard, 1, t(Commander));
+    effect Search(1, t(Commander), Hand);
+}
 
 // ------------------------------
 
@@ -131,6 +223,12 @@ stats 2/2;
 text "[evolve] [cost01]: Evolve this.
       Whenever you play an amulet, select a follower on your field and give it [defense]+1.";
 
+evolve 1;
+ability OnPlayCard {
+    filter A;
+    effect GiveStat(Def, 1) to TargetPlayerCard F;
+}
+
 // ------------------------------
 
 name Geno, Machine Artisan (Evolved);
@@ -143,6 +241,14 @@ stats 3/3;
 
 text "On Evolve: Search your deck for an amulet, reveal it, add it to your hand, then shuffle your deck.
       Whenever you play an amulet, select a follower on your field and give it [defense]+1.";
+
+ability OnEvolve {
+    effect Search(1, A, Hand);
+}
+ability OnPlayCard {
+    filter A;
+    effect GiveStat(Def, 1) to TargetPlayerCard F;
+}
 
 // ------------------------------
 
@@ -158,6 +264,13 @@ stats 1/2;
 text "[fanfare] Each opponent puts the top card of their deck into their cemetery.
       During your turn, whenever a card is put from an opponent's deck into the cemetery, give this follower [attack]+1.";
 
+ability Fanfare {
+    effect Mill(1) to Opponent;
+}
+ability OnOpponentMill {
+    effect GiveStat(Atk, 1) to Self;
+}
+
 // ------------------------------
 
 name Captain Meteo;
@@ -172,6 +285,11 @@ stats 7/7;
 text "[evolve] [cost01]: Evolve this.
       [fanfare] Select an enemy leader and deal it 4 damage.";
 
+evolve 1;
+ability Fanfare {
+    effect DealDamage(4) to OpponentLeader;
+}
+
 // ------------------------------
 
 name Captain Meteo (Evolved);
@@ -183,6 +301,10 @@ rarity B;
 stats 8/8;
 
 text "On Evolve: Select an enemy follower on the field and destroy it.";
+
+ability OnEvolve {
+    effect Destroy() to TargetOpponentCard F;
+}
 
 // ------------------------------
 
@@ -197,6 +319,10 @@ stats 4/4;
 
 text "[fanfare] Select a token follower on your field and give it [attack]+2/[defense]+2.";
 
+ability Fanfare {
+    effect GiveStat(AtkDef, 2) to TargetPlayerCard FK;
+}
+
 // ------------------------------
 
 name Usurping Spineblade;
@@ -210,6 +336,22 @@ cost 2;
 text "[quick]
       Select an enemy follower on the field. Deal it 3 damage, and each opponent puts the top card of their deck into their cemetery. Then, if there are at least 10 cards in opponents' cemeteries, deal 2 more damage to the selected follower.";
 
+keyword Quick;
+ability Spell {
+    condition p(#F);
+    effect TargetForSequence(DamageA, Mill, DamageB) to TargetOpponentCard F;
+}
+ability Spell name DamageA {
+    effect DealDamage(3) to AllOpponentCards;
+}
+ability Spell name Mill {
+    effect Mill(1) to Opponent;
+}
+ability Spell name DamageB {
+    condition z()>9;
+    effect DealDamage(2) to AllOpponentCards;
+}
+
 // ------------------------------
 
 name Avaritia;
@@ -221,6 +363,21 @@ rarity B;
 cost 1;
 
 text "Look at the top 4 cards of your deck. You may reveal a Thief card from among them and add it to your hand. Put the remaining cards on the bottom of your deck in any order. If you revealed an Octrice, Omen of Usurpation, return this card to your hand.";
+
+ability Spell {
+    effect Complex(
+        let x1 = parseValue(H(n(Octrice, Omen of Usurpation)))
+        perform CheckTop { }
+        let x2 = parseValue(H(n(Octrice, Omen of Usurpation)))
+        performIf x2>x1 then Return
+    );
+}
+ability Spell name CheckTop {
+    effect CheckTop(4, (Hand, t(Thief), 1), (BottomDeckAnyOrder));
+}
+ability Spell name Return {
+    effect ReturnToHand() to Self;
+}
 
 // ------------------------------
 
