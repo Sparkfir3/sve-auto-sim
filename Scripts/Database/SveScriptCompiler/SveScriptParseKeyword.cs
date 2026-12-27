@@ -18,9 +18,19 @@ namespace SVESimulator.SveScript
             }
         }
 
-        public static Keyword GetKeyword(in string keyword)
+        public static Keyword GetKeyword(string keyword)
         {
-            return KeywordList[keyword.Replace("Cant", "Cannot").Replace("Doesnt", "DoesNot")];
+            keyword = keyword.Replace("Cant", "Cannot").Replace("Doesnt", "DoesNot");
+            foreach(var entry in DamageModifierList)
+            {
+                (string damageMod, int keywordId) = (entry.Key, entry.Value);
+                if(keyword.StartsWith(damageMod))
+                {
+                    int value = int.TryParse(keyword[(damageMod.Length)..], out int result) ? result : 1;
+                    return new Keyword(keywordId, value);
+                }
+            }
+            return KeywordList.GetValueOrDefault(keyword, new Keyword(0, 0));
         }
 
         // ------------------------------
@@ -92,18 +102,6 @@ namespace SVESimulator.SveScript
             { "Plus3Damage",                new Keyword(2, 3) },
             { "Plus4Damage",                new Keyword(2, 4) },
 
-            // Damage Reduction
-            { "DamageReduction1",           new Keyword(3, 1) },
-            { "DamageReduction2",           new Keyword(3, 2) },
-            { "DamageReductionAbilities1",  new Keyword(4, 1) },
-            { "DamageCap1",                 new Keyword(5, 1) },
-            { "DamageCap2",                 new Keyword(5, 2) },
-            { "DamageCap3",                 new Keyword(5, 3) },
-
-            // Take Reduced/Increased Damage
-            { "TakeReducedDamage1",         new Keyword(6, 1) },
-            { "TakeIncreasedDamage1",       new Keyword(7, 1) },
-
             // Other Damage Mods
             { "CannotDealDamage",           new Keyword(8, 0) },
             { "DoesNotTakeDamage",          new Keyword(8, 1) },
@@ -135,6 +133,18 @@ namespace SVESimulator.SveScript
             { "Passion",                    new Keyword(29, 1) },
             { "Bunclie",                    new Keyword(30, 1) },
             { "Battery",                    new Keyword(31, 1) },
+        };
+
+        private static Dictionary<string, int> DamageModifierList = new()
+        {
+            // Damage Reduction
+            { "DamageReductionAbilities",   4 },
+            { "DamageReduction",            3 },
+            { "DamageCap",                  5 },
+
+            // Take Reduced/Increased Damage
+            { "TakeReducedDamage",          6 },
+            { "TakeIncreasedDamage",        7 },
         };
     }
 }
