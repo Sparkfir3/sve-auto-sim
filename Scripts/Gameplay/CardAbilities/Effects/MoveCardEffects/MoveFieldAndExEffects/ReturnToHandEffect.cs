@@ -19,7 +19,7 @@ namespace SVESimulator
             {
                 foreach(CardObject card in targets)
                 {
-                    player.LocalEvents.ReturnToHand(card, SVEProperties.Zones.Field);
+                    player.LocalEvents.ReturnToHand(card, card.CurrentZone.Runtime?.name ?? SVEProperties.Zones.Field);
                 }
                 onComplete?.Invoke();
             });

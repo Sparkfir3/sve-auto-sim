@@ -55,7 +55,7 @@ namespace SVESimulator.SveScript
                         }
                         break;
                     default:
-                        throw new ArgumentException($"Invalid effect argument: {additionalArgs[i]}");
+                        throw new ArgumentException($"Invalid effect argument: {additionalArgs[i]}\nText: {text}");
                 }
             }
             if(effectParams.hasTarget)
