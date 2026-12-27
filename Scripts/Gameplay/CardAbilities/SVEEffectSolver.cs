@@ -1046,8 +1046,15 @@ namespace SVESimulator
                     case SVEProperties.Zones.Hand:
                         ReturnCardToHand(player, cardToMove, cardsToMove[i].startZone);
                         break;
+                    case SVEProperties.Zones.Deck:
+                        SendCardToBottomDeck(player, cardToMove, cardsToMove[i].startZone);
+                        break;
                 }
             }
+
+            // Shuffle
+            if(costData.ShuffleDeck)
+                ShuffleDeck(player.netId, out _);
 
             // Effect triggers
             if(isPlayerEffectSolver && player.netId.isLocalPlayer)

@@ -727,7 +727,7 @@ namespace SVESimulator
             NetworkClient.Send(msg);
         }
 
-        public void SendToBottomDeck(CardObject card, string originZone = null, int index = 0)
+        public void SendToBottomDeck(CardObject card, string originZone = null, int index = 0, bool onlyMoveObject = false)
         {
             if(CounterUtilities.HandleStackLeaveField(playerController, card))
                 return;
@@ -740,11 +740,14 @@ namespace SVESimulator
             if(isLocalPlayersCard && originZone.Equals(SVEProperties.Zones.Field))
                 playerController.AdditionalStats.CardsLeftFieldThisTurn.Add(new PlayedCardData(card.RuntimeCard.instanceId, card.RuntimeCard.cardId));
 
-            sveEffectSolver.SendCardToBottomDeck(isLocalPlayersCard ? playerInfo : opponentInfo, runtimeCard, originZone, index: index);
+            if(!onlyMoveObject)
+                sveEffectSolver.SendCardToBottomDeck(isLocalPlayersCard ? playerInfo : opponentInfo, runtimeCard, originZone, index: index);
             StandardSendCardObjectToZone(card, targetZoneController, (x, onComplete) => targetZoneController.SendCardToBottomDeck(x, onComplete));
 
             // ---
 
+            if(onlyMoveObject)
+                return;
             LocalSendToBottomDeckMessage msg = new()
             {
                 playerNetId = netIdentity,
@@ -755,7 +758,7 @@ namespace SVESimulator
             NetworkClient.Send(msg);
         }
 
-        public void SendToTopDeck(CardObject card, string originZone = null, int index = 0)
+        public void SendToTopDeck(CardObject card, string originZone = null, int index = 0, bool onlyMoveObject = false)
         {
             if(CounterUtilities.HandleStackLeaveField(playerController, card))
                 return;
@@ -768,11 +771,14 @@ namespace SVESimulator
             if(isLocalPlayersCard && originZone.Equals(SVEProperties.Zones.Field))
                 playerController.AdditionalStats.CardsLeftFieldThisTurn.Add(new PlayedCardData(card.RuntimeCard.instanceId, card.RuntimeCard.cardId));
 
-            sveEffectSolver.SendCardToTopDeck(isLocalPlayersCard ? playerInfo : opponentInfo, runtimeCard, originZone, index: index);
+            if(!onlyMoveObject)
+                sveEffectSolver.SendCardToTopDeck(isLocalPlayersCard ? playerInfo : opponentInfo, runtimeCard, originZone, index: index);
             StandardSendCardObjectToZone(card, targetZoneController, (x, onComplete) => targetZoneController.SendCardToTopDeck(x, onComplete));
 
             // ---
 
+            if(onlyMoveObject)
+                return;
             LocalSendToTopDeckMessage msg = new()
             {
                 playerNetId = netIdentity,

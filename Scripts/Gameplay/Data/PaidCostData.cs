@@ -10,6 +10,7 @@ namespace SVESimulator
         public MoveCardToZoneData[] FusedCards;
         public RemoveCounterData[] CountersToRemove;
         public int[] EngagedCardsInstanceIds;
+        public bool ShuffleDeck;
     }
 
     // class w/ lists version for initial creation
@@ -20,6 +21,7 @@ namespace SVESimulator
         public List<MoveCardToZoneData> FusedCards = new();
         public List<RemoveCounterData> CountersToRemove = new();
         public List<int> EngagedCardsInstanceIds = new();
+        public bool ShuffleDeck = false;
 
         public PaidCostData ToStruct()
         {
@@ -29,7 +31,8 @@ namespace SVESimulator
                 CardsToMove = CardsToMove.ToArray(),
                 FusedCards = FusedCards.ToArray(),
                 CountersToRemove = CountersToRemove.ToArray(),
-                EngagedCardsInstanceIds = EngagedCardsInstanceIds.ToArray()
+                EngagedCardsInstanceIds = EngagedCardsInstanceIds.ToArray(),
+                ShuffleDeck = ShuffleDeck
             };
         }
     }
