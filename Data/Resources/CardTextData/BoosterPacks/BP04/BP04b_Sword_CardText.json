@@ -1,5 +1,245 @@
 [
   {
+    "id": "BP04-020EN",
+    "name": "Mars, Silent Flame General",
+    "trait": "Commander / Celestial",
+    "cardText": "[evolve] [cost00]: Evolve this.\nWhenever an Officer follower is put onto your field, give it [attack]+1.",
+    "effectText": [
+      {
+        "key": "OnOtherEnterField",
+        "text": "Whenever an Officer follower is put onto your field, give it [attack]+1.",
+        "trigger": "Whenever an Officer follower is put onto your field,",
+        "body": "Give it [attack]+1."
+      }
+    ]
+  },
+  {
+    "id": "BP04-021EN",
+    "name": "Mars, Silent Flame General (Evolved)",
+    "trait": "Commander / Celestial",
+    "cardText": "On Evolve: [costX]: Search your deck for an Officer follower that costs X play points or less and put it onto your field. X equals a number of your choice.\nWhenever an Officer follower is put onto your field, give it [attack]+1.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve - ",
+        "cost": "[costX]",
+        "body": "Search your deck for an Officer follower that costs X play points or less and put it onto your field. X equals a number of your choice."
+      },
+      {
+        "key": "Search",
+        "cost": "[costX]",
+        "body": "Search your deck for an Officer follower that costs X play points or less and put it onto your field. X equals a number of your choice."
+      },
+      {
+        "key": "OnOtherEnterField",
+        "text": "Whenever an Officer follower is put onto your field, give it [attack]+1.",
+        "trigger": "Whenever an Officer follower is put onto your field,",
+        "body": "Give it [attack]+1."
+      }
+    ]
+  },
+  {
+    "id": "BP04-022EN",
+    "name": "Gawain of the Round Table",
+    "trait": "Officer / Arthurian",
+    "cardText": "Rush.\n[fanfare] Reveal 2 Commander or Arthurian cards in your hand: Recover 2 play points.\nWhile this card is on your field, the 1st Commander card you play each turn costs 1 less.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "cost": "Reveal 2 Commander or Arthurian cards in your hand",
+        "body": "Recover 2 play points."
+      }
+    ]
+  },
+  {
+    "id": "BP04-023EN",
+    "name": "Barbarossa",
+    "trait": "Commander",
+    "cardText": "If there are at least 3 enemy cards on the field, this card costs 2 less to play.\n[evolve] [cost01]: Evolve this.\nAssail."
+  },
+  {
+    "id": "BP04-024EN",
+    "name": "Barbarossa (Evolved)",
+    "trait": "Commander",
+    "cardText": "Assail.\n[lastwords] Put this card into its owner's EX area.",
+    "effectText": [
+      {
+        "key": "LastWords",
+        "trigger": "[lastwords]",
+        "body": "Put this card into its owner's EX area."
+      }
+    ]
+  },
+  {
+    "id": "BP04-025EN",
+    "name": "Perseus",
+    "trait": "Commander / Celestial",
+    "cardText": "[fanfare] If there are at least 4 followers on your field (including this one), give this follower [attack]+1/[defense]+1.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "If there are at least 4 followers on your field (including this one), give this follower [attack]+1/[defense]+1."
+      }
+    ]
+  },
+  {
+    "id": "BP04-026EN",
+    "name": "Cyclone Blade",
+    "trait": "Commander",
+    "cardText": "Select a Commander follower on your field and deal X damage to each enemy follower on the field. X equals the selected follower's attack.",
+    "effectText": [
+      {
+        "key": "Spell",
+        "body": "Select a Commander follower on your field and deal X damage to each enemy follower on the field. X equals the selected follower's attack."
+      }
+    ]
+  },
+  {
+    "id": "BP04-027EN",
+    "name": "Chivalrous Charge",
+    "trait": "Commander",
+    "cardText": "(This card is treated as Cyclone Blade.)\nSelect a Commander follower on your field and deal X damage to each enemy follower on the field. X equals the selected follower's attack.",
+    "effectText": [
+      {
+        "key": "Spell",
+        "body": "Select a Commander follower on your field and deal X damage to each enemy follower on the field. X equals the selected follower's attack."
+      }
+    ]
+  },
+  {
+    "id": "BP04-028EN",
+    "name": "Shrouded Assassin",
+    "trait": "Assassin",
+    "cardText": "[evolve] [cost02]: Evolve this.\nBane."
+  },
+  {
+    "id": "BP04-029EN",
+    "name": "Shrouded Assassin (Evolved)",
+    "trait": "Assassin",
+    "cardText": "Assail. Bane."
+  },
+  {
+    "id": "BP04-030EN",
+    "name": "Lord General Romeo",
+    "trait": "Commander / Prince",
+    "cardText": "If there is a Princess Juliet on your field, this card costs 2 less to play.\nWard.\nAt the start of your end phase, if there is a Princess Juliet on your field, give your leader [defense]+2.",
+    "effectText": [
+      {
+        "key": "ModifiedCost",
+        "text": "",
+        "trigger": "",
+        "cost": "",
+        "body": ""
+      },
+      {
+        "key": "StartEndPhase",
+        "text": "At the start of your end phase, if there is a Princess Juliet on your field, give your leader [defense]+2.",
+        "trigger": "At the start of your end phase,",
+        "body": "If there is a Princess Juliet on your field, give your leader [defense]+2."
+      }
+    ]
+  },
+  {
+    "id": "BP04-031EN",
+    "name": "Round Table Assembly",
+    "trait": "Commander / Arthurian",
+    "cardText": "Choose one of the following. (1) Search your deck for an Arthurian follower, reveal it, and add it to your hand. (2) Select an Arthurian follower on your field and give it [attack]+1/[defense]+2.",
+    "effectText": [
+      {
+        "key": "Spell",
+        "body": "Choose one of the following. (1) Search your deck for an Arthurian follower, reveal it, and add it to your hand. (2) Select an Arthurian follower on your field and give it [attack]+1/[defense]+2."
+      },
+      {
+        "key": "Search",
+        "body": "Search your deck for an Arthurian follower, reveal it, and add it to your hand."
+      },
+      {
+        "key": "Buff",
+        "body": "Select an Arthurian follower on your field and give it [attack]+1/[defense]+2."
+      }
+    ]
+  },
+  {
+    "id": "BP04-032EN",
+    "name": "Princess Juliet",
+    "trait": "Commander / Princess",
+    "cardText": "If there is a Lord General Romeo on your field, this card costs 2 less to play.\nStorm.\nAt the start of your end phase, if there is a Lord General Romeo on your field, select an enemy follower on the field and deal it 2 damage.",
+    "effectText": [
+      {
+        "key": "ModifiedCost",
+        "text": "",
+        "trigger": "",
+        "cost": "",
+        "body": ""
+      },
+      {
+        "key": "StartEndPhase",
+        "text": "At the start of your end phase, if there is a Lord General Romeo on your field, select an enemy follower on the field and deal it 2 damage.",
+        "trigger": "At the start of your end phase,",
+        "body": "If there is a Lord General Romeo on your field, select an enemy follower on the field and deal it 2 damage."
+      }
+    ]
+  },
+  {
+    "id": "BP04-033EN",
+    "name": "Flail Knight",
+    "trait": "Officer",
+    "cardText": "Strike: Select an enemy follower on the field. Deal 1 damage to it and its leader.",
+    "effectText": [
+      {
+        "key": "Strike",
+        "trigger": "Strike: ",
+        "body": "Select an enemy follower on the field. Deal 1 damage to it and its leader."
+      }
+    ]
+  },
+  {
+    "id": "BP04-034EN",
+    "name": "Pollux",
+    "trait": "Officer / Celestial",
+    "cardText": "[fanfare] If there is a non-Swordcraft follower on your field, give this follower [attack]+1/[defense]+1 and Rush.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "If there is a non-Swordcraft follower on your field, give this follower [attack]+1/[defense]+1 and Rush."
+      }
+    ]
+  },
+  {
+    "id": "BP04-035EN",
+    "name": "Tristan of the Round Table",
+    "trait": "Officer / Arthurian",
+    "cardText": "[evolve] [cost01]: Evolve this.\nWard."
+  },
+  {
+    "id": "BP04-036EN",
+    "name": "Tristan of the Round Table (Evolved)",
+    "trait": "Officer / Arthurian",
+    "cardText": "Ward.\nOn Evolve: Select an Arthurian card in your cemetery and add it to your hand.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve: ",
+        "body": "Select an Arthurian card in your cemetery and add it to your hand."
+      }
+    ]
+  },
+  {
+    "id": "BP04-037EN",
+    "name": "Armor of the Stars",
+    "trait": "Celestial",
+    "cardText": "Select a follower on your field. Give it [attack]+1/[defense]+2 and Aura.",
+    "effectText": [
+      {
+        "key": "Spell",
+        "body": "Select a follower on your field. Give it [attack]+1/[defense]+2 and Aura."
+      }
+    ]
+  },
+  {
     "id": "BP04-LD02EN",
     "name": "Suzaku Kururugi"
   }

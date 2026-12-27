@@ -1,5 +1,273 @@
 [
   {
+    "id": "BP04-001EN",
+    "name": "Cassiopeia",
+    "trait": "Fae-Touched / Celestial",
+    "cardText": "[fanfare] Select any number of enemy followers on the field and deal X damage divided between them. X equals the total number of cards in your hand and EX area.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Select any number of enemy followers on the field and deal X damage divided between them. X equals the total number of cards in your hand and EX area."
+      }
+    ]
+  },
+  {
+    "id": "BP04-002EN",
+    "name": "C.C., Woodland Witch",
+    "trait": "Fae-Touched / Celestial",
+    "cardText": "(This card is treated as Cassiopeia.)\n[fanfare] Select any number of enemy followers on the field and deal X damage divided between them. X equals the total number of cards in your hand and EX area.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Select any number of enemy followers on the field and deal X damage divided between them. X equals the total number of cards in your hand and EX area."
+      }
+    ]
+  },
+  {
+    "id": "BP04-003EN",
+    "name": "Deepwood Anomaly",
+    "trait": "Verdant",
+    "cardText": "[evolve] [cost01]: Evolve this.\nWhen this follower deals attack damage to an enemy leader, you win the game.",
+    "effectText": [
+      {
+        "key": "OnDealDamageToLeader",
+        "text": "When this follower deals attack damage to an enemy leader, you win the game.",
+        "trigger": "When this follower deals attack damage to an enemy leader,",
+        "body": "You win the game."
+      }
+    ]
+  },
+  {
+    "id": "BP04-004EN",
+    "name": "Deepwood Anomaly (Evolved)",
+    "trait": "Verdant",
+    "cardText": "On Evolve: Select an enemy follower on the field and put it on the bottom of its owner's deck.\nWhen this follower deals attack damage to an enemy leader, you win the game.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve: ",
+        "body": "Select an enemy follower on the field and put it on the bottom of its owner's deck."
+      },
+      {
+        "key": "OnDealDamageToLeader",
+        "text": "When this follower deals attack damage to an enemy leader, you win the game.",
+        "trigger": "When this follower deals attack damage to an enemy leader,",
+        "body": "You win the game."
+      }
+    ]
+  },
+  {
+    "id": "BP04-005EN",
+    "name": "King Elephant",
+    "trait": "Hunter / Beast",
+    "cardText": "[evolve] [cost04]: Evolve this.\nStorm.\n[fanfare] Select any number of cards on your field. Return them to their owners' hands and give this follower [attack]+X/[defense]+X. X equals the number of cards in your hand.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Select any number of cards on your field. Return them to their owners' hands and give this follower [attack]+X/[defense]+X. X equals the number of cards in your hand."
+      },
+      {
+        "key": "Return",
+        "body": "Select any number of cards on your field. Return them to their owners' hands and give this follower [attack]+X/[defense]+X. X equals the number of cards in your hand."
+      }
+    ]
+  },
+  {
+    "id": "BP04-006EN",
+    "name": "King Elephant (Evolved)",
+    "trait": "Hunter / Beast",
+    "cardText": "Storm.\nOn Evolve: Give this follower [attack]+X/[defense]+X. X equals the number of cards in your hand.\nThis follower ignores Ward.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve:",
+        "body": "Give this follower [attack]+X/[defense]+X. X equals the number of cards in your hand."
+      }
+    ]
+  },
+  {
+    "id": "BP04-007EN",
+    "name": "Fashionista Nelcha",
+    "trait": "Elf",
+    "cardText": "[act] [engage]: Combo (3): Choose one of the following. (1) Select another follower on your field and give it [attack]+2/[defense]+2. (2) Select an enemy follower on the field and give it [attack]-2/[defense]-2.",
+    "effectText": [
+      {
+        "key": "Act",
+        "trigger": "[act]",
+        "cost": "[engage]",
+        "body": "Combo (3): Choose one of the following. (1) Select another follower on your field and give it [attack]+2/[defense]+2. (2) Select an enemy follower on the field and give it [attack]-2/[defense]-2."
+      },
+      {
+        "key": "Buff",
+        "body": "Select another follower on your field and give it [attack]+2/[defense]+2."
+      },
+      {
+        "key": "Debuff",
+        "body": "Select an enemy follower on the field and give it [attack]-2/[defense]-2."
+      }
+    ]
+  },
+  {
+    "id": "BP04-008EN",
+    "name": "Spring-Green Protection",
+    "trait": "Elf",
+    "cardText": "[act] [cost01], [engage], bury this: Select a Forestcraft follower on your field and give it [defense]+1. Combo (3): Give it [attack]+1 more.\nWhen this card leaves the field, put a Fairy Wisp token into your EX area.",
+    "effectText": [
+      {
+        "key": "Act",
+        "trigger": "[act]",
+        "cost": "[cost01], [engage], bury this",
+        "body": "Select a Forestcraft follower on your field and give it [defense]+1. Combo (3): Give it [attack]+1 more."
+      },
+      {
+        "key": "OnLeaveField",
+        "text": "When this card leaves the field, put a Fairy Wisp token into your EX area.",
+        "trigger": "When this card leaves the field,",
+        "body": "Put a Fairy Wisp token into your EX area."
+      }
+    ]
+  },
+  {
+    "id": "BP04-009EN",
+    "name": "Inviolable Verdancy",
+    "trait": "Elf",
+    "cardText": "(This card is treated as Spring-Green Protection.)\n[act] [cost01], [engage], bury this: Select a Forestcraft follower on your field and give it [defense]+1. Combo (3): Give it [attack]+1 more.\nWhen this card leaves the field, put a Fairy Wisp token into your EX area.",
+    "effectText": [
+      {
+        "key": "Act",
+        "trigger": "[act]",
+        "cost": "[cost01], [engage], bury this",
+        "body": "Select a Forestcraft follower on your field and give it [defense]+1. Combo (3): Give it [attack]+1 more."
+      },
+      {
+        "key": "OnLeaveField",
+        "text": "When this card leaves the field, put a Fairy Wisp token into your EX area.",
+        "trigger": "When this card leaves the field,",
+        "body": "Put a Fairy Wisp token into your EX area."
+      }
+    ]
+  },
+  {
+    "id": "BP04-010EN",
+    "name": "Sukuna, Brave and Small",
+    "trait": "Hunter",
+    "cardText": "[evolve] [cost01]: Evolve this."
+  },
+  {
+    "id": "BP04-011EN",
+    "name": "Sukuna, Brave and Small (Evolved)",
+    "trait": "Hunter",
+    "cardText": "Storm.\nOn Evolve: Combo (3): Give this follower [attack]+1/[defense]+1. Combo (5): Give [attack]+3/[defense]+3 instead.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve: ",
+        "body": "Combo (3): Give this follower [attack]+1/[defense]+1. Combo (5): Give [attack]+3/[defense]+3 instead."
+      }
+    ]
+  },
+  {
+    "id": "BP04-012EN",
+    "name": "Dolorblade Demon",
+    "trait": "Hunter",
+    "cardText": "[fanfare] / [lastwords] Deal 1 damage to each enemy leader and enemy follower on the field.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Deal 1 damage to each enemy leader and enemy follower on the field."
+      },
+      {
+        "key": "LastWords",
+        "trigger": "[lastwords]",
+        "body": "Deal 1 damage to each enemy leader and enemy follower on the field."
+      }
+    ]
+  },
+  {
+    "id": "BP04-013EN",
+    "name": "Elf Song",
+    "trait": "Pixie",
+    "cardText": "Summon a Fairy token. Combo (3): Give each Forestcraft follower on your field [attack]+1/[defense]+1."
+  },
+  {
+    "id": "BP04-014EN",
+    "name": "Starry Elf",
+    "trait": "Elf / Celestial",
+    "cardText": "[fanfare] Search your deck for an amulet, reveal it, and add it to your hand.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Search your deck for an amulet, reveal it, and add it to your hand."
+      }
+    ]
+  },
+  {
+    "id": "BP04-015EN",
+    "name": "Fita the Gentle Elf",
+    "trait": "Elf",
+    "cardText": "[evolve] [cost01]: Evolve this."
+  },
+  {
+    "id": "BP04-016EN",
+    "name": "Fita the Gentle Elf (Evolved)",
+    "trait": "Elf",
+    "cardText": "On Evolve: Give your leader [defense]+1. Draw a card.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve: ",
+        "body": "Give your leader [defense]+1. Draw a card."
+      }
+    ]
+  },
+  {
+    "id": "BP04-017EN",
+    "name": "Dryad",
+    "trait": "Fae-Touched / Verdant",
+    "cardText": "Strike: Select an enemy follower on the field and give it [attack]-1.",
+    "effectText": [
+      {
+        "key": "Strike",
+        "trigger": "Strike - ",
+        "body": "Select an enemy follower on the field and give it [attack]-1."
+      }
+    ]
+  },
+  {
+    "id": "BP04-018EN",
+    "name": "Beetle Warrior",
+    "trait": "Hunter / Insect",
+    "cardText": "[fanfare] Combo (3): Give this follower [attack]+1/[defense]+1 and Storm.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Combo (3): Give this follower [attack]+1/[defense]+1 and Storm."
+      }
+    ]
+  },
+  {
+    "id": "BP04-019EN",
+    "name": "Ivy Spellbomb",
+    "trait": "Elf",
+    "cardText": "Select an enemy follower on the field and deal it 5 damage. Combo (3): Deal 3 damage to its leader.",
+    "effectText": [
+      {
+        "key": "Spell",
+        "body": "Select an enemy follower on the field and deal it 5 damage. Combo (3): Deal 3 damage to its leader."
+      },
+      {
+        "key": "Damage",
+        "body": "Select an enemy follower on the field and deal it 5 damage. Combo (3): Deal 3 damage to its leader."
+      }
+    ]
+  },
+  {
     "id": "BP04-LD01EN",
     "name": "C.C."
   }

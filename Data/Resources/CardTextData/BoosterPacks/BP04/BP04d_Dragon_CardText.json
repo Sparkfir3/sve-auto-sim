@@ -1,5 +1,317 @@
 [
   {
+    "id": "BP04-057EN",
+    "name": "Sibyl of the Waterwyrm",
+    "trait": "Dragonheart",
+    "cardText": "[fanfare] If Overflow is active for you, give this follower [attack]+1/[defense]+1 and increase your maximum play points by 1.\nAt the start of your end phase, give your leader [defense]+1. If Overflow is active for you, give [defense]+2 instead.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "If Overflow is active for you, give this follower [attack]+1/[defense]+1 and increase your maximum play points by 1."
+      },
+      {
+        "key": "StartEndPhase",
+        "text": "At the start of your end phase, give your leader [defense]+1. If Overflow is active for you, give [defense]+2 instead.",
+        "trigger": "At the start of your end phase,",
+        "body": "Give your leader [defense]+1. If Overflow is active for you, give [defense]+2 instead."
+      }
+    ]
+  },
+  {
+    "id": "BP04-058EN",
+    "name": "Kallen, Crimson Yaksha",
+    "trait": "Dragonheart",
+    "cardText": "(This card is treated as Sibyl of the Waterwyrm.)\n[fanfare] If Overflow is active for you, give this follower [attack]+1/[defense]+1 and increase your maximum play points by 1.\nAt the start of your end phase, give your leader [defense]+1. If Overflow is active for you, give [defense]+2 instead.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "If Overflow is active for you, give this follower [attack]+1/[defense]+1 and increase your maximum play points by 1."
+      },
+      {
+        "key": "StartEndPhase",
+        "text": "At the start of your end phase, give your leader [defense]+1. If Overflow is active for you, give [defense]+2 instead.",
+        "trigger": "At the start of your end phase,",
+        "body": "Give your leader [defense]+1. If Overflow is active for you, give [defense]+2 instead."
+      }
+    ]
+  },
+  {
+    "id": "BP04-059EN",
+    "name": "Python",
+    "trait": "Wyrmkin",
+    "cardText": "[evolve] [cost01]: Evolve this.\n[fanfare] Select your deck for up to 10 cards and banish them.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Select your deck for up to 10 cards and banish them."
+      }
+    ]
+  },
+  {
+    "id": "BP04-060EN",
+    "name": "Python (Evolved)",
+    "trait": "Wyrmkin",
+    "cardText": "On Evolve: Search your deck for up to 10 cards and banish them.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Search your deck for up to 10 cards and banish them."
+      }
+    ]
+  },
+  {
+    "id": "BP04-061EN",
+    "name": "Laevateinn Dragon, Defense Form (Evolved)",
+    "trait": "Wyrmkin / Armed",
+    "cardText": "Ward.\nReduce damage dealt to this follower by 1.\nAt the start of your end phase, give your leader [defense]+3.\nThis follower's name is also Laevateinn Dragon.",
+    "effectText": [
+      {
+        "key": "StartEndPhase",
+        "text": "At the start of your end phase, give your leader [defense]+3.",
+        "trigger": "At the start of your end phase,",
+        "body": "Give your leader [defense]+3."
+      }
+    ]
+  },
+  {
+    "id": "BP04-062EN",
+    "name": "Laevateinn Dragon, Blast Form (Evolved)",
+    "trait": "Wyrmkin / Armed",
+    "cardText": "Intimidate.\nOn Evolve: Deal X damage to each enemy follower on the field. X equals 2 times the number of Armed followers on your field.\nThis follower's name is also Laevateinn Dragon.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve:",
+        "body": "Deal X damage to each enemy follower on the field. X equals 2 times the number of Armed followers on your field."
+      }
+    ]
+  },
+  {
+    "id": "BP04-063EN",
+    "name": "Prime Dragon Keeper",
+    "trait": "Dragonheart",
+    "cardText": "[fanfare] If Overflow is active for you, give this follower [attack]+1/[defense]+1 and Intimidate.\nWhenever another Dragoncraft follower that costs 3 play points or less is put onto your field, select an enemy follower on the field. Deal 2 damage to it and 1 damage to its leader.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "If Overflow is active for you, give this follower [attack]+1/[defense]+1 and Intimidate."
+      },
+      {
+        "key": "OnOtherEnterField",
+        "text": "Whenever another Dragoncraft follower that costs 3 play points or less is put onto your field, select an enemy follower on the field. Deal 2 damage to it and 1 damage to its leader.",
+        "trigger": "Whenever another Dragoncraft follower that costs 3 play points or less is put onto your field,",
+        "body": "Select an enemy follower on the field. Deal 2 damage to it and 1 damage to its leader."
+      }
+    ]
+  },
+  {
+    "id": "BP04-064EN",
+    "name": "Star Phoenix",
+    "trait": "Phoenix / Celestial",
+    "cardText": "[evolve] [cost01]: Evolve this.\nDuring your turn, when you play a Dragoncraft spell, [cost01]: Put this card from your cemetery onto your field.",
+    "effectText": [
+      {
+        "key": "OnPlaySpell",
+        "text": "During your turn, when you play a Dragoncraft spell, [cost01]: Put this card from your cemetery onto your field.",
+        "trigger": "During your turn, when you play a Dragoncraft spell,",
+        "cost": "[cost01]",
+        "body": "Put this card from your cemetery onto your field."
+      }
+    ]
+  },
+  {
+    "id": "BP04-065EN",
+    "name": "Star Phoenix (Evolved)",
+    "trait": "Phoenix / Celestial",
+    "cardText": "Strike: Select an enemy follower on the field and deal it 2 damage.",
+    "effectText": [
+      {
+        "key": "Strike",
+        "trigger": "Strike:",
+        "body": "Select an enemy follower on the field and deal it 2 damage."
+      }
+    ]
+  },
+  {
+    "id": "BP04-066EN",
+    "name": "Lightning Blast",
+    "trait": "Wyrmkin",
+    "cardText": "[quick]\nYou may play this card for 5 more play points.\nSelect an enemy follower on the field and banish it. If you played this card for 5 more play points, instead of banishing that follower, banish each enemy follower on the field.",
+    "effectText": [
+      {
+        "key": "Target",
+        "body": "Select an enemy follower on the field and banish it. If you played this card for 5 more play points, instead of banishing that follower, banish each enemy follower on the field."
+      },
+      {
+        "key": "AddtlCost",
+        "text": "You may play this card for 5 more play points.\nSelect an enemy follower on the field and banish it. If you played this card for 5 more play points, instead of banishing that follower, banish each enemy follower on the field.",
+        "cost": "You may play this card for 5 more play points."
+      }
+    ]
+  },
+  {
+    "id": "BP04-067EN",
+    "name": "Guren Revolt",
+    "trait": "Wyrmkin",
+    "cardText": "(This card is treated as Lightning Blast.)\n[quick]\nYou may play this card for 5 more play points.\nSelect an enemy follower on the field and banish it. If you played this card for 5 more play points, instead of banishing that follower, banish each enemy follower on the field.",
+    "effectText": [
+      {
+        "key": "Target",
+        "body": "Select an enemy follower on the field and banish it. If you played this card for 5 more play points, instead of banishing that follower, banish each enemy follower on the field."
+      },
+      {
+        "key": "AddtlCost",
+        "text": "You may play this card for 5 more play points.\nSelect an enemy follower on the field and banish it. If you played this card for 5 more play points, instead of banishing that follower, banish each enemy follower on the field.",
+        "cost": "You may play this card for 5 more play points."
+      }
+    ]
+  },
+  {
+    "id": "BP04-068EN",
+    "name": "Venomous Pucewyrm",
+    "trait": "Wyrmkin",
+    "cardText": "[fanfare] Discard a card.\nAt the start of your main phase, discard a card.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Discard a card."
+      },
+      {
+        "key": "StartMainPhase",
+        "text": "At the start of your main phase, discard a card.",
+        "trigger": "At the start of your main phase,",
+        "body": "Discard a card."
+      }
+    ]
+  },
+  {
+    "id": "BP04-069EN",
+    "name": "Cetus",
+    "trait": "Marine / Celestial",
+    "cardText": "[evolve] [cost01]: Evolve this."
+  },
+  {
+    "id": "BP04-070EN",
+    "name": "Cetus (Evolved)",
+    "trait": "Marine / Celestial",
+    "cardText": "On Evolve: Destroy each of the lowest-cost enemy followers on the field.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve - ",
+        "body": "Destroy each of the lowest-cost enemy followers on the field."
+      }
+    ]
+  },
+  {
+    "id": "BP04-071EN",
+    "name": "Dragonewt Fist",
+    "trait": "Dragonewt / Wyrmkin",
+    "cardText": "When this card is discarded, you may put it into your EX area.\n----------\nSelect an enemy follower on the field and deal it 3 damage.",
+    "effectText": [
+      {
+        "key": "Spell",
+        "body": "Select an enemy follower on the field and deal it 3 damage."
+      },
+      {
+        "key": "OnDiscarded",
+        "text": "When this card is discarded, you may put it into your EX area.",
+        "trigger": "When this card is discarded,",
+        "body": "You may put this into your EX area."
+      }
+    ]
+  },
+  {
+    "id": "BP04-072EN",
+    "name": "Divine Tiger",
+    "trait": "Dragonewt / Wyrmkin",
+    "cardText": "(This card is treated as Dragonewt Fist.)\nWhen this card is discarded, you may put it into your EX area.\n----------\nSelect an enemy follower on the field and deal it 3 damage.",
+    "effectText": [
+      {
+        "key": "Spell",
+        "body": "Select an enemy follower on the field and deal it 3 damage."
+      },
+      {
+        "key": "OnDiscarded",
+        "text": "When this card is discarded, you may put it into your EX area.",
+        "trigger": "When this card is discarded,",
+        "body": "You may put this into your EX area."
+      }
+    ]
+  },
+  {
+    "id": "BP04-073EN",
+    "name": "Dragonrearer Matilda",
+    "trait": "Dragonheart",
+    "cardText": "[act] [cost01], [engage], bury this: Look at the top 3 cards of your deck. You may reveal a Dragoncraft follower that costs 3 play points or less from among them and add it to your hand. Put the remaining cards on the bottom of your deck in any order.",
+    "effectText": [
+      {
+        "key": "Act",
+        "trigger": "[act]",
+        "cost": "[cost01], [engage], bury this",
+        "body": "Look at the top 3 cards of your deck. You may reveal a Dragoncraft follower that costs 3 play points or less from among them and add it to your hand. Put the remaining cards on the bottom of your deck in any order."
+      }
+    ]
+  },
+  {
+    "id": "BP04-074EN",
+    "name": "Aqua Nereid",
+    "trait": "Marine",
+    "cardText": "Ward.\n[fanfare] Summon a Megalorca token. If Overflow is active for you, give it Storm.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Summon a Megalorca token. If Overflow is active for you, give it Storm."
+      }
+    ]
+  },
+  {
+    "id": "BP04-075EN",
+    "name": "Hippocampus",
+    "trait": "Marine",
+    "cardText": "[evolve] [cost04]: Evolve this.\nWard."
+  },
+  {
+    "id": "BP04-076EN",
+    "name": "Hippocampus (Evolved)",
+    "trait": "Marine"
+  },
+  {
+    "id": "BP04-077EN",
+    "name": "Scaled Berserker",
+    "trait": "Wyrmkin",
+    "cardText": "Rush.\nWhenever this follower takes damage, give it [attack]+2/[defense]+2.",
+    "effectText": [
+      {
+        "key": "OnTakeDamage",
+        "text": "Whenever this follower takes damage, give it [attack]+2/[defense]+2.",
+        "trigger": "Whenever this follower takes damage,",
+        "body": "Give this [attack]+2/[defense]+2."
+      }
+    ]
+  },
+  {
+    "id": "BP04-078EN",
+    "name": "Dragon's Nest",
+    "trait": "Wyrmkin",
+    "cardText": "[act] [engage], bury this: Give your leader [defense]+2. If Overflow is active for you, draw a card.",
+    "effectText": [
+      {
+        "key": "Act",
+        "trigger": "[act]",
+        "cost": "[engage], bury this",
+        "body": "Give your leader [defense]+2. If Overflow is active for you, draw a card."
+      }
+    ]
+  },
+  {
     "id": "BP04-LD05EN",
     "name": "Kallen Kozuki"
   },

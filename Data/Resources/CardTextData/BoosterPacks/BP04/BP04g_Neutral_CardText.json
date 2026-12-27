@@ -1,0 +1,212 @@
+[
+  {
+    "id": "BP04-116EN",
+    "name": "Zodiac Demon",
+    "trait": "Deity / Celestial",
+    "cardText": "[act] [engage], discard a follower: Select an enemy follower on the field. Deal X damage to it and Y damage to its leader. X equals the discarded follower's cost. Y equals half the discarded follower's cost (rounded up).",
+    "effectText": [
+      {
+        "key": "Act",
+        "trigger": "[act]",
+        "cost": "[engage], discard a follower",
+        "body": "Select an enemy follower on the field. Deal X damage to it and Y damage to its leader. X equals the discarded follower's cost. Y equals half the discarded follower's cost (rounded up)."
+      },
+      {
+        "key": "Follower",
+        "cost": "[engage], discard a follower",
+        "body": "Select an enemy follower on the field. Deal X damage to it and Y damage to its leader. X equals the discarded follower's cost. Y equals half the discarded follower's cost (rounded up)."
+      }
+    ]
+  },
+  {
+    "id": "BP04-117EN",
+    "name": "Israfil",
+    "trait": "Angel / Deity",
+    "cardText": "[evolve] [cost01]: Evolve this.\n[fanfare] Give your leader [defense]+4.\nStrike: Deal 3 damage to each enemy follower on the field.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Give your leader [defense]+4."
+      },
+      {
+        "key": "Strike",
+        "trigger": "Strike:",
+        "body": "Deal 3 damage to each enemy follower on the field."
+      }
+    ]
+  },
+  {
+    "id": "BP04-118EN",
+    "name": "Israfil (Evolved)",
+    "trait": "Angel / Deity",
+    "cardText": "Strike: Deal 5 damage to each enemy follower on the field.",
+    "effectText": [
+      {
+        "key": "Strike",
+        "trigger": "Strike:",
+        "body": "Deal 5 damage to each enemy follower on the field."
+      }
+    ]
+  },
+  {
+    "id": "BP04-119EN",
+    "name": "Grimnir, War Cyclone",
+    "trait": "Lightborne",
+    "cardText": "[evolve] [cost02]: Evolve this.\nWard."
+  },
+  {
+    "id": "BP04-120EN",
+    "name": "Grimnir, War Cyclone (Evolved)",
+    "trait": "Lightborne",
+    "cardText": "Ward.\nOn Evolve: [cost04]: Deal 4 damage to each enemy leader and enemy follower on the field.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve:",
+        "cost": "[cost04]",
+        "body": "Deal 4 damage to each enemy leader and enemy follower on the field."
+      }
+    ]
+  },
+  {
+    "id": "BP04-121EN",
+    "name": "Arriet, Soothing Harpist",
+    "trait": "Musical",
+    "cardText": "[fanfare] Select an engaged follower on your field. Give it [attack]+2/[defense]+2 and refresh it. For the rest of this turn, it can't attack enemies.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Select an engaged follower on your field. Give it [attack]+2/[defense]+2 and refresh it. For the rest of this turn, it can't attack enemies."
+      }
+    ]
+  },
+  {
+    "id": "BP04-122EN",
+    "name": "Staircase to Paradise",
+    "trait": "Angel",
+    "cardText": "Whenever a follower is put from your field into a cemetery, put a soul counter on this card.\n[act] [engage], bury this: Look at the top 5 cards of your deck. You may reveal up to 2 followers from among them and add them to your hand. Put the remaining cards on the bottom of your deck in any order. This ability can be activated if this card has at least 6 soul counters.",
+    "effectText": [
+      {
+        "key": "OnOtherFieldToCemetery",
+        "text": "Whenever a follower is put from your field into a cemetery, put a soul counter on this card.",
+        "trigger": "Whenever a follower is put from your field into a cemetery,",
+        "body": "Put a soul counter on this card."
+      },
+      {
+        "key": "Act",
+        "trigger": "[act]",
+        "cost": "[engage], bury this",
+        "body": "Look at the top 5 cards of your deck. You may reveal up to 2 followers from among them and add them to your hand. Put the remaining cards on the bottom of your deck in any order. This ability can be activated if this card has at least 6 soul counters."
+      }
+    ]
+  },
+  {
+    "id": "BP04-123EN",
+    "name": "Purehearted Singer",
+    "trait": "Musical",
+    "cardText": "[fanfare] / [lastwords] Draw a card.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Draw a card."
+      },
+      {
+        "key": "LastWords",
+        "trigger": "[lastwords]",
+        "body": "Draw a card."
+      }
+    ]
+  },
+  {
+    "id": "BP04-124EN",
+    "name": "Goblin Princess",
+    "trait": "Goblinoid / Princess",
+    "cardText": "[evolve] [cost01]: Evolve this.\n[fanfare] Search your deck for a Neutral follower that costs 1 play point and put it onto your field.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Search your deck for a Neutral follower that costs 1 play point and put it onto your field."
+      }
+    ]
+  },
+  {
+    "id": "BP04-125EN",
+    "name": "Goblin Princess (Evolved)",
+    "trait": "Goblinoid / Princess",
+    "cardText": "On Evolve: Put a Goblin King token into your EX area.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve:",
+        "body": "Put a Goblin King token into your EX area."
+      }
+    ]
+  },
+  {
+    "id": "BP04-126EN",
+    "name": "Mystic Ring",
+    "trait": "Lightborne",
+    "cardText": "[quick]\nPut a card from your hand on the bottom of your deck. Draw a card.",
+    "effectText": [
+      {
+        "key": "Bottom",
+        "body": "Put a card from your hand on the bottom of your deck. Draw a card."
+      }
+    ]
+  },
+  {
+    "id": "BP04-127EN",
+    "name": "Owlcat",
+    "trait": "Beast",
+    "cardText": "[evolve] [cost01]: Evolve this."
+  },
+  {
+    "id": "BP04-128EN",
+    "name": "Owlcat (Evolved)",
+    "trait": "Beast",
+    "cardText": "On Evolve: Select an enemy follower with 1 attack or less or 1 defense on the field and banish it.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve:",
+        "body": "Select an enemy follower with 1 attack or less or 1 defense on the field and banish it."
+      }
+    ]
+  },
+  {
+    "id": "BP04-129EN",
+    "name": "Mr. Full Moon",
+    "trait": "Lightborne / Celestial",
+    "cardText": "[fanfare] / [lastwords] Select an enemy follower on the field and give it [attack]-3/[defense]-3.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Select an enemy follower on the field and give it [attack]-3/[defense]-3."
+      },
+      {
+        "key": "LastWords",
+        "trigger": "[lastwords]",
+        "body": "Select an enemy follower on the field and give it [attack]-3/[defense]-3."
+      }
+    ]
+  },
+  {
+    "id": "BP04-130EN",
+    "name": "Night's Way",
+    "trait": "Lightborne / Celestial",
+    "cardText": "[act] [engage]: If there are no cards in your EX area, put the top card of your deck into your EX area.",
+    "effectText": [
+      {
+        "key": "Act",
+        "trigger": "[act]",
+        "cost": "[engage]",
+        "body": "If there are no cards in your EX area, put the top card of your deck into your EX area."
+      }
+    ]
+  }
+]

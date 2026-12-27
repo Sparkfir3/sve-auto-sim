@@ -1,5 +1,297 @@
 [
   {
+    "id": "BP04-079EN",
+    "name": "Venomfang Medusa",
+    "trait": "Demon / Gorgon",
+    "cardText": "[act] [cost00]: Summon a Serpent token. This ability can be activated once per turn.\n[quick] [act] [engage], put 2 cards named Serpent from your field into their owners' cemeteries: Select an enemy follower on the field and destroy it.",
+    "effectText": [
+      {
+        "key": "Summon",
+        "text": "",
+        "trigger": "[act]",
+        "cost": "[cost00]",
+        "body": "Summon a Serpent token. This ability can be activated once per turn."
+      },
+      {
+        "key": "Destroy",
+        "trigger": "[quick] [act]",
+        "cost": "[engage], put 2 cards named Serpent from your field into their owners' cemeteries",
+        "body": "Select an enemy follower on the field and destroy it."
+      }
+    ]
+  },
+  {
+    "id": "BP04-080EN",
+    "name": "Howling Demon",
+    "trait": "Demon / Musical",
+    "cardText": "[evolve] [cost03]: Evolve this.\n[fanfare] Select an enemy follower on the field and deal it 4 damage. If Sanguine is active for you, deal 8 damage instead.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Select an enemy follower on the field and deal it 4 damage. If Sanguine is active for you, deal 8 damage instead."
+      }
+    ]
+  },
+  {
+    "id": "BP04-081EN",
+    "name": "Howling Demon (Evolved)",
+    "trait": "Demon / Musical",
+    "cardText": "Storm.\nOn Evolve: If Sanguine is active for you, give your leader [defense]+5.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve:",
+        "body": "If Sanguine is active for you, give your leader [defense]+5."
+      }
+    ]
+  },
+  {
+    "id": "BP04-082EN",
+    "name": "Demonlord Eachtar",
+    "trait": "Departed",
+    "cardText": "[fanfare] Necrocharge (10): Select up to 2 Abysscraft followers that cost 2 play points or less in your cemetery and put them onto your field. Give each other follower on your field [attack]+1/[defense]+1. NC (20): Give [attack]+3/[defense]+3 instead.\nWhile this card is on your field, each Abysscraft follower on your field has Rush.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Necrocharge (10): Select up to 2 Abysscraft followers that cost 2 play points or less in your cemetery and put them onto your field. Give each other follower on your field [attack]+1/[defense]+1. NC (20): Give [attack]+3/[defense]+3 instead."
+      },
+      {
+        "key": "Summon",
+        "body": "Select up to 2 Abysscraft followers that cost 2 play points or less in your cemetery and put them onto your field."
+      }
+    ]
+  },
+  {
+    "id": "BP04-083EN",
+    "name": "Lelouch, Leader of the Black Knights",
+    "trait": "Departed",
+    "cardText": "(This card is treated as Demonlord Eachtar.)\n[fanfare] Necrocharge (10): Select up to 2 Abysscraft followers that cost 2 play points or less in your cemetery and put them onto your field. Give each other follower on your field [attack]+1/[defense]+1. NC (20): Give [attack]+3/[defense]+3  instead.\nWhile this card is on your field, each Abysscraft follower on your field has Rush.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Necrocharge (10): Select up to 2 Abysscraft followers that cost 2 play points or less in your cemetery and put them onto your field. Give each other follower on your field [attack]+1/[defense]+1. NC (20): Give [attack]+3/[defense]+3 instead."
+      },
+      {
+        "key": "Summon",
+        "body": "Select up to 2 Abysscraft followers that cost 2 play points or less in your cemetery and put them onto your field."
+      }
+    ]
+  },
+  {
+    "id": "BP04-084EN",
+    "name": "Stheno",
+    "trait": "Demon / Gorgon",
+    "cardText": "[evolve] [cost01]: Evolve this.\n[fanfare] Summon a Serpent token.\nWhenever a Serpent is put onto your field, select an enemy follower on the field and deal it 2 damage.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "text": "",
+        "trigger": "[fanfare]",
+        "cost": "",
+        "body": "Summon a Serpent token."
+      },
+      {
+        "key": "OnOtherEnterField",
+        "text": "Whenever a Serpent is put onto your field, select an enemy follower on the field and deal it 2 damage.",
+        "trigger": "Whenever a Serpent is put onto your field,",
+        "body": "Select an enemy follower on the field and deal it 2 damage."
+      }
+    ]
+  },
+  {
+    "id": "BP04-085EN",
+    "name": "Stheno (Evolved)",
+    "trait": "Demon / Gorgon",
+    "cardText": "On Evolve: Summon a Serpent token.\nWhenever a Serpent is put onto your field, select an enemy follower on the field and deal it 2 damage.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve:",
+        "body": "Summon a Serpent token."
+      },
+      {
+        "key": "OnOtherEnterField",
+        "text": "Whenever a Serpent is put onto your field, select an enemy follower on the field and deal it 2 damage.",
+        "trigger": "Whenever a Serpent is put onto your field,",
+        "body": "Select an enemy follower on the field and deal it 2 damage."
+      }
+    ]
+  },
+  {
+    "id": "BP04-086EN",
+    "name": "Trial of the Gorgons",
+    "trait": "Demon / Gorgon",
+    "cardText": "Search your deck for a Venomfang Medusa, Stheno, and Euryale and put them onto your field.",
+    "effectText": [
+      {
+        "key": "Spell",
+        "body": "Search your deck for a Venomfang Medusa, Stheno, and Euryale and put them onto your field."
+      }
+    ]
+  },
+  {
+    "id": "BP04-087EN",
+    "name": "Fenrir",
+    "trait": "Demon",
+    "cardText": "[evolve] [cost01]: Evolve this.\nDuring your turn, whenever this follower takes damage, select an enemy follower on the field and deal it 3 damage.",
+    "effectText": [
+      {
+        "key": "OnTakeDamage",
+        "text": "During your turn, whenever this follower takes damage, select an enemy follower on the field and deal it 3 damage.",
+        "trigger": "During your turn, whenever this follower takes damage,",
+        "body": "Select an enemy follower on the field and deal it 3 damage."
+      }
+    ]
+  },
+  {
+    "id": "BP04-088EN",
+    "name": "Fenrir (Evolved)",
+    "trait": "Demon",
+    "cardText": "During your turn, whenever this follower takes damage, select an enemy follower on the field and deal it 3 damage.",
+    "effectText": [
+      {
+        "key": "OnTakeDamage",
+        "text": "During your turn, whenever this follower takes damage, select an enemy follower on the field and deal it 3 damage.",
+        "trigger": "During your turn, whenever this follower takes damage,",
+        "body": "Select an enemy follower on the field and deal it 3 damage."
+      }
+    ]
+  },
+  {
+    "id": "BP04-089EN",
+    "name": "Euryale",
+    "trait": "Demon / Gorgon",
+    "cardText": "[fanfare] Put a Serpent token into your EX area.\nWhile this card is on your field, each Venomfang Medusa and Stheno on your field has Aura.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Put a Serpent token into your EX area."
+      }
+    ]
+  },
+  {
+    "id": "BP04-090EN",
+    "name": "Grave Desecration",
+    "trait": "Departed",
+    "cardText": "[fanfare] Put the top 2 cards of your deck into your cemetery.\n[act] [cost02], [engage], bury this: Select a Departed follower in your cemetery and add it to your hand.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Put the top 2 cards of your deck into your cemetery."
+      },
+      {
+        "key": "Act",
+        "trigger": "[act]",
+        "cost": "[cost02], [engage], bury this",
+        "body": "Select a Departed follower in your cemetery and add it to your hand."
+      }
+    ]
+  },
+  {
+    "id": "BP04-091EN",
+    "name": "Emperor's Command",
+    "trait": "Departed",
+    "cardText": "(This card is treated as Grave Desecration.)\n[fanfare] Put the top 2 cards of your deck into your cemetery.\n[act] [cost02], [engage], bury this: Select a Departed follower in your cemetery and add it to your hand.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Put the top 2 cards of your deck into your cemetery."
+      },
+      {
+        "key": "Act",
+        "trigger": "[act]",
+        "cost": "[cost02], [engage], bury this",
+        "body": "Select a Departed follower in your cemetery and add it to your hand."
+      }
+    ]
+  },
+  {
+    "id": "BP04-092EN",
+    "name": "Demonic Drummer",
+    "trait": "Demon / Musical",
+    "cardText": "Ward.\n[fanfare] [cost02]: Search your deck for a Demonic Drummer and put it onto your field.\n[lastwords] Give your leader [defense]+1.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "cost": "[cost02]",
+        "body": "Search your deck for a Demonic Drummer and put it onto your field."
+      },
+      {
+        "key": "LastWords",
+        "trigger": "[lastwords]",
+        "body": "Give your leader [defense]+1."
+      }
+    ]
+  },
+  {
+    "id": "BP04-093EN",
+    "name": "Castor",
+    "trait": "Departed / Celestial",
+    "cardText": "[lastwords] [cost02]: Put this follower onto its owner's field.",
+    "effectText": [
+      {
+        "key": "LastWords",
+        "trigger": "[lastwords]",
+        "cost": "[cost02]",
+        "body": "Put this follower onto its owner's field."
+      }
+    ]
+  },
+  {
+    "id": "BP04-094EN",
+    "name": "Frogbat",
+    "trait": "Demon / Beast",
+    "cardText": "[evolve] Banish 2 cards in your cemetery: Evolve this.",
+    "effectText": [
+      {
+        "key": "Evolve",
+        "trigger": "[evolve]",
+        "cost": "Banish 2 cards in your cemetery",
+        "body": "Evolve this."
+      }
+    ]
+  },
+  {
+    "id": "BP04-095EN",
+    "name": "Frogbat (Evolved)",
+    "trait": "Demon / Beast",
+    "cardText": "At the start of your end phase, give this follower and your leader [defense]+1.",
+    "effectText": [
+      {
+        "key": "StartEndPhase",
+        "text": "At the start of your end phase, give this follower and your leader [defense]+1.",
+        "trigger": "At the start of your end phase,",
+        "body": "Give this follower and your leader [defense]+1."
+      }
+    ]
+  },
+  {
+    "id": "BP04-096EN",
+    "name": "Scorpius",
+    "trait": "Demon / Celestial",
+    "cardText": "Bane.\nStrike: Deal 1 damage to each leader.",
+    "effectText": [
+      {
+        "key": "Strike",
+        "trigger": "Strike:",
+        "body": "Deal 1 damage to each leader."
+      }
+    ]
+  },
+  {
+    "id": "BP04-097EN",
+    "name": "Venomous Bite",
+    "trait": "Demon",
+    "cardText": "Summon a Serpent token. If there is a Gorgon follower on your field, give the Serpent token Rush and Assail."
+  },
+  {
     "id": "BP04-LD07EN",
     "name": "Lelouch Lamperouge"
   },

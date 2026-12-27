@@ -1,5 +1,289 @@
 [
   {
+    "id": "BP04-038EN",
+    "name": "Wordwielder Ginger",
+    "trait": "Mage",
+    "cardText": "[evolve] [cost02]: Evolve this.\n[fanfare] You may put a follower from your hand onto your field. Its Fanfare abilities can't be performed. For the rest of this turn, it can't attack enemies.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "You may put a follower from your hand onto your field. Its Fanfare abilities can't be performed. For the rest of this turn, it can't attack enemies."
+      }
+    ]
+  },
+  {
+    "id": "BP04-039EN",
+    "name": "Wordwielder Ginger (Evolved)",
+    "trait": "Mage",
+    "cardText": "On Evolve: You may put any number of followers from your hand onto your field. Their Fanfare abilities can't be performed. For the rest of this turn, they can't attack enemies.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve: ",
+        "body": "You may put a follower from your hand onto your field. Its Fanfare abilities can't be performed. For the rest of this turn, it can't attack enemies."
+      }
+    ]
+  },
+  {
+    "id": "BP04-040EN",
+    "name": "Giant Chimera",
+    "trait": "Arcanaform / Forbidden",
+    "cardText": "[fanfare] Spellchain (10): Deal 5 damage to each enemy leader and enemy follower on the field. SC (20): Deal 10 damage instead. SC (30): Deal 30 damage instead.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Spellchain (10): Deal 5 damage to each enemy leader and enemy follower on the field. SC (20): Deal 10 damage instead. SC (30): Deal 30 damage instead."
+      }
+    ]
+  },
+  {
+    "id": "BP04-041EN",
+    "name": "Star Reader Stella",
+    "trait": "Mage / Celestial",
+    "cardText": "[fanfare] Look at the top 4 cards of your deck. Add one of them to your hand, put one into your cemetery, put one on top of your deck, and put one on the bottom of your deck.\nStrike: Look at the top card of your deck. You may put it into your cemetery.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Look at the top 4 cards of your deck. Add one of them to your hand, put one into your cemetery, put one on top of your deck, and put one on the bottom of your deck."
+      },
+      {
+        "key": "Strike",
+        "trigger": "Strike: ",
+        "body": "Look at the top card of your deck. You may put it into your cemetery."
+      }
+    ]
+  },
+  {
+    "id": "BP04-042EN",
+    "name": "Europa",
+    "trait": "Mage / Celestial",
+    "cardText": "[evolve] [cost02]: Evolve this.\n[fanfare] Select a faceup Europa in your evolve deck. Turn it facedown and give this follower [attack]+1/[defense]+1.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Select a faceup Europa in your evolve deck. Turn it facedown and give this follower [attack]+1/[defense]+1."
+      },
+      {
+        "key": "Flip",
+        "body": "Select a faceup Europa in your evolve deck. Turn it facedown and give this follower [attack]+1/[defense]+1."
+      }
+    ]
+  },
+  {
+    "id": "BP04-043EN",
+    "name": "Europa (Evolved)",
+    "trait": "Mage / Celestial",
+    "cardText": "Storm. Bane. Ward."
+  },
+  {
+    "id": "BP04-044EN",
+    "name": "Chain of Calling",
+    "trait": "Mage",
+    "cardText": "[quick]\nLook at the top 5 cards of your deck. You may reveal a Runecraft follower from among them and add it to your hand. Put the remaining cards on the bottom of your deck in any order. Spellchain (10): Recover 1 play point.",
+    "effectText": [
+      {
+        "key": "Spell",
+        "body": "Look at the top 5 cards of your deck. You may reveal a Runecraft follower from among them and add it to your hand. Put the remaining cards on the bottom of your deck in any order. Spellchain (10): Recover 1 play point."
+      },
+      {
+        "key": "Check",
+        "body": "Look at the top 5 cards of your deck. You may reveal a Runecraft follower from among them and add it to your hand. Put the remaining cards on the bottom of your deck in any order."
+      }
+    ]
+  },
+  {
+    "id": "BP04-045EN",
+    "name": "Noble Instruction",
+    "trait": "Mage",
+    "cardText": "(This card is treated as Chain of Calling.)\n[quick]\nLook at the top 5 cards of your deck. You may reveal a Runecraft follower from among them and add it to your hand. Put the remaining cards on the bottom of your deck in any order. Spellchain (10): Recover 1 play point.",
+    "effectText": [
+      {
+        "key": "Spell",
+        "body": "Look at the top 5 cards of your deck. You may reveal a Runecraft follower from among them and add it to your hand. Put the remaining cards on the bottom of your deck in any order. Spellchain (10): Recover 1 play point."
+      },
+      {
+        "key": "Check",
+        "body": "Look at the top 5 cards of your deck. You may reveal a Runecraft follower from among them and add it to your hand. Put the remaining cards on the bottom of your deck in any order."
+      }
+    ]
+  },
+  {
+    "id": "BP04-046EN",
+    "name": "Freshman Lou",
+    "trait": "Mage / Academic",
+    "cardText": "[fanfare] Search your deck for a spell that costs 1 play point, reveal it, and add it to your hand.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Search your deck for a spell that costs 1 play point, reveal it, and add it to your hand."
+      }
+    ]
+  },
+  {
+    "id": "BP04-047EN",
+    "name": "Magic Illusionist",
+    "trait": "Mage",
+    "cardText": "[evolve] [cost02]: Evolve this.\n[lastwords], Earth Rite: Put this follower onto its owner's field.",
+    "effectText": [
+      {
+        "key": "LastWords",
+        "trigger": "[lastwords]",
+        "cost": "Earth Rite",
+        "body": "Put this follower onto its owner's field."
+      }
+    ]
+  },
+  {
+    "id": "BP04-048EN",
+    "name": "Magic Illusionist (Evolved)",
+    "trait": "Mage",
+    "cardText": "[lastwords], Earth Rite: Put this follower onto its owner's field.",
+    "effectText": [
+      {
+        "key": "LastWords",
+        "trigger": "[lastwords]",
+        "cost": "Earth Rite",
+        "body": "Put this follower onto its owner's field."
+      }
+    ]
+  },
+  {
+    "id": "BP04-049EN",
+    "name": "Concentration",
+    "trait": "Mage",
+    "cardText": "Give your leader [defense]+3. Draw a card. Earth Rite: Draw 2 instead.",
+    "effectText": [
+      {
+        "key": "DrawChoice",
+        "body": "Give your leader [defense]+3. Draw a card. Earth Rite: Draw 2 instead."
+      },
+      {
+        "key": "Draw",
+        "body": "Draw a card."
+      },
+      {
+        "key": "EarthRite",
+        "text": "Earth Rite: Draw 2 instead.",
+        "cost": "Earth Rite",
+        "body": "Draw 2 instead."
+      }
+    ]
+  },
+  {
+    "id": "BP04-050EN",
+    "name": "Show of Loyalty",
+    "trait": "Mage",
+    "cardText": "(This card is treated as Concentration.)\nGive your leader [defense]+3. Draw a card. Earth Rite: Draw 2 instead.",
+    "effectText": [
+      {
+        "key": "DrawChoice",
+        "body": "Give your leader [defense]+3. Draw a card. Earth Rite: Draw 2 instead."
+      },
+      {
+        "key": "Draw",
+        "body": "Draw a card."
+      },
+      {
+        "key": "EarthRite",
+        "text": "Earth Rite: Draw 2 instead.",
+        "cost": "Earth Rite",
+        "body": "Draw 2 instead."
+      }
+    ]
+  },
+  {
+    "id": "BP04-051EN",
+    "name": "Dazzling Healer",
+    "trait": "Mage",
+    "cardText": "[evolve] [cost01]: Evolve this.\n[fanfare] If there is a spell in the cemetery, give your leader [defense]+2.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "If there is a spell in the cemetery, give your leader [defense]+2."
+      }
+    ]
+  },
+  {
+    "id": "BP04-052EN",
+    "name": "Dazzling Healer (Evolved)",
+    "trait": "Mage",
+    "cardText": "On Evolve: Spellchain (5) - Give your leader [defense]+2.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve:",
+        "body": "Spellchain (5) - Give your leader [defense]+2."
+      }
+    ]
+  },
+  {
+    "id": "BP04-053EN",
+    "name": "Mage of Nightfall",
+    "trait": "Mage",
+    "cardText": "Intimidate.\n[fanfare] Earth Rite: Give this follower [attack]+2/[defense]+1.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "cost": "Earth Rite",
+        "body": "Give this follower [attack]+2/[defense]+1."
+      }
+    ]
+  },
+  {
+    "id": "BP04-054EN",
+    "name": "Astrologist of the Mist",
+    "trait": "Mage / Celestial",
+    "cardText": "Ward.\n[fanfare] Earth Rite: Give each follower on your field [attack]+1/[defense]+1.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "cost": "Earth Rite",
+        "body": "Give each follower on your field [attack]+1/[defense]+1."
+      }
+    ]
+  },
+  {
+    "id": "BP04-055EN",
+    "name": "Magic Owl",
+    "trait": "Arcanaform",
+    "cardText": "Rush.\n[fanfare] / [lastwords] Discard a spell: Draw a card.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "cost": "Discard a spell",
+        "body": "Draw a card."
+      },
+      {
+        "key": "LastWords",
+        "trigger": "[lastwords]",
+        "cost": "Discard a spell",
+        "body": "Draw a card."
+      }
+    ]
+  },
+  {
+    "id": "BP04-056EN",
+    "name": "Starseer's Telescope",
+    "trait": "Mage / Earth Sigil / Celestial",
+    "cardText": "Stack.\n[fanfare] Look at the top card of your deck.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Look at the top card of your deck."
+      }
+    ]
+  },
+  {
     "id": "BP04-LD03EN",
     "name": "Cornelia li Britannia"
   },

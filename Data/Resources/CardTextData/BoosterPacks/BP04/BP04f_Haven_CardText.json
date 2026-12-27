@@ -1,5 +1,249 @@
 [
   {
+    "id": "BP04-098EN",
+    "name": "Aether of the White Wing",
+    "trait": "Faith / Luminary / Lightborne",
+    "cardText": "Ward.\n[fanfare] Search your deck for a Havencraft follower with a different name from this card that costs less than your maximum play points and put it onto your field.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Search your deck for a Havencraft follower with a different name from this card that costs less than your maximum play points and put it onto your field."
+      }
+    ]
+  },
+  {
+    "id": "BP04-099EN",
+    "name": "Dark Jeanne",
+    "trait": "Zealot",
+    "cardText": "[evolve] [cost01]: Evolve this.\n[fanfare] Deal 2 damage to each other follower on the field. Give each other follower on your field [attack]+2.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Deal 2 damage to each other follower on the field. Give each other follower on your field [attack]+2."
+      }
+    ]
+  },
+  {
+    "id": "BP04-100EN",
+    "name": "Dark Jeanne (Evolved)",
+    "trait": "Zealot",
+    "cardText": "On Evolve: If your leader's [defense] is at least 5, select an enemy follower on the field. Deal 4 damage to it and each leader.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve:",
+        "body": "If your leader's [defense] is at least 5, select an enemy follower on the field. Deal 4 damage to it and each leader."
+      }
+    ]
+  },
+  {
+    "id": "BP04-101EN",
+    "name": "Zoe, Princess of Goldenia",
+    "trait": "Faith / Princess",
+    "cardText": "[evolve] [cost01]: Evolve this.\n[fanfare] Deal 2 damage to your leader. Put the top 2 cards of your deck into your cemetery. Draw a card.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Deal 2 damage to your leader. Put the top 2 cards of your deck into your cemetery. Draw a card."
+      }
+    ]
+  },
+  {
+    "id": "BP04-102EN",
+    "name": "Zoe, Princess of Goldenia (Evolved)",
+    "trait": "Faith / Princess",
+    "cardText": "On Evolve: Select an enemy follower on the field and banish it.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve:",
+        "body": "Select an enemy follower on the field and banish it."
+      }
+    ]
+  },
+  {
+    "id": "BP04-103EN",
+    "name": "Andromeda",
+    "trait": "Celestial / Princess",
+    "cardText": "[fanfare] For the rest of this turn, your leader and each follower currently on your field (including this one) have \"This doesn't take ability damage.\"",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "For the rest of this turn, your leader and each follower currently on your field (including this one) have \"This doesn't take ability damage.\""
+      }
+    ]
+  },
+  {
+    "id": "BP04-104EN",
+    "name": "Globe of the Starways",
+    "trait": "Faith / Celestial",
+    "cardText": "[fanfare] Search your deck for an amulet, reveal it, and add it to your hand.\n[quick] [act] [cost02], [engage], bury this: Give your leader [defense]+1. Draw a card.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Search your deck for an amulet, reveal it, and add it to your hand."
+      },
+      {
+        "key": "Act",
+        "trigger": "[quick] [act]",
+        "cost": "[cost02], [engage], bury this",
+        "body": "Give your leader [defense]+1. Draw a card."
+      }
+    ]
+  },
+  {
+    "id": "BP04-105EN",
+    "name": "Dark Charisma",
+    "trait": "Faith / Celestial",
+    "cardText": "(This card is treated as Globe of the Starways.)\n[fanfare] Search your deck for an amulet, reveal it, and add it to your hand.\n[quick] [act] [cost02], [engage], bury this: Give your leader [defense]+1. Draw a card.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Search your deck for an amulet, reveal it, and add it to your hand."
+      },
+      {
+        "key": "Act",
+        "trigger": "[quick] [act]",
+        "cost": "[cost02], [engage], bury this",
+        "body": "Give your leader [defense]+1. Draw a card."
+      }
+    ]
+  },
+  {
+    "id": "BP04-106EN",
+    "name": "Star Priestess",
+    "trait": "Faith / Celestial",
+    "cardText": "[evolve] Banish an amulet on your field: Evolve this.\n[fanfare] Engage 2 amulets on your field: Select an enemy follower on the field. Deal it 3 damage and give your leader [defense]+3.",
+    "effectText": [
+      {
+        "key": "Evolve",
+        "trigger": "[evolve]",
+        "cost": "Banish an amulet on your field",
+        "body": "Evolve this."
+      },
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "cost": "Engage 2 amulets on your field",
+        "body": "Select an enemy follower on the field. Deal it 3 damage and give your leader [defense]+3."
+      }
+    ]
+  },
+  {
+    "id": "BP04-107EN",
+    "name": "Star Priestess (Evolved)",
+    "trait": "Faith / Celestial",
+    "cardText": "On Evolve: Select an amulet in your cemetery and put it onto your field.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve:",
+        "body": "Select an amulet in your cemetery and put it onto your field."
+      }
+    ]
+  },
+  {
+    "id": "BP04-108EN",
+    "name": "Calydonian Boar",
+    "trait": "Faith / Beast",
+    "cardText": "Rush.\nOnce per turn, when an amulet you control leaves the field, give this follower [attack]+2/[defense]+2 and Assail.",
+    "effectText": [
+      {
+        "key": "OnOtherLeaveField",
+        "text": "Once per turn, when an amulet you control leaves the field, give this follower [attack]+2/[defense]+2 and Assail.",
+        "trigger": "Once per turn, when an amulet you control leaves the field,",
+        "body": "Give this follower [attack]+2/[defense]+2 and Assail."
+      }
+    ]
+  },
+  {
+    "id": "BP04-109EN",
+    "name": "Star Torrent",
+    "trait": "Faith / Celestial",
+    "cardText": "[quick]\nDeal 3 damage to each engaged enemy follower on the field. If there is an amulet on your field, give your leader [defense]+2."
+  },
+  {
+    "id": "BP04-110EN",
+    "name": "Starchaser Sprite",
+    "trait": "Faith / Celestial",
+    "cardText": "[fanfare] Engage 2 amulets on your field: Draw 2 cards. Discard a card.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "cost": "Engage 2 amulets on your field",
+        "body": "Draw 2 cards. Discard a card."
+      }
+    ]
+  },
+  {
+    "id": "BP04-111EN",
+    "name": "Sister of Punishment",
+    "trait": "Zealot",
+    "cardText": "Once per turn, when an amulet you control leaves the field, select an enemy follower on the field and deal it 2 damage.",
+    "effectText": [
+      {
+        "key": "OnOtherLeaveField",
+        "text": "Once per turn, when an amulet you control leaves the field, select an enemy follower on the field and deal it 2 damage.",
+        "trigger": "Once per turn, when an amulet you control leaves the field,",
+        "body": "Select an enemy follower on the field and deal it 2 damage."
+      }
+    ]
+  },
+  {
+    "id": "BP04-112EN",
+    "name": "Mist Shaman",
+    "trait": "Faith",
+    "cardText": "[evolve] [cost01]: Evolve this."
+  },
+  {
+    "id": "BP04-113EN",
+    "name": "Mist Shaman (Evolved)",
+    "trait": "Faith",
+    "cardText": "On Evolve: Select another follower on your field and give it Aura.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve:",
+        "body": "Select another follower on your field and give it Aura."
+      }
+    ]
+  },
+  {
+    "id": "BP04-114EN",
+    "name": "Octobishop",
+    "trait": "Faith / Beast",
+    "cardText": "Ward.\nAt the start of your end phase, give this follower [defense]+2.",
+    "effectText": [
+      {
+        "key": "StartEndPhase",
+        "text": "At the start of your end phase, give this follower [defense]+2.",
+        "trigger": "At the start of your end phase,",
+        "body": "Give this follower [defense]+2."
+      }
+    ]
+  },
+  {
+    "id": "BP04-115EN",
+    "name": "Candelabra of Prayers",
+    "trait": "Faith",
+    "cardText": "Once per turn, when another amulet is put onto your field, give your leader [defense]+1.",
+    "effectText": [
+      {
+        "key": "OnOtherEnterField",
+        "text": "Once per turn, when another amulet is put onto your field, give your leader [defense]+1.",
+        "trigger": "Once per turn, when another amulet is put onto your field,",
+        "body": "Give your leader [defense]+1."
+      }
+    ]
+  },
+  {
     "id": "BP04-LD09EN",
     "name": "Charles zi Britannia"
   },
