@@ -40,6 +40,29 @@ namespace SVESimulator
                 return;
             }
 
+            // Unique logic for target mode Self
+            if(target == SVEProperties.SVEEffectTarget.Self)
+            {
+                CardObject targetCard = CardManager.Instance.GetCardByInstanceId(sourceCardInstanceId);
+                if(targetCard.IsEvolvedType())
+                {
+                    if(targetCard.GetAttachedCards().Count == 0)
+                        Debug.LogError($"Attempted to resolve {debugName} on evolved card with instance ID {sourceCardInstanceId}, but no attached card was found.");
+                    else
+                        targetCard = targetCard.GetAttachedCards()[0];
+                }
+                if(!targetCard.CurrentZone.Runtime.name.Equals(SVEProperties.Zones.Cemetery))
+                {
+                    Debug.LogError($"Attempted to resolve {debugName} effect with mode Self on card with instance ID {sourceCardInstanceId}, " +
+                        $"but target card is not in the cemetery" +
+                        $"\nEffect source: instance ID {sourceCardInstanceId} in zone {sourceCardZone}");
+                    onComplete?.Invoke();
+                    return;
+                }
+                ConfirmationAction(player, new List<CardObject>() { targetCard }, onComplete);
+                return;
+            }
+
             // Standard logic for non TriggerCard mode
             base.Resolve(player, triggeringCardInstanceId, triggeringCardZone, sourceCardInstanceId, sourceCardZone, onComplete);
         }

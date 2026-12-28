@@ -198,6 +198,9 @@ namespace SVESimulator
                             x => x.MatchesFilter(card), false);
                         SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnPlayCardOrFuseFromExTrigger>(gameState, card, originZone, player.namedZones[SVEProperties.Zones.ExArea], player,
                             x => x.MatchesFilter(card), false);
+
+                        SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveFromCemeteryOnPlayCardTrigger>(gameState, card, originZone, player.namedZones[SVEProperties.Zones.Cemetery], player,
+                            x => x.MatchesFilter(card), false);
                     }
 
                     // Fanfare/other fanfare
@@ -576,6 +579,9 @@ namespace SVESimulator
                 SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnPlayCardOrFuseFromExTrigger>(gameState, card, player.namedZones[SVEProperties.Zones.ExArea], player,
                     x => x.MatchesFilter(card), false);
                 SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveOnPlaySpellTrigger>(gameState, card, player.namedZones[SVEProperties.Zones.Field], player,
+                    x => x.MatchesFilter(card), false);
+
+                SVEEffectPool.Instance.TriggerPendingEffectsForOtherCardsInZone<SveFromCemeteryOnPlayCardTrigger>(gameState, card, player.namedZones[SVEProperties.Zones.Cemetery], player,
                     x => x.MatchesFilter(card), false);
 
                 SVEEffectPool.Instance.TriggerSpellImmediate(gameState, card, player, onComplete);

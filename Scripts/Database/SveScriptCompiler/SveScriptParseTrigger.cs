@@ -76,6 +76,8 @@ namespace SVESimulator.SveScript
             { "OnPlayOrFuseFromEx", new EffectTriggerInfo("SVESimulator.SveOnPlayCardOrFuseFromExTrigger", TriggerParameterType.Filter) },
             { "OnThisFused", new EffectTriggerInfo("SVESimulator.SveOnThisFusedTrigger", TriggerParameterType.Filter) },
 
+            { "FromCemeteryOnPlayCard", new EffectTriggerInfo("SVESimulator.SveFromCemeteryOnPlayCardTrigger", TriggerParameterType.Filter) },
+
             // Card Combat
             { "Strike", new EffectTriggerInfo("SVESimulator.SveOnAttackTrigger", TriggerParameterType.Filter) },
             { "FollowerStrike", new EffectTriggerInfo("SVESimulator.SveOnAttackFollowerTrigger", TriggerParameterType.Filter) },

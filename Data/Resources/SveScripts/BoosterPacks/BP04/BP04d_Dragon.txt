@@ -180,12 +180,11 @@ text "[evolve] [cost01]: Evolve this.
       During your turn, when you play a Dragoncraft spell, [cost01]: Put this card from your cemetery onto your field.";
 
 evolve 1;
-// TODO - trigger from cemetery
-ability OnPlaySpell {
-    filter c(Dragon);
+ability FromCemeteryOnPlayCard {
+    filter Sc(Dragon);
     condition <<t;
     cost (PP, 1);
-    effect CemeteryToField(1, n(Star Phoenix));
+    effect CemeteryToField() to Self;
 }
 
 // ------------------------------

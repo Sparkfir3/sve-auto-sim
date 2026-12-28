@@ -56886,17 +56886,16 @@
         "abilities": [
           {
             "trigger": {
-              "filter": "c(Dragon)",
+              "filter": "Sc(Dragon)",
               "condition": "<<t",
               "cost": "[\r\n  {\r\n    \"amount\": \"1\",\r\n    \"$type\": \"SVESimulator.PlayPointCost\"\r\n  }\r\n]",
-              "$type": "SVESimulator.SveOnPlaySpellTrigger"
+              "$type": "SVESimulator.SveFromCemeteryOnPlayCardTrigger"
             },
-            "name": "OnPlaySpell",
+            "name": "FromCemeteryOnPlayCard",
             "type": "Triggered",
             "effect": {
               "target": "Self",
               "amount": "1",
-              "filter": "n(Star Phoenix)",
               "$type": "SVESimulator.CemeteryToFieldEffect"
             },
             "$type": "CCGKit.TriggeredAbility"

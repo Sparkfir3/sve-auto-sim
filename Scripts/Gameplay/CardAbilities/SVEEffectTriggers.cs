@@ -123,6 +123,8 @@ namespace SVESimulator
     public class SveOnPlayCardOrFuseFromExTrigger : SveTriggerWithFilter { }
     public class SveOnThisFusedTrigger : SveTriggerWithFilter { }
 
+    public class SveFromCemeteryOnPlayCardTrigger : SveTriggerWithFilter { }
+
     #endregion
 
     // ------------------------------
