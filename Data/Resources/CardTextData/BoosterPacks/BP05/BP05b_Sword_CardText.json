@@ -1,5 +1,233 @@
 [
   {
+    "id": "BP05-018EN",
+    "name": "Octrice, Omen of Usurpation",
+    "trait": "Omen / Thief",
+    "cardText": "[evolve] [cost02]: Evolve this.\n[evolve] [cost00]: Evolve this. This ability can be activated if there are at least 10 cards in opponents' cemeteries.\n[fanfare] Each opponent puts the top 2 cards of their deck into their cemetery.\nNOT IMPLEMENTED\n[act] [cost08]: Select a card in an opponent's cemetery and play it for 0 play points.",
+    "effectText": [
+      {
+        "key": "EvolveAct",
+        "trigger": "[evolve]",
+        "cost": "[cost00]",
+        "body": "Evolve this. This ability can be activated if there are at least 10 cards in opponents' cemeteries."
+      },
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Each opponent puts the top 2 cards of their deck into their cemetery."
+      }
+    ]
+  },
+  {
+    "id": "BP05-019EN",
+    "name": "Octrice, Omen of Usurpation (Evolved)",
+    "trait": "Omen / Thief",
+    "cardText": "NOT IMPLEMENTED On Evolve: Select a card in an opponent's cemetery and put it into your EX area.\nNOT IMPLEMENTED [act] [cost08]: Select a card in an opponent's cemetery and play it for 0 play points.\nIf there are at least 10 cards in opponents' cemeteries, any card you play from the EX area costs 2 less."
+  },
+  {
+    "id": "BP05-020EN",
+    "name": "Magna Legacy",
+    "trait": "Supreme / Magna",
+    "cardText": "[fanfare] Banish the top half of your deck (round up). Deal 4 damage to each enemy leader and enemy follower on the field. If at least 15 cards were banished by this ability, deal 8 damage instead.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Banish the top half of your deck (round up). Deal 4 damage to each enemy leader and enemy follower on the field. If at least 15 cards were banished by this ability, deal 8 damage instead."
+      }
+    ]
+  },
+  {
+    "id": "BP05-021EN",
+    "name": "Apostle of Usurpation",
+    "trait": "Omen / Thief",
+    "cardText": "[evolve] [cost01]: Evolve this.\n[fanfare] Each opponent puts the top 2 cards of their deck into their cemetery. Then, if there are at least 10 cards in opponents' cemeteries, draw a card.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Each opponent puts the top 2 cards of their deck into their cemetery. Then, if there are at least 10 cards in opponents' cemeteries, draw a card."
+      }
+    ]
+  },
+  {
+    "id": "BP05-022EN",
+    "name": "Apostle of Usurpation (Evolved)",
+    "trait": "Omen / Thief",
+    "cardText": "On Evolve: Select an enemy follower on the field and deal it 4 damage.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve:",
+        "body": "Select an enemy follower on the field and deal it 4 damage."
+      }
+    ]
+  },
+  {
+    "id": "BP05-023EN",
+    "name": "Empyreal Swordsman",
+    "trait": "Commander",
+    "cardText": "At the start of your end phase, select an enemy follower on the field. Deal 4 damage to it and 2 damage to its leader.",
+    "effectText": [
+      {
+        "key": "StartEndPhase",
+        "text": "At the start of your end phase, select an enemy follower on the field. Deal 4 damage to it and 2 damage to its leader.",
+        "trigger": "At the start of your end phase,",
+        "body": "Select an enemy follower on the field. Deal 4 damage to it and 2 damage to its leader."
+      }
+    ]
+  },
+  {
+    "id": "BP05-024EN",
+    "name": "Confront Adversity",
+    "trait": "Officer",
+    "cardText": "Summon a Shield Guardian and Knight token. If there is an enemy follower that costs at least 6 play points on the field, give the summoned tokens [attack]+3/[defense]+3 and recover 2 play points."
+  },
+  {
+    "id": "BP05-025EN",
+    "name": "Disciple of Usurpation",
+    "trait": "Omen / Thief",
+    "cardText": "Storm.\nStrike: Each opponent puts the top card of their deck into their cemetery. Then, if there are at least 10 cards in opponents' cemeteries, give this follower [attack]+2.",
+    "effectText": [
+      {
+        "key": "Strike",
+        "trigger": "Strike:",
+        "body": "Each opponent puts the top card of their deck into their cemetery. Then, if there are at least 10 cards in opponents' cemeteries, give this follower [attack]+2."
+      }
+    ]
+  },
+  {
+    "id": "BP05-026EN",
+    "name": "Fervent Machine Soldier",
+    "trait": "Officer / Supreme",
+    "cardText": "[fanfare] Discard a Commander card: Search your deck for a Commander card, reveal it, add it to your hand, then shuffle your deck.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "cost": "Discard a Commander card",
+        "body": "Search your deck for a Commander card, reveal it, add it to your hand, then shuffle your deck."
+      }
+    ]
+  },
+  {
+    "id": "BP05-027EN",
+    "name": "Geno, Machine Artisan",
+    "trait": "Commander / Supreme",
+    "cardText": "[evolve] [cost01]: Evolve this.\nWhenever you play an amulet, select a follower on your field and give it [defense]+1.",
+    "effectText": [
+      {
+        "key": "OnPlayCard",
+        "text": "Whenever you play an amulet, select a follower on your field and give it [defense]+1.",
+        "trigger": "Whenever you play an amulet,",
+        "body": "Select a follower on your field and give it [defense]+1."
+      }
+    ]
+  },
+  {
+    "id": "BP05-028EN",
+    "name": "Geno, Machine Artisan (Evolved)",
+    "trait": "Commander / Supreme",
+    "cardText": "On Evolve: Search your deck for an amulet, reveal it, add it to your hand, then shuffle your deck.\nWhenever you play an amulet, select a follower on your field and give it [defense]+1.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve:",
+        "body": "Search your deck for an amulet, reveal it, add it to your hand, then shuffle your deck."
+      },
+      {
+        "key": "OnPlayCard",
+        "text": "Whenever you play an amulet, select a follower on your field and give it [defense]+1.",
+        "trigger": "Whenever you play an amulet,",
+        "body": "Select a follower on your field and give it [defense]+1."
+      }
+    ]
+  },
+  {
+    "id": "BP05-029EN",
+    "name": "Servant of Usurpation",
+    "trait": "Omen / Thief",
+    "cardText": "[fanfare] Each opponent puts the top card of their deck into their cemetery.\nDuring your turn, whenever a card is put from an opponent's deck into the cemetery, give this follower [attack]+1.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "text": "",
+        "trigger": "[fanfare]",
+        "cost": "",
+        "body": "Each opponent puts the top card of their deck into their cemetery."
+      },
+      {
+        "key": "OnOpponentMill",
+        "text": "During your turn, whenever a card is put from an opponent's deck into the cemetery, give this follower [attack]+1.",
+        "trigger": "During your turn, whenever a card is put from an opponent's deck into the cemetery,",
+        "body": "Give this follower [attack]+1."
+      }
+    ]
+  },
+  {
+    "id": "BP05-030EN",
+    "name": "Captain Meteo",
+    "trait": "Commander",
+    "cardText": "[evolve] [cost01]: Evolve this.\n[fanfare] Select an enemy leader and deal it 4 damage.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Select an enemy leader and deal it 4 damage."
+      }
+    ]
+  },
+  {
+    "id": "BP05-031EN",
+    "name": "Captain Meteo (Evolved)",
+    "trait": "Commander",
+    "cardText": "On Evolve: Select an enemy follower on the field and destroy it.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve:",
+        "body": "Select an enemy follower on the field and destroy it."
+      }
+    ]
+  },
+  {
+    "id": "BP05-032EN",
+    "name": "Gravikinetic Warrior",
+    "trait": "Officer / Supreme",
+    "cardText": "[fanfare] Select a token follower on your field and give it [attack]+2/[defense]+2.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Select a token follower on your field and give it [attack]+2/[defense]+2."
+      }
+    ]
+  },
+  {
+    "id": "BP05-033EN",
+    "name": "Usurping Spineblade",
+    "trait": "Omen / Thief",
+    "cardText": "[quick]\nSelect an enemy follower on the field. Deal it 3 damage, and each opponent puts the top card of their deck into their cemetery. Then, if there are at least 10 cards in opponents' cemeteries, deal 2 more damage to the selected follower.",
+    "effectText": [
+      {
+        "key": "Spell",
+        "body": "Select an enemy follower on the field. Deal it 3 damage, and each opponent puts the top card of their deck into their cemetery. Then, if there are at least 10 cards in opponents' cemeteries, deal 2 more damage to the selected follower."
+      }
+    ]
+  },
+  {
+    "id": "BP05-034EN",
+    "name": "Avaritia",
+    "trait": "Omen / Thief",
+    "cardText": "Look at the top 4 cards of your deck. You may reveal a Thief card from among them and add it to your hand. Put the remaining cards on the bottom of your deck in any order. If you revealed an Octrice, Omen of Usurpation, return this card to your hand.",
+    "effectText": [
+      {
+        "key": "CheckTop",
+        "body": "Look at the top 4 cards of your deck. You may reveal a Thief card from among them and add it to your hand. Put the remaining cards on the bottom of your deck in any order. If you revealed an Octrice, Omen of Usurpation, return this card to your hand."
+      }
+    ]
+  },
+  {
     "id": "BP05-LD02EN",
     "name": "Albert, Tempestuous Doom"
   }

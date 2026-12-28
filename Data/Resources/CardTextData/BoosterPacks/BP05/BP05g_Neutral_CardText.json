@@ -1,0 +1,206 @@
+[
+  {
+    "id": "BP05-103EN",
+    "name": "Mjerrabaine, Omen of One",
+    "trait": "Omen",
+    "cardText": "[evolve] [cost01]: Evolve this.\nRush.\nAt the start of your end phase, if there are 2 cards or less in your hand, deal 3 damage to each enemy leader. If there are 0 cards in your hand, deal 3 damage to each enemy follower on the field.",
+    "effectText": [
+      {
+        "key": "StartEndPhase",
+        "text": "At the start of your end phase, if there are 2 cards or less in your hand, deal 3 damage to each enemy leader. If there are 0 cards in your hand, deal 3 damage to each enemy follower on the field.",
+        "trigger": "At the start of your end phase,",
+        "body": "If there are 2 cards or less in your hand, deal 3 damage to each enemy leader. If there are 0 cards in your hand, deal 3 damage to each enemy follower on the field."
+      }
+    ]
+  },
+  {
+    "id": "BP05-104EN",
+    "name": "Mjerrabaine, Omen of One (Evolved)",
+    "trait": "Omen",
+    "cardText": "At the start of your end phase, refresh this card and, if there are 2 cards or less in your hand, deal 5 damage to each enemy leader. If there are 0 cards in your hand, deal 5 damage to each enemy follower on the field.",
+    "effectText": [
+      {
+        "key": "StartEndPhase",
+        "text": "At the start of your end phase, refresh this card and, if there are 2 cards or less in your hand, deal 5 damage to each enemy leader. If there are 0 cards in your hand, deal 5 damage to each enemy follower on the field.",
+        "trigger": "At the start of your end phase,",
+        "body": "At the start of your end phase, refresh this card and, if there are 2 cards or less in your hand, deal 5 damage to each enemy leader. If there are 0 cards in your hand, deal 5 damage to each enemy follower on the field."
+      }
+    ]
+  },
+  {
+    "id": "BP05-105EN",
+    "name": "Gilnelise, Omen of Craving",
+    "trait": "Omen",
+    "cardText": "Drain.\n[fanfare] [cost03]: Search your deck for an Apostle of Craving and Craving's Splendor, put them into your EX area, then shuffle your deck.\n[fanfare] If each player has 10 maximum play points, draw 3 cards.\nWhenever you play a Neutral card, deal 1 damage to each enemy leader.",
+    "effectText": [
+      {
+        "key": "Search",
+        "trigger": "",
+        "cost": "[cost03]",
+        "body": "Search your deck for an Apostle of Craving and Craving's Splendor, put them into your EX area, then shuffle your deck."
+      },
+      {
+        "key": "Draw",
+        "text": "If each player has 10 maximum play points, draw 3 cards.",
+        "trigger": "If each player has 10 maximum play points,",
+        "body": "Draw 3 cards"
+      },
+      {
+        "key": "OnPlayCard",
+        "text": "Whenever you play a Neutral card, deal 1 damage to each enemy leader.",
+        "trigger": "Whenever you play a Neutral card,",
+        "body": "WDeal 1 damage to each enemy leader."
+      }
+    ]
+  },
+  {
+    "id": "BP05-106EN",
+    "name": "Apostle of Craving",
+    "trait": "Omen",
+    "cardText": "If there is a Gilnelise, Omen of Craving on your field, this card costs 3 less to play from the EX area.\n[evolve] [cost01]: Evolve this.\n[fanfare] Select another follower on your field and give it Rush.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Select another follower on your field and give it Rush."
+      }
+    ]
+  },
+  {
+    "id": "BP05-107EN",
+    "name": "Apostle of Craving (Evolved)",
+    "trait": "Omen",
+    "cardText": "On Evolve: Select another follower on the field. Deal it 3 damage and give it [attack]+3.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve:",
+        "body": "Select another follower on the field. Deal it 3 damage and give it [attack]+3."
+      }
+    ]
+  },
+  {
+    "id": "BP05-108EN",
+    "name": "Lyrial, Archer Throne",
+    "trait": "Angel",
+    "cardText": "[quick] [act] [engage]: Deal 2 damage to each enemy leader.\n(NOT IMPLEMENTED) While this card is on your field, your leader doesn't take ability damage.",
+    "effectText": [
+      {
+        "key": "Act",
+        "trigger": "[quick] [act]",
+        "cost": "[engage]",
+        "body": "Deal 2 damage to each enemy leader."
+      }
+    ]
+  },
+  {
+    "id": "BP05-109EN",
+    "name": "Feena, Dynamite Daredevil",
+    "trait": "Mercenary",
+    "cardText": "[fanfare] Choose one of the following. (1) Look at the top 5 cards of your deck. You may reveal a follower that costs 1 play point from among them and add it to your hand. Put the remaining cards on the bottom of your deck in any order. (2) Select an enemy follower that costs 1 play point on the field and destroy it.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Choose one of the following. (1) Look at the top 5 cards of your deck. You may reveal a follower that costs 1 play point from among them and add it to your hand. Put the remaining cards on the bottom of your deck in any order. (2) Select an enemy follower that costs 1 play point on the field and destroy it."
+      },
+      {
+        "key": "Search",
+        "body": "Look at the top 5 cards of your deck. You may reveal a follower that costs 1 play point from among them and add it to your hand. Put the remaining cards on the bottom of your deck in any order."
+      },
+      {
+        "key": "Destroy",
+        "body": "Select an enemy follower that costs 1 play point on the field and destroy it."
+      }
+    ]
+  },
+  {
+    "id": "BP05-110EN",
+    "name": "Rosa, Mech Wing Maiden",
+    "trait": "Angel / Supreme",
+    "cardText": "[evolve] [cost01]: Evolve this.\nWard."
+  },
+  {
+    "id": "BP05-111EN",
+    "name": "Rosa, Mech Wing Maiden (Evolved)",
+    "trait": "Angel / Supreme",
+    "cardText": "Ward.\nOn Evolve: Draw a card.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve:",
+        "body": "Draw a card."
+      }
+    ]
+  },
+  {
+    "id": "BP05-112EN",
+    "name": "Enlightenment",
+    "trait": "Omen",
+    "cardText": "Select a follower on your field and give it [attack]+1/[defense]+1. If it's a Mjerrabaine, Omen of One, give [attack]+3/[defense]+3 and Assail instead, and for the rest of this turn, it has \"This follower doesn't take damage.\"",
+    "effectText": [
+      {
+        "key": "Spell",
+        "body": "Select a follower on your field and give it [attack]+1/[defense]+1. If it's a Mjerrabaine, Omen of One, give [attack]+3/[defense]+3 and Assail instead, and for the rest of this turn, it has \"This follower doesn't take damage.\""
+      }
+    ]
+  },
+  {
+    "id": "BP05-113EN",
+    "name": "Craving's Splendor",
+    "trait": "Omen",
+    "cardText": "[quick]\nIf there is a Gilnelise, Omen of Craving on your field, this card costs 3 less to play from the EX area.\nSelect an enemy follower on the field. Deal it 4 damage and give your leader [defense]+1.",
+    "effectText": [
+      {
+        "key": "Spell",
+        "body": "Select an enemy follower on the field. Deal it 4 damage and give your leader [defense]+1."
+      }
+    ]
+  },
+  {
+    "id": "BP05-114EN",
+    "name": "Cat Cannoneer",
+    "trait": "Mercenary / Supreme",
+    "cardText": "[evolve] [cost01]: Evolve this."
+  },
+  {
+    "id": "BP05-115EN",
+    "name": "Cat Cannoneer (Evolved)",
+    "trait": "Mercenary / Supreme",
+    "cardText": "On Evolve: Summon an Ancient Artifact token.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve:",
+        "body": "Summon an Ancient Artifact token."
+      }
+    ]
+  },
+  {
+    "id": "BP05-116EN",
+    "name": "Steel Demolitionist",
+    "trait": "Mercenary / Supreme",
+    "cardText": "[fanfare] Banish a card in your EX area: Select an enemy leader or enemy follower on the field and deal it 2 damage.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "text": "",
+        "trigger": "[fanfare]",
+        "cost": "Banish a card in your EX area",
+        "body": "Select an enemy leader or enemy follower on the field and deal it 2 damage."
+      }
+    ]
+  },
+  {
+    "id": "BP05-117EN",
+    "name": "Gliesaray",
+    "trait": "Omen",
+    "cardText": "Select an enemy follower on the field and deal it 2 damage. If there is a Gilnelise, Omen of Craving on your field, banish the selected follower instead.",
+    "effectText": [
+      {
+        "key": "Spell",
+        "body": "Select an enemy follower on the field and deal it 2 damage. If there is a Gilnelise, Omen of Craving on your field, banish the selected follower instead."
+      }
+    ]
+  }
+]

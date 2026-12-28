@@ -1,5 +1,250 @@
 [
   {
+    "id": "BP05-035EN",
+    "name": "Raio, Omen of Truth",
+    "trait": "Omen / Mage",
+    "cardText": "[evolve] [cost02]: Evolve this.\n[fanfare] Discard a Mage card: Select an enemy follower on the field and deal it 9 damage.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "cost": "Discard a Mage card",
+        "body": "Select an enemy follower on the field and deal it 9 damage."
+      }
+    ]
+  },
+  {
+    "id": "BP05-036EN",
+    "name": "Raio, Omen of Truth (Evolved)",
+    "trait": "Omen / Mage",
+    "cardText": "On Evolve: Look at the top 9 cards of your deck. You may put up to 3 cards that cost 3 play points or less from among them into your EX area. They cost 3 less to play this turn. Put the remaining cards on the bottom of your deck in any order.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve:",
+        "body": "Look at the top 9 cards of your deck. You may put up to 3 cards that cost 3 play points or less from among them into your EX area. They cost 3 less to play this turn. Put the remaining cards on the bottom of your deck in any order."
+      }
+    ]
+  },
+  {
+    "id": "BP05-037EN",
+    "name": "Lishenna, Omen of Destruction",
+    "trait": "Omen / Idolatry",
+    "cardText": "[fanfare] Put a Destruction in White and a Destruction in Black token to your EX area.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Put a Destruction in White and a Destruction in Black token to your EX area."
+      }
+    ]
+  },
+  {
+    "id": "BP05-038EN",
+    "name": "Apostle of Truth",
+    "trait": "Omen / Mage",
+    "cardText": "[evolve] [cost01]: Evolve this.\n[fanfare] If there are at least 3 Mage followers on your field, give this follower [attack]+2/[defense]+2 and Ward.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "If there are at least 3 Mage followers on your field, give this follower [attack]+2/[defense]+2 and Ward."
+      }
+    ]
+  },
+  {
+    "id": "BP05-039EN",
+    "name": "Apostle of Truth (Evolved)",
+    "trait": "Omen / Mage",
+    "cardText": "On Evolve: Select an enemy follower on the field and deal it X damage. X equals 2 times the number of Mage followers on your field.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve:",
+        "body": "Select an enemy follower on the field and deal it X damage. X equals 2 times the number of Mage followers on your field."
+      }
+    ]
+  },
+  {
+    "id": "BP05-040EN",
+    "name": "Safira, Synthetic Beast",
+    "trait": "Arcanaform / Forbidden",
+    "cardText": "Rush.\n[fanfare] Give this follower [attack]+X. X equals the number of Runecraft followers in your cemetery.\n[act] [cost05]: Give this follower Storm.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Give this follower [attack]+X. X equals the number of Runecraft followers in your cemetery."
+      },
+      {
+        "key": "Act",
+        "trigger": "[act]",
+        "cost": "[cost05]",
+        "body": "Give this follower Storm."
+      }
+    ]
+  },
+  {
+    "id": "BP05-041EN",
+    "name": "Destructive Refrain",
+    "trait": "Omen / Idolatry",
+    "cardText": "Choose one of the following. (1) Search your deck for a Lishenna, Omen of Destruction, reveal it, add it to your hand, then shuffle your deck. (2) [cost02]: Deal X damage to each enemy follower on the field. X equals the number of Idolatry cards on your field.",
+    "effectText": [
+      {
+        "key": "Spell",
+        "body": "Choose one of the following. (1) Search your deck for a Lishenna, Omen of Destruction, reveal it, add it to your hand, then shuffle your deck. (2) [cost02]: Deal X damage to each enemy follower on the field. X equals the number of Idolatry cards on your field."
+      },
+      {
+        "key": "Search",
+        "body": "Search your deck for a Lishenna, Omen of Destruction, reveal it, add it to your hand, then shuffle your deck."
+      },
+      {
+        "key": "Damage",
+        "cost": "[cost02]",
+        "body": "Deal X damage to each enemy follower on the field. X equals the number of Idolatry cards on your field."
+      }
+    ]
+  },
+  {
+    "id": "BP05-042EN",
+    "name": "Iron Staff Mechanic",
+    "trait": "Mage / Supreme",
+    "cardText": "[evolve] [cost01]: Evolve this.\n[fanfare] Search your deck for a card that costs 1 play point, put it into your EX area, then shuffle your deck. It costs 1 less to play this turn.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Search your deck for a card that costs 1 play point, put it into your EX area, then shuffle your deck. It costs 1 less to play this turn."
+      }
+    ]
+  },
+  {
+    "id": "BP05-043EN",
+    "name": "Iron Staff Mechanic (Evolved)",
+    "trait": "Mage / Supreme",
+    "cardText": "On Evolve: Search your deck for a card that costs 1 play point, put it into your EX area, then shuffle your deck. It costs 1 less to play this turn.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve:",
+        "body": "Search your deck for a card that costs 1 play point, put it into your EX area, then shuffle your deck. It costs 1 less to play this turn."
+      }
+    ]
+  },
+  {
+    "id": "BP05-044EN",
+    "name": "Truth's Adjudication",
+    "trait": "Omen / Mage",
+    "cardText": "Choose one of the following. If there are at least 2 Mage followers on your field, choose up to 2 instead. (1) Draw 2 cards. (2) Deal 3 damage to each enemy leader. (3) Select an enemy follower on the field and deal it 3 damage.",
+    "effectText": [
+      {
+        "key": "Spell",
+        "body": "Choose one of the following. If there are at least 2 Mage followers on your field, choose up to 2 instead. (1) Draw 2 cards. (2) Deal 3 damage to each enemy leader. (3) Select an enemy follower on the field and deal it 3 damage."
+      },
+      {
+        "key": "Draw",
+        "body": "Draw 2 cards."
+      },
+      {
+        "key": "LeaderDamage",
+        "body": "Deal 3 damage to each enemy leader."
+      },
+      {
+        "key": "FollowerDamage",
+        "body": "Select an enemy follower on the field and deal it 3 damage."
+      }
+    ]
+  },
+  {
+    "id": "BP05-045EN",
+    "name": "Monochromatic Destruction",
+    "trait": "Omen / Idolatry",
+    "cardText": "[quick]\nSelect an enemy follower on the field. Deal it 2 damage and, if there are at least 2 Idolatry cards on your field, deal 2 damage to its leader and give your leader [defense]+2.",
+    "effectText": [
+      {
+        "key": "Spell",
+        "body": "Select an enemy follower on the field. Deal it 2 damage and, if there are at least 2 Idolatry cards on your field, deal 2 damage to its leader and give your leader [defense]+2."
+      }
+    ]
+  },
+  {
+    "id": "BP05-046EN",
+    "name": "Disciple of Truth",
+    "trait": "Omen / Mage",
+    "cardText": "Whenever you play a Mage card, give your leader [defense]+1.",
+    "effectText": [
+      {
+        "key": "OnPlayCard",
+        "text": "Whenever you play a Mage card, give your leader [defense]+1.",
+        "trigger": "Whenever you play a Mage card,",
+        "body": "Give your leader [defense]+1."
+      }
+    ]
+  },
+  {
+    "id": "BP05-047EN",
+    "name": "Disciple of Destruction",
+    "trait": "Omen / Idolatry",
+    "cardText": "Ward.\n[fanfare] If there are at least 3 Idolatry cards on your field, draw 2 cards.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "If there are at least 3 Idolatry cards on your field, draw 2 cards."
+      }
+    ]
+  },
+  {
+    "id": "BP05-048EN",
+    "name": "Servant of Destruction",
+    "trait": "Omen / Idolatry",
+    "cardText": "[evolve] [cost02]: Evolve this.\n[fanfare] If there are at least 3 Idolatry cards on your field, change this card's Evolve cost to 0 for the rest of this turn.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "If there are at least 3 Idolatry cards on your field, change this card's Evolve cost to 0 for the rest of this turn."
+      }
+    ]
+  },
+  {
+    "id": "BP05-049EN",
+    "name": "Servant of Destruction (Evolved)",
+    "trait": "Omen / Idolatry",
+    "cardText": "On Evolve: Select an enemy follower on the field. Deal 2 damage to it and its leader.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve:",
+        "body": "Select an enemy follower on the field. Deal 2 damage to it and its leader."
+      }
+    ]
+  },
+  {
+    "id": "BP05-050EN",
+    "name": "Honest Cohort",
+    "trait": "Omen / Mage",
+    "cardText": "[quick]\nSelect an enemy follower on the field and deal it 3 damage. If there is a Raio, Omen of Truth on your field, deal 6 damage to the selected follower and 3 damage to its leader instead.",
+    "effectText": [
+      {
+        "key": "Spell",
+        "body": "Select an enemy follower on the field and deal it 3 damage. If there is a Raio, Omen of Truth on your field, deal 6 damage to the selected follower and 3 damage to its leader instead."
+      }
+    ]
+  },
+  {
+    "id": "BP05-051EN",
+    "name": "Metaproduction",
+    "trait": "Mage / Supreme",
+    "cardText": "[quick]\nLook at the top 2 cards of your deck. You may reveal a spell from among them and add it to your hand. Put the remaining cards on the bottom of your deck in any order.",
+    "effectText": [
+      {
+        "key": "Spell",
+        "body": "Look at the top 2 cards of your deck. You may reveal a spell from among them and add it to your hand. Put the remaining cards on the bottom of your deck in any order."
+      }
+    ]
+  },
+  {
     "id": "BP05-LD03EN",
     "name": "Anne & Grea, Bonds Everlasting"
   }

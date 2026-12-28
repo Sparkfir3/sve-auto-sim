@@ -1,5 +1,263 @@
 [
   {
+    "id": "BP05-086EN",
+    "name": "Marwynn, Omen of Repose",
+    "trait": "Omen / Zealot",
+    "cardText": "[evolve] [cost04]: Evolve this.\n[evolve] Skip your next turn: Evolve this.",
+    "effectText": [
+      {
+        "key": "EvolveAct",
+        "trigger": "[evolve]",
+        "cost": "Skip your next turn",
+        "body": "Evolve this."
+      }
+    ]
+  },
+  {
+    "id": "BP05-087EN",
+    "name": "Marwynn, Omen of Repose (Evolved)",
+    "trait": "Omen / Zealot",
+    "cardText": "Ward. Aura.\nOn Evolve: Increase your maximum play points by 1. Give your leader [defense]+3. Draw a card.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve:",
+        "body": "Increase your maximum play points by 1. Give your leader [defense]+3. Draw a card."
+      }
+    ]
+  },
+  {
+    "id": "BP05-088EN",
+    "name": "Deus Ex Machina",
+    "trait": "Luminary / Supreme",
+    "cardText": "At the start of your end phase, choose one of the following. (1) Discard your hand. Draw 4 cards. (2) Recover 4 play points.",
+    "effectText": [
+      {
+        "key": "StartEndPhase",
+        "text": "At the start of your end phase, choose one of the following. (1) Discard your hand. Draw 4 cards. (2) Recover 4 play points.",
+        "trigger": "At the start of your end phase,",
+        "cost": "",
+        "body": "Choose one of the following. (1) Discard your hand. Draw 4 cards. (2) Recover 4 play points."
+      },
+      {
+        "key": "RefillHand",
+        "body": "Discard your hand. Draw 4 cards."
+      },
+      {
+        "key": "RecoverPP",
+        "body": "Recover 4 play points"
+      }
+    ]
+  },
+  {
+    "id": "BP05-089EN",
+    "name": "Apostle of Repose",
+    "trait": "Omen / Zealot",
+    "cardText": "[evolve] [cost02]: Evolve this.\nAt the start of each opponent's main phase, recover 1 play point.",
+    "effectText": [
+      {
+        "key": "StartOpponentMainPhase",
+        "text": "At the start of each opponent's main phase, recover 1 play point.",
+        "trigger": "At the start of each opponent's main phase,",
+        "body": "Recover 1 play point."
+      }
+    ]
+  },
+  {
+    "id": "BP05-090EN",
+    "name": "Apostle of Repose (Evolved)",
+    "trait": "Omen / Zealot",
+    "cardText": "On Evolve: Select a reserved enemy follower on the field and banish it.\nAt the start of each opponent's main phase, recover 2 play points.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "text": "Select a reserved enemy follower on the field and banish it.",
+        "trigger": "On Evolve:",
+        "body": "Select a reserved enemy follower on the field and banish it."
+      },
+      {
+        "key": "StartOpponentMainPhase",
+        "text": "At the start of each opponent's main phase, recover 2play points.",
+        "trigger": "At the start of each opponent's main phase,",
+        "body": "Recover 12 play points."
+      }
+    ]
+  },
+  {
+    "id": "BP05-091EN",
+    "name": "Hakrabi",
+    "trait": "Luminary / Zealot",
+    "cardText": "Ward.\n[fanfare] Discard an amulet: Search your deck for an amulet that costs 1 play point, put it onto your field, then shuffle your deck.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "cost": "Discard an amulet",
+        "body": "Search your deck for an amulet that costs 1 play point, put it onto your field, then shuffle your deck."
+      }
+    ]
+  },
+  {
+    "id": "BP05-092EN",
+    "name": "Ancient Protector",
+    "trait": "Eidolon / Lightborne",
+    "cardText": "NOT IMPLEMENTED\nWhile this card is on your field, you can't lose the game, and opponents can't win.\nWhen your leader's defense becomes 0 or less, bury this and change your leader's defense to 1."
+  },
+  {
+    "id": "BP05-093EN",
+    "name": "Disciple of Repose",
+    "trait": "Omen / Zealot",
+    "cardText": "At the start of each opponent's main phase, select an enemy follower on the field and deal it 1 damage.",
+    "effectText": [
+      {
+        "key": "StartOpponentMainPhase",
+        "text": "At the start of each opponent's main phase, select an enemy follower on the field and deal it 1 damage.",
+        "trigger": "At the start of each opponent's main phase,",
+        "cost": "",
+        "body": "Select an enemy follower on the field and deal it 1 damage."
+      }
+    ]
+  },
+  {
+    "id": "BP05-094EN",
+    "name": "Unidentified Subject",
+    "trait": "Zealot",
+    "cardText": "[evolve] [cost02]: Evolve this.\nWhenever you draw a card outside of your start phase, give this follower [attack]+1/[defense]+1.",
+    "effectText": [
+      {
+        "key": "OnDrawOutsideStartPhase",
+        "text": "Whenever you draw a card outside of your start phase, give this follower [attack]+1/[defense]+1.",
+        "trigger": "Whenever you draw a card outside of your start phase,",
+        "body": "Give this follower [attack]+1/[defense]+1."
+      }
+    ]
+  },
+  {
+    "id": "BP05-095EN",
+    "name": "Unidentified Subject (Evolved)",
+    "trait": "Zealot",
+    "cardText": "On Evolve: Draw 2 cards.\nWhenever you draw a card outside of your start phase, give this follower [attack]+1/[defense]+1.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve - ",
+        "body": "Draw 2 cards."
+      },
+      {
+        "key": "OnDrawOutsideStartPhase",
+        "text": "Whenever you draw a card outside of your start phase, give this follower [attack]+1/[defense]+1.",
+        "trigger": "Whenever you draw a card outside of your start phase,",
+        "body": "Give this follower [attack]+1/[defense]+1."
+      }
+    ]
+  },
+  {
+    "id": "BP05-096EN",
+    "name": "Silver Cog Spinner",
+    "trait": "Luminary / Lightborne",
+    "cardText": "[fanfare] If there are at least 5 cards in your hand, recover 2 play points. If there are 5 or less cards, draw a card.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "If there are at least 5 cards in your hand, recover 2 play points. If there are 5 or less cards, draw a card."
+      }
+    ]
+  },
+  {
+    "id": "BP05-097EN",
+    "name": "Servant of Repose",
+    "trait": "Omen / Zealot",
+    "cardText": "At the start of each opponent's main phase, give your leader [defense]+1.",
+    "effectText": [
+      {
+        "key": "StartOpponentMainPhase",
+        "text": "At the start of each opponent's main phase, give your leader [defense]+1.",
+        "trigger": "At the start of each opponent's main phase,",
+        "body": "Give your leader [defense]+1."
+      }
+    ]
+  },
+  {
+    "id": "BP05-098EN",
+    "name": "Demon's Epitaph",
+    "trait": "Eidolon / Supreme",
+    "cardText": "[evolve] Discard a card: Evolve this.",
+    "effectText": [
+      {
+        "key": "Evolve",
+        "trigger": "Discard a card",
+        "body": "Evolve this."
+      }
+    ]
+  },
+  {
+    "id": "BP05-099EN",
+    "name": "Demon's Epitaph (Evolved)",
+    "trait": "Eidolon / Supreme",
+    "cardText": "Bane.\n[lastwords] Deal 2 damage to each enemy leader.",
+    "effectText": [
+      {
+        "key": "LastWords",
+        "trigger": "[lastwords]",
+        "body": "Deal 2 damage to each enemy leader."
+      }
+    ]
+  },
+  {
+    "id": "BP05-100EN",
+    "name": "The Saviors",
+    "trait": "Omen / Zealot",
+    "cardText": "Choose one of the following. (1) Search your deck for a Marwynn, Omen of Repose, reveal it, add it to your hand, then shuffle your deck. (2) Select an enemy follower with 2 defense or less on the field and banish it.",
+    "effectText": [
+      {
+        "key": "Spell",
+        "body": "Choose one of the following. (1) Search your deck for a Marwynn, Omen of Repose, reveal it, add it to your hand, then shuffle your deck. (2) Select an enemy follower with 2 defense or less on the field and banish it."
+      },
+      {
+        "key": "Search",
+        "body": "Search your deck for a Marwynn, Omen of Repose, reveal it, add it to your hand, then shuffle your deck."
+      },
+      {
+        "key": "Banish",
+        "body": "Select an enemy follower with 2 defense or less on the field and banish it."
+      }
+    ]
+  },
+  {
+    "id": "BP05-101EN",
+    "name": "Realm of Repose",
+    "trait": "Omen / Zealot",
+    "cardText": "[quick] [act] [engage], bury this: For the rest of this turn, if your leader would take more than 4 damage, it takes 4 instead.",
+    "effectText": [
+      {
+        "key": "Act",
+        "trigger": "[quick] [act]",
+        "cost": "[engage], bury this",
+        "body": "For the rest of this turn, if your leader would take more than 4 damage, it takes 4 instead."
+      }
+    ]
+  },
+  {
+    "id": "BP05-102EN",
+    "name": "Ancient Amplifier",
+    "trait": "Eidolon / Supreme",
+    "cardText": "[fanfare] Summon a Mystic Artifact token.\n[act] [cost01], [engage], bury this: Select a token follower on your field and give it [attack]+2/[defense]+1.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Summon a Mystic Artifact token."
+      },
+      {
+        "key": "Act",
+        "trigger": "[act]",
+        "cost": "[cost01], [engage], bury this",
+        "body": "Select a token follower on your field and give it [attack]+2/[defense]+1."
+      }
+    ]
+  },
+  {
     "id": "BP05-LD06EN",
     "name": "Zoe, Golden Princess"
   }

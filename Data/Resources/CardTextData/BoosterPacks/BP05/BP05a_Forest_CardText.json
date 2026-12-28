@@ -1,5 +1,213 @@
 [
   {
+    "id": "BP05-001EN",
+    "name": "Izudia, Omen of Unkilling",
+    "trait": "Omen / Hunter",
+    "cardText": "[evolve] [cost01]: Evolve this.\nNOT IMPLEMENTED\n[fanfare] If there are at least 3 Hunter cards in your cemetery, select an enemy follower on the field. Change it into an amulet and give it \"Activate [cost02]: bury this.\" (It keeps all existing abilities, including Evolve and Serve.)"
+  },
+  {
+    "id": "BP05-002EN",
+    "name": "Izudia, Omen of Unkilling (Evolved)",
+    "trait": "Omen / Hunter",
+    "cardText": "[act] [engage]: Deal 6 damage to each enemy leader with at least 10 defense.",
+    "effectText": [
+      {
+        "key": "Act",
+        "trigger": "[act]",
+        "cost": "[engage]",
+        "body": "Deal 6 damage to each enemy leader with at least 10 defense."
+      }
+    ]
+  },
+  {
+    "id": "BP05-003EN",
+    "name": "Spinaria, Keeper of Enigmas",
+    "trait": "Supreme",
+    "cardText": "Ward.\n[fanfare] Look at the top 4 cards of your deck. From among them, you may reveal up to 1 Forestcraft follower and up to 1 Forestcraft spell and add them to your hand. Put the remaining cards on the bottom of your deck in any order. Combo (3): Recover 3 play points.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Look at the top 4 cards of your deck. From among them, you may reveal up to 1 Forestcraft follower and up to 1 Forestcraft spell and add them to your hand. Put the remaining cards on the bottom of your deck in any order. Combo (3): Recover 3 play points."
+      },
+      {
+        "key": "Check",
+        "body": "Look at the top 4 cards of your deck. From among them, you may reveal up to 1 Forestcraft follower and up to 1 Forestcraft spell and add them to your hand. Put the remaining cards on the bottom of your deck in any order."
+      }
+    ]
+  },
+  {
+    "id": "BP05-004EN",
+    "name": "Apostle of Unkilling",
+    "trait": "Omen / Hunter",
+    "cardText": "[evolve] [cost01]: Evolve this."
+  },
+  {
+    "id": "BP05-005EN",
+    "name": "Apostle of Unkilling (Evolved)",
+    "trait": "Omen / Hunter",
+    "cardText": "On Evolve: Search your deck for a Hunter follower that costs 2 play points or less, put it onto your field, then shuffle your deck.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve:",
+        "body": "Search your deck for a Hunter follower that costs 2 play points or less, put it onto your field, then shuffle your deck."
+      }
+    ]
+  },
+  {
+    "id": "BP05-006EN",
+    "name": "Morton the Manipulator",
+    "trait": "Supreme",
+    "cardText": "NOT IMPLEMENTED\nAt the start of your end phase, an opponent chooses one of the following. (1) They can't draw a card during their next start phase. (2) They can't increase their maximum play points by 1 during their next start phase. (3) They can't play followers during their next main phase."
+  },
+  {
+    "id": "BP05-007EN",
+    "name": "Fairy Torrent",
+    "trait": "Pixie",
+    "cardText": "[quick]\nSelect up to 2 Pixie followers on your field and put them into their owners' EX areas. If at least 1 Pixie follower was put into an EX area by this ability, give your leader [defense]+2.",
+    "effectText": [
+      {
+        "key": "Spell",
+        "body": "Select up to 2 Pixie followers on your field and put them into their owners' EX areas. If at least 1 Pixie follower was put into an EX area by this ability, give your leader [defense]+2."
+      }
+    ]
+  },
+  {
+    "id": "BP05-008EN",
+    "name": "Disciple of Unkilling",
+    "trait": "Omen / Hunter",
+    "cardText": "[fanfare] Look at the top card of your deck. If it’s a Hunter card, you may reveal it and add it to your hand.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Look at the top card of your deck. If it’s a Hunter card, you may reveal it and add it to your hand."
+      }
+    ]
+  },
+  {
+    "id": "BP05-009EN",
+    "name": "Noah, Vengeful Puppeteer",
+    "trait": "Puppetry",
+    "cardText": "[evolve] [cost02]: Evolve this.\n[fanfare] Put 2 Puppet tokens into your EX area.\nWhenever a Puppet is put onto your field, give it [attack]+1 and Storm.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Put 2 Puppet tokens into your EX area."
+      },
+      {
+        "key": "OnOtherEnterField",
+        "text": "Whenever a Puppet is put onto your field, give it [attack]+1 and Storm.",
+        "trigger": "Whenever a Puppet is put onto your field,",
+        "body": "Give it [attack]+1 and Storm."
+      }
+    ]
+  },
+  {
+    "id": "BP05-010EN",
+    "name": "Noah, Vengeful Puppeteer (Evolved)",
+    "trait": "Puppetry",
+    "cardText": "While this card is on your field, any Puppet you play costs 1 less.\nWhenever a Puppet is put onto your field, give it [attack]+1 and Storm.",
+    "effectText": [
+      {
+        "key": "OnOtherEnterField",
+        "text": "Whenever a Puppet is put onto your field, give it [attack]+1 and Storm.",
+        "trigger": "Whenever a Puppet is put onto your field,",
+        "body": "Give it [attack]+1 and Storm."
+      }
+    ]
+  },
+  {
+    "id": "BP05-011EN",
+    "name": "Mark of the Unkilling",
+    "trait": "Omen / Hunter",
+    "cardText": "Select an enemy follower on the field and deal it X damage. X equals its defense minus 1. If there are at least 3 Hunter cards in your cemetery, draw a card.",
+    "effectText": [
+      {
+        "key": "Spell",
+        "body": "Select an enemy follower on the field and deal it X damage. X equals its defense minus 1. If there are at least 3 Hunter cards in your cemetery, draw a card."
+      },
+      {
+        "key": "Target",
+        "body": "Select an enemy follower on the field and deal it X damage. X equals its defense minus 1. If there are at least 3 Hunter cards in your cemetery, draw a card."
+      }
+    ]
+  },
+  {
+    "id": "BP05-012EN",
+    "name": "Servant of Unkilling",
+    "trait": "Omen / Hunter",
+    "cardText": "[fanfare] If there at least 3 Hunter cards in your cemetery, give your leader [defense]+2.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "If there at least 3 Hunter cards in your cemetery, give your leader [defense]+2."
+      }
+    ]
+  },
+  {
+    "id": "BP05-013EN",
+    "name": "Mechanical Bowman",
+    "trait": "Hunter / Supreme",
+    "cardText": "[fanfare] Banish a card in your EX area: Select an enemy follower on the field and deal it 5 damage.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "cost": "Banish a card in your EX area",
+        "body": "Select an enemy follower on the field and deal it 5 damage."
+      }
+    ]
+  },
+  {
+    "id": "BP05-014EN",
+    "name": "Flower Doll",
+    "trait": "Puppetry / Verdant",
+    "cardText": "[evolve] [cost01]: Evolve this.\n[fanfare] Put a Puppet token into your EX area.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Put a Puppet token into your EX area."
+      }
+    ]
+  },
+  {
+    "id": "BP05-015EN",
+    "name": "Flower Doll (Evolved)",
+    "trait": "Puppetry / Verdant",
+    "cardText": "[lastwords] Select up to 1 Puppetry follower in your cemetery (including this one) and add it to your hand.",
+    "effectText": [
+      {
+        "key": "LastWords",
+        "trigger": "[lastwords]",
+        "body": "Select up to 1 Puppetry follower in your cemetery (including this one) and add it to your hand."
+      }
+    ]
+  },
+  {
+    "id": "BP05-016EN",
+    "name": "Automaton Soldier",
+    "trait": "Puppetry / Insect",
+    "cardText": "Ward.\n[fanfare] Put 2 Puppet tokens into your EX area.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Put 2 Puppet tokens into your EX area."
+      }
+    ]
+  },
+  {
+    "id": "BP05-017EN",
+    "name": "Mark of the Six",
+    "trait": "Omen / Hunter",
+    "cardText": "[quick]\nThe next time your leader would take damage this turn, it doesn't take damage."
+  },
+  {
     "id": "BP05-LD01EN",
     "name": "Liza, Greenwood Queen"
   }

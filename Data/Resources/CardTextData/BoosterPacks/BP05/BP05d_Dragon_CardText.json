@@ -1,5 +1,205 @@
 [
   {
+    "id": "BP05-052EN",
+    "name": "Galmieux, Omen of Disdain",
+    "trait": "Omen / Wyrmkin",
+    "cardText": "[evolve] [cost02]: Evolve this.\nDuring your turn, whenever this follower takes ability damage, change its Evolve cost to 0 for the rest of the turn.",
+    "effectText": [
+      {
+        "key": "OnTakeAbilityDamage",
+        "text": "During your turn, whenever this follower takes ability damage, change its Evolve cost to 0 for the rest of the turn.",
+        "trigger": "During your turn, whenever this follower takes ability damage,",
+        "body": "Change this follower's Evolve cost to 0 for the rest of the turn."
+      }
+    ]
+  },
+  {
+    "id": "BP05-053EN",
+    "name": "Galmieux, Omen of Disdain (Evolved)",
+    "trait": "Omen / Wyrmkin",
+    "cardText": "On Evolve: Select an Omen card that costs 2 play points or less in your cemetery and play it for 0 play points.\nDuring your turn, whenever this follower takes ability damage, select an enemy leader or enemy follower on the field and deal it 3 damage.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve:",
+        "body": "Select an Omen card that costs 2 play points or less in your cemetery and play it for 0 play points."
+      },
+      {
+        "key": "OnTakeAbilityDamage",
+        "text": "During your turn, whenever this follower takes ability damage, change its Evolve cost to 0 for the rest of the turn.",
+        "trigger": "During your turn, whenever this follower takes ability damage,",
+        "body": "Change this follower's Evolve cost to 0 for the rest of the turn."
+      }
+    ]
+  },
+  {
+    "id": "BP05-054EN",
+    "name": "Electromagical Rhino",
+    "trait": "Gigant / Supreme",
+    "cardText": "Storm.\n[fanfare] Give this follower [attack]+3. Put the top 4 cards of your deck into your cemetery. If an Electromagical Rhino was put into your cemetery by this ability, repeat this Fanfare.\n[lastwords] Select any number of cards named Electromagical Rhino in your cemetery (including this one). Return them to your deck and shuffle it.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Give this follower [attack]+3. Put the top 4 cards of your deck into your cemetery. If an Electromagical Rhino was put into your cemetery by this ability, repeat this Fanfare."
+      },
+      {
+        "key": "LastWords",
+        "trigger": "[lastwords]",
+        "body": "Select any number of cards named Electromagical Rhino in your cemetery (including this one). Return them to your deck and shuffle it."
+      }
+    ]
+  },
+  {
+    "id": "BP05-055EN",
+    "name": "Apostle of Disdain",
+    "trait": "Omen / Wyrmkin",
+    "cardText": "[evolve] [cost01]: Evolve this.\nDuring your turn, whenever this follower takes ability damage, give it [attack]+1 and Storm.",
+    "effectText": [
+      {
+        "key": "OnTakeAbilityDamage",
+        "text": "During your turn, whenever this follower takes ability damage, give it [attack]+1 and Storm.",
+        "trigger": "During your turn, whenever this follower takes ability damage,",
+        "body": "Give this follower [attack]+1 and Storm."
+      }
+    ]
+  },
+  {
+    "id": "BP05-056EN",
+    "name": "Apostle of Disdain (Evolved)",
+    "trait": "Omen / Wyrmkin",
+    "cardText": "On Evolve, discard a card: Look at the top 5 cards of your deck. From among them, you may reveal up to 2 Omen cards and add them to your hand. Put the remaining cards on the bottom of your deck in any order.\nDuring your turn, whenever this follower takes ability damage, give it [attack]+1 and Storm.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve: ",
+        "cost": "Discard a card",
+        "body": "Look at the top 5 cards of your deck. From among them, you may reveal up to 2 Omen cards and add them to your hand. Put the remaining cards on the bottom of your deck in any order."
+      },
+      {
+        "key": "OnTakeAbilityDamage",
+        "text": "During your turn, whenever this follower takes ability damage, give it [attack]+1 and Storm.",
+        "trigger": "During your turn, whenever this follower takes ability damage,",
+        "body": "Give this follower [attack]+1 and Storm."
+      }
+    ]
+  },
+  {
+    "id": "BP05-057EN",
+    "name": "God Bullet Golem",
+    "trait": "Gigant / Supreme",
+    "cardText": "This follower can't attack enemy leaders.\n[act] [engage], put another follower from your field into its owner's cemetery: Select an enemy leader or enemy follower on the field and deal it X damage. X equals the attack of the follower you put into the cemetery.",
+    "effectText": [
+      {
+        "key": "Act",
+        "trigger": "[act]",
+        "cost": "[engage], put another follower from your field into its owner's cemetery",
+        "body": "Select an enemy leader or enemy follower on the field and deal it X damage. X equals the attack of the follower you put into the cemetery."
+      },
+      {
+        "key": "Damage",
+        "cost": "[engage], put another follower from your field into its owner's cemetery",
+        "body": "Select an enemy leader or enemy follower on the field and deal it X damage. X equals the attack of the follower you put into the cemetery."
+      }
+    ]
+  },
+  {
+    "id": "BP05-058EN",
+    "name": "Disdainful Rending",
+    "trait": "Omen / Wyrmkin",
+    "cardText": "Select a follower on your field and an enemy follower on the field. Deal 1 damage to the first follower and 3 damage to the second.",
+    "effectText": [
+      {
+        "key": "Spell",
+        "body": "Select a follower on your field and an enemy follower on the field. Deal 1 damage to the first follower and 3 damage to the second."
+      }
+    ]
+  },
+  {
+    "id": "BP05-059EN",
+    "name": "Disciple of Disdain",
+    "trait": "Omen / Wyrmkin",
+    "cardText": "[act] [cost00]: Select a follower on your field and deal it 1 damage. This ability can be activated once per turn.",
+    "effectText": [
+      {
+        "key": "Act",
+        "trigger": "[act]",
+        "cost": "[cost00]",
+        "body": "Select a follower on your field and deal it 1 damage. This ability can be activated once per turn."
+      }
+    ]
+  },
+  {
+    "id": "BP05-060EN",
+    "name": "Cursed Stone",
+    "trait": "Gigant / Supreme",
+    "cardText": "[evolve] [cost01]: Evolve this.\nWard."
+  },
+  {
+    "id": "BP05-061EN",
+    "name": "Cursed Stone (Evolved)",
+    "trait": "Gigant / Supreme",
+    "cardText": "Ward.\nOn Evolve: Select an enemy follower on the field. For the rest of this turn and during each opponent's next turn, it loses all abilities and can't attack enemies.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve:",
+        "body": "Select an enemy follower on the field. For the rest of this turn and during each opponent's next turn, it loses all abilities and can't attack enemies."
+      }
+    ]
+  },
+  {
+    "id": "BP05-062EN",
+    "name": "Amethyst Giant",
+    "trait": "Gigant / Supreme",
+    "cardText": "[fanfare] Discard a card: Give this follower Rush and Aura.\nStrike: Refresh this follower. This ability can be performed once per turn.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "cost": "Discard a card",
+        "body": "Give this follower Rush and Aura."
+      },
+      {
+        "key": "Strike",
+        "trigger": "Strike:",
+        "body": "Refresh this follower. This ability can be performed once per turn."
+      }
+    ]
+  },
+  {
+    "id": "BP05-063EN",
+    "name": "Servant of Disdain",
+    "trait": "Omen / Wyrmkin",
+    "cardText": "[fanfare] If Overflow is active for you, select another follower on the field. Deal 1 damage to it and this follower.\nDuring your turn, whenever this follower takes ability damage, draw a card.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "If Overflow is active for you, select another follower on the field. Deal 1 damage to it and this follower."
+      },
+      {
+        "key": "OnTakeAbilityDamage",
+        "text": "During your turn, whenever this follower takes ability damage, draw a card.",
+        "trigger": "During your turn, whenever this follower takes ability damage,",
+        "body": "Draw a card."
+      }
+    ]
+  },
+  {
+    "id": "BP05-064EN",
+    "name": "Silver Automaton",
+    "trait": "Gigant / Supreme",
+    "cardText": "Ward.\n[lastwords] Put 2 Puppet tokens into your EX area.",
+    "effectText": [
+      {
+        "key": "LastWords",
+        "trigger": "[lastwords]",
+        "body": "Put 2 Puppet tokens into your EX area."
+      }
+    ]
+  },
+  {
     "id": "BP05-065EN",
     "name": "Airship Whale",
     "trait": "Marine / Supreme",
@@ -15,6 +215,32 @@
         "key": "OnEvolve",
         "trigger": "On Evolve: ",
         "body": "Look at the top 5 cards of your deck. You may put a follower that costs 3 play points or less from among them onto your field. Put the remaining cards on the bottom of your deck in any order."
+      }
+    ]
+  },
+  {
+    "id": "BP05-067EN",
+    "name": "Colossal Construct",
+    "trait": "Gigant / Supreme",
+    "cardText": "Ward.\n[fanfare] Return 5 cards from your cemetery to your deck and shuffle it: Select an enemy follower on the field and deal it 5 damage.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "cost": "Return 5 cards from your cemetery to your deck and shuffle it",
+        "body": "Select an enemy follower on the field and deal it 5 damage."
+      }
+    ]
+  },
+  {
+    "id": "BP05-068EN",
+    "name": "Total Domination",
+    "trait": "Omen / Wyrmkin",
+    "cardText": "Select a follower on your field. Deal 2 damage to it and each enemy follower on the field. Then, if there is a Galmieux, Omen of Disdain on your field, deal 2 more damage to each enemy follower on the field.",
+    "effectText": [
+      {
+        "key": "Spell",
+        "body": "Select a follower on your field. Deal 2 damage to it and each enemy follower on the field. Then, if there is a Galmieux, Omen of Disdain on your field, deal 2 more damage to each enemy follower on the field."
       }
     ]
   },

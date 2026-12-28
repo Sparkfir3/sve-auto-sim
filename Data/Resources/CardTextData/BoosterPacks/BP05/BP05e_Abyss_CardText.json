@@ -1,5 +1,296 @@
 [
   {
+    "id": "BP05-069EN",
+    "name": "Valnareik, Omen of Lust",
+    "trait": "Omen / Demon",
+    "cardText": "While Sanguine is active for you, this follower has Storm.\nStrike: Deal X damage to each enemy leader. X equals the number of times your leader has lost defense this turn. If your leader's defense is 7, give this follower [attack]+2/[defense]+2.",
+    "effectText": [
+      {
+        "key": "Strike",
+        "trigger": "Strike:",
+        "body": "Deal X damage to each enemy leader. X equals the number of times your leader has lost defense this turn. If your leader's defense is 7, give this follower [attack]+2/[defense]+2."
+      }
+    ]
+  },
+  {
+    "id": "BP05-070EN",
+    "name": "Rulenye, Omen of Silence",
+    "trait": "Omen / Necromancer",
+    "cardText": "[evolve] [cost01]: Evolve this.\n[fanfare] Necrocharge (10): Select an enemy follower that costs 3 play points or less on the field and destroy it.\n(NOT IMPLEMENTED) While this card is on your field, any spell an opponent plays costs 1 more.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Necrocharge (10): Select an enemy follower that costs 3 play points or less on the field and destroy it."
+      }
+    ]
+  },
+  {
+    "id": "BP05-071EN",
+    "name": "Rulenye, Omen of Silence (Evolved)",
+    "trait": "Omen / Necromancer",
+    "cardText": "On Evolve: Each opponent discards a random card.\n(NOT IMPLEMENTED) While this card is on your field, any spell an opponent plays costs 1 more.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve:",
+        "body": "Each opponent discards a random card."
+      }
+    ]
+  },
+  {
+    "id": "BP05-072EN",
+    "name": "Apostle of Lust",
+    "trait": "Omen / Demon",
+    "cardText": "[act] [engage], give your leader [defense]-1: Select a follower that costs 2 play points or less in your cemetery and put it onto your field.\nWhenever another Demon follower is put onto your field, give your leader [defense]+1.",
+    "effectText": [
+      {
+        "key": "Act",
+        "trigger": "[act]",
+        "cost": "[engage], give your leader [defense]-1",
+        "body": "Select a follower that costs 2 play points or less in your cemetery and put it onto your field."
+      },
+      {
+        "key": "OnOtherEnterField",
+        "text": "Whenever another Demon follower is put onto your field, give your leader [defense]+1.",
+        "trigger": "Whenever another Demon follower is put onto your field,",
+        "body": "Give your leader [defense]+1."
+      }
+    ]
+  },
+  {
+    "id": "BP05-073EN",
+    "name": "Apostle of Silence",
+    "trait": "Omen / Necromancer",
+    "cardText": "[evolve] [cost01]: Evolve this.\nAt the start of your end phase, select an enemy leader. If there are 3 cards or less in its controller's hand, deal it 3 damage.",
+    "effectText": [
+      {
+        "key": "StartEndPhase",
+        "text": "At the start of your end phase, select an enemy leader. If there are 3 cards or less in its controller's hand, deal it 3 damage.",
+        "trigger": "At the start of your end phase,",
+        "body": "Select an enemy leader. If there are 3 cards or less in its controller's hand, deal it 3 damage."
+      }
+    ]
+  },
+  {
+    "id": "BP05-074EN",
+    "name": "Apostle of Silence (Evolved)",
+    "trait": "Omen / Necromancer",
+    "cardText": "On Evolve: Select an enemy follower on the field and deal it 3 damage. If there are 3 cards or less in its controller's hand, destroy it instead.\nAt the start of your end phase, select an enemy leader. If there are 3 cards or less in its controller's hand, deal it 3 damage.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve:",
+        "body": "Select an enemy follower on the field and deal it 3 damage. If there are 3 cards or less in its controller's hand, destroy it instead."
+      },
+      {
+        "key": "StartEndPhase",
+        "text": "At the start of your end phase, select an enemy leader. If there are 3 cards or less in its controller's hand, deal it 3 damage.",
+        "trigger": "At the start of your end phase,",
+        "body": "Select an enemy leader. If there are 3 cards or less in its controller's hand, deal it 3 damage."
+      }
+    ]
+  },
+  {
+    "id": "BP05-075EN",
+    "name": "Disciple of Lust",
+    "trait": "Omen / Demon",
+    "cardText": "[fanfare] Deal 1 damage to each leader.\nStrike: Deal 1 damage to each leader.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Deal 1 damage to each leader."
+      },
+      {
+        "key": "Strike",
+        "trigger": "Strike:",
+        "body": "Deal 1 damage to each leader."
+      }
+    ]
+  },
+  {
+    "id": "BP05-076EN",
+    "name": "Masked Puppet",
+    "trait": "Demon / Puppetry",
+    "cardText": "[evolve] [cost01]: Evolve this.\n[fanfare] Put a Puppet token into your EX area.\nDuring your turn, whenever a follower is put from your field into the cemetery, give this follower [attack]+1.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Put a Puppet token into your EX area."
+      },
+      {
+        "key": "OnOtherFieldToCemetery",
+        "text": "During your turn, whenever a follower is put from your field into the cemetery, give this follower [attack]+1.",
+        "trigger": "During your turn, whenever a follower is put from your field into the cemetery,",
+        "body": "Give this follower [attack]+1."
+      }
+    ]
+  },
+  {
+    "id": "BP05-077EN",
+    "name": "Masked Puppet (Evolved)",
+    "trait": "Demon / Puppetry",
+    "cardText": "On Evolve: Summon 2 Puppet tokens.\nDuring your turn, whenever a follower is put from your field into the cemetery, give this follower[attack]+1.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve:",
+        "body": "Summon 2 Puppet tokens."
+      },
+      {
+        "key": "OnOtherFieldToCemetery",
+        "text": "During your turn, whenever a follower is put from your field into the cemetery, give this follower [attack]+1.",
+        "trigger": "During your turn, whenever a follower is put from your field into the cemetery,",
+        "body": "Give this follower [attack]+1."
+      }
+    ]
+  },
+  {
+    "id": "BP05-078EN",
+    "name": "Wings of Lust",
+    "trait": "Omen / Demon",
+    "cardText": "Choose up to 2 of the following. (1) Select a follower on your field. Give it Rush and deal 1 damage to your leader. (2) Select an enemy follower on the field. Deal 2 damage to it and 1 damage to your leader. (3) Deal 1 damage to your leader. Draw a card. Discard a card.",
+    "effectText": [
+      {
+        "key": "Spell",
+        "body": "Choose up to 2 of the following. (1) Select a follower on your field. Give it Rush and deal 1 damage to your leader. (2) Select an enemy follower on the field. Deal 2 damage to it and 1 damage to your leader. (3) Deal 1 damage to your leader. Draw a card. Discard a card."
+      },
+      {
+        "key": "Rush",
+        "body": "Select a follower on your field. Give it Rush and deal 1 damage to your leader."
+      },
+      {
+        "key": "EnemyDamage",
+        "body": "Select an enemy follower on the field. Deal 2 damage to it and 1 damage to your leader."
+      },
+      {
+        "key": "DrawDiscard",
+        "text": "",
+        "trigger": "",
+        "cost": "",
+        "body": "Draw a card. Discard a card."
+      },
+      {
+        "key": "Discard",
+        "body": "Draw a card. Discard a card."
+      }
+    ]
+  },
+  {
+    "id": "BP05-079EN",
+    "name": "Silent Purge",
+    "trait": "Omen / Necromancer",
+    "cardText": "Select an enemy follower on the field and destroy it. Its controller discards a random card.",
+    "effectText": [
+      {
+        "key": "Spell",
+        "body": "Select an enemy follower on the field and destroy it. Its controller discards a random card."
+      },
+      {
+        "key": "Destroy",
+        "body": "Select an enemy follower on the field and destroy it. Its controller discards a random card."
+      }
+    ]
+  },
+  {
+    "id": "BP05-080EN",
+    "name": "Servant of Lust",
+    "trait": "Omen / Demon",
+    "cardText": "[evolve] [cost01]: Evolve this.\n[fanfare] Deal 1 damage to your leader.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Deal 1 damage to your leader."
+      }
+    ]
+  },
+  {
+    "id": "BP05-081EN",
+    "name": "Servant of Lust (Evolved)",
+    "trait": "Omen / Demon",
+    "cardText": "On Evolve, give your leader [defense]-1: Select an enemy follower on the field and deal it X damage. X equals the number of times your leader has lost defense this turn.",
+    "effectText": [
+      {
+        "key": "OnEvolve",
+        "trigger": "On Evolve - ",
+        "cost": "Give your leader [defense]-1",
+        "body": "Select an enemy follower on the field and deal it X damage. X equals the number of times your leader has lost defense this turn."
+      }
+    ]
+  },
+  {
+    "id": "BP05-082EN",
+    "name": "Servant of Silence",
+    "trait": "Omen / Necromancer",
+    "cardText": "Whenever an opponent discards a card, deal 2 damage to their leader and put the top 2 cards of your deck into your cemetery.",
+    "effectText": [
+      {
+        "key": "OnOpponentDiscard",
+        "text": "Whenever an opponent discards a card, d",
+        "trigger": "Whenever an opponent discards a card,",
+        "cost": "",
+        "body": "Deal 2 damage to their leader and put the top 2 cards of your deck into your cemetery."
+      }
+    ]
+  },
+  {
+    "id": "BP05-083EN",
+    "name": "Hamelin",
+    "trait": "Demon / Supreme",
+    "cardText": "[fanfare] Select a token card in your EX area. Put a token of the same name into your EX area.",
+    "effectText": [
+      {
+        "key": "Fanfare",
+        "trigger": "[fanfare]",
+        "body": "Select a token card in your EX area. Put a token of the same name into your EX area."
+      }
+    ]
+  },
+  {
+    "id": "BP05-084EN",
+    "name": "Embracing Wings",
+    "trait": "Omen / Demon",
+    "cardText": "Select an enemy follower on the field. Destroy it, deal 2 damage to your leader, and select up to 1 Valnareik, Omen of Lust in your cemetery and add it to your hand.",
+    "effectText": [
+      {
+        "key": "Spell",
+        "text": "",
+        "body": "Select an enemy follower on the field. Destroy it, deal 2 damage to your leader, and select up to 1 Valnareik, Omen of Lust in your cemetery and add it to your hand."
+      },
+      {
+        "key": "Salvage",
+        "text": "",
+        "body": "Select up to 1 Valnareik, Omen of Lust in your cemetery and add it to your hand."
+      }
+    ]
+  },
+  {
+    "id": "BP05-085EN",
+    "name": "Thundering Roar",
+    "trait": "Omen / Necromancer",
+    "cardText": "Choose one of the following. Necrocharge (10): Choose up to 2 instead. (1) Each opponent discards a random card. (2) Select an enemy follower on the field and deal it 3 damage.",
+    "effectText": [
+      {
+        "key": "Spell",
+        "text": "",
+        "trigger": "",
+        "cost": "",
+        "body": "Choose one of the following. Necrocharge (10): Choose up to 2 instead. (1) Each opponent discards a random card. (2) Select an enemy follower on the field and deal it 3 damage."
+      },
+      {
+        "key": "Discard",
+        "body": "Each opponent discards a random card."
+      },
+      {
+        "key": "Damage",
+        "body": "Select an enemy follower on the field and deal it 3 damage."
+      }
+    ]
+  },
+  {
     "id": "BP05-LD05EN",
     "name": "Cerberus, Festive Hound"
   }
