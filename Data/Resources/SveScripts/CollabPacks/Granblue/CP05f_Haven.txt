@@ -1,0 +1,242 @@
+name Anre, the Enlightened One;
+id CP05-089;
+class Haven;
+universe Granblue;
+type Follower;
+trait Granblue / Eternals / Water;
+rarity L;
+cost 1;
+stats 1/1;
+
+text "Ward. Full Uncap Unlocked.
+      When this becomes uncapped, draw a card, then discard a card.
+      When this becomes fully uncapped, select an enemy follower on the field and deal it 4 damage.
+      [q] [act] [cost01], [engage] this: Give your leader [defense]+1.";
+
+// ------------------------------
+
+name Fif, Prodigious Sorcerer;
+id CP05-090;
+class Haven;
+universe Granblue;
+type Follower;
+trait Granblue / Eternals / Light;
+rarity L;
+cost 5;
+stats 2/3;
+
+text "Full Uncap Unlocked.
+      When this becomes uncapped, you may summon a 5-cost Granblue follower from your hand.
+      When this becomes fully uncapped, [cost02]: Look at the top 5 cards of your deck. You may summon a 5-cost Granblue follower not named Fif, Prodigious Sorcerer from among them. Put the rest on the bottom of your deck in any order.";
+
+// ------------------------------
+
+name Galleon, Earth Personified;
+id CP05-091;
+class Haven;
+universe Granblue;
+type Follower;
+trait Granblue / Six Dragons / Earth;
+rarity L;
+cost 2;
+stats 2/2;
+
+text "[evolve] [cost01]: Evolve this follower.
+      [fanfare] You may turn a facedown evolved Earth follower in your evolve deck faceup. Then, if there are at least 4 faceup evolved Earth followers in your evolve deck, draw a card.";
+
+// ------------------------------
+
+name Galleon, Earth Personified (Evolved);
+id CP05-092;
+class Haven;
+universe Granblue;
+type Evolved Follower;
+trait Granblue / Six Dragons / Earth;
+rarity L;
+stats 3/3;
+
+text "On Evolve - Look at the top 4 cards of your deck. You may reveal a Granblue card from among them and add it to your hand. Put the rest on the bottom of your deck in any order.
+      On Super-Evolve - Put X Earth Quartz tokens into your EX area. Give your leader [defense]+X. X equals half the number of faceup evolved Earth followers in your evolve deck (rounded up).";
+
+// ------------------------------
+
+name Vira, Knight Fanatic;
+id CP05-093;
+class Haven;
+universe Granblue;
+type Follower;
+trait Granblue / Light;
+rarity G;
+cost 3;
+stats 3/3;
+
+text "[evolve] [cost01]: Evolve this follower.
+      Ward.
+      While you have at least 7 max play points, if this would take damage, it takes that much -1 instead.
+      [fanfare] Put a Light Quartz token into your EX area.";
+
+// ------------------------------
+
+name Vira, Knight Fanatic (Evolved);
+id CP05-094;
+class Haven;
+universe Granblue;
+type Evolved Follower;
+trait Granblue / Light;
+rarity G;
+stats 4/4;
+
+text "Ward.
+      While you have at least 7 max play points, if this would take damage, it takes that much -1 instead.
+      On Evolve - Select an enemy follower on the field. Reveal the top 3 cards of your deck, deal damage equal to the number of Light cards revealed this way to the selected follower, add 1 of the revealed cards to your hand, and, put the rest on the bottom of your deck in any order.";
+
+// ------------------------------
+
+name De La Fille, Gem Princess;
+id CP05-095;
+class Haven;
+universe Granblue;
+type Follower;
+trait Granblue / Light;
+rarity G;
+cost 5;
+stats 3/5;
+
+text "Ward.
+      [fanfare] Select an enemy follower on the field. Banish it and put a Light Quartz token into your EX area.
+      At the start of your end phase, give your leader [defense]+1. If there are at least three 5-cost Granblue followers on your field, give [defense]+3 instead.";
+
+// ------------------------------
+
+name Luminiera Omega;
+id CP05-096;
+class Haven;
+universe Granblue;
+type Amulet;
+trait Granblue / Light;
+rarity G;
+cost 3;
+
+text "[fanfare] Reveal the top card of your deck. If you revealed a Light card, increase your max play points by 1.
+      [act] [engage], bury this: Put a Light Quartz token into your EX area. Draw a card. Activate only if there are at least three 5-cost Granblue followers on your field.";
+
+// ------------------------------
+
+name Tikoh, Asclepian Surgeon;
+id CP05-097;
+class Haven;
+universe Granblue;
+type Follower;
+trait Granblue / Light;
+rarity S;
+cost 1;
+stats 1/1;
+
+text "[evolve] [cost01]: Evolve this follower.
+      [fanfare] Put a Light Quartz token into your EX area. If there's a 5-cost Granblue follower on your field, give your leader [defense]+2.";
+
+// ------------------------------
+
+name Tikoh, Asclepian Surgeon (Evolved);
+id CP05-098;
+class Haven;
+universe Granblue;
+type Evolved Follower;
+trait Granblue / Light;
+rarity S;
+stats 2/2;
+
+text "On Evolve - Put a Light Quartz token into your EX area. If there's a 5-cost Granblue follower on your field, give your leader [defense]+2.";
+
+// ------------------------------
+
+name Noa, Primal Shipwright;
+id CP05-099;
+class Haven;
+universe Granblue;
+type Follower;
+trait Granblue / Light;
+rarity S;
+cost 5;
+stats 1/1;
+
+text "Ward.
+      [fanfare] Give this [attack]+X/[defense]+X. X equals your max play points.";
+
+// ------------------------------
+
+name Petra, Ether of the Wind;
+id CP05-100;
+class Haven;
+universe Granblue;
+type Follower;
+trait Granblue / Wind;
+rarity S;
+cost 1;
+stats 1/2;
+
+text "[fanfare] Select an enemy follower on the field. It doesn't refresh during its controller's next start phase and put a Wind Quartz token into your EX area.";
+
+// ------------------------------
+
+name Sophia, Pious Pilgrim;
+id CP05-101;
+class Haven;
+universe Granblue;
+type Follower;
+trait Granblue / Water;
+rarity B;
+cost 4;
+stats 3/3;
+
+text "[evolve] [cost01]: Evolve this follower.
+      Ward.
+      [fanfare] Put a Water Quartz token into your EX area.
+      [q] [act] [cost03], discard this: Draw 2 cards.";
+
+// ------------------------------
+
+name Sophia, Pious Pilgrim (Evolved);
+id CP05-102;
+class Haven;
+universe Granblue;
+type Evolved Follower;
+trait Granblue / Water;
+rarity B;
+stats 4/4;
+
+text "Ward.
+      On Evolve - Search your deck for a follower with [q] [act] that costs 3 or less, summon it, then shuffle.";
+
+// ------------------------------
+
+name Troue, Heroic Visionary;
+id CP05-103;
+class Haven;
+universe Granblue;
+type Follower;
+trait Granblue / Water;
+rarity B;
+cost 2;
+stats 1/3;
+
+text "Ward.
+      [fanfare] Put a Water Quartz token into your EX area. Draw a card.
+      [q] [act] [engage] this: Put a Water Quartz token into your EX area.";
+
+// ------------------------------
+
+name Affection Oath;
+id CP05-104;
+class Haven;
+universe Granblue;
+type Spell;
+trait Granblue / Light;
+rarity B;
+cost 1;
+
+text "[quick]
+      Select an enemy follower on the field. Deal it 2 damage, put a Light Quartz token into your EX area, and, you may discard a 5-cost Granblue follower. If you do, search your deck for a Vira, Knight Fanatic, reveal it, add it to your hand, then shuffle.";
+
+// ------------------------------
+

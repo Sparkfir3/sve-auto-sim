@@ -1,0 +1,104 @@
+name Sandalphon, Primarch Successor;
+id CP05-105;
+class Neutral;
+universe Granblue;
+type Follower;
+trait Granblue / Light;
+rarity L;
+cost 5;
+stats 4/4;
+
+text "[evolve] [cost01]: Evolve this follower.
+      Ward.
+      [fanfare] Select up to 2 enemy followers on the field. Deal 2 damage to them and each enemy leader, and, if you have 0 Super Evolution Point, evolve this and give your leader [defense]+2.";
+
+// ------------------------------
+
+name Sandalphon, Primarch Successor (Evolved);
+id CP05-106;
+class Neutral;
+universe Granblue;
+type Evolved Follower;
+trait Granblue / Light;
+rarity L;
+stats 5/5;
+
+text "Ward.
+      On Evolve - Select up to 2 enemy followers on the field. Deal 2 damage to them and each enemy leader, and, if there are at least three 5-cost Granblue followers on your field, deal 2 more damage to the selected followers and each enemy leader.";
+
+// ------------------------------
+
+name Gran & Djeeta;
+id CP05-107;
+class Neutral;
+universe Granblue;
+type Follower;
+trait Granblue / All-Element;
+rarity L;
+cost 2;
+stats 2/3;
+
+text "[fanfare] Discard a Granblue card: Draw 2 cards.
+      When this becomes uncapped, [cost03]: Select an enemy follower on the field. Deal 4 damage to it and 2 damage to its leader, and, put a Gold Brick token into your EX area.";
+
+// ------------------------------
+
+name Vyrn, Li'l Red Dragon;
+id CP05-108;
+class Neutral;
+universe Granblue;
+type Follower;
+trait Granblue / All-Element;
+rarity G;
+cost 1;
+stats 1/1;
+
+text "[evolve] [cost01]: Evolve this follower.
+      [fanfare] If there's a Gran & Djeeta on your field, evolve this.";
+
+// ------------------------------
+
+name Vyrn, Li'l Red Dragon (Evolved);
+id CP05-109;
+class Neutral;
+universe Granblue;
+type Evolved Follower;
+trait Granblue / All-Element;
+rarity G;
+stats 2/2;
+
+text "On Evolve - Put a Gold Brick token into your EX area.";
+
+// ------------------------------
+
+name Lyria, Azure Maiden;
+id CP05-110;
+class Neutral;
+universe Granblue;
+type Follower;
+trait Granblue / All-Element;
+rarity G;
+cost 1;
+stats 1/1;
+
+text "Full Uncap Unlocked.
+      [fanfare] Look at the top 3 cards of your deck. You may reveal a Granblue card from among them and add it to your hand. Put the rest on the bottom of your deck in any order.";
+
+// ------------------------------
+
+name Katalina, Sky Guardian;
+id CP05-111;
+class Neutral;
+universe Granblue;
+type Follower;
+trait Granblue / Water;
+rarity S;
+cost 3;
+stats 2/1;
+
+text "Ward.
+      [fanfare] Search your deck for a 1-cost follower with [q] [act], summon it, then shuffle. Put a Water Quartz token into your EX area.
+      [q] [act] [cost01], discard this: Put a Water Quartz token into your EX area. Draw a card.";
+
+// ------------------------------
+
