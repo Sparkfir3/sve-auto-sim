@@ -1,0 +1,263 @@
+name El, Destructive Dragon;
+id BP18-058;
+class Dragon;
+type Follower;
+trait Togh Keyoh / Dragonewt / Draconic Duelist;
+rarity L;
+cost 3;
+stats 3/3;
+
+text "[evolve] [cost01]: Evolve this follower.";
+
+// ------------------------------
+
+name El, Destructive Dragon (Evolved);
+id BP18-059;
+class Dragon;
+type Evolved Follower;
+trait Togh Keyoh / Dragonewt / Draconic Duelist;
+rarity L;
+stats 4/4;
+
+text "On Evolve - Look at the top 3 cards of your deck. You may put a Draconic Duelist card from among them into your EX area. It costs 3 less to play this turn. Put the rest on the bottom of your deck in any order.
+      On Super-Evolve - Put a Youthful Strike token into your EX area.";
+
+// ------------------------------
+
+name Tenka, Hot-Blooded Vice-Prez;
+id BP18-060;
+class Dragon;
+type Follower;
+trait Togh Keyoh / Dragonewt / Draconic Duelist;
+rarity L;
+cost 2;
+stats 3/2;
+
+text "Whenever a Draconic Duelist follower with at least 4 attack on your field attacks, select an enemy follower on the field and deal 1 damage to it and its leader.
+      [fanfare] Look at the top 2 cards of your deck. You may reveal a Draconic Duelist card from among them and add it to your hand. Put the rest on the bottom of your deck in any order.";
+
+// ------------------------------
+
+name Fafnir, Cunning Wyrm;
+id BP18-061;
+class Dragon;
+type Follower;
+trait Wyrmkin;
+rarity L;
+cost 8;
+stats 7/8;
+
+text "Ward.
+      If an enemy follower would be put from the field into the cemetery, banish it instead.
+      [fanfare] Deal 8 damage to each enemy follower on the field. Deal 4 damage to each enemy leader.";
+
+// ------------------------------
+
+name Dragon-Eyed Secretary;
+id BP18-062;
+class Dragon;
+type Follower;
+trait Togh Keyoh / Dragonewt / Draconic Duelist;
+rarity G;
+cost 2;
+stats 2/2;
+
+text "[evolve] [cost01]: Evolve this follower.
+      Whenever a Draconic Duelist follower with at least 4 attack on your field attacks, give your leader[defense]+1.";
+
+// ------------------------------
+
+name Dragon-Eyed Secretary (Evolved);
+id BP18-063;
+class Dragon;
+type Evolved Follower;
+trait Togh Keyoh / Dragonewt / Draconic Duelist;
+rarity G;
+stats 3/3;
+
+text "On Evolve - Select an enemy follower on the field and deal it 2 damage. If there's a Draconic Duelist follower on your field with at least 4 attack, deal 3 damage instead.
+      Whenever a Draconic Duelist follower with at least 4 attack on your field attacks, give your leader[defense]+1.";
+
+// ------------------------------
+
+name Prophetic Dragon;
+id BP18-064;
+class Dragon;
+type Follower;
+trait Wyrmkin;
+rarity G;
+cost 9;
+stats 5/6;
+
+text "Ward.
+      [fanfare] Select up to 2 cards in your cemetery named Prophetic Dragon and summon them.
+      At the start of your end phase, select an enemy follower on the field. Deal it 5 damage and give your leader [defense]+1.
+      [act] [cost02], discard this: Draw a card.";
+
+// ------------------------------
+
+name After-School Break;
+id BP18-065;
+class Dragon;
+type Spell;
+trait Togh Keyoh / Dragonewt / Draconic Duelist;
+rarity G;
+cost 7;
+
+text "Search your deck for up to 3 Togh Keyoh followers with different names that cost 3 or less, summon them, then shuffle. Give your leader[defense]+2.";
+
+// ------------------------------
+
+name Neon-Tailed Prefect;
+id BP18-066;
+class Dragon;
+type Follower;
+trait Togh Keyoh / Dragonewt / Draconic Duelist;
+rarity S;
+cost 2;
+stats 1/3;
+
+text "[evolve] [cost01]: Evolve this follower.
+      [fanfare] Select another Draconic Duelist follower on your field and give it [attack]+1.
+      Whenever a Draconic Duelist follower with at least 4 attack on your field attacks, give it [attack]+1.";
+
+// ------------------------------
+
+name Neon-Tailed Prefect (Evolved);
+id BP18-067;
+class Dragon;
+type Evolved Follower;
+trait Togh Keyoh / Dragonewt / Draconic Duelist;
+rarity S;
+stats 2/4;
+
+text "On Evolve - Look at the top 2 cards of your deck. You may reveal a Draconic Duelist card from among them and add it to your hand. Put the rest on the bottom of your deck in any order.
+      Whenever a Draconic Duelist follower with at least 4 attack on your field attacks, give it [attack]+1.";
+
+// ------------------------------
+
+name Ian, Dragon Buster;
+id BP18-068;
+class Dragon;
+type Follower;
+trait Dragonheart;
+rarity S;
+cost 5;
+stats 4/4;
+
+text "[evolve] [cost01]: Evolve this follower.
+      Ward.
+      [fanfare] Select an enemy follower on the field and deal it 5 damage.";
+
+// ------------------------------
+
+name Ian, Dragon Buster (Evolved);
+id BP18-069;
+class Dragon;
+type Evolved Follower;
+trait Dragonheart;
+rarity S;
+stats 5/5;
+
+text "Ward.
+      On Evolve - Summon an Adelle, Jealous Dragon token.";
+
+// ------------------------------
+
+name Red-Winged Admissions Gift;
+id BP18-070;
+class Dragon;
+type Amulet;
+trait Togh Keyoh / Dragonewt / Draconic Duelist;
+rarity S;
+cost 1;
+
+text "[fanfare] Look at the top 2 cards of your deck. You may reveal a Draconic Duelist card from among them and add it to your hand. Put the rest on the bottom of your deck in any order.
+      [act] [engage] this, bury this: Give your leader [defense]+1. Activate only if there's a Draconic Duelist follower on your field with at least 4 attack.";
+
+// ------------------------------
+
+name Lightning-Clawed Loafer;
+id BP18-071;
+class Dragon;
+type Follower;
+trait Togh Keyoh / Dragonewt / Draconic Duelist;
+rarity B;
+cost 1;
+stats 4/1;
+
+text "[evolve] [cost03]: Evolve this follower.
+      While there's another Draconic Duelist follower on your field, this has Rush and Assail.
+      At the start of your end phase, return this to its owner's hand.";
+
+// ------------------------------
+
+name Lightning-Clawed Loafer (Evolved);
+id BP18-072;
+class Dragon;
+type Evolved Follower;
+trait Togh Keyoh / Dragonewt / Draconic Duelist;
+rarity B;
+stats 4/4;
+
+text "While there's another Draconic Duelist follower on your field, this has Assail.
+      At the start of your end phase, return this to its owner's hand.";
+
+// ------------------------------
+
+name Serpent Drake;
+id BP18-073;
+class Dragon;
+type Follower;
+trait Wyrmkin;
+rarity B;
+cost 4;
+stats 4/3;
+
+text "Rush.
+      [fanfare] If Overflow is active for you, give this [attack]+2/[defense]+2.
+      Whenever this takes damage, if it's on your field, search your deck for a Serpent Drake, summon it, then shuffle.";
+
+// ------------------------------
+
+name Draconic Mercenary;
+id BP18-074;
+class Dragon;
+type Follower;
+trait Dragonewt / Dragonheart / Mercenary;
+rarity B;
+cost 6;
+stats 4/6;
+
+text "Ward.
+      [fanfare] Summon a Hellflame Dragon or Dragon token.
+      [act] [cost02], [engage] this: Summon a Hellflame Dragon or Dragon token.";
+
+// ------------------------------
+
+name Estrella Beast;
+id BP18-075;
+class Dragon;
+type Follower;
+trait Beast;
+rarity B;
+cost 3;
+stats 3/4;
+
+text "This doesn't take ability damage.";
+
+// ------------------------------
+
+name Orca Run;
+id BP18-076;
+class Dragon;
+type Spell;
+trait Marine;
+rarity B;
+cost 1;
+
+text "[quick]
+      Select an enemy follower on the field and deal it 2 damage. If there are at least 5 Marine cards in your cemetery, deal 4 damage instead.";
+
+// ------------------------------
+

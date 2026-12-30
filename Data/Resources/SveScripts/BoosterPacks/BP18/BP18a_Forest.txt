@@ -1,0 +1,257 @@
+name Rolo Roné, Verdant Purifier;
+id BP18-001;
+class Forest;
+type Follower;
+trait Togh Keyoh / Verdant;
+rarity L;
+cost 4;
+stats 3/3;
+
+text "[evolve] [cost01]: Evolve this follower.
+      You may play any number of Evolve per turn.
+      [fanfare] Select a Togh Keyoh card in your cemetery and put it into your EX area. It costs 2 less to play this turn.";
+
+// ------------------------------
+
+name Rolo Roné, Verdant Purifier (Evolved);
+id BP18-002;
+class Forest;
+type Evolved Follower;
+trait Togh Keyoh / Verdant;
+rarity L;
+stats 4/4;
+
+text "You may play any number of Evolve per turn.
+      On Super-Evolve - Put a Seeds of Salvation token into your EX area.
+      Whenever a follower on your field evolves, select an enemy follower on the field and deal it 4 damage.";
+
+// ------------------------------
+
+name Kyou, Verdant Path Shepherd;
+id BP18-003;
+class Forest;
+type Follower;
+trait Togh Keyoh / Verdant;
+rarity L;
+cost 2;
+stats 2/2;
+
+text "Whenever a follower on your field evolves, deal 1 damage to each enemy leader. If it's the 1st time a follower on your field has evolved this turn, draw a card. If it's the 2nd, give this Storm. If it's the 3rd, give this [attack]+2/[defense]+2.";
+
+// ------------------------------
+
+name Tia, Crystalian Noble;
+id BP18-004;
+class Forest;
+type Follower;
+trait Crystalian / Princess;
+rarity L;
+cost 2;
+stats 1/2;
+
+text "[fanfare] Put a Crystalia Eve token into your EX area.
+      Once on each of your turns, when a Crystalian card is put into your EX area, draw a card.
+      [act] [engage] this: Select a Crystalia Eve in your EX area. It costs X less to play this turn. X equals the number of cards you've played this turn.";
+
+// ------------------------------
+
+name Verdant Authority Caretaker;
+id BP18-005;
+class Forest;
+type Follower;
+trait Togh Keyoh / Verdant;
+rarity G;
+cost 2;
+stats 1/2;
+
+text "[evolve] [cost00]: Evolve this follower.
+      You may play any number of Evolve per turn.
+      Whenever a follower on your field evolves, give your leader [defense]+1.";
+
+// ------------------------------
+
+name Verdant Authority Caretaker (Evolved);
+id BP18-006;
+class Forest;
+type Evolved Follower;
+trait Togh Keyoh / Verdant;
+rarity G;
+stats 2/3;
+
+text "You may play any number of Evolve per turn.
+      Whenever a follower on your field evolves, give your leader [defense]+1.";
+
+// ------------------------------
+
+name May, Eager Elf;
+id BP18-007;
+class Forest;
+type Follower;
+trait Elf;
+rarity G;
+cost 1;
+stats 1/1;
+
+text "You may play this from the cemetery if you've played at least 3 cards this turn.
+      [fanfare] Select an enemy follower on the field and deal it 1 damage. If this wasn't put onto the field from hand, put this on the bottom of your deck.
+      During your turn, when this leaves the field, select an enemy follower on the field and deal it 1 damage.";
+
+// ------------------------------
+
+name Sprouting Retribution;
+id BP18-008;
+class Forest;
+type Spell;
+trait Togh Keyoh / Verdant;
+rarity G;
+cost 4;
+
+text "This costs X less to play. X equals the number of faceup evolved Togh Keyoh followers in your evolve deck.
+      Select an enemy follower on the field. Deal 5 damage to it and 1 damage to its leader.";
+
+// ------------------------------
+
+name Verdant City Pugilist;
+id BP18-009;
+class Forest;
+type Follower;
+trait Togh Keyoh / Verdant;
+rarity S;
+cost 2;
+stats 1/1;
+
+text "[evolve] [cost01]: Evolve this follower.
+      You may play any number of Evolve per turn.
+      Whenever a follower on your field evolves, select a Togh Keyoh follower on your field and give it [attack]+1/[defense]+1.";
+
+// ------------------------------
+
+name Verdant City Pugilist (Evolved);
+id BP18-010;
+class Forest;
+type Evolved Follower;
+trait Togh Keyoh / Verdant;
+rarity S;
+stats 2/2;
+
+text "You may play any number of Evolve per turn.
+      On Evolve - Select an enemy leader or enemy follower on the field and deal it 1 damage.
+      Whenever a follower on your field evolves, select a Togh Keyoh follower on your field and give it [attack]+1/[defense]+1.";
+
+// ------------------------------
+
+name Blossoming Lunerian;
+id BP18-011;
+class Forest;
+type Follower;
+trait Beast;
+rarity S;
+cost 1;
+stats 1/1;
+
+text "[evolve] [cost01]: Evolve this follower.";
+
+// ------------------------------
+
+name Blossoming Lunerian (Evolved);
+id BP18-012;
+class Forest;
+type Evolved Follower;
+trait Beast;
+rarity S;
+stats 2/2;
+
+text "On Evolve - Look at the top 3 cards of your deck. You may put a Beast card from among them into your EX area. Put the rest on the bottom of your deck in any order.";
+
+// ------------------------------
+
+name Sowing Paradise;
+id BP18-013;
+class Forest;
+type Spell;
+trait Togh Keyoh / Verdant;
+rarity S;
+cost 5;
+
+text "This costs X less to play. X equals the number of faceup evolved Togh Keyoh followers in your evolve deck.
+      Select up to 2 Togh Keyoh followers in your cemetery and add them to your hand.";
+
+// ------------------------------
+
+name Verdant Law Supplicant;
+id BP18-014;
+class Forest;
+type Follower;
+trait Togh Keyoh / Verdant;
+rarity B;
+cost 1;
+stats 1/1;
+
+text "[evolve] [cost00]: Evolve this follower. Activate only if a follower on your field has evolved this turn.";
+
+// ------------------------------
+
+name Verdant Law Supplicant (Evolved);
+id BP18-015;
+class Forest;
+type Evolved Follower;
+trait Togh Keyoh / Verdant;
+rarity B;
+stats 2/2;
+
+text "On Evolve - Select a Togh Keyoh follower in your cemetery not named Verdant Law Supplicant and add it to your hand.";
+
+// ------------------------------
+
+name Milolo, Li'l Mountain Lass;
+id BP18-016;
+class Forest;
+type Follower;
+trait Hunter;
+rarity B;
+cost 3;
+stats 3/3;
+
+text "[fanfare] The next spell that costs 1 or less you play this turn costs 1 less.
+      Once per turn, when you play a spell, select a follower on your field and give it [attack]+1/[defense]+1 and Rush.";
+
+// ------------------------------
+
+name Rayne, Elf Smith;
+id BP18-017;
+class Forest;
+type Follower;
+trait Elf;
+rarity B;
+cost 2;
+stats 3/2;
+
+text "[fanfare] Select another follower on your field and give it [attack]+1, Rush, and for the rest of this turn, "This doesn't take damage."";
+
+// ------------------------------
+
+name Furious Mountain Deity;
+id BP18-018;
+class Forest;
+type Follower;
+trait Beast;
+rarity B;
+cost 4;
+stats 3/4;
+
+text "Strike - Give this [attack]+3/[defense]+3.";
+
+// ------------------------------
+
+name Airbound Barrage;
+id BP18-019;
+class Forest;
+type Spell;
+trait Elf / Hunter;
+rarity B;
+cost 1;
+
+text "Select a Forestcraft card on your field and an enemy follower on the field. Return the first card to its owner's hand and deal 3 damage to the second.";
+
+// ------------------------------
+

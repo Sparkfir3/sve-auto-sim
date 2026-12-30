@@ -1,0 +1,265 @@
+name Ilze & Urze, Centennial Reapers;
+id BP18-077;
+class Abyss;
+type Follower;
+trait Togh Keyoh / Demon;
+rarity L;
+cost 3;
+stats 3/3;
+
+text "[evolve] [cost01]: Evolve this follower.
+      [fanfare] Bury the top 2 cards of your deck.";
+
+// ------------------------------
+
+name Ilze & Urze, Centennial Reapers (Evolved);
+id BP18-078;
+class Abyss;
+type Evolved Follower;
+trait Togh Keyoh / Demon;
+rarity L;
+stats 4/4;
+
+text "On Evolve - Look at the top 5 cards of your deck. You may put an Abysscraft card that costs 2 or less or Togh Keyoh card that costs 2 or less from among them into your EX area. It costs 2 less to play this turn. Put the rest on the bottom of your deck in any order.
+      On Super-Evolve - Put a Diurnal Slumber token into your EX area.";
+
+// ------------------------------
+
+name Vedd, Burial Wolf;
+id BP18-079;
+class Abyss;
+type Follower;
+trait Togh Keyoh / Demon / Beast;
+rarity L;
+cost 2;
+stats 3/3;
+
+text "[fanfare] You may discard a 2-cost card. If you do, draw a card. If you don't, bury this.
+      [act] [cost00]: Select an enemy leader or enemy follower on the field and deal it 3 damage. Activate only if there are at least ten 2-cost cards in your cemetery, and only once per turn.";
+
+// ------------------------------
+
+name Vania, Crimson Majesty;
+id BP18-080;
+class Abyss;
+type Follower;
+trait Vampire / Princess;
+rarity L;
+cost 2;
+stats 2/2;
+
+text "[evolve] [cost01]: Evolve this follower.
+      [fanfare] Discard a Vampire card: Put a Forest Bat token into your EX area. Draw a card.";
+
+// ------------------------------
+
+name Vania, Crimson Majesty (Evolved);
+id BP18-081;
+class Abyss;
+type Evolved Follower;
+trait Vampire / Princess;
+rarity L;
+stats 3/3;
+
+text "On Evolve - Select an enemy follower on the field and deal it 2 damage.
+      On Super-Evolve - Give this "Each Forest Bat on your field has Storm and Bane."";
+
+// ------------------------------
+
+name Covetous Serpent;
+id BP18-082;
+class Abyss;
+type Follower;
+trait Togh Keyoh / Demon / Beast;
+rarity G;
+cost 2;
+stats 2/2;
+
+text "[evolve] [cost05]: Evolve this follower.
+      [act] [engage] this, reveal two 2-cost cards from your hand: Select an enemy follower on the field and deal it 4 damage.";
+
+// ------------------------------
+
+name Covetous Serpent (Evolved);
+id BP18-083;
+class Abyss;
+type Evolved Follower;
+trait Togh Keyoh / Demon / Beast;
+rarity G;
+stats 4/4;
+
+text "Storm.
+      On Evolve - Refresh this.
+      [act] [engage] this, reveal two 2-cost cards from your hand: Select an enemy follower on the field and deal it 4 damage.";
+
+// ------------------------------
+
+name Veight, Twilit Highborn;
+id BP18-084;
+class Abyss;
+type Follower;
+trait Vampire;
+rarity G;
+cost 2;
+stats 2/1;
+
+text "[fanfare] Look at the top 3 cards of your deck. You may reveal a Vampire card from among them and add it to your hand. Put the rest on the bottom of your deck in any order. If you revealed a follower with "Vania" in its name, summon a Forest Bat token.
+      [act] [cost00]: Give each Forest Bat on your field [attack]+1/[defense]+1. Activate only if there are at least 5 Vampire cards in your cemetery, and only once per turn.";
+
+// ------------------------------
+
+name Crescent Moon of Centennial Death;
+id BP18-085;
+class Abyss;
+type Spell;
+trait Togh Keyoh / Demon;
+rarity G;
+cost 2;
+
+text "Select a 2-cost Togh Keyoh follower in your cemetery and summon it.";
+
+// ------------------------------
+
+name Exhumation Crow;
+id BP18-086;
+class Abyss;
+type Follower;
+trait Togh Keyoh / Demon / Beast;
+rarity S;
+cost 2;
+stats 2/2;
+
+text "[evolve] [cost01]: Evolve this follower.
+      [fanfare] Reveal two 2-cost cards from your hand: Give your leader [defense]+2.";
+
+// ------------------------------
+
+name Exhumation Crow (Evolved);
+id BP18-087;
+class Abyss;
+type Evolved Follower;
+trait Togh Keyoh / Demon / Beast;
+rarity S;
+stats 3/3;
+
+text "On Evolve - Select a Demon follower in your cemetery and add it to your hand.";
+
+// ------------------------------
+
+name Full Moon of Centennial Demise;
+id BP18-088;
+class Abyss;
+type Spell;
+trait Togh Keyoh / Demon;
+rarity S;
+cost 2;
+
+text "Deal 1 damage to each enemy leader and enemy follower on the field. If there are at least ten 2-cost cards in your cemetery, deal 2 damage instead.";
+
+// ------------------------------
+
+name Vampire Queen's Castle;
+id BP18-089;
+class Abyss;
+type Amulet;
+trait Vampire;
+rarity S;
+cost 1;
+
+text "[fanfare] Discard a Vampire card: Draw a card.
+      [act] [engage] this, bury this: Summon a Forest Bat token. If there's a follower on your field with "Queen Vampire" in its name, summon 3 instead.";
+
+// ------------------------------
+
+name Gnawing Rat;
+id BP18-090;
+class Abyss;
+type Follower;
+trait Togh Keyoh / Demon / Beast;
+rarity B;
+cost 2;
+stats 2/2;
+
+text "When playing this, discard a 2-cost card: This costs 1 less.
+      [evolve] [cost04]: Evolve this follower.
+      [fanfare] Draw a card.";
+
+// ------------------------------
+
+name Gnawing Rat (Evolved);
+id BP18-091;
+class Abyss;
+type Evolved Follower;
+trait Togh Keyoh / Demon / Beast;
+rarity B;
+stats 4/4;
+
+text "On Evolve - Select an enemy follower on the field and destroy it.";
+
+// ------------------------------
+
+name Beryl, Dreameater;
+id BP18-092;
+class Abyss;
+type Follower;
+trait Demon / Vampire;
+rarity B;
+cost 3;
+stats 3/3;
+
+text "[evolve] [cost01]: Evolve this follower.
+      [fanfare] Put a Forest Bat token into your EX area.";
+
+// ------------------------------
+
+name Beryl, Dreameater (Evolved);
+id BP18-093;
+class Abyss;
+type Evolved Follower;
+trait Demon / Vampire;
+rarity B;
+stats 4/4;
+
+text "On Evolve - Select an enemy follower on the field. Summon 2 Forest Bat tokens, then deal the selected follower damage equal to the number of cards named Forest Bat on your field.";
+
+// ------------------------------
+
+name Prince Catacomb;
+id BP18-094;
+class Abyss;
+type Follower;
+trait Necromancer;
+rarity B;
+cost 4;
+stats 2/2;
+
+text "[fanfare]/[lastwords] Select a follower in your cemetery that costs 1 or less and summon it.";
+
+// ------------------------------
+
+name Bloodthirsty Hamster;
+id BP18-095;
+class Abyss;
+type Follower;
+trait Vampire / Beast;
+rarity B;
+cost 2;
+stats 0/3;
+
+text "[fanfare] [cost03]: Select an enemy follower on the field and destroy it.
+      Whenever a follower is put from the field into the cemetery, give this [attack]+1.";
+
+// ------------------------------
+
+name Nightscreech;
+id BP18-096;
+class Abyss;
+type Spell;
+trait Vampire;
+rarity B;
+cost 1;
+
+text "Look at the top card of your deck. If it's a Vampire card, you may reveal it and add it to your hand. Summon a Forest Bat token. If there are at least 5 Vampire cards in your cemetery, give it [attack]+2. Rush and Assail.";
+
+// ------------------------------
+

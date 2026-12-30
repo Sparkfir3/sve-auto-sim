@@ -1,0 +1,254 @@
+name Seishiro, Admonishing Faith;
+id BP18-097;
+class Haven;
+type Follower;
+trait Togh Keyoh / Faith;
+rarity L;
+cost 3;
+stats 3/3;
+
+text "[evolve] [cost01]: Evolve this follower.
+      Whenever your leader gains [defense], select an enemy follower on the field and deal it 2 damage.";
+
+// ------------------------------
+
+name Seishiro, Admonishing Faith (Evolved);
+id BP18-098;
+class Haven;
+type Evolved Follower;
+trait Togh Keyoh / Faith;
+rarity L;
+stats 4/4;
+
+text "On Evolve - You may summon a Togh Keyoh follower that costs 3 or less or Havencraft amulet that costs 3 or less from your hand.
+      On Super-Evolve - Put a Righteous Conviction token into your EX area.
+      Whenever your leader gains [defense], select an enemy follower on the field and deal it 2 damage.";
+
+// ------------------------------
+
+name Tenmei, Insatiable Adjudicator;
+id BP18-099;
+class Haven;
+type Follower;
+trait Togh Keyoh / Faith;
+rarity L;
+cost 4;
+stats 4/4;
+
+text "Whenever your leader gains [defense], select an enemy follower on the field and deal it 2 damage.
+      [act] [cost00]: Deal damage to each enemy leader equal to the number of Togh Keyoh followers on your field. Give your leader [defense]+1. Activate only once per turn.";
+
+// ------------------------------
+
+name Elana, Purest Prayer;
+id BP18-100;
+class Haven;
+type Follower;
+trait Faith;
+rarity L;
+cost 2;
+stats 2/2;
+
+text "Ward.
+      [fanfare] Search your deck for an Elana's Prayer, reveal it, add it to your hand, then shuffle.
+      At the start of each opponent's main phase, if there's an Elana's Prayer on your field, give your leader [defense]+2.";
+
+// ------------------------------
+
+name Conferrer of Vows;
+id BP18-101;
+class Haven;
+type Follower;
+trait Togh Keyoh / Faith;
+rarity G;
+cost 3;
+stats 3/3;
+
+text "[evolve] [cost01]: Evolve this follower.
+      [fanfare] [cost02]: Select a Togh Keyoh follower in your cemetery not named Conferrer of Vows that costs 4 or less and summon it.";
+
+// ------------------------------
+
+name Conferrer of Vows (Evolved);
+id BP18-102;
+class Haven;
+type Evolved Follower;
+trait Togh Keyoh / Faith;
+rarity G;
+stats 4/4;
+
+text "On Evolve - Give your leader [defense]+2.";
+
+// ------------------------------
+
+name Imina, Mad Eidolon;
+id BP18-103;
+class Haven;
+type Follower;
+trait Zealot / Eidolon;
+rarity G;
+cost 4;
+stats 1/5;
+
+text "Bane.
+      [fanfare] Each player summons a Totem of Madness token.";
+
+// ------------------------------
+
+name Unshakable Prayer;
+id BP18-104;
+class Haven;
+type Amulet;
+trait Togh Keyoh / Faith;
+rarity G;
+cost 3;
+
+text "[fanfare] Look at the top 4 cards of your deck. From among them, you may reveal up to 1 Togh Keyoh card not named Unshakable Prayer and up to 1 Seishiro, Admonishing Faith and add them to your hand. Put the rest on the bottom of your deck in any order. The next Togh Keyoh card you play this turn costs 2 less.
+      [act] [cost01], [engage] this, bury this: Give your leader [defense]+1.";
+
+// ------------------------------
+
+name Deliverer of Punishment;
+id BP18-105;
+class Haven;
+type Follower;
+trait Togh Keyoh / Faith;
+rarity S;
+cost 1;
+stats 1/1;
+
+text "[evolve] [cost02]: Evolve this follower.
+      [fanfare] Give your leader [defense]+1. If there's a Seishiro, Admonishing Faith on your field, evolve this.";
+
+// ------------------------------
+
+name Deliverer of Punishment (Evolved);
+id BP18-106;
+class Haven;
+type Evolved Follower;
+trait Togh Keyoh / Faith;
+rarity S;
+stats 2/2;
+
+text "On Evolve - Give your leader [defense]+1.";
+
+// ------------------------------
+
+name Lorena, Iron-Willed Priest;
+id BP18-107;
+class Haven;
+type Follower;
+trait Faith;
+rarity S;
+cost 4;
+stats 3/3;
+
+text "[evolve] [cost01]: Evolve this follower.
+      [fanfare] Give your leader [defense]+4.";
+
+// ------------------------------
+
+name Lorena, Iron-Willed Priest (Evolved);
+id BP18-108;
+class Haven;
+type Evolved Follower;
+trait Faith;
+rarity S;
+stats 4/4;
+
+text "On Evolve - Select an enemy follower on the field and deal it damage equal to this follower's attack.";
+
+// ------------------------------
+
+name Guiding Words;
+id BP18-109;
+class Haven;
+type Spell;
+trait Togh Keyoh / Faith;
+rarity S;
+cost 1;
+
+text "Draw a card. If there's a Togh Keyoh follower on your field, give your leader [defense]+1.";
+
+// ------------------------------
+
+name Votary of Contemplation;
+id BP18-110;
+class Haven;
+type Follower;
+trait Togh Keyoh / Faith;
+rarity B;
+cost 2;
+stats 2/2;
+
+text "[evolve] [cost01]: Evolve this follower.
+      [fanfare] If there's a Seishiro, Admonishing Faith on your field, give your leader [defense]+1 and draw a card.";
+
+// ------------------------------
+
+name Votary of Contemplation (Evolved);
+id BP18-111;
+class Haven;
+type Evolved Follower;
+trait Togh Keyoh / Faith;
+rarity B;
+stats 3/3;
+
+text "On Evolve - Select an enemy follower on the field. Deal it 2 damage and, if your leader has gained [defense] this turn, deal 2 damage to its leader.";
+
+// ------------------------------
+
+name Mugnier, Purifying Light;
+id BP18-112;
+class Haven;
+type Follower;
+trait Zealot;
+rarity B;
+cost 4;
+stats 4/4;
+
+text "[fanfare] Select an enemy follower on the field that costs 3 or less and banish it.";
+
+// ------------------------------
+
+name Armed Al-mi'raj;
+id BP18-113;
+class Haven;
+type Follower;
+trait Faith / Beast;
+rarity B;
+cost 6;
+stats 4/6;
+
+text "[fanfare] Select an enemy follower on the field. Destroy it and give your leader [defense]+3.";
+
+// ------------------------------
+
+name Heavenly Hound;
+id BP18-114;
+class Haven;
+type Follower;
+trait Faith / Beast;
+rarity B;
+cost 2;
+stats 3/2;
+
+text "Ward.
+      [fanfare] If there's another follower on your field with Ward, give this [defense]+1.";
+
+// ------------------------------
+
+name Golden Bell;
+id BP18-115;
+class Haven;
+type Amulet;
+trait Faith;
+rarity B;
+cost 1;
+
+text "[fanfare] Draw a card.
+      [act] [cost02], [engage] this: Bury this.
+      [lastwords] Give your leader [defense]+1.";
+
+// ------------------------------
+

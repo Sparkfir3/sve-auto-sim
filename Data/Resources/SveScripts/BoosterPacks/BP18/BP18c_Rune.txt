@@ -1,0 +1,253 @@
+name Mana, Sterling Luster;
+id BP18-039;
+class Rune;
+type Follower;
+trait Togh Keyoh / Alchemist / Merchant;
+rarity L;
+cost 2;
+stats 2/2;
+
+text "[evolve] [cost01]: Evolve this follower.
+      [fanfare] Select a card in your banished zone. Add it to your hand, then banish a card from your hand.";
+
+// ------------------------------
+
+name Mana, Sterling Luster (Evolved);
+id BP18-040;
+class Rune;
+type Evolved Follower;
+trait Togh Keyoh / Alchemist / Merchant;
+rarity L;
+stats 3/3;
+
+text "On Evolve - Banish another follower from your field: Select an enemy follower on the field. Destroy it and draw a card.
+      On Super-Evolve - Put an Adorn with Jewels token into your EX area.";
+
+// ------------------------------
+
+name Françoise, Bejeweled Manager;
+id BP18-041;
+class Rune;
+type Follower;
+trait Togh Keyoh / Alchemist / Merchant;
+rarity L;
+cost 1;
+stats 1/1;
+
+text "[fanfare] Draw a card. Banish a card from your hand.
+      [act] [engage] this: Select an enemy leader or enemy follower on the field and deal it 2 damage. Activate only if there are at least 10 cards in your banished zone.
+      [lastwords] Banish this.";
+
+// ------------------------------
+
+name Ginger, Accursed Word;
+id BP18-042;
+class Rune;
+type Follower;
+trait Mage;
+rarity L;
+cost 10;
+stats 3/3;
+
+text "This costs X less to play. X equals the number of cards in your banished zone.
+      [fanfare] Put a Ginger's Curse token into your EX area.";
+
+// ------------------------------
+
+name Bejeweled Supermodel;
+id BP18-043;
+class Rune;
+type Follower;
+trait Togh Keyoh / Alchemist / Merchant;
+rarity G;
+cost 4;
+stats 3/3;
+
+text "[evolve] [cost01]: Evolve this follower.
+      [fanfare] Draw 3 cards. Banish 2 cards from your hand.";
+
+// ------------------------------
+
+name Bejeweled Supermodel (Evolved);
+id BP18-044;
+class Rune;
+type Evolved Follower;
+trait Togh Keyoh / Alchemist / Merchant;
+rarity G;
+stats 4/4;
+
+text "On Evolve - Select an enemy follower on the field and deal it damage equal to the number of cards in your banished zone.";
+
+// ------------------------------
+
+name Aleister, Argenteum Astrum;
+id BP18-045;
+class Rune;
+type Follower;
+trait Mage;
+rarity G;
+cost 3;
+stats 2/4;
+
+text "Rush. Drain.
+      [fanfare] Banish the top 2 cards of your deck. Then, if there are at least 5 cards in your banished zone, give this Assail. If there are at least 10, give this [attack]+1/[defense]+1";
+
+// ------------------------------
+
+name Brilliant Cut;
+id BP18-046;
+class Rune;
+type Spell;
+trait Togh Keyoh / Alchemist / Merchant;
+rarity G;
+cost 1;
+
+text "Choose 1. (1) Select an enemy follower on the field and, if there are at least 10 cards in your banished zone, deal 2 damage to it and its leader. (2) Draw a card. Banish the top card of your deck.";
+
+// ------------------------------
+
+name Bejeweled Advisor;
+id BP18-047;
+class Rune;
+type Follower;
+trait Togh Keyoh / Alchemist / Merchant;
+rarity S;
+cost 2;
+stats 2/2;
+
+text "[evolve] [cost01]: Evolve this follower.
+      [fanfare] Banish the top card of your deck. Then, if there are at least 10 cards in your banished zone, give your leader [defense]+2.";
+
+// ------------------------------
+
+name Bejeweled Advisor (Evolved);
+id BP18-048;
+class Rune;
+type Evolved Follower;
+trait Togh Keyoh / Alchemist / Merchant;
+rarity S;
+stats 3/3;
+
+text "On Evolve - Select an enemy follower on the field and deal it 2 damage.";
+
+// ------------------------------
+
+name Mari, Card Conjurer;
+id BP18-049;
+class Rune;
+type Follower;
+trait Mage;
+rarity S;
+cost 3;
+stats 1/1;
+
+text "[fanfare]/[lastwords] Draw a card. Bury the top card of your deck.";
+
+// ------------------------------
+
+name Clandestined Dealings;
+id BP18-050;
+class Rune;
+type Spell;
+trait Togh Keyoh / Alchemist / Merchant;
+rarity S;
+cost 3;
+
+text "Choose 1. (1) Select an enemy follower on the field. Destroy it and banish the top 2 cards of your deck. (2) [cost01]: Select up to 2 followers in your banished zone with different names that cost 2 or less and summon them.";
+
+// ------------------------------
+
+name Bejeweled Bouncer;
+id BP18-051;
+class Rune;
+type Follower;
+trait Togh Keyoh / Alchemist / Merchant;
+rarity B;
+cost 2;
+stats 2/3;
+
+text "[evolve] [cost01]: Evolve this follower.
+      [fanfare] Banish the top card of your deck.";
+
+// ------------------------------
+
+name Bejeweled Bouncer (Evolved);
+id BP18-052;
+class Rune;
+type Evolved Follower;
+trait Togh Keyoh / Alchemist / Merchant;
+rarity B;
+stats 2/3;
+
+text "Storm.
+      On Evolve - Give this [attack]+1/[defense]+1 for every 5 cards in your banished zone.";
+
+// ------------------------------
+
+name Carbuncle of Mysteria;
+id BP18-053;
+class Rune;
+type Follower;
+trait Arcanaform / Academic;
+rarity B;
+cost 2;
+stats 2/2;
+
+text "[evolve] [cost01]: Evolve this follower.
+      [lastwords] Bury the top card of your deck.";
+
+// ------------------------------
+
+name Carbuncle of Mysteria (Evolved);
+id BP18-054;
+class Rune;
+type Evolved Follower;
+trait Arcanaform / Academic;
+rarity B;
+stats 3/3;
+
+text "On Evolve - Look at the top 2 cards of your deck. You may reveal an Academic card from among them and add it to your hand. Bury the rest.
+      [lastwords] Bury the top card of your deck.";
+
+// ------------------------------
+
+name Illusionist;
+id BP18-055;
+class Rune;
+type Follower;
+trait Mage;
+rarity B;
+cost 6;
+stats 4/5;
+
+text "[fanfare] You may summon a non-Runecraft follower that costs 6 or less from your hand and give it Rush, Assail, and "At the start of your end phase, return this to its owner's hand."";
+
+// ------------------------------
+
+name Enchanted Sword;
+id BP18-056;
+class Rune;
+type Spell;
+trait Mage;
+rarity B;
+cost 3;
+
+text "This costs 1 less to play for every 5 spells in your cemetery.
+      Select a Mage follower on your field and give it [attack]+2/[defense]+2.";
+
+// ------------------------------
+
+name Authoring Tomorrow;
+id BP18-057;
+class Rune;
+type Spell;
+trait Mage;
+rarity B;
+cost 2;
+
+text "[act] [cost01], bury this from your EX area: Deal 1 damage to each enemy follower on the field.
+      [quick]
+      Draw a card. If this was played from hand, put it into your EX area.";
+
+// ------------------------------
+

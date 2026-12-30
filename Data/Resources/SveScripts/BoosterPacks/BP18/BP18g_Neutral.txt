@@ -1,0 +1,143 @@
+name Bansai Suzuki, Deacon Shinobi;
+id BP18-116;
+class Neutral;
+type Follower;
+trait Togh Keyoh / Ward Office;
+rarity L;
+cost 6;
+stats 5/5;
+
+text "Rush. Assail. Ward.
+      [fanfare] [cost02]: Summon a Bansai Suzuki, Clone Technique token.
+      At the start of your end phase, summon a Bansai Suzuki, Clone Technique token.
+      [act] Discard a Togh Keyoh card: For the rest of this turn, each Bansai Suzuki, Deacon Shinobi and Bansai Suzuki, Clone Technique on your field doesn't take damage.";
+
+// ------------------------------
+
+name Saito, Mao Ward Officer;
+id BP18-117;
+class Neutral;
+type Follower;
+trait Togh Keyoh / Ward Office;
+rarity L;
+cost 2;
+stats 2/2;
+
+text "[evolve] [cost01]: Evolve this follower.
+      [fanfare] Look at the top 3 cards of your deck. You may reveal a Togh Keyoh card from among them and add it to your hand. Put the rest on the bottom of your deck in any order.";
+
+// ------------------------------
+
+name Saito, Mao Ward Officer (Evolved);
+id BP18-118;
+class Neutral;
+type Evolved Follower;
+trait Togh Keyoh / Ward Office;
+rarity L;
+stats 3/3;
+
+text "On Evolve - Choose 1. (1) Select an A-Class Pyromancy in your cemetery and put it into your EX area. It costs 1 less to play this turn. (2) Give your leader [defense]+1. Bury the top card of your deck. (3) Banish a card from your hand: Draw a card.";
+
+// ------------------------------
+
+name Warped Progress;
+id BP18-119;
+class Neutral;
+type Spell;
+trait Togh Keyoh;
+rarity G;
+cost 2;
+
+text "[quick]
+      As an additional cost to play this, discard a Togh Keyoh card.
+      Select an enemy follower on the field. Deal it 4 damage, give your leader [defense]+1, and draw a card.";
+
+// ------------------------------
+
+name Togh Keyoh, Neometropolis;
+id BP18-120;
+class Neutral;
+type Amulet;
+trait Togh Keyoh;
+rarity G;
+cost 1;
+
+text "[fanfare] Look at the top 3 cards of your deck. You may reveal a Togh Keyoh card not named Togh Keyoh, Neometropolis from among them and add it to your hand. Put the rest on the bottom of your deck in any order.
+      [act] [cost01], [engage] this, banish this: Select a Togh Keyoh follower on your field. Give it [attack]+1/[defense]+1 and your leader [defense]+1.";
+
+// ------------------------------
+
+name Stunfist Assassin;
+id BP18-121;
+class Neutral;
+type Follower;
+trait Togh Keyoh;
+rarity S;
+cost 4;
+stats 4/4;
+
+text "[evolve] [cost01]: Evolve this follower.
+      [fanfare] Select an enemy follower on the field and deal it 4 damage.";
+
+// ------------------------------
+
+name Stunfist Assassin (Evolved);
+id BP18-122;
+class Neutral;
+type Evolved Follower;
+trait Togh Keyoh;
+rarity S;
+stats 6/6;
+
+// ------------------------------
+
+name A-Class Pyromancy;
+id BP18-123;
+class Neutral;
+type Spell;
+trait Togh Keyoh / Ward Office;
+rarity S;
+cost 1;
+
+text "[quick]
+      Select an enemy follower on the field. Deal it 2 damage and, if there's a Saito, Mao Ward Officer on your field, deal 1 damage to its leader.";
+
+// ------------------------------
+
+name Cyberglasses Criminal;
+id BP18-124;
+class Neutral;
+type Follower;
+trait Togh Keyoh;
+rarity B;
+cost 2;
+stats 3/2;
+
+text "[evolve] [cost01]: Evolve this follower.
+      [fanfare] Select an enemy follower on the field and engage it.";
+
+// ------------------------------
+
+name Cyberglasses Criminal (Evolved);
+id BP18-125;
+class Neutral;
+type Evolved Follower;
+trait Togh Keyoh;
+rarity B;
+stats 5/2;
+
+// ------------------------------
+
+name Third-Class Officer;
+id BP18-126;
+class Neutral;
+type Follower;
+trait Togh Keyoh / Ward Office;
+rarity B;
+cost 1;
+stats 1/2;
+
+text "[fanfare] Discard a card: Search your deck for a Ward Office card not named Third-Class Officer, reveal it, add it to your hand, then shuffle.";
+
+// ------------------------------
+

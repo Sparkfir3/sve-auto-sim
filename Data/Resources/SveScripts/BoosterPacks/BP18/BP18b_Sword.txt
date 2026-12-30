@@ -1,0 +1,257 @@
+name Shinra, All Discerning;
+id BP18-020;
+class Sword;
+type Follower;
+trait Togh Keyoh / Detective;
+rarity L;
+cost 3;
+stats 3/3;
+
+text "[evolve] [cost01]: Evolve this follower.
+      [fanfare] Search your deck for a Gigabyte Blade, summon it, then shuffle.";
+
+// ------------------------------
+
+name Shinra, All Discerning (Evolved);
+id BP18-021;
+class Sword;
+type Evolved Follower;
+trait Togh Keyoh / Detective;
+rarity L;
+stats 4/4;
+
+text "On Evolve - Select an enemy follower on the field and deal it 3 damage. If there are at least 3 Togh Keyoh cards on your field, deal 4 damage instead.
+      On Super-Evolve - Put an All-Access Search token into your EX area.
+      [act] [engage] this, remove 10 gigabyte counters from a Gigabyte Blade on your field: Deal 8 damage to each enemy leader.";
+
+// ------------------------------
+
+name Gamma, Canine Mediator;
+id BP18-022;
+class Sword;
+type Follower;
+trait Togh Keyoh / Detective / Beast;
+rarity L;
+cost 3;
+stats 3/3;
+
+text "[fanfare] Draw a card.
+      [act] Remove 10 gigabyte counters from a Gigabyte Blade on your field: Deal 5 damage to each enemy follower on the field. Give this [attack]+2/[defense]+2 and Storm.";
+
+// ------------------------------
+
+name Gawain, Oath to Glory;
+id BP18-023;
+class Sword;
+type Follower;
+trait Officer / Arthurian;
+rarity L;
+cost 2;
+stats 3/3;
+
+text "Rush.
+      [fanfare] If there are at least 5 Swordcraft followers in your cemetery, draw a card. If there are at least 10, give this Storm and your leader [defense]+2. If there are at least 15, give this Intimidate and Aura. If there are at least 20, give this [attack]+7/[defense]+7.";
+
+// ------------------------------
+
+name Bird's-Eye Investigator;
+id BP18-024;
+class Sword;
+type Follower;
+trait Togh Keyoh / Detective;
+rarity G;
+cost 4;
+stats 3/3;
+
+text "[evolve] [cost01]: Evolve this follower.
+      Ward.";
+
+// ------------------------------
+
+name Bird's-Eye Investigator (Evolved);
+id BP18-025;
+class Sword;
+type Evolved Follower;
+trait Togh Keyoh / Detective;
+rarity G;
+stats 4/4;
+
+text "Ward.
+      On Evolve - Search your deck for up to 2 Togh Keyoh followers that cost a total of 3 or less, summon them, then shuffle.";
+
+// ------------------------------
+
+name Darksaber Melissa;
+id BP18-026;
+class Sword;
+type Follower;
+trait Commander / Princess;
+rarity G;
+cost 4;
+stats 6/4;
+
+text "Rush. Assail.
+      [fanfare] Select an enemy follower on the field. If there are at least 3 cards on its controller's field, destroy it and give this Aura and, for the rest of this turn, "This doesn't take damage."";
+
+// ------------------------------
+
+name Gigabyte Blade;
+id BP18-027;
+class Sword;
+type Amulet;
+trait Togh Keyoh / Detective;
+rarity G;
+cost 1;
+
+text "This can't be destroyed or banished by abilities.
+      [fanfare] Place 2 gigabyte counters on each Gigabyte Blade on your field. If there's another Gigabyte Blade on your field, bury this.
+      Whenever a Togh Keyoh follower is put onto your field or a follower on your field evolves, place a gigabyte counter on each Gigabyte Blade on your field.";
+
+// ------------------------------
+
+name Cold Case Analyst;
+id BP18-028;
+class Sword;
+type Follower;
+trait Togh Keyoh / Detective;
+rarity S;
+cost 2;
+stats 3/1;
+
+text "[evolve] [cost01]: Evolve this follower.
+      Assail.
+      [fanfare] If there are at least 3 Togh Keyoh cards on your field, evolve this.";
+
+// ------------------------------
+
+name Cold Case Analyst (Evolved);
+id BP18-029;
+class Sword;
+type Evolved Follower;
+trait Togh Keyoh / Detective;
+rarity S;
+stats 4/2;
+
+text "Assail.
+      On Evolve - Place 2 gigabyte counters on each Gigabyte Blade on your field.";
+
+// ------------------------------
+
+name Lucius, Sellsword;
+id BP18-030;
+class Sword;
+type Follower;
+trait Mercenary;
+rarity S;
+cost 1;
+stats 2/2;
+
+text "[fanfare] [cost03]: Select an enemy follower on the field and destroy it.";
+
+// ------------------------------
+
+name Unorthodox Assistance;
+id BP18-031;
+class Sword;
+type Spell;
+trait Togh Keyoh / Detective;
+rarity S;
+cost 1;
+
+text "Search your deck for a Shinra, All-Discerning, reveal it, add it to your hand, then shuffle. Place 2 gigabyte counters on each Gigabyte Blade on your field.";
+
+// ------------------------------
+
+name Blind Spot Surveyor;
+id BP18-032;
+class Sword;
+type Follower;
+trait Togh Keyoh / Detective;
+rarity B;
+cost 1;
+stats 1/1;
+
+text "[evolve] [cost01]: Evolve this follower.
+      [fanfare] If there are at least 3 Togh Keyoh cards on your field, give your leader [defense]+2.";
+
+// ------------------------------
+
+name Blind Spot Surveyor (Evolved);
+id BP18-033;
+class Sword;
+type Evolved Follower;
+trait Togh Keyoh / Detective;
+rarity B;
+stats 2/2;
+
+text "On Evolve -Look at the top 3 cards of your deck. You may reveal a Togh Keyoh card from among them and add it to your hand. Put the rest on the bottom of your deck in any order.";
+
+// ------------------------------
+
+name Monika, Cloudhall Admiral;
+id BP18-034;
+class Sword;
+type Follower;
+trait Commander;
+rarity B;
+cost 5;
+stats 4/4;
+
+text "[evolve] [cost01]: Evolve this follower.
+      [fanfare] Summon 2 Knight tokens.
+      Strike - Select an enemy follower on the field and deal it damage equal to the number of followers on your field.";
+
+// ------------------------------
+
+name Monika, Cloudhall Admiral (Evolved);
+id BP18-035;
+class Sword;
+type Evolved Follower;
+trait Commander;
+rarity B;
+stats 5/5;
+
+text "On Evolve/Strike - Select an enemy follower on the field and deal it damage equal to the number of followers on your field.";
+
+// ------------------------------
+
+name Princess Teena;
+id BP18-036;
+class Sword;
+type Follower;
+trait Princess;
+rarity B;
+cost 3;
+stats 3/4;
+
+text "[fanfare] Search your deck for a 1-cost follower, put it into your EX area, then shuffle.";
+
+// ------------------------------
+
+name Holy Bear Knight;
+id BP18-037;
+class Sword;
+type Follower;
+trait Officer / Beast;
+rarity B;
+cost 2;
+stats 2/3;
+
+text "Ward.
+      [fanfare] [cost02]: Give this [attack]+2/[defense]+2. Draw a card.";
+
+// ------------------------------
+
+name Luminous Standard;
+id BP18-038;
+class Sword;
+type Amulet;
+trait Commander / Luminous;
+rarity B;
+cost 3;
+
+text "[fanfare] Search your deck for a Luminous Commander, Luminous Magus, and Luminous Lancetrooper, reveal them, add them to your hand, then shuffle.
+      [act] [engage] this, bury this: Select a Commander follower on your field and give it [attack]+1/[defense]+1.";
+
+// ------------------------------
+
