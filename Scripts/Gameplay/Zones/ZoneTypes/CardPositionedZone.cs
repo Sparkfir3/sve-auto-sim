@@ -49,6 +49,8 @@ namespace SVESimulator
         public TargetableSlot.InteractionType endInteractionType = TargetableSlot.InteractionType.None;
         [TitleGroup("Settings"), SerializeField]
         protected bool trackEngagedStatus;
+        [Title("Settings"), SerializeField]
+        private Vector3 stackedCardPositionOffset = new Vector3(0f, -0.1f, 0f);
 
         [TitleGroup("Debug"), SerializeField]
         protected bool drawGizmos;
@@ -268,12 +270,11 @@ namespace SVESimulator
             return index >= 0;
         }
 
-        public Vector3 GetSlotPosition(TargetableSlot slot) => GetSlotPosition(slot.SlotNumber);
-        public Vector3 GetSlotPosition(int slotNumber) => cardSlots[slotNumber].position;
-        public Vector3 GetSlotPosition(CardObject card)
+        public Vector3 GetSlotPosition(int slotNumber, int offset = 0) => cardSlots[slotNumber].position + transform.InverseTransformDirection(stackedCardPositionOffset * offset);
+        public Vector3 GetSlotPosition(CardObject card, int offset = 0)
         {
             int slotNumber = GetSlotNumber(card);
-            return slotNumber < 0 ? transform.position : cardSlots[slotNumber].position;
+            return (slotNumber < 0 ? transform.position : cardSlots[slotNumber].position) + transform.InverseTransformDirection(stackedCardPositionOffset * offset);
         }
 
         public Vector3 GetSlotLocalPosition(int slotNumber) => cardSlots[slotNumber].localPosition;

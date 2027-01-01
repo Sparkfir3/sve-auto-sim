@@ -11,6 +11,8 @@ namespace SVESimulator
         private Transform faceDownBlockTopFace;
         [SerializeField]
         private int currentStackHeight = -1;
+        [SerializeField]
+        private Vector3 cardPositionOffset;
 
         public override Quaternion CardRotation =>
             (visible ? SVEProperties.CardFaceUpRotation : SVEProperties.CardFaceDownRotation)
@@ -18,9 +20,11 @@ namespace SVESimulator
 
         // ------------------------------
 
-        public Vector3 GetTopStackPosition()
+        public Vector3 GetTopStackPosition(bool applyOffset = false)
         {
-            return transform.position + Vector3.up * ((Mathf.Max(currentStackHeight, 0) + cards.Count) * SVEProperties.CardThickness);
+            int cardCount = Mathf.Max(currentStackHeight, 0) + cards.Count;
+            return transform.position + (Vector3.up * (cardCount * SVEProperties.CardThickness)) +
+                (applyOffset ? transform.InverseTransformDirection((cardCount - 1) * cardPositionOffset) : Vector3.zero);
         }
 
         public Vector3 GetBottomStackPosition()
