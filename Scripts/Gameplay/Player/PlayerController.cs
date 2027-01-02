@@ -479,21 +479,20 @@ namespace SVESimulator
                     bool waiting = true;
                     int handSize = ZoneController.handZone.AllCards.Count;
                     int discardCount = handSize - SVEProperties.MaxHandSize;
-                    ZoneController.selectionArea.Enable(CardSelectionArea.SelectionMode.PlaceCardsFromHand, discardCount, discardCount);
-                    ZoneController.selectionArea.SetFilter(null);
-                    ZoneController.selectionArea.SetConfirmAction(null,
-                        "Discard",
-                        "Discard for Hand Size",
-                        discardCount, discardCount,
-                        targets =>
-                        {
-                            foreach(CardObject target in targets)
-                                LocalEvents.SendToCemetery(target, SVEProperties.Zones.Hand);
-                            waiting = false;
-                        });
-                    yield return new WaitUntil(() => !waiting);
-                    ZoneController.selectionArea.Disable();
-                    yield return new WaitForSeconds(0.1f);
+                    TargetCardForCostEffect getTargetsEffect = new TargetCardForCostEffect()
+                    {
+                        text = "Discard for Hand Size",
+                        target = SVEProperties.SVEEffectTarget.TargetPlayerCardHand,
+                        filter = $"m({discardCount},{discardCount})"
+                    };
+                    getTargetsEffect.GetTargets(this, -1, SVEProperties.Zones.Leader, targets =>
+                    {
+                        foreach(CardObject target in targets)
+                            LocalEvents.SendToCemetery(target, SVEProperties.Zones.Hand);
+                        waiting = false;
+                    });
+                    yield return new WaitUntil(() => !waiting && !CardManager.Animator.IsAnimating);
+                    yield return null;
 
                     // Confirmation Timing
                     waiting = true;
