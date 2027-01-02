@@ -820,7 +820,7 @@ namespace SVESimulator
 
             if(!onlyMoveObject)
                 sveEffectSolver.SendCardToExArea(isLocalPlayersCard ? playerInfo : opponentInfo, runtimeCard, originZone);
-            StandardSendCardObjectToZone(card, targetZoneController, (x, onComplete) => targetZoneController.SendCardToExArea(x, targetSlotId, onComplete));
+            StandardSendCardObjectToZone(card, targetZoneController, (x, onComplete) => targetZoneController.SendCardToExArea(x, targetSlotId, onComplete), tryDeleteTokens: false);
 
             // ---
 

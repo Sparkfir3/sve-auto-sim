@@ -405,7 +405,7 @@ namespace SVESimulator
             }
 
             sveEffectSolver.SendCardToExArea(msg.isOpponentCard ? playerInfo : opponentInfo, card.RuntimeCard, msg.originZone);
-            StandardSendCardObjectToZone(card, targetZoneController, (x, onComplete) => targetZoneController.SendCardToExArea(x, msg.fieldSlotId, onComplete));
+            StandardSendCardObjectToZone(card, targetZoneController, (x, onComplete) => targetZoneController.SendCardToExArea(x, msg.fieldSlotId, onComplete), tryDeleteTokens: false);
         }
 
         #endregion
@@ -720,7 +720,7 @@ namespace SVESimulator
                     SVEProperties.Zones.Hand => (x, onComplete) => oppZoneController.AddCardToHand(x, onComplete),
                     SVEProperties.Zones.Banished => (x, onComplete) => oppZoneController.SendCardToBanishedZone(x, onComplete),
                     _ => (_, _) => Debug.LogError($"Attempted to send card with instance ID {cardToMove.RuntimeCard.instanceId} to an invalid zone as part of paying cost")
-                });
+                }, tryDeleteTokens: !cardsToMove[i].endZone.Equals(SVEProperties.Zones.ExArea));
             }
             oppZoneController.RearrangeHand();
 

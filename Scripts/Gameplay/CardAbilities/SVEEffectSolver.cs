@@ -494,7 +494,7 @@ namespace SVESimulator
             foreach(RuntimeCard cardToMove in cardsToMove)
             {
                 startZone.RemoveCard(cardToMove);
-                if(cardToMove.IsToken())
+                if(cardToMove.IsToken() && !endZoneName.Equals(SVEProperties.Zones.ExArea))
                 {
                     // Do nothing - destroy card
                     continue;

@@ -90,7 +90,8 @@ namespace SVESimulator
         /// <param name="card">The card to move</param>
         /// <param name="zoneController">The zone controller the card belongs to</param>
         /// <param name="moveCardAction">An Action that performs regular (non-evolved) card movement, with parameters (Card, onComplete)</param>
-        protected void StandardSendCardObjectToZone(CardObject card, PlayerCardZoneController zoneController, Action<CardObject, Action> moveCardAction)
+        /// <param name="tryDeleteTokens">If true and the card to move is a token, disables and releases that card from the object pool</param>
+        protected void StandardSendCardObjectToZone(CardObject card, PlayerCardZoneController zoneController, Action<CardObject, Action> moveCardAction, bool tryDeleteTokens = true)
         {
             List<CardObject> cardsToMove = new() { card };
             cardsToMove.AddRange(card.GetAttachedCards());
@@ -104,7 +105,7 @@ namespace SVESimulator
                     continue;
                 }
 
-                Action onComplete = card.IsToken() || card.IsCrest() ? () => { CardManager.Instance.ReleaseCard(card); } : null;
+                Action onComplete = tryDeleteTokens && (card.IsToken() || card.IsCrest()) ? () => { CardManager.Instance.ReleaseCard(card); } : null;
                 moveCardAction?.Invoke(cardToMove, onComplete);
             }
         }
